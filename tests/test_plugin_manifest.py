@@ -53,3 +53,29 @@ def test_the_real_validator_passes_in_strict_mode():
         capture_output=True, text=True, timeout=120,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+ROOT = PLUGIN.parent
+
+
+def test_the_repo_root_hooks_are_the_plugin_hooks_with_the_root_path():
+    # The repo root is the installable plugin (marketplace installs copy only the plugin folder,
+    # and the hooks import servers/shared). Its hooks must stay the plugin/ hooks, with
+    # ${CLAUDE_PLUGIN_ROOT} meaning the repo root instead of plugin/.
+    expected = (PLUGIN / "hooks" / "hooks.json").read_text().replace(
+        "${CLAUDE_PLUGIN_ROOT}/scripts/", "${CLAUDE_PLUGIN_ROOT}/plugin/scripts/")
+    assert (ROOT / "hooks" / "hooks.json").read_text() == expected, (
+        "hooks/hooks.json drifted from plugin/hooks/hooks.json; regenerate it with the path rewrite")
+
+
+def test_the_root_manifest_matches_the_plugin_manifest_metadata():
+    root, plugin = (json.loads((d / ".claude-plugin" / "plugin.json").read_text()) for d in (ROOT, PLUGIN))
+    assert root == plugin
+
+
+@pytest.mark.skipif(shutil.which("claude") is None, reason="claude CLI not installed")
+@pytest.mark.parametrize("target", [".", ".claude-plugin/plugin.json"])
+def test_the_repo_root_plugin_and_marketplace_pass_strict_validation(target):
+    result = subprocess.run(["claude", "plugin", "validate", "--strict", target], cwd=ROOT,
+                            capture_output=True, text=True, timeout=180)
+    assert result.returncode == 0, result.stdout + result.stderr

@@ -33,8 +33,23 @@ def own_install() -> Path | None:
     return root if (root / "servers" / "shared" / "youk_paths.py").is_file() else None
 
 
+def plugin_data_root() -> Path | None:
+    """The plugin data dir when Claude Code runs this hook from an installed plugin.
+
+    A marketplace install lives in a cache folder that is replaced on every update, so state
+    written next to the scripts would be lost. Claude Code sets CLAUDE_PLUGIN_DATA for plugin
+    hooks only; hooks registered in settings.json by install.sh never see it."""
+    env = os.environ.get("CLAUDE_PLUGIN_DATA")
+    if not env:
+        return None
+    p = Path(env)
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
 def youk_root() -> Path | None:
-    """Resolve YOUK_ROOT from env, else the install this script is in, else the old default.
+    """Where this hook keeps state: YOUK_ROOT from env, else the plugin data dir when run as a
+    plugin, else the install this script is in, else the old default.
 
     A set YOUK_ROOT is final: if it does not exist the hook does nothing, rather than writing
     into some other install."""
@@ -42,6 +57,9 @@ def youk_root() -> Path | None:
     if env:
         p = Path(env)
         return p if p.exists() else None
+    data = plugin_data_root()
+    if data is not None:
+        return data
     mine = own_install()
     if mine is not None:
         return mine
@@ -63,7 +81,17 @@ def load_contracts(root: Path, slug: str) -> list[str]:
 
 def load_global_contracts(root: Path, cap: int = 10) -> list[str]:
     """Defaults first, then the best-supported live learnings (servers/shared/contracts.py)."""
-    return global_contracts(root, cap)
+    return global_contracts(root, cap, defaults_root=shipped_root(root))
+
+
+def shipped_root(root: Path) -> Path:
+    """Where the files youk ships (config/, knowledge/default-contracts.md) are read from. That
+    is the state root itself, except when the root is the plugin data dir: it holds state only,
+    and the shipped files are in the install this script runs from."""
+    data = os.environ.get("CLAUDE_PLUGIN_DATA")
+    if data and Path(root).resolve() == Path(data).resolve():
+        return own_install() or root
+    return root
 
 
 def load_session_plan(root: Path, slug: str) -> list[str]:
@@ -294,7 +322,7 @@ def load_routes_yaml_signals(root: Path) -> list[str]:
     """
     try:
         import yaml  # type: ignore[import-untyped]
-        routes_file = root / "config" / "routes.yaml"
+        routes_file = shipped_root(root) / "config" / "routes.yaml"
         if not routes_file.exists():
             return list(_BUILD_SIGNALS)
         data = yaml.safe_load(routes_file.read_text())

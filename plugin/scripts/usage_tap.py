@@ -52,6 +52,10 @@ def _youk_root() -> Path | None:
     env = os.environ.get("YOUK_ROOT")
     if env:  # a set YOUK_ROOT is final; never write into a different install instead
         return Path(env) if Path(env).exists() else None
+    data = os.environ.get("CLAUDE_PLUGIN_DATA")
+    if data:  # run as an installed plugin: the cache folder is replaced on update, data is kept
+        Path(data).mkdir(parents=True, exist_ok=True)
+        return Path(data)
     candidates = []
     # The install this script is in (hooks are registered by its absolute path), then the old default.
     mine = Path(__file__).resolve().parent.parent.parent

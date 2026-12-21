@@ -56,6 +56,29 @@ are relative to it; the installer stops with a message otherwise. `doctor.sh` fa
 location. Installs made before it existed have no file and are treated as Claude Code installs, so
 nothing about an existing install moves.
 
+### Plugin install (Claude Code, no Docker)
+
+The repository root is a Claude Code plugin and its own marketplace (`.claude-plugin/plugin.json`,
+`.claude-plugin/marketplace.json`, `hooks/hooks.json`):
+
+```
+/plugin marketplace add ajinkyabhanudas/youk
+/plugin install youk@youk
+```
+
+What it installs: the 52 skills (as `/youk:<skill>`) and the seven hooks. What it does not: the two
+MCP servers, the `CLAUDE.md` block and the launchd/Docker services, which need `scripts/install.sh`.
+Claude Code copies the committed tree into `<Claude dir>/plugins/cache/youk/youk/<version>/` and
+replaces that folder on every update, so the hooks keep their state (`state/`, `knowledge/`) in
+`CLAUDE_PLUGIN_DATA`, i.e. `<Claude dir>/plugins/data/youk-youk/`. They read the files youk ships
+(`config/routes.yaml`, `knowledge/default-contracts.md`) from the install. An explicit `YOUK_ROOT`
+still overrides both.
+
+Choose this or `install.sh`, not both. The installer registers the same hooks in `settings.json`;
+with the plugin also enabled each hook runs twice, and the two copies write to different roots.
+
+CI runs `claude plugin validate --strict` on `plugin/`, the repository root and the root manifest.
+
 Codex hooks (session start, prompt submit, pre-tool guard, usage capture) are not written by the installer. They
 live in `~/.codex/hooks.json` or `config.toml`; see [getting-started](getting-started.md), "Agent-host
 selection".

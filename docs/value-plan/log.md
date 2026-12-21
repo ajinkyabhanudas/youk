@@ -4,6 +4,11 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- S17 packaging done (branch claude/loving-cray-k9yuqm). repo root is a plugin + its own marketplace; `/plugin install youk@youk` gives 52 skills and 7 hook events, no Docker, no MCP servers.
+  plugin hooks keep state in `CLAUDE_PLUGIN_DATA` (cache replaced on update), read routes.yaml and default contracts from the install; explicit YOUK_ROOT still wins.
+  CI: strict validate on root + `scripts/plugin_install_check.sh` (clean clone, install, real hook firing); it fails on the pre-fix commit. install under 1 s locally.
+  decided: plugin skills, not MCP skills (protocol and SDK not there, off in -p/SDK/cloud). open: lean-only pack, youk-lite generated from the lean arm, Windows. do not combine with install.sh (hooks would run twice).
+
 - S19 done (branch claude/loving-cray-k9yuqm). manifest passes `claude plugin validate --strict` (two ignored fields removed, one still claimed the containers read the Claude Code sign-in); CI runs it, pinned to 2.1.353, no sign-in needed.
   `CLAUDE_CONFIG_DIR` is followed by the installer, install_hooks, doctor, Makefile and host-side fallbacks; a `~` value is refused (a doctor run with one made Claude Code create `./~/cfg`, so it really is not expanded); a Claude Code install not at `<Claude dir>/youk` now stops instead of making dangling skill links.
   found on the way: hooks looked only in YOUK_ROOT and ~/.claude/youk, so any other install recorded nothing. they now use their own install first. per-turn prompt hook floor measured: 88 tokens, ratcheted.

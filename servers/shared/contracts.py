@@ -70,12 +70,16 @@ def project_contracts(root: Path, slug: str) -> list[str]:
     return _lines(Path(root) / "knowledge" / "projects" / slug / "contracts.md")
 
 
-def global_contracts(root: Path, cap: int = DEFAULT_GLOBAL_CAP) -> list[str]:
+def global_contracts(root: Path, cap: int = DEFAULT_GLOBAL_CAP,
+                     defaults_root: Path | None = None) -> list[str]:
     """Defaults are always kept; personal learnings fill the remaining room up to `cap`. Choosing
     by evidence rather than age means a lesson confirmed in several projects outlives a newer
-    one-off, and a retired learning never loads."""
+    one-off, and a retired learning never loads.
+
+    `defaults_root` is where the committed defaults live when it is not `root`: a plugin install
+    keeps its state in the plugin data dir, apart from the files it ships."""
     root = Path(root)
-    defaults = _lines(root / "knowledge" / "default-contracts.md")[:cap]
+    defaults = _lines(Path(defaults_root or root) / "knowledge" / "default-contracts.md")[:cap]
     room = cap - len(defaults)
     if room <= 0:
         return defaults

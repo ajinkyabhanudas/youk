@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Install youk as a Claude Code plugin from a clean clone of the committed tree, into a throwaway
+# config dir, and prove it works: the install time, the component counts, and one real hook
+# firing that must write its event into the plugin data dir (not the plugin cache, which Claude
+# Code replaces on every update). Needs the claude CLI; no sign-in.
+#
+#   bash scripts/plugin_install_check.sh            # checks the current HEAD
+#   PLUGIN_INSTALL_MAX_SECONDS=300 bash scripts/plugin_install_check.sh
+set -euo pipefail
+
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+MAX_SECONDS="${PLUGIN_INSTALL_MAX_SECONDS:-300}"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+
+command -v claude >/dev/null || { echo "FAIL: claude CLI not on PATH" >&2; exit 1; }
+
+git clone -q "$REPO" "$WORK/clone"
+export CLAUDE_CONFIG_DIR="$WORK/cfg"
+
+start=$(date +%s)
+claude plugin marketplace add "$WORK/clone"
+claude plugin install youk@youk
+elapsed=$(( $(date +%s) - start ))
+echo "install time: ${elapsed}s (limit ${MAX_SECONDS}s)"
+[ "$elapsed" -le "$MAX_SECONDS" ] || { echo "FAIL: install took ${elapsed}s" >&2; exit 1; }
+
+details="$(claude plugin details youk@youk)"
+expect_skills=$(find "$REPO/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
+grep -q "Skills ($expect_skills)" <<<"$details" || { echo "FAIL: expected $expect_skills skills" >&2; echo "$details" >&2; exit 1; }
+grep -q "Hooks (7)" <<<"$details" || { echo "FAIL: expected 7 hook events" >&2; echo "$details" >&2; exit 1; }
+
+cache="$(find "$CLAUDE_CONFIG_DIR/plugins/cache/youk/youk" -mindepth 1 -maxdepth 1 -type d | head -1)"
+data="$CLAUDE_CONFIG_DIR/plugins/data/youk-youk"
+[ -n "$cache" ] || { echo "FAIL: no plugin cache folder" >&2; exit 1; }
+
+# Fire the PostToolUse usage tap exactly as hooks/hooks.json registers it.
+cmd="$(python3 -c 'import json,sys; h=json.load(open(sys.argv[1]))["hooks"]["PostToolUse"]
+print(next(x["command"] for g in h for x in g["hooks"] if "usage_tap" in x["command"]))' "$cache/hooks/hooks.json")"
+cmd="${cmd//\$\{CLAUDE_PLUGIN_ROOT\}/$cache}"
+payload='{"hook_event_name":"PostToolUse","tool_name":"Edit","tool_input":{},"tool_response":{},"cwd":"/w/proj","session_id":"s","tool_use_id":"t1","duration_ms":3}'
+env -u YOUK_ROOT CLAUDE_PLUGIN_ROOT="$cache" CLAUDE_PLUGIN_DATA="$data" HOME="$WORK/home" \
+  bash -c "$cmd" <<<"$payload"
+
+ls "$data"/state/events/proj/*.jsonl >/dev/null 2>&1 \
+  || { echo "FAIL: the hook wrote no event into the plugin data dir" >&2; exit 1; }
+if find "$cache/state/events" -name '*.jsonl' 2>/dev/null | grep -q .; then
+  echo "FAIL: the hook wrote state into the plugin cache, which updates replace" >&2; exit 1
+fi
+echo "OK: youk installs as a plugin (${expect_skills} skills, 7 hook events) and keeps state in the data dir"
