@@ -26,6 +26,10 @@ Upgrade path: `git pull --rebase && make update`. Breaking changes are marked **
   host-side path fallbacks now follow `CLAUDE_CONFIG_DIR`. A value starting with `~` is refused
   (Claude Code does not expand it). The installer also stops, instead of creating dangling skill
   links, when a Claude Code install is not at `<Claude dir>/youk`.
+- Hooks found youk only through `YOUK_ROOT` or `~/.claude/youk`, so an install anywhere else
+  (`YOUK_HOME`, `~/.youk` for Codex, a `CLAUDE_CONFIG_DIR`) recorded and enforced nothing. They now
+  use the install they belong to first. A set `YOUK_ROOT` that does not exist makes the hook do
+  nothing instead of falling back to another install.
 - The plugin manifest passes `claude plugin validate --strict`: two fields Claude Code ignores, one
   still claiming the containers read the Claude Code sign-in, are removed.
 

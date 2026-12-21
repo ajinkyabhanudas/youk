@@ -23,14 +23,28 @@ from project_identity import project_slug  # noqa: E402
 
 # ── Path resolution ────────────────────────────────────────────────────────────
 
+def own_install() -> Path | None:
+    """The youk install this hook script belongs to (<youk>/plugin/scripts/<this file>).
+
+    Hooks are registered in settings.json by the absolute path of their install, so this is the
+    install the user meant. Without it, an install anywhere but ~/.claude/youk (YOUK_HOME, ~/.youk
+    for Codex, a CLAUDE_CONFIG_DIR) left every hook a silent no-op."""
+    root = Path(__file__).resolve().parent.parent.parent
+    return root if (root / "servers" / "shared" / "youk_paths.py").is_file() else None
+
+
 def youk_root() -> Path | None:
-    """Resolve YOUK_ROOT from env or well-known install location."""
+    """Resolve YOUK_ROOT from env, else the install this script is in, else the old default.
+
+    A set YOUK_ROOT is final: if it does not exist the hook does nothing, rather than writing
+    into some other install."""
     env = os.environ.get("YOUK_ROOT")
     if env:
         p = Path(env)
-        if p.exists():
-            return p
-    # Default install path
+        return p if p.exists() else None
+    mine = own_install()
+    if mine is not None:
+        return mine
     default = Path.home() / ".claude" / "youk"
     if default.exists():
         return default
