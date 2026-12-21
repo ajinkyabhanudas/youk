@@ -47,4 +47,13 @@ ls "$data"/state/events/proj/*.jsonl >/dev/null 2>&1 \
 if find "$cache/state/events" -name '*.jsonl' 2>/dev/null | grep -q .; then
   echo "FAIL: the hook wrote state into the plugin cache, which updates replace" >&2; exit 1
 fi
+# SessionStart must inject the no-server context: there is no youk server in this install.
+start_cmd="$(python3 -c 'import json,sys; h=json.load(open(sys.argv[1]))["hooks"]["SessionStart"]
+print(h[0]["hooks"][0]["command"])' "$cache/hooks/hooks.json")"
+start_cmd="${start_cmd//\$\{CLAUDE_PLUGIN_ROOT\}/$cache}"
+injected="$(env -u YOUK_ROOT -u YOUK_ARM CLAUDE_PLUGIN_ROOT="$cache" CLAUDE_PLUGIN_DATA="$data" HOME="$WORK/home" \
+  bash -c "$start_cmd" <<<'{"hook_event_name":"SessionStart","source":"startup","cwd":"/w/proj","session_id":"s"}')"
+[ "$injected" = "$(cat "$cache/bench/arms/lean/no-server.md")" ] \
+  || { echo "FAIL: SessionStart did not inject the no-server context; got: ${injected:0:200}" >&2; exit 1; }
+
 echo "OK: youk installs as a plugin (${expect_skills} skills, 7 hook events) and keeps state in the data dir"

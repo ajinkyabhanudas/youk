@@ -93,3 +93,12 @@ def arm_context(repo_root: Path, arm: str) -> str:
         return (Path(repo_root) / "bench" / "arms" / arm / "context.md").read_text().strip()
     except Exception:
         return ""
+
+
+def no_server_context(repo_root: Path) -> str:
+    """What the SessionStart hook injects in the no-Docker plugin, for every arm but `bare`: the
+    lean rules with the server tools replaced by the youk-lite direction gate. "" if missing."""
+    try:
+        return (Path(repo_root) / "bench" / "arms" / "lean" / "no-server.md").read_text().strip()
+    except Exception:
+        return ""

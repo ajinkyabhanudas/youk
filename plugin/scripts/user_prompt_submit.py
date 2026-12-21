@@ -51,9 +51,11 @@ from youk_hook_utils import (
     detect_external_signal,
     detect_session_end,
     nfr_check_ran_this_session,
+    plugin_mode,
     route_task_ran_this_session,
     count_route_warnings_this_session,
     log_route_warning,
+    build_direction_gate_nudge,
     build_route_missing_warning,
     build_external_signal_warning,
     load_routes_yaml_signals,
@@ -233,14 +235,16 @@ def main() -> None:
 
         # 1. Session-end detection
         elif detect_session_end(user_prompt):
-            nudges.append(build_session_end_nudge())
+            if not plugin_mode():  # /done and session_end need the servers
+                nudges.append(build_session_end_nudge())
 
         # 2. M+ task detection
         elif detect_task_size(user_prompt, routes_signals) == "M":
             if not route_task_ran_this_session(root, slug):
                 warn_count = count_route_warnings_this_session(root, slug)
                 if warn_count < _ROUTE_WARNING_SUPPRESS_AFTER:
-                    nudges.append(build_route_missing_warning())
+                    nudges.append(build_direction_gate_nudge() if plugin_mode()
+                                  else build_route_missing_warning())
                     log_route_warning(root, slug)
             elif not nfr_check_ran_this_session(root, slug):
                 nudges.append(build_build_nudge(user_prompt))
@@ -255,7 +259,8 @@ def main() -> None:
             if not route_task_ran_this_session(root, slug):
                 warn_count = count_route_warnings_this_session(root, slug)
                 if warn_count < _ROUTE_WARNING_SUPPRESS_AFTER:
-                    nudges.append(build_external_signal_warning())
+                    nudges.append(build_direction_gate_nudge() if plugin_mode()
+                                  else build_external_signal_warning())
                     log_route_warning(root, slug)
 
     # 3. Ambient health — only inject every ~8 turns so it doesn't become noise
