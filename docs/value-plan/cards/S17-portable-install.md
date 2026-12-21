@@ -31,3 +31,14 @@ the plugin; skills from MCP servers are generally available (2.1.353), so youk-c
 **Kill criterion.** If install exceeds 5 minutes on a clean machine, fix before any public claim.
 
 **Handoff.** Install time and supported hosts.
+
+**Status 2026-12-21: packaging done, lite generation open.**
+- Done: the repository root is a plugin and its own marketplace; `/plugin install youk@youk` gives the hooks and the 52
+  skills with no Docker. Hooks run as a plugin keep state in `CLAUDE_PLUGIN_DATA` (the cache is replaced on update) and
+  read shipped files from the install. CI validates strict and runs `scripts/plugin_install_check.sh` (clean clone,
+  install, one real hook firing). Install time from a clean clone: under 1 s locally; 300 s limit in CI.
+- Changed from the build list: no hook vendoring was needed, because the plugin is the whole repo, so `servers/shared` is
+  inside it. Skills ship as plugin skills, not MCP skills: those need protocol 2026-07-28 and an SDK youk does not pin,
+  and are off in -p, the Agent SDK, Actions and cloud sessions. The `route_to_skill` tools stay for other hosts.
+- Open: the plugin carries every skill, not only the lean pack (always-on cost about 2,400 tokens per `claude plugin
+  details`); generating `youk-lite` from the lean arm; a Windows install run.
