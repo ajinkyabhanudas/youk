@@ -7,7 +7,11 @@ checks encode the rules that validation applies, with no dependency on the claud
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 from pathlib import Path
+
+import pytest
 
 PLUGIN = Path(__file__).parent.parent / "plugin"
 MANIFEST = PLUGIN / ".claude-plugin" / "plugin.json"
@@ -38,3 +42,14 @@ def test_the_default_hooks_file_exists_and_every_script_it_runs_exists():
             for hook in entry["hooks"]:
                 script = hook["command"].split("${CLAUDE_PLUGIN_ROOT}/")[1].split('"')[0]
                 assert (PLUGIN / script).is_file(), script
+
+
+@pytest.mark.skipif(shutil.which("claude") is None, reason="claude CLI not installed")
+def test_the_real_validator_passes_in_strict_mode():
+    # Strict mode fails on fields Claude Code ignores. On 2026-12-21 two such fields carried
+    # an install note that was no longer true, and nothing else read them.
+    result = subprocess.run(
+        ["claude", "plugin", "validate", "--strict", str(PLUGIN)],
+        capture_output=True, text=True, timeout=120,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

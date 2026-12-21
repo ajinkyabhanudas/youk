@@ -1949,16 +1949,6 @@ def _check_release_readiness() -> list[str]:
                         f"(looked for {hooks_path}). Marketplace install will silently skip hooks."
                     )
 
-            # Install script must be fetchable (check it exists in repo at expected path)
-            install_cmd = manifest.get("install", {}).get("command", "")
-            if "install.sh" in install_cmd:
-                install_sh = YOUK_ROOT / "scripts" / "install.sh"
-                if not install_sh.exists():
-                    issues.append(
-                        "plugin.json install command references scripts/install.sh but the file "
-                        "does not exist. Marketplace install will fail on first run."
-                    )
-
             # Version field must be present and semver-like
             version = manifest.get("version", "")
             if not version or not any(c.isdigit() for c in version):
