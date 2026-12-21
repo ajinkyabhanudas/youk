@@ -4,6 +4,11 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- S19 done (branch claude/loving-cray-k9yuqm). manifest passes `claude plugin validate --strict` (two ignored fields removed, one still claimed the containers read the Claude Code sign-in); CI runs it, pinned to 2.1.353, no sign-in needed.
+  `CLAUDE_CONFIG_DIR` is followed by the installer, install_hooks, doctor, Makefile and host-side fallbacks; a `~` value is refused (a doctor run with one made Claude Code create `./~/cfg`, so it really is not expanded); a Claude Code install not at `<Claude dir>/youk` now stops instead of making dangling skill links.
+  found on the way: hooks looked only in YOUK_ROOT and ~/.claude/youk, so any other install recorded nothing. they now use their own install first. per-turn prompt hook floor measured: 88 tokens, ratcheted.
+  not run: the installer past the launchd step (macOS only). next: S17.
+
 - plan review against Claude Code 2.1.333 to 2.1.353 and Anthropic's 2026 posts on memory, evals and harness design. new cards S19 (host-drift fixes), S20 (ablation with `claude plugin eval`), S21 (verified memory); S17 brought forward and no longer waits on G2; E2 now waits on S21.
   why: G1 showed no measured benefit, E1 cannot afford a comparison, and the harness post says find load-bearing parts by removing them one at a time. memory post: wrong notes persist and get trusted, fixed write rules cut the gain.
   host changes that matter: `../` from a plugin hook fails (2.1.335), skills from MCP are GA (2.1.353), `CLAUDE_CONFIG_DIR` stops `~/.claude` instructions loading (2.1.347), MEMORY.md is no longer strict instructions (2.1.348), new `Interrupt` hook event (2.1.335).
