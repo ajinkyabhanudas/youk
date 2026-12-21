@@ -14,7 +14,7 @@ Upgrade path: `git pull --rebase && make update`. Breaking changes are marked **
 
 - Plugin install for Claude Code without Docker: the repository root is a plugin and its own
   marketplace (`/plugin marketplace add ajinkyabhanudas/youk`, `/plugin install youk@youk`). It installs
-  the hooks and the 52 skills, not the MCP servers. Hooks run as a plugin keep their state in
+  the hooks and the 20 skills that need no youk server (`scripts/lean_skills.py` decides), not the MCP servers. Hooks run as a plugin keep their state in
   `CLAUDE_PLUGIN_DATA`, because the plugin cache folder is replaced on every update; an explicit
   `YOUK_ROOT` still wins. CI validates the root in strict mode.
 - OpenAI-compatible provider for `optimize_intent` (OpenAI, Ollama, vLLM, LM Studio, gateways), stdlib

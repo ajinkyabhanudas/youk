@@ -66,8 +66,12 @@ The repository root is a Claude Code plugin and its own marketplace (`.claude-pl
 /plugin install youk@youk
 ```
 
-What it installs: the 52 skills (as `/youk:<skill>`) and the seven hooks. What it does not: the two
-MCP servers, the `CLAUDE.md` block and the launchd/Docker services, which need `scripts/install.sh`.
+What it installs: the seven hooks and the skills that work without a youk server (20 of them, as
+`/youk:<skill>`). The marketplace entry lists them (`strict: false`, no root `plugin.json`);
+`scripts/lean_skills.py` decides which qualify: a skill that names youk-core, youk-code or a routing
+tool, or calls any of their tools, is left out, because it would fail without the servers. A test
+fails when the list and that rule disagree. What it does not install: the two MCP servers, the
+`CLAUDE.md` block and the launchd/Docker services, which need `scripts/install.sh`.
 Claude Code copies the committed tree into `<Claude dir>/plugins/cache/youk/youk/<version>/` and
 replaces that folder on every update, so the hooks keep their state (`state/`, `knowledge/`) in
 `CLAUDE_PLUGIN_DATA`, i.e. `<Claude dir>/plugins/data/youk-youk/`. They read the files youk ships

@@ -26,7 +26,7 @@ echo "install time: ${elapsed}s (limit ${MAX_SECONDS}s)"
 [ "$elapsed" -le "$MAX_SECONDS" ] || { echo "FAIL: install took ${elapsed}s" >&2; exit 1; }
 
 details="$(claude plugin details youk@youk)"
-expect_skills=$(find "$REPO/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
+expect_skills=$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["plugins"][0]["skills"]))' "$REPO/.claude-plugin/marketplace.json")
 grep -q "Skills ($expect_skills)" <<<"$details" || { echo "FAIL: expected $expect_skills skills" >&2; echo "$details" >&2; exit 1; }
 grep -q "Hooks (7)" <<<"$details" || { echo "FAIL: expected 7 hook events" >&2; echo "$details" >&2; exit 1; }
 
