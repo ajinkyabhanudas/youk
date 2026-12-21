@@ -6,8 +6,8 @@
     "skill_descriptions": 1563
   },
   "informational": {
-    "mcp_tool_docstrings": 16106,
-    "skill_bodies": 138882
+    "mcp_tool_docstrings": 16109,
+    "skill_bodies": 139082
   },
   "skills": {
     "count": 52,
@@ -20,5 +20,8 @@
     }
   },
   "mcp_tools": 86,
+  "per_turn": {
+    "prompt_hook": 88
+  },
   "total_tokens": 1932
 }
