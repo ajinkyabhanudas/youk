@@ -37,6 +37,9 @@ jobs:
           claude plugin validate --strict .
           claude plugin validate --strict .claude-plugin/plugin.json
 
+      - name: Plugin installs from a clean clone and keeps state in its data dir
+        run: bash scripts/plugin_install_check.sh
+
       - name: Unit tests
         run: uv run pytest tests/ -v --cov=servers/core/src --cov-report=json
 
