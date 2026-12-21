@@ -174,7 +174,51 @@ class TestNeverFailsNeverPrints:
         assert out.stdout.strip() == "None", out.stderr
 
 
-class TestSessionAndLatencySampling:
+class TestPluginInstallKeepsStateInPluginData:
+    """A marketplace install runs from a cache folder replaced on every update; Claude Code sets
+    CLAUDE_PLUGIN_DATA for plugin hooks so their state can outlive it."""
+
+    @staticmethod
+    def _install(tmp_path) -> Path:
+        install = tmp_path / "cache" / "youk" / "youk" / "0.1.1"
+        shutil.copytree(REPO / "plugin" / "scripts", install / "plugin" / "scripts")
+        shutil.copytree(REPO / "servers" / "shared", install / "servers" / "shared")
+        (install / "config").mkdir()
+        shutil.copy(REPO / "config" / "routes.yaml", install / "config" / "routes.yaml")
+        (install / "knowledge").mkdir()
+        (install / "knowledge" / "default-contracts.md").write_text("- shipped default rule\n")
+        return install
+
+    def test_the_usage_tap_records_into_the_plugin_data_dir(self, tmp_path):
+        install, data = self._install(tmp_path), tmp_path / "data" / "youk-youk"
+        env = {k: v for k, v in os.environ.items() if k != "YOUK_ROOT"}
+        env.update(HOME=str(tmp_path / "h"), YOUK_ARM="", CLAUDE_PLUGIN_DATA=str(data))
+        tap = [sys.executable, "-S", str(install / "plugin" / "scripts" / "usage_tap.py")]
+        subprocess.run(tap, input=json.dumps(_post("Edit")), capture_output=True, text=True,
+                       env=env, timeout=30)
+        assert [e["name"] for e in _ledger(data)] == ["Edit"]
+        assert _ledger(install) == []
+        explicit = tmp_path / "explicit"
+        explicit.mkdir()
+        env["YOUK_ROOT"] = str(explicit)  # an explicit root still wins
+        subprocess.run(tap, input=json.dumps(_post("Read")), capture_output=True, text=True,
+                       env=env, timeout=30)
+        assert [e["name"] for e in _ledger(explicit)] == ["Read"]
+        assert [e["name"] for e in _ledger(data)] == ["Edit"]
+
+    def test_hooks_keep_state_in_plugin_data_and_read_shipped_files_from_the_install(self, tmp_path):
+        install, data = self._install(tmp_path), tmp_path / "data" / "youk-youk"
+        code = ("import json, youk_hook_utils as u; r = u.youk_root(); "
+                "print(json.dumps([str(r), u.load_global_contracts(r), "
+                "'implement' in u.load_routes_yaml_signals(r)]))")
+        env = {k: v for k, v in os.environ.items() if k != "YOUK_ROOT"}
+        env.update(HOME=str(tmp_path / "h"), CLAUDE_PLUGIN_DATA=str(data))
+        out = subprocess.run([sys.executable, "-c", code], cwd=install / "plugin" / "scripts",
+                             capture_output=True, text=True, env=env, timeout=30)
+        root, contracts, routes = json.loads(out.stdout)
+        assert root == str(data) and data.is_dir(), out.stderr
+        assert contracts == ["- shipped default rule"]
+        assert routes is True
     def test_session_end_records_the_reason_and_its_own_latency(self, tmp_path):
         _run(TAP, {"hook_event_name": "SessionEnd", "exit_reason": "clear",
                    "cwd": "/w/proj", "session_id": "s"}, tmp_path)
