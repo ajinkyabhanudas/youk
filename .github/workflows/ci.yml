@@ -92,6 +92,24 @@ jobs:
             "tests/integration/test_l5_gates.py::TestDualGateState" \
             -q --no-cov -m integration -k "not docker"
 
+  plugin-install-windows:
+    name: Plugin install (Windows)
+    # Claude Code runs hook commands through Git Bash on Windows, and the hooks call python3,
+    # which a Windows Python install may not provide. This runs the same check as Lint does.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Plugin installs from a clean clone and its hooks run
+        shell: bash
+        run: |
+          npm install -g --no-fund --no-audit @anthropic-ai/claude-code@2.1.353
+          bash scripts/plugin_install_check.sh
+
   build-and-test:
     name: Build and Test
     runs-on: ubuntu-latest
