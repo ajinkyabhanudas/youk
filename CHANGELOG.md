@@ -12,6 +12,11 @@ Upgrade path: `git pull --rebase && make update`. Breaking changes are marked **
 
 ### Added
 
+- Plugin install for Claude Code without Docker: the repository root is a plugin and its own
+  marketplace (`/plugin marketplace add ajinkyabhanudas/youk`, `/plugin install youk@youk`). It installs
+  the hooks and the 52 skills, not the MCP servers. Hooks run as a plugin keep their state in
+  `CLAUDE_PLUGIN_DATA`, because the plugin cache folder is replaced on every update; an explicit
+  `YOUK_ROOT` still wins. CI validates the root in strict mode.
 - OpenAI-compatible provider for `optimize_intent` (OpenAI, Ollama, vLLM, LM Studio, gateways), stdlib
   HTTP, no redirects, tested against a real local stub server. Local hosts need no key.
 - `scripts/configure_inference.py` (`--provider`, `--model`, `--base-url`, `--key-from-env|--key-stdin`,
