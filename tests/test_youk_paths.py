@@ -144,6 +144,7 @@ def test_locate_install_falls_back_to_the_claude_dir_and_honours_youk_home(tmp_p
     install = tmp_path / "youk"
     (install / "scripts").mkdir(parents=True)
     monkeypatch.setenv("HOME", str(tmp_path / "h"))
+    monkeypatch.delenv("CLAUDE_CONFIG_DIR", raising=False)
     (tmp_path / "h" / ".claude" / "audit").mkdir(parents=True)
     _, host_dir, audit = youk_paths.locate_install(install / "scripts" / "x.py")
     assert host_dir == tmp_path / "h" / ".claude" and audit == host_dir / "audit"   # legacy layout
@@ -151,6 +152,20 @@ def test_locate_install_falls_back_to_the_claude_dir_and_honours_youk_home(tmp_p
     other.mkdir()
     monkeypatch.setenv("YOUK_HOME", str(other))
     assert youk_paths.locate_install(install / "scripts" / "x.py")[0] == other
+
+
+def test_claude_config_dir_is_honoured_and_taken_as_given(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path / "h"))
+    monkeypatch.delenv("CLAUDE_CONFIG_DIR", raising=False)
+    assert youk_paths.claude_config_dir() == tmp_path / "h" / ".claude"
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "cfg"))
+    assert youk_paths.claude_config_dir() == tmp_path / "cfg"
+    install = tmp_path / "youk"
+    (install / "scripts").mkdir(parents=True)
+    assert youk_paths.locate_install(install / "scripts" / "x.py")[1] == tmp_path / "cfg"
+    # Claude Code does not expand a leading ~, so neither does youk.
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", "~/x")
+    assert str(youk_paths.claude_config_dir()) == "~/x"
 
 
 # --- checks that read "the routing loop" see AGENTS.md as well as CLAUDE.md ------------

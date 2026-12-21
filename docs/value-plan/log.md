@@ -4,6 +4,16 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- S19 done (branch claude/loving-cray-k9yuqm). manifest passes `claude plugin validate --strict` (two ignored fields removed, one still claimed the containers read the Claude Code sign-in); CI runs it, pinned to 2.1.353, no sign-in needed.
+  `CLAUDE_CONFIG_DIR` is followed by the installer, install_hooks, doctor, Makefile and host-side fallbacks; a `~` value is refused (a doctor run with one made Claude Code create `./~/cfg`, so it really is not expanded); a Claude Code install not at `<Claude dir>/youk` now stops instead of making dangling skill links.
+  found on the way: hooks looked only in YOUK_ROOT and ~/.claude/youk, so any other install recorded nothing. they now use their own install first. per-turn prompt hook floor measured: 88 tokens, ratcheted.
+  not run: the installer past the launchd step (macOS only). next: S17.
+
+- plan review against Claude Code 2.1.333 to 2.1.353 and Anthropic's 2026 posts on memory, evals and harness design. new cards S19 (host-drift fixes), S20 (ablation with `claude plugin eval`), S21 (verified memory); S17 brought forward and no longer waits on G2; E2 now waits on S21.
+  why: G1 showed no measured benefit, E1 cannot afford a comparison, and the harness post says find load-bearing parts by removing them one at a time. memory post: wrong notes persist and get trusted, fixed write rules cut the gain.
+  host changes that matter: `../` from a plugin hook fails (2.1.335), skills from MCP are GA (2.1.353), `CLAUDE_CONFIG_DIR` stops `~/.claude` instructions loading (2.1.347), MEMORY.md is no longer strict instructions (2.1.348), new `Interrupt` hook event (2.1.335).
+  next: S19.
+
 - E1 closed without a comparison (branch vp/31-e1-close). the bare pilot ran 12 times over 4 multi-file tasks at 1.46 a run: 2 ceiling, 2 mixed. a comparison needs about 14 informative tasks for a 30 point effect and about 60 for 15, which does not fit his usage, so no more paid runs and E1c stops here.
   the sessions on this machine cannot stand in for it. 344 of 374 are paperclip agent runs and none of them call youk. of the 30 interactive ones 15 with youk and 5 without have 3 or more of his turns, and the pushback rate is 3.4 against 0.7 per 100 turns. the groups differ in task and size, so it shows nothing about benefit.
   next: let the event ledger fill from his own sessions and read the value report by arm. wiring youk into the paperclip runs is the open question.

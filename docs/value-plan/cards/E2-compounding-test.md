@@ -1,6 +1,6 @@
 # E2 Compounding test
 
-Size L. Depends: E1, S11. Metric: V1, compounding.
+Size L. Depends: E1, S11, S21. Metric: V1, compounding.
 
 **Goal.** Measure whether youk's memory and contracts make later tasks in a project easier, which no one-shot battery can.
 

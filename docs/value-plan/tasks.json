@@ -120,6 +120,18 @@
     {
       "id": "VP-E1D",
       "label": "E1d design check and decide the comparison (S)"
+    },
+    {
+      "id": "VP-S19",
+      "label": "Host-drift fixes (S)"
+    },
+    {
+      "id": "VP-S20",
+      "label": "Ablation with claude plugin eval (M)"
+    },
+    {
+      "id": "VP-S21",
+      "label": "Verified memory (M)"
     }
   ],
   "edges": [
@@ -221,19 +233,11 @@
     ],
     [
       "VP-G2",
-      "VP-S17"
-    ],
-    [
-      "VP-G2",
       "VP-S18"
     ],
     [
       "VP-S10",
       "VP-S18"
-    ],
-    [
-      "VP-S15",
-      "VP-S17"
     ],
     [
       "VP-S10",
@@ -286,6 +290,30 @@
     [
       "VP-E1G",
       "VP-E1C"
+    ],
+    [
+      "VP-S19",
+      "VP-S17"
+    ],
+    [
+      "VP-S17",
+      "VP-S20"
+    ],
+    [
+      "VP-S19",
+      "VP-S20"
+    ],
+    [
+      "VP-S20",
+      "VP-G2"
+    ],
+    [
+      "VP-S02",
+      "VP-S21"
+    ],
+    [
+      "VP-S21",
+      "VP-E2"
     ]
   ]
 }

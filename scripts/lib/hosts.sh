@@ -43,10 +43,21 @@ youk_detect_host() {
   fi
 }
 
+# Claude Code reads settings and CLAUDE.md from CLAUDE_CONFIG_DIR when it is set (since 2.1.347
+# ~/.claude instructions stop loading then). It does not expand a leading "~", so neither do we:
+# expanding it would patch a different directory than the one Claude Code reads.
+youk_check_claude_config_dir() {
+  case "${CLAUDE_CONFIG_DIR:-}" in
+    "~"*) fail "CLAUDE_CONFIG_DIR=$CLAUDE_CONFIG_DIR starts with ~, which Claude Code does not expand. Set an absolute path, e.g. \$HOME/${CLAUDE_CONFIG_DIR#\~/}"
+          return 1 ;;
+  esac
+  return 0
+}
+
 # The host's config directory ("" for none).
 youk_host_dir() {
   case "$1" in
-    claude-code) echo "${CLAUDE_DIR:-$HOME/.claude}" ;;
+    claude-code) echo "${CLAUDE_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}}" ;;
     codex)       echo "${CODEX_HOME:-$HOME/.codex}" ;;
     *)           echo "" ;;
   esac

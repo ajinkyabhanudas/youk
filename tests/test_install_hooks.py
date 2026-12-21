@@ -91,6 +91,16 @@ class TestCommandLine:
         assert _run("--settings", str(path), "--plugin-dir", str(PLUGIN)) == 0
         assert "hooks" in json.loads(path.read_text())
 
+    def test_default_settings_follow_claude_config_dir(self, tmp_path):
+        # With CLAUDE_CONFIG_DIR set, Claude Code never reads ~/.claude/settings.json, so hooks
+        # registered there would never run.
+        env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path / "home"), "CLAUDE_CONFIG_DIR": str(tmp_path / "cfg")}
+        done = subprocess.run([sys.executable, str(REPO / "scripts" / "install_hooks.py"), "--plugin-dir", str(PLUGIN)],
+                              capture_output=True, text=True, env=env)
+        assert done.returncode == 0, done.stderr
+        assert "hooks" in json.loads((tmp_path / "cfg" / "settings.json").read_text())
+        assert not (tmp_path / "home" / ".claude" / "settings.json").exists()
+
     def test_invalid_json_is_never_overwritten(self, tmp_path):
         path = tmp_path / "settings.json"
         path.write_text("{ not json")

@@ -72,3 +72,26 @@ class TestMeasurement:
             'import x\n@mcp.tool()\ndef a():\n    """twelve chars"""\n@mcp.tool()\n'
             'def b():\n    """four"""\ndef c():\n    """not a tool"""\n')
         assert footprint.mcp_docstring_chars(tmp_path / "servers") == (2, 16)
+
+
+class TestPerTurnContext:
+    """The prompt hook's context is paid on every prompt, so it is measured from the real hook."""
+
+    def test_the_real_prompt_hook_is_measured_and_within_budget(self):
+        baseline = json.loads(footprint.BASELINE.read_text())
+        assert "prompt_hook" in baseline["per_turn"]
+        now = footprint.measure(REPO)["per_turn"]["prompt_hook"]
+        assert 0 < now <= baseline["per_turn"]["prompt_hook"]
+
+    def test_a_short_reply_gets_no_generation_frame(self):
+        # The frame is skipped for one-word replies, so the hook adds less there.
+        assert footprint.prompt_hook_chars(REPO, "yes") < footprint.prompt_hook_chars(REPO)
+
+    def test_growth_is_flagged_and_a_missing_baseline_entry_is_not(self):
+        base = {"sources": {k: 0 for k in footprint.RATCHETED}, "per_turn": {"prompt_hook": 88}}
+        grown = {"sources": base["sources"], "per_turn": {"prompt_hook": 120}}
+        assert footprint.check(grown, base) == ["per-turn prompt_hook grew from 88 to 120 tokens"]
+        assert footprint.check(grown, {"sources": base["sources"]}) == []
+
+    def test_a_repo_without_the_hook_adds_nothing_per_turn(self, tmp_path):
+        assert footprint.prompt_hook_chars(tmp_path) == 0

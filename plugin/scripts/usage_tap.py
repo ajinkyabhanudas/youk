@@ -50,7 +50,13 @@ _HOOK_SAMPLE_EVERY = 10
 
 def _youk_root() -> Path | None:
     env = os.environ.get("YOUK_ROOT")
-    candidates = [Path(env)] if env else []
+    if env:  # a set YOUK_ROOT is final; never write into a different install instead
+        return Path(env) if Path(env).exists() else None
+    candidates = []
+    # The install this script is in (hooks are registered by its absolute path), then the old default.
+    mine = Path(__file__).resolve().parent.parent.parent
+    if (mine / "servers" / "shared" / "youk_paths.py").is_file():
+        candidates.append(mine)
     candidates.append(Path.home() / ".claude" / "youk")
     return next((p for p in candidates if p.exists()), None)
 

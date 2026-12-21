@@ -27,6 +27,14 @@ jobs:
       - name: Ruff check
         run: uv run ruff check servers/
 
+      - name: Validate the plugin with Claude Code (strict)
+        # Strict mode fails on manifest fields and plugin files Claude Code would silently ignore.
+        # A manifest that loaded nothing once went unnoticed for weeks (#194). Needs no sign-in.
+        # Pinned so an upstream release cannot turn CI red on its own; bump it deliberately.
+        run: |
+          npm install -g --no-fund --no-audit @anthropic-ai/claude-code@2.1.353
+          claude plugin validate --strict plugin
+
       - name: Unit tests
         run: uv run pytest tests/ -v --cov=servers/core/src --cov-report=json
 

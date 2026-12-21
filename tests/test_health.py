@@ -2249,8 +2249,7 @@ class TestCheckReleaseReadiness:
         hooks_dir.mkdir(parents=True, exist_ok=True)
         (hooks_dir / "hooks.json").write_text("{}")
         (plugin_dir / "plugin.json").write_text(
-            '{"version": "0.1.0", "hooks": "../hooks/hooks.json", '
-            '"install": {"command": "curl .../install.sh | bash"}}'
+            '{"version": "0.1.0", "hooks": "../hooks/hooks.json"}'
         )
         scripts_dir = youk_root / "scripts"
         scripts_dir.mkdir(parents=True, exist_ok=True)
@@ -2318,18 +2317,6 @@ class TestCheckReleaseReadiness:
             from health import _check_release_readiness
             issues = _check_release_readiness()
             assert any("version" in i for i in issues)
-        finally:
-            health.YOUK_ROOT = old_root
-
-    def test_missing_install_sh_surfaced(self, youk_root):
-        import health
-        old_root = health.YOUK_ROOT
-        health.YOUK_ROOT = youk_root
-        try:
-            self._make_valid_plugin(youk_root, install_sh=False)
-            from health import _check_release_readiness
-            issues = _check_release_readiness()
-            assert any("install.sh" in i for i in issues)
         finally:
             health.YOUK_ROOT = old_root
 

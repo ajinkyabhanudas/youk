@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -133,6 +134,44 @@ class TestNeverFailsNeverPrints:
         r = subprocess.run([sys.executable, str(TAP)], input=json.dumps(_post("Edit")),
                            capture_output=True, text=True, env=env)
         assert r.returncode == 0 and r.stdout == ""
+
+    def test_an_install_outside_the_claude_dir_records_into_itself(self, tmp_path):
+        # Hooks are registered by the absolute path of their install. Before 2026-12-21 they only
+        # looked in YOUK_ROOT and ~/.claude/youk, so an install anywhere else recorded nothing.
+        install = tmp_path / "elsewhere" / "youk"
+        shutil.copytree(REPO / "plugin" / "scripts", install / "plugin" / "scripts")
+        shutil.copytree(REPO / "servers" / "shared", install / "servers" / "shared")
+        env = {k: v for k, v in os.environ.items() if k != "YOUK_ROOT"}
+        env.update(HOME=str(tmp_path / "h"), YOUK_ARM="", YOUK_CORE_URL="http://127.0.0.1:1")
+        for _ in range(3):
+            subprocess.run([sys.executable, "-S", str(install / "plugin" / "scripts" / "usage_tap.py")],
+                           input=json.dumps(_post("Edit")), capture_output=True, text=True, env=env, timeout=30)
+        assert [e["name"] for e in _ledger(install)] == ["Edit"] * 3
+        assert not (tmp_path / "h" / ".claude").exists()
+
+    def test_a_set_but_missing_youk_root_never_falls_back_to_another_install(self, tmp_path):
+        install = tmp_path / "youk"
+        shutil.copytree(REPO / "plugin" / "scripts", install / "plugin" / "scripts")
+        shutil.copytree(REPO / "servers" / "shared", install / "servers" / "shared")
+        env = {**os.environ, "YOUK_ROOT": str(tmp_path / "nope"), "HOME": str(tmp_path / "h")}
+        subprocess.run([sys.executable, "-S", str(install / "plugin" / "scripts" / "usage_tap.py")],
+                       input=json.dumps(_post("Edit")), capture_output=True, text=True, env=env, timeout=30)
+        assert _ledger(install) == []
+
+    def test_the_shared_hook_root_resolver_finds_its_own_install(self, tmp_path):
+        install = tmp_path / "elsewhere" / "youk"
+        shutil.copytree(REPO / "plugin" / "scripts", install / "plugin" / "scripts")
+        shutil.copytree(REPO / "servers" / "shared", install / "servers" / "shared")
+        code = "import youk_hook_utils as u; print(u.youk_root())"
+        env = {k: v for k, v in os.environ.items() if k != "YOUK_ROOT"}
+        env["HOME"] = str(tmp_path / "h")
+        out = subprocess.run([sys.executable, "-c", code], cwd=install / "plugin" / "scripts",
+                             capture_output=True, text=True, env=env, timeout=30)
+        assert out.stdout.strip() == str(install.resolve()), out.stderr
+        env["YOUK_ROOT"] = str(tmp_path / "nope")
+        out = subprocess.run([sys.executable, "-c", code], cwd=install / "plugin" / "scripts",
+                             capture_output=True, text=True, env=env, timeout=30)
+        assert out.stdout.strip() == "None", out.stderr
 
 
 class TestSessionAndLatencySampling:

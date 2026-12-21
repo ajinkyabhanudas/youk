@@ -31,7 +31,7 @@ Work in a git worktree off `origin/main`; do not switch branches in `~/.claude/y
 **Status.** S00 to S10 are merged. G1 is recorded (see DECISIONS.md 2026-10-06 and log.md): full did not beat bare in a measurable way (+0.07, interval +0.00 to +0.21, 14 tasks), at 1.20x cost. By the gate's rule S11 and S12 are the priority. The reading is inconclusive rather than negative; a k=3 rerun (about $75 notional) would tighten it.
 The live install is on main and the ledger collects real events from the battery root only.
 
-**Resume here: E1a** (see the Phases table in cards/E1-eval-v2.md; only E1c uses model usage). **Next.** S11 and S12a are built (lean context, compiled contracts). Re-measure with the E1 design: baseline pilot, then the comparison, judged against G2 (lean within 5 points of full, always-on at or under 3k tokens, tokens per task down 30%). No paid run starts without the design check. S12b (ceremony order, legacy gate files) and E2 (compounding) follow.
+**Resume here: S17** (S19 done 2026-12-21, see `log.md`). E1 closed without a comparison, so G2 is now judged by S20 (one-component ablation through `claude plugin eval` on tasks from real failures), not by a paid one-shot battery. Order: S19 host-drift fixes, S17 plugin packaging (brought forward), S20 ablation, S21 verified memory, then E2. S13 and S15 follow as before. No paid run starts without the design check.
 
 ## First goal (M1: youk can see itself)
 
@@ -118,6 +118,7 @@ Branch vp/12-replay-battery. `scripts/sim/mine_tasks.py`, `run_battery.py`, `ana
 
 S00 (reproducible env first), S02, S03, S01, S07 (quick fix, visible bug), S04, S05, S06, S08, S09, S10 (built; first run pending), G1, then S11, S12, S13, S14 in
 that order. S15 runs whenever youk-core can be restarted safely. S16 waits for data.
+From 2026-12-21: S19, S17, S20, S21, E2. S20 replaces the paid battery as the way to judge G2.
 
 ## Gates
 
@@ -128,6 +129,9 @@ that order. S15 runs whenever youk-core can be restarted safely. S16 waits for d
 - Market claims only from battery results with intervals, with live data labelled as anecdote.
 
 ## Not doing until G2
+
+Also stopped (2026-12-21): new skills or gates; paid one-shot battery runs; extending what Claude Code now does natively
+(`/goal`, resume, auto memory, live messaging). See mods-assessment.md.
 
 Langfuse export of events, semantic similarity graph, new skills, team or multi-user features, new personas.
 Each lacks a measured need today.

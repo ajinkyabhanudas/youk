@@ -3,7 +3,7 @@ YOUK_DIR ?= $(patsubst %/,%,$(dir $(realpath $(firstword $(MAKEFILE_LIST)))))
 # The agent host's config dir, mounted into the containers at /host. Taken from what the
 # installer recorded; installs made before host-neutral paths have no record and always used
 # the Claude Code dir.
-HOST_DIR ?= $(or $(shell sed -n 's/^HOST_CONFIG_DIR=//p' $(YOUK_DIR)/state/path-map.env 2>/dev/null),$(HOME)/.claude)
+HOST_DIR ?= $(or $(shell sed -n 's/^HOST_CONFIG_DIR=//p' $(YOUK_DIR)/state/path-map.env 2>/dev/null),$(or $(CLAUDE_CONFIG_DIR),$(HOME)/.claude))
 
 .DEFAULT_GOAL := help
 

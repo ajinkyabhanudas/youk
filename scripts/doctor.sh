@@ -244,7 +244,18 @@ echo ""
 echo "Context hooks plugin"
 
 PLUGIN_SRC="$YOUK_DIR/plugin"
-SETTINGS_FILE="$HOME/.claude/settings.json"
+# Claude Code reads its config from CLAUDE_CONFIG_DIR when set. If that is not the directory youk
+# was installed into, Claude Code reads hooks and CLAUDE.md from a directory youk never patched.
+if [[ "$YOUK_HOST_ID" == "claude-code" && -n "${CLAUDE_CONFIG_DIR:-}" ]]; then
+  if [[ "$CLAUDE_CONFIG_DIR" == "~"* ]]; then
+    fail "CLAUDE_CONFIG_DIR=$CLAUDE_CONFIG_DIR starts with ~, which Claude Code does not expand" \
+      "Set it to an absolute path"
+  elif [[ "${CLAUDE_CONFIG_DIR%/}" != "${CLAUDE_DIR%/}" ]]; then
+    fail "CLAUDE_CONFIG_DIR is $CLAUDE_CONFIG_DIR but youk was installed into $CLAUDE_DIR" \
+      "Re-run: bash $YOUK_DIR/scripts/install.sh (it uses CLAUDE_CONFIG_DIR)"
+  fi
+fi
+SETTINGS_FILE="${CLAUDE_DIR:-$(youk_host_dir claude-code)}/settings.json"
 # Hooks are registered in settings.json with absolute paths (scripts/install_hooks.py). The old
 # plugin symlink is not discovered by current Claude Code and does nothing.
 if [ -f "$SETTINGS_FILE" ] && grep -q "$PLUGIN_SRC/scripts/" "$SETTINGS_FILE"; then
