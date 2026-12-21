@@ -78,6 +78,12 @@ replaces that folder on every update, so the hooks keep their state (`state/`, `
 (`config/routes.yaml`, `knowledge/default-contracts.md`) from the install. An explicit `YOUK_ROOT`
 still overrides both.
 
+With no server, the hooks behave differently: SessionStart injects `bench/arms/lean/no-server.md`
+(the lean rules plus the youk-lite direction gate) instead of asking youk-core for a brief, a larger
+task gets the direction gate nudge instead of `route_task`, and the session-end directive (`/done`,
+`session_end`) is not sent. The guards (force-push, pushing to the default branch, reading `.env`
+from the shell) block the same way in both installs.
+
 Choose this or `install.sh`, not both. The installer registers the same hooks in `settings.json`;
 with the plugin also enabled each hook runs twice, and the two copies write to different roots.
 

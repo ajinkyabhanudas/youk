@@ -40,5 +40,14 @@ the plugin; skills from MCP servers are generally available (2.1.353), so youk-c
 - Changed from the build list: no hook vendoring was needed, because the plugin is the whole repo, so `servers/shared` is
   inside it. Skills ship as plugin skills, not MCP skills: those need protocol 2026-07-28 and an SDK youk does not pin,
   and are off in -p, the Agent SDK, Actions and cloud sessions. The `route_to_skill` tools stay for other hosts.
-- Open: the plugin carries every skill, not only the lean pack (always-on cost about 2,400 tokens per `claude plugin
-  details`); generating `youk-lite` from the lean arm; a Windows install run.
+- Lean pack (later the same day): the plugin ships only the 20 skills that need no server (`scripts/lean_skills.py`;
+  30 of the others call youk-core or youk-code tools and failed without them). Always-on cost about 919 tokens, was
+  about 2,403. Its hooks inject `bench/arms/lean/no-server.md` at session start and nudge larger tasks to the direction
+  gate, never to `route_task`, `/done` or `session_end`, which do not exist without the servers.
+- youk-lite is not generated from the lean arm: one is a memory template, the other a rules list, and generating one
+  from the other fits neither. Instead tests hold `no-server.md` to the lean rules and to the youk-lite direction gate,
+  word for word.
+- Windows: a `windows-latest` CI job runs the same install check through Git Bash. Its first result is recorded in
+  `log.md`.
+- Found, queued separately: the PreToolUse matcher does not include Read, so reading `.env` is blocked only from the
+  shell, in both install modes.

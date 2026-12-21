@@ -16,7 +16,9 @@ Upgrade path: `git pull --rebase && make update`. Breaking changes are marked **
   marketplace (`/plugin marketplace add ajinkyabhanudas/youk`, `/plugin install youk@youk`). It installs
   the hooks and the 20 skills that need no youk server (`scripts/lean_skills.py` decides), not the MCP servers. Hooks run as a plugin keep their state in
   `CLAUDE_PLUGIN_DATA`, because the plugin cache folder is replaced on every update; an explicit
-  `YOUK_ROOT` still wins. CI validates the root in strict mode.
+  `YOUK_ROOT` still wins. Without a server the hooks inject the lean rules at session start and
+  nudge larger tasks to the direction gate, never to server tools. CI validates the root in strict
+  mode and installs it from a clean clone on Linux and Windows.
 - OpenAI-compatible provider for `optimize_intent` (OpenAI, Ollama, vLLM, LM Studio, gateways), stdlib
   HTTP, no redirects, tested against a real local stub server. Local hosts need no key.
 - `scripts/configure_inference.py` (`--provider`, `--model`, `--base-url`, `--key-from-env|--key-stdin`,
