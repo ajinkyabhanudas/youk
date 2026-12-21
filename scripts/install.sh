@@ -334,10 +334,24 @@ fi
 step "Docker images"
 
 echo "  Building youk-core and youk-code (first run: ~2 min, cached afterwards)..."
-make -C "$YOUK_DIR" build 2>&1 | grep -E "(Step|Successfully|error|DONE|naming)" | sed 's/^/    /'; [[ ${PIPESTATUS[0]} -eq 0 ]] || {
-  fail "Docker build failed. Run 'make build' manually to see full output."
+# The filter must not decide the outcome: under pipefail a grep that matches nothing
+# (quiet builders, unusual Docker setups) exits 1 and set -e would end the installer
+# with no message. Only "no match" (1) is tolerated; a real grep error (2) still shows.
+# errexit is off for the pipeline so make's own status can be read and reported.
+set +e
+make -C "$YOUK_DIR" build 2>&1 \
+  | { grep -E "(Step|Successfully|error|DONE|naming)" || [ $? -eq 1 ]; } \
+  | sed 's/^/    /'
+BUILD_STATUS=("${PIPESTATUS[@]}")
+set -e
+if [[ ${BUILD_STATUS[0]} -ne 0 ]]; then
+  fail "Docker build failed (make exit ${BUILD_STATUS[0]}). Run 'make build' manually to see full output."
   exit 1
-}
+fi
+if [[ ${BUILD_STATUS[1]} -ne 0 || ${BUILD_STATUS[2]} -ne 0 ]]; then
+  fail "Build output filter failed (grep exit ${BUILD_STATUS[1]}, sed exit ${BUILD_STATUS[2]})."
+  exit 1
+fi
 ok "Images built (youk-core:latest, youk-code:latest)"
 
 # ── Step 5: Start persistent HTTP servers ────────────────────────────────────
@@ -490,8 +504,10 @@ elif [[ "$(uname)" == "Darwin" ]]; then
     || warn "launchctl load failed — check $PLIST_DST"
 elif command -v crontab &>/dev/null; then
   CRON_LINE="0 9 * * 3 $PYTHON_BIN $YOUK_DIR/scripts/project-research.py >> $YOUK_DIR/state/project-research.log 2>&1"
-  # Idempotent: remove old entry then add new
-  ( crontab -l 2>/dev/null | grep -v "project-research.py"; echo "$CRON_LINE" ) | crontab -
+  # Idempotent: remove old entry then add new. `|| true` because, under pipefail, a missing
+  # crontab (crontab -l exits 1) or grep -v filtering everything out (exit 1) would end the
+  # subshell before the echo, and set -e would end the installer with no message.
+  ( crontab -l 2>/dev/null | grep -v "project-research.py" || true; echo "$CRON_LINE" ) | crontab -
   ok "Project research scheduled via cron (every Wednesday 09:00)"
 else
   warn "No scheduler available — run manually: python3 $YOUK_DIR/scripts/project-research.py"
@@ -510,7 +526,7 @@ if [[ "$(uname)" == "Darwin" ]]; then
     || warn "launchctl load failed — check $PLIST_DST"
 elif command -v crontab &>/dev/null; then
   CRON_LINE="0 2 * * 0 YOUK_DIR=$YOUK_DIR /bin/bash $YOUK_DIR/scripts/cleanup.sh"
-  ( crontab -l 2>/dev/null | grep -v "youk.*cleanup.sh"; echo "$CRON_LINE" ) | crontab -
+  ( crontab -l 2>/dev/null | grep -v "youk.*cleanup.sh" || true; echo "$CRON_LINE" ) | crontab -
   ok "Container cleanup scheduled via cron (every Sunday 02:00)"
 else
   warn "No scheduler available — stale containers cleaned on each 'make build'. Run 'bash $YOUK_DIR/scripts/cleanup.sh' for a manual sweep."
