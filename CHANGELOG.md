@@ -18,6 +18,17 @@ Upgrade path: `git pull --rebase && make update`. Breaking changes are marked **
   `--show`, `--check`). Keys live in `state/inference-keys/<provider>.key` (0600); config stays credential-free.
   `install.sh` seeds the Anthropic key from `ANTHROPIC_API_KEY` on first install only; `doctor.sh` runs `--check`.
 
+### Fixed (Claude Code config dir)
+
+- Since Claude Code 2.1.347, setting `CLAUDE_CONFIG_DIR` stops `~/.claude` instructions loading. youk
+  only knew `~/.claude`, so it registered hooks in a `settings.json` and patched a `CLAUDE.md` that
+  Claude Code no longer read. The installer, `install_hooks.py`, `doctor.sh`, the Makefile and the
+  host-side path fallbacks now follow `CLAUDE_CONFIG_DIR`. A value starting with `~` is refused
+  (Claude Code does not expand it). The installer also stops, instead of creating dangling skill
+  links, when a Claude Code install is not at `<Claude dir>/youk`.
+- The plugin manifest passes `claude plugin validate --strict`: two fields Claude Code ignores, one
+  still claiming the containers read the Claude Code sign-in, are removed.
+
 ### Fixed (credentials)
 
 - Docs claimed `install.sh` wired the host's sign-in into the containers. It never did: containers

@@ -22,7 +22,8 @@ changelog (2.1.333 to 2.1.353).
 
 **Build.**
 - Correct the manifest's install note and `min_version`.
-- Resolve the Claude Code config dir as `CLAUDE_CONFIG_DIR` (expanded) else `~/.claude`, in one place each for shell and Python.
+- Resolve the Claude Code config dir as `CLAUDE_CONFIG_DIR` else `~/.claude`, in one place each for shell and Python.
+  Taken as given: Claude Code does not expand a leading `~` (2.1.352 warns about it), so the installer refuses one.
 - CI step running `claude plugin validate --strict` on the repo (skip with a message if the CLI cannot be installed).
 - `footprint.py` reports per-turn hook context (chars/4 of the frame for a typical prompt), with a ratchet.
 

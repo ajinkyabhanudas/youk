@@ -5,19 +5,21 @@
 #               .\scripts\install.ps1    (PowerShell — see scripts/install.ps1)
 set -euo pipefail
 
-# Where youk is installed. YOUK_HOME overrides. An existing ~/.claude/youk keeps being used.
-# Otherwise: ~/.claude/youk when Claude Code is the host (skills are linked relative to the
+# Claude Code's config dir: CLAUDE_CONFIG_DIR when set (Claude Code reads settings and CLAUDE.md
+# only from there then), else ~/.claude. CLAUDE_DIR is youk's own override and wins.
+CLAUDE_DIR="${CLAUDE_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}}"
+# Where youk is installed. YOUK_HOME overrides. An existing install in the Claude dir keeps being
+# used. Otherwise: <Claude dir>/youk when Claude Code is the host (skills are linked relative to the
 # Claude dir), and a host-neutral ~/.youk for any other host.
 if [ -n "${YOUK_HOME:-}" ]; then
   YOUK_DIR="$YOUK_HOME"
-elif [ -d "$HOME/.claude/youk" ]; then
-  YOUK_DIR="$HOME/.claude/youk"
+elif [ -d "$CLAUDE_DIR/youk" ]; then
+  YOUK_DIR="$CLAUDE_DIR/youk"
 elif [ "${YOUK_HOST:-auto}" = "claude-code" ] || { [ "${YOUK_HOST:-auto}" = "auto" ] && command -v claude >/dev/null 2>&1; }; then
-  YOUK_DIR="$HOME/.claude/youk"
+  YOUK_DIR="$CLAUDE_DIR/youk"
 else
   YOUK_DIR="$HOME/.youk"
 fi
-CLAUDE_DIR="${CLAUDE_DIR:-$HOME/.claude}"
 # Version to install. Empty means the default branch. Set to any tag or branch to pin:
 #   YOUK_REF=v1.2.1 bash scripts/install.sh
 # Only ever passed as a `git clone --branch` value, never into a URL.
@@ -137,6 +139,15 @@ fi
 # shellcheck source=lib/hosts.sh
 . "$HOSTS_LIB"
 YOUK_HOST_ID="$(youk_detect_host)" || exit 1
+if [[ "$YOUK_HOST_ID" == "claude-code" ]]; then
+  youk_check_claude_config_dir || exit 1
+  # Skill links are relative (../youk/skills/<name>), so they only resolve from $CLAUDE_DIR/youk.
+  # Anywhere else they would be created dangling and every skill would silently fail to load.
+  if [[ "${YOUK_DIR%/}" != "${CLAUDE_DIR%/}/youk" ]]; then
+    fail "With Claude Code, youk must live at $CLAUDE_DIR/youk (skill links are relative to it), not $YOUK_DIR. Unset YOUK_HOME or set it to $CLAUDE_DIR/youk."
+    exit 1
+  fi
+fi
 HOST_DIR="$(youk_host_dir "$YOUK_HOST_ID")"
 case "$YOUK_HOST_ID" in
   claude-code)

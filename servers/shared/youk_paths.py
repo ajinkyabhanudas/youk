@@ -71,16 +71,23 @@ def resolve_skills_dir(host_root: Path, youk_root: Path) -> Path:
     return linked if linked.exists() else youk_root / "skills"
 
 
+def claude_config_dir() -> Path:
+    """Where Claude Code reads settings.json and CLAUDE.md on this machine: CLAUDE_CONFIG_DIR when
+    set, else ~/.claude. Taken as given, because Claude Code does not expand a leading "~" either."""
+    configured = os.environ.get("CLAUDE_CONFIG_DIR")
+    return Path(configured) if configured else Path.home() / ".claude"
+
+
 def locate_install(script_file: str | Path) -> tuple[Path, Path, Path]:
     """For scripts that run on the host, outside the containers: (youk_dir, host_dir, audit_dir).
 
     youk_dir is YOUK_HOME if set, otherwise the repo the script sits in. host_dir is what the
-    installer recorded in state/path-map.env, otherwise the Claude Code dir that installs
-    made before host-neutral paths always used."""
+    installer recorded in state/path-map.env, otherwise Claude Code's config dir, which
+    installs made before host-neutral paths always used."""
     env_home = os.environ.get("YOUK_HOME")
     youk_dir = Path(env_home) if env_home else Path(script_file).resolve().parent.parent
     mapped = read_path_map(youk_dir).get("HOST_CONFIG_DIR")
-    host_dir = Path(mapped) if mapped else Path.home() / ".claude"
+    host_dir = Path(mapped) if mapped else claude_config_dir()
     return youk_dir, host_dir, resolve_audit_dir(host_dir, youk_dir)
 
 

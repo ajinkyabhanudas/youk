@@ -13,7 +13,7 @@ import youk_paths  # servers/shared is on sys.path in both containers
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 
 # The host's instructions file and linked skills live in the host config root: the mounted
-# one inside Docker, or (running outside a container) YOUK_HOST_ROOT, else ~/.claude as the
+# one inside Docker, or (running outside a container) YOUK_HOST_ROOT, else Claude Code's config dir as the
 # local-development default. YOUK_CLAUDE_ROOT is the old name for YOUK_HOST_ROOT.
 _env_root = os.environ.get("YOUK_HOST_ROOT") or os.environ.get("YOUK_CLAUDE_ROOT")
 if _env_root:
@@ -21,7 +21,7 @@ if _env_root:
 elif youk_paths.HOST_ROOT.exists():
     HOST_ROOT = youk_paths.HOST_ROOT
 else:
-    HOST_ROOT = Path.home() / ".claude"
+    HOST_ROOT = youk_paths.claude_config_dir()
 
 SKILLS_ROOT = youk_paths.resolve_skills_dir(HOST_ROOT, _REPO_ROOT)
 

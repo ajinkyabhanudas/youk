@@ -43,9 +43,14 @@ owns:
 | Container mount `/host` | `~/.claude` | `~/.codex` | an empty `<youk dir>/.host` |
 | Audit logs | `~/.claude/audit` | `<youk dir>/audit` | `<youk dir>/audit` |
 
-The install directory is `YOUK_HOME`, else an existing `~/.claude/youk`, else `~/.claude/youk` for
-Claude Code, else `~/.youk`. With Claude Code it must stay inside `~/.claude`, because skill links
-are relative to it. The installer records its choices in `state/path-map.env`
+For Claude Code, `~/.claude` above means its config dir: `CLAUDE_CONFIG_DIR` when that is set
+(Claude Code reads settings and `CLAUDE.md` only from there then, since 2.1.347), else `~/.claude`.
+A value starting with `~` is refused, because Claude Code does not expand it.
+
+The install directory is `YOUK_HOME`, else an existing `<Claude dir>/youk`, else `<Claude dir>/youk`
+for Claude Code, else `~/.youk`. With Claude Code it must be `<Claude dir>/youk`, because skill links
+are relative to it; the installer stops with a message otherwise. `doctor.sh` fails when
+`CLAUDE_CONFIG_DIR` points somewhere other than the directory youk was installed into. The installer records its choices in `state/path-map.env`
 (`YOUK_AGENT_HOST`, `HOST_CONFIG_DIR`, `HOST_SKILLS_LINKED`); the runtime, `doctor.sh`,
 `uninstall.sh`, the Makefile and the host-side scripts all read that file instead of assuming a
 location. Installs made before it existed have no file and are treated as Claude Code installs, so

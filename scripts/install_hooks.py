@@ -28,7 +28,12 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-DEFAULT_SETTINGS = Path.home() / ".claude" / "settings.json"
+sys.path.insert(0, str(REPO / "servers" / "shared"))
+from youk_paths import claude_config_dir  # noqa: E402
+
+# Claude Code reads hooks from the settings.json in its config dir; with CLAUDE_CONFIG_DIR set,
+# ~/.claude/settings.json is not read at all and hooks registered there never run.
+DEFAULT_SETTINGS = claude_config_dir() / "settings.json"
 PLACEHOLDER = "${CLAUDE_PLUGIN_ROOT}"
 BACKUP_SUFFIX = ".bak-youk-hooks"
 

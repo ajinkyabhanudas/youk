@@ -75,6 +75,23 @@ def test_host_dirs_and_instructions_files(sandbox):
     assert sandbox("youk_host_dir none").stdout.strip() == ""
 
 
+def test_claude_code_dir_follows_claude_config_dir(sandbox):
+    # Since Claude Code 2.1.347, setting CLAUDE_CONFIG_DIR stops ~/.claude instructions loading.
+    env = {"CLAUDE_CONFIG_DIR": "/cfg/claude"}
+    assert sandbox("youk_host_dir claude-code", env=env).stdout.strip() == "/cfg/claude"
+    assert sandbox("youk_host_instructions_file claude-code", env=env).stdout.strip() == "/cfg/claude/CLAUDE.md"
+    # youk's own CLAUDE_DIR still wins, as before.
+    assert sandbox("youk_host_dir claude-code", env={**env, "CLAUDE_DIR": "/mine"}).stdout.strip() == "/mine"
+
+
+def test_a_claude_config_dir_starting_with_a_tilde_is_refused(sandbox):
+    # Claude Code does not expand it, so expanding it here would patch a directory Claude Code never reads.
+    out = sandbox("youk_check_claude_config_dir; echo rc=$?", env={"CLAUDE_CONFIG_DIR": "~/work-claude"})
+    assert "fail: CLAUDE_CONFIG_DIR=~/work-claude starts with ~" in out.stdout and "rc=1" in out.stdout
+    assert "rc=0" in sandbox("youk_check_claude_config_dir; echo rc=$?", env={"CLAUDE_CONFIG_DIR": "/abs"}).stdout
+    assert "rc=0" in sandbox("youk_check_claude_config_dir; echo rc=$?").stdout
+
+
 def test_codex_override_file_wins_only_when_non_empty(sandbox):
     codex_home = sandbox.tmp / "ch"
     codex_home.mkdir()
