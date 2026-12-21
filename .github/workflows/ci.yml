@@ -34,6 +34,8 @@ jobs:
         run: |
           npm install -g --no-fund --no-audit @anthropic-ai/claude-code@2.1.353
           claude plugin validate --strict plugin
+          claude plugin validate --strict .
+          claude plugin validate --strict .claude-plugin/plugin.json
 
       - name: Unit tests
         run: uv run pytest tests/ -v --cov=servers/core/src --cov-report=json

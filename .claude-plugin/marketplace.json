@@ -1,0 +1,14 @@
+{
+  "name": "youk",
+  "description": "youk: enforced, measured guardrails, a project task graph and contracts around Claude Code.",
+  "owner": {
+    "name": "youk"
+  },
+  "plugins": [
+    {
+      "name": "youk",
+      "source": "./",
+      "description": "AI engineering system that compounds your ability with every session. Persistent memory, skill routing, direction gating, and self-healing skills. The longer you use it, the better it gets."
+    }
+  ]
+}
