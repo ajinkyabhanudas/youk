@@ -159,6 +159,7 @@ def summarize(rows: list[dict], by: tuple[str, ...] = ("arm",), footprint: dict 
                 "slowest_tools": sorted(
                     ({"tool": t, "p50": percentile(v, 0.5), "p95": percentile(v, 0.95), "n": len(v)}
                      for t, v in tool_ms.items()), key=lambda r: -(r["p95"] or 0))[:5],
+                "session_start_p50": percentile(tool_ms.get("session_start", []), 0.5),
                 "session_start_p95": percentile(tool_ms.get("session_start", []), 0.95),
             },
             "gates": dict(sorted(gates.items())),
@@ -173,7 +174,59 @@ def summarize(rows: list[dict], by: tuple[str, ...] = ("arm",), footprint: dict 
         "by": list(by),
         "groups": result_groups,
         "footprint": footprint,
+        "use": usage_share(rows),
     }
+
+
+START_END = ("session_start", "session_start_hook", "session_end")
+
+
+def usage_share(rows: list[dict]) -> dict:
+    """Across arms: guard blocks, and how many sessions really use the servers and youk's own
+    skills. Guard blocks and calls are hook events; server calls the hooks did not see (another
+    host, or before the hooks were installed) are counted apart, since their ids do not join."""
+    hook = [e for e in rows if e.get("src") == "hook"]
+    mine = {p.name for p in (REPO / "skills").iterdir() if (p / "SKILL.md").exists()}
+    sessions = {e["session"] for e in hook if e.get("session")}
+
+    def tool(e: dict) -> str:
+        return e["name"].rsplit("__", 1)[-1]
+
+    calls = [e for e in hook if e["kind"] == "tool" and e["name"].startswith("mcp__youk-")
+             and tool(e) not in START_END]
+    skills = [e for e in hook if e["kind"] == "skill"
+              and (e["name"] in mine or e["name"].startswith("youk:"))]
+    server = [e for e in rows if e.get("src") == "server" and e["kind"] == "tool"
+              and e["name"] not in START_END]
+    return {
+        "sessions": len(sessions),
+        "guard_blocks": Counter(e["name"].removeprefix("contract.") for e in hook if e["kind"] == "gate"
+                                and e["name"].startswith("contract.") and e.get("status") == "block"),
+        "server_sessions": len({e.get("session") for e in calls if e.get("session")}),
+        "server_tools": Counter(tool(e) for e in calls),
+        "skill_sessions": len({e.get("session") for e in skills if e.get("session")}),
+        "skills": Counter(e["name"] for e in skills),
+        "server_side_tools": Counter(e["name"] for e in server),
+        "server_side_months": Counter(e.get("ts", "")[:7] for e in server),
+        "hook_months": Counter(e.get("ts", "")[:7] for e in hook),
+    }
+
+
+def render_usage(use: dict) -> list[str]:
+    def top(counter: Counter) -> str:
+        return ", ".join(f"{k} {v}" for k, v in counter.most_common(25)) or "none"
+
+    def share(n: int) -> str:
+        return f"{n} of {use['sessions']} sessions"
+
+    return ["== Is youk used? (all arms)", "",
+            f"  guard blocks: {sum(use['guard_blocks'].values())} ({top(use['guard_blocks'])})",
+            f"  youk server tools, start and end calls aside: {share(use['server_sessions'])} "
+            f"({top(use['server_tools'])})",
+            f"  youk's own skills: {share(use['skill_sessions'])} ({top(use['skills'])})",
+            f"  tool calls the servers logged themselves: {top(use['server_side_tools'])}",
+            "  by month, servers: " + (", ".join(f"{m} {n}" for m, n in sorted(use["server_side_months"].items())) or "none"),
+            "  by month, hooks: " + (", ".join(f"{m} {n}" for m, n in sorted(use["hook_months"].items())) or "none"), ""]
 
 
 def _fmt_ci(ci) -> str:
@@ -185,6 +238,7 @@ def render(summary: dict) -> str:
            f"grouped by {', '.join(summary['by'])}", ""]
     if not summary["groups"]:
         return "\n".join(out + ["No events yet. Hooks write them once the plugin hooks are live."])
+    out += render_usage(summary["use"])
     for g in summary["groups"]:
         v1, v2, v3 = g["v1"], g["v2"], g["v3"]
         out += [f"== {g['group']}  ({g['events']} events, {g['sessions']} sessions with hook data)", "",
@@ -202,7 +256,7 @@ def render(summary: dict) -> str:
                 "V3 overhead",
                 f"  hook script ms p50 {v3['hook_ms_p50']} p95 {v3['hook_ms_p95']} "
                 f"(sampled, {v3['hook_samples']} samples; interpreter start adds ~21 ms)",
-                f"  session_start p95 {v3['session_start_p95']} ms",
+                f"  session_start p50 {v3['session_start_p50']} p95 {v3['session_start_p95']} ms",
                 "  slowest tools (server): " + (", ".join(
                     f"{t['tool']} p95 {t['p95']} ms (n={t['n']})" for t in v3["slowest_tools"]) or "none"),
                 "Gates"]

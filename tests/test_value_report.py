@@ -160,3 +160,19 @@ class TestRenderAndCli:
             [sys.executable, str(REPO / "scripts" / "value_report.py"), "--root", str(tmp_path),
              "--since", "2026-01-01", "--json"], capture_output=True, text=True, check=True).stdout
         assert json.loads(out)["events"] == 0
+
+
+class TestIsYoukUsed:
+    def test_guard_blocks_and_session_shares(self, tmp_path):
+        _emit(tmp_path, kind="gate", name="contract.force-push", status="block", src="hook", session="s1")
+        _emit(tmp_path, kind="tool", name="mcp__youk-core__route_task", src="hook", session="s1")
+        _emit(tmp_path, kind="tool", name="mcp__youk-core__session_start", src="hook", session="s2")
+        _emit(tmp_path, kind="skill", name="challenge", src="hook", session="s2")
+        _emit(tmp_path, kind="skill", name="superpowers:brainstorming", src="hook", session="s3")
+        _emit(tmp_path, kind="tool", name="task_checkpoint", src="server")
+        summary = vr.summarize(vr.load(tmp_path))
+        use = summary["use"]
+        assert use["sessions"] == 3 and use["guard_blocks"] == {"force-push": 1}
+        assert use["server_sessions"] == 1 and use["skill_sessions"] == 1  # start calls and others' skills aside
+        assert use["server_side_tools"] == {"task_checkpoint": 1}
+        assert "guard blocks: 1 (force-push 1)" in vr.render(summary)
