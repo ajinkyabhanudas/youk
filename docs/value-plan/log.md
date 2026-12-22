@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- U1 second run, fixed tools: still FIX FIRST. correction: 29 sessions, not 40 (13 and 27 share some). the hooks recorded nothing after October while 75 transcripts exist, so `scripts/hooks_alive.py` now compares the two and tests each link. 2 cases from 75 transcripts (needs 15), so U4 does not start and nothing is spent.
+  U3 call, by its rule: servers become OPTIONAL. a youk server tool beyond start and end was used in 1 of 29 sessions (rule: under 1 in 5). the servers' own log agrees and does not depend on the hooks: 488 calls in October, 10 in November, 0 in December. S12b, S14 and S15 are dropped. changing the default install waits for the owner's yes.
+  U2: 19 blocks, 14 of them about PR wording and layout, 5 about .env or the default branch. the owner labels them (`value_report.py --guard-blocks`). next: why the hooks went silent.
+
 - U1 first run on the owner's data: call is FIX FIRST. 40 sessions recorded (needs 10), 0 cases built (needs 15). the tools were partly blind, so no keep or cut call yet.
   fixed: corrections were stored with youk's own id, not the host's, so none could be matched to a transcript (broke S20 cases and S21 flags; the tests used the right id and hid it). Claude Code sends no exit code and names the time `duration_ms`, so passes and commits read as unknown. the report left out guard blocks. S21's pass would have demoted 57 of 216 entries, ".env" and secrets rules among them, for being silent; it now only lists them and only the owner demotes. `eval_cases.py --from-transcripts` finds past corrections locally.
   seen, not yet a call: youk's own skills fired about once; server calls seen by hooks are few. open: session_start p95 is 37 s to 800 s, cause not found. next: rerun U1.
