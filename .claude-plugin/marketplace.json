@@ -8,7 +8,45 @@
     {
       "name": "youk",
       "source": "./",
-      "description": "AI engineering system that compounds your ability with every session. Persistent memory, skill routing, direction gating, and self-healing skills. The longer you use it, the better it gets."
+      "description": "youk without Docker: hooks that guard commits and secrets, log tool use and nudge larger tasks to plan first, plus the skills that need no youk server. The memory and task-graph tools need the full install (scripts/install.sh).",
+      "version": "0.1.1",
+      "author": {
+        "name": "youk"
+      },
+      "homepage": "https://github.com/ajinkyabhanudas/youk",
+      "repository": "https://github.com/ajinkyabhanudas/youk",
+      "license": "MIT",
+      "keywords": [
+        "memory",
+        "compounding",
+        "session",
+        "skills",
+        "engineering",
+        "productivity"
+      ],
+      "strict": false,
+      "skills": [
+        "./skills/adr",
+        "./skills/adversarial-planning",
+        "./skills/context-sync",
+        "./skills/dependency-audit",
+        "./skills/doc-suite",
+        "./skills/forward-deployed-pod",
+        "./skills/install-experience",
+        "./skills/orchestrate",
+        "./skills/pm-review",
+        "./skills/pre-surface-check",
+        "./skills/review",
+        "./skills/run",
+        "./skills/schema-migration-audit",
+        "./skills/security-review",
+        "./skills/simplify",
+        "./skills/skill-health",
+        "./skills/stress-test",
+        "./skills/ux-designer",
+        "./skills/verify",
+        "./skills/write-spec"
+      ]
     }
   ]
 }

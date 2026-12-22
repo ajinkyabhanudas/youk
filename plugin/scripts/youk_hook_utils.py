@@ -47,6 +47,12 @@ def plugin_data_root() -> Path | None:
     return p
 
 
+def plugin_mode() -> bool:
+    """True when this hook runs from the no-Docker plugin. That install has no youk-core or
+    youk-code server, so nudges must not send the model to their tools."""
+    return bool(os.environ.get("CLAUDE_PLUGIN_DATA"))
+
+
 def youk_root() -> Path | None:
     """Where this hook keeps state: YOUK_ROOT from env, else the plugin data dir when run as a
     plugin, else the install this script is in, else the old default.
@@ -412,6 +418,16 @@ def log_route_warning(root: Path, slug: str) -> None:
             f.write(entry + "\n")
     except Exception:
         pass
+
+
+def build_direction_gate_nudge() -> str:
+    """The plugin-mode nudge for a larger task: route_task does not exist there, so ask for the
+    direction gate the no-server context defines."""
+    return (
+        "[YOUK] This looks like a larger change. Before editing, run the direction gate: "
+        "what you will do, the assumption that would make it wrong, and the simpler version. "
+        "If you cannot name the last two, ask the user one question first."
+    )
 
 
 def build_route_missing_warning() -> str:

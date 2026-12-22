@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- S17 lean pack (branch claude/loving-cray-k9yuqm). found: 30 of 52 skills call server tools, and the plugin hooks injected nothing and pointed at route_task, /done, session_end. so the plugin now ships the 20 server-free skills (scripts/lean_skills.py, ~919 always-on tokens, was ~2,403) and in plugin mode injects bench/arms/lean/no-server.md and nudges to the direction gate.
+  youk-lite not generated: tests hold no-server.md to the lean rules and the youk-lite gate word for word instead. Windows CI job added. first run failed: jsonl_lock imported fcntl, so on Windows every hook failed to import (plugin and install.ps1 alike; the tap hid it). fixed with msvcrt.locking; second run green, install 2 s.
+  queued: Read tool not in the PreToolUse matcher, so .env reads are only blocked from the shell.
+
 - S17 packaging done (branch claude/loving-cray-k9yuqm). repo root is a plugin + its own marketplace; `/plugin install youk@youk` gives 52 skills and 7 hook events, no Docker, no MCP servers.
   plugin hooks keep state in `CLAUDE_PLUGIN_DATA` (cache replaced on update), read routes.yaml and default contracts from the install; explicit YOUK_ROOT still wins.
   CI: strict validate on root + `scripts/plugin_install_check.sh` (clean clone, install, real hook firing); it fails on the pre-fix commit. install under 1 s locally.

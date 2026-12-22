@@ -116,3 +116,39 @@ def test_concurrent_processes_racing_the_same_id_never_duplicate(tmp_path):
 
     lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     assert len(lines) == 1, f"expected exactly 1 row from 8 concurrent racers, got {len(lines)}"
+
+
+def test_without_fcntl_it_imports_and_locks_with_msvcrt(tmp_path):
+    # Windows has no fcntl. The module used to import it unconditionally, so on Windows it failed
+    # to import, and with it the event ledger, contracts.py and every youk hook. This runs the
+    # module with fcntl blocked and a stand-in msvcrt that records each lock call.
+    import subprocess
+    import sys
+    import textwrap
+    from pathlib import Path
+
+    shared = Path(__file__).resolve().parent.parent / "servers" / "shared"
+    code = textwrap.dedent(f"""
+        import json, sys, types
+        from pathlib import Path
+        sys.modules["fcntl"] = None
+        calls = []
+        fake = types.ModuleType("msvcrt")
+        fake.LK_LOCK, fake.LK_UNLCK = 1, 0
+        fake.locking = lambda fd, mode, n: calls.append((mode, n))
+        sys.modules["msvcrt"] = fake
+        sys.path.insert(0, {str(shared)!r})
+        import jsonl_lock as j
+        p = Path({str(tmp_path / "e.jsonl")!r})
+        j.locked_jsonl_append(p, json.dumps({{"id": "a"}}))
+        assert j.locked_append_if_id_absent(p, "b", json.dumps({{"id": "b"}})) is True
+        assert j.locked_append_if_id_absent(p, "a", json.dumps({{"id": "a"}})) is False
+        rows = j.locked_jsonl_read_all(p)
+        print(json.dumps({{"rows": rows, "calls": calls}}))
+    """)
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0, r.stderr
+    import json
+    out = json.loads(r.stdout)
+    assert [row["id"] for row in out["rows"]] == ["a", "b"]
+    assert out["calls"] == [[1, 1], [0, 1]] * 4  # every lock released, one byte each

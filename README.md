@@ -224,7 +224,7 @@ You don't need Docker or an install to try it. Pick your level:
 | Level | What you get | Setup |
 |---|---|---|
 | **1 — youk-lite** | Memory across sessions | Paste ~8 lines into your `CLAUDE.md` → **[docs/youk-lite.md](docs/youk-lite.md)** |
-| **1b — plugin** | Hooks (guards, routing nudges, usage ledger) + the 52 skills, no Docker | Two commands in Claude Code ↓ |
+| **1b — plugin** | Hooks (guards, planning nudges, usage ledger) + the 20 skills that need no server, no Docker | Two commands in Claude Code ↓ |
 | **2 — full youk** | Memory + skill routing + the self-improving loop | One install command (Docker) ↓ |
 
 **Most people should start at Level 1.** It needs zero dependencies and the value shows immediately. Upgrade when memory alone isn't enough.
@@ -236,8 +236,9 @@ You don't need Docker or an install to try it. Pick your level:
 /plugin install youk@youk
 ```
 
-This gives you the hooks and skills only: no MCP servers, so the memory and task-graph tools of
-Level 2 are not there. Its state lives in Claude Code's plugin data dir and survives plugin
+This gives you the hooks and the 20 skills that work without a youk server (about 900 tokens of
+skill descriptions per session). There are no MCP servers, so the memory and task-graph tools of
+Level 2, and the skills that call them, are not there. Its state lives in Claude Code's plugin data dir and survives plugin
 updates. Use this or the Level 2 installer, not both: they register the same hooks, which would
 then run twice. Details in [docs/hosts.md](docs/hosts.md#plugin-install-claude-code-no-docker).
 

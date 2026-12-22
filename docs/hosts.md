@@ -66,13 +66,23 @@ The repository root is a Claude Code plugin and its own marketplace (`.claude-pl
 /plugin install youk@youk
 ```
 
-What it installs: the 52 skills (as `/youk:<skill>`) and the seven hooks. What it does not: the two
-MCP servers, the `CLAUDE.md` block and the launchd/Docker services, which need `scripts/install.sh`.
+What it installs: the seven hooks and the skills that work without a youk server (20 of them, as
+`/youk:<skill>`). The marketplace entry lists them (`strict: false`, no root `plugin.json`);
+`scripts/lean_skills.py` decides which qualify: a skill that names youk-core, youk-code or a routing
+tool, or calls any of their tools, is left out, because it would fail without the servers. A test
+fails when the list and that rule disagree. What it does not install: the two MCP servers, the
+`CLAUDE.md` block and the launchd/Docker services, which need `scripts/install.sh`.
 Claude Code copies the committed tree into `<Claude dir>/plugins/cache/youk/youk/<version>/` and
 replaces that folder on every update, so the hooks keep their state (`state/`, `knowledge/`) in
 `CLAUDE_PLUGIN_DATA`, i.e. `<Claude dir>/plugins/data/youk-youk/`. They read the files youk ships
 (`config/routes.yaml`, `knowledge/default-contracts.md`) from the install. An explicit `YOUK_ROOT`
 still overrides both.
+
+With no server, the hooks behave differently: SessionStart injects `bench/arms/lean/no-server.md`
+(the lean rules plus the youk-lite direction gate) instead of asking youk-core for a brief, a larger
+task gets the direction gate nudge instead of `route_task`, and the session-end directive (`/done`,
+`session_end`) is not sent. The guards (force-push, pushing to the default branch, reading `.env`
+from the shell) block the same way in both installs.
 
 Choose this or `install.sh`, not both. The installer registers the same hooks in `settings.json`;
 with the plugin also enabled each hook runs twice, and the two copies write to different roots.

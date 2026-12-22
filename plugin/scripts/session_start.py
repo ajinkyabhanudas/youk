@@ -75,6 +75,15 @@ def main() -> None:
 
     arm = _open_session(data, cwd)
 
+    if os.environ.get("CLAUDE_PLUGIN_DATA"):
+        # The no-Docker plugin: there is no server to ask, so inject the no-server context
+        # (the lean rules without the youk-core tools). `bare` still injects nothing.
+        from arms import no_server_context
+        text = "" if arm == "bare" else no_server_context(Path(__file__).resolve().parents[2])
+        if text:
+            print(text)
+        sys.exit(0)
+
     query = urllib.parse.urlencode({"project_dir": cwd})
     url = f"{_YOUK_CORE_URL}/session-start-hook?{query}"
     try:
