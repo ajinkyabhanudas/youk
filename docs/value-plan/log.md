@@ -4,6 +4,8 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- `scripts/claim_replay.py` built: how often a closing "tests pass" had nothing behind it, from past sessions, nothing turned on. bar (1 in 10 coding sessions) and the stop rule are in the utility plan, set before the first run. next: the owner runs it.
+
 - guard replay on the owner's data: 74 sessions, 7,694 shell commands. 32 safety hits went through, in 7 sessions: 17 .env reads, 10 pushes to and 5 commits on the default branch. 86 ms a command, 9 s a session for the guard, 24 s for all hooks. not labelled.
   recommendation: do not turn the guard on. Claude Code's own `permissions` rules cover .env reads through common commands and pushes that name main, at no hook cost; a git pre-commit hook covers commits on main. so labels would not change the call, and "youk is a guard" is not a core claim. overlap is read from the docs, not measured.
 

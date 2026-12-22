@@ -41,6 +41,15 @@ what happened next. The owner labels the ones that went through.
 
 This replaces U2's live labels, which cannot be collected with the hooks off.
 
+## Does an agent claim more than it checked? (added 2026-12-22, bar set before the first run)
+
+The next claim under test, since the guard is mostly free elsewhere: *youk stops an agent from ending on "tests pass" when
+nothing backs it.* `scripts/claim_replay.py` counts, in past sessions, closing messages that say tests pass while the last
+run had failed, no run exists, or code changed after it. Doubtful cases count as unclear, not against the agent.
+- Go on: at least 1 in 10 coding sessions holds such a claim, and reading the sentences shows they are real ones. Then
+  youk is built around that one check, and the rest is cut or made optional.
+- Stop: fewer than that. Youk stops as a product; the owner keeps the pieces they use.
+
 ## Steps
 
 **U1. Is youk used, and does it act? (free, owner's data)**
