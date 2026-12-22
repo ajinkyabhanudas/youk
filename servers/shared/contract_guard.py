@@ -6,8 +6,10 @@ the ones that can be decided from a Bash command and the git state are enforced 
 PreToolUse hook, so they cost no always-on tokens and cannot be skipped.
 
 Design limits, stated so a reviewer can judge them:
-- Only Bash commands are checked. Reading a file with the Read tool is not (a hook on every Read
-  costs a process start per call); for that, deny it in settings with `Read(**/.env*)`.
+- Bash commands are checked in full. For the Read and Grep tools only the read-dotenv rule
+  applies, on the path they open (evaluate_file_access). The hook answers those calls before its
+  heavy imports, so a Read costs about one bare interpreter start. Glob is not checked: it lists
+  paths and never prints a file's contents.
 - Pattern checks work on the command text. A command built through a variable or a script is not
   seen. This is a guard against the model's mistakes, not a sandbox.
 - Rules prefer a miss to a false block: secrets and screenshots are checked on files being
@@ -20,6 +22,7 @@ Stdlib only and import-light: the hook starts a fresh interpreter for each call.
 """
 from __future__ import annotations
 
+import fnmatch
 import os
 import re
 import shlex
@@ -264,6 +267,38 @@ def evaluate_bash(command: str, cwd: str,
                 found.append(Violation("dependency-force", "The install forces past a conflict."))
         if name in _READERS and any(_is_dotenv(t) for t in tokens[1:] if not t.startswith("-")):
             found.append(Violation("read-dotenv", "The command prints a .env file."))
+    return [v for v in found if _enabled(v.rule)]
+
+
+# Tools whose input names a file they print. Grep's `glob` filters the files it searches.
+FILE_TOOLS = frozenset({"Read", "Grep"})
+_FILE_TOOL_PATH_KEYS = ("file_path", "path")
+_DOTENV_PROBES = (".env", ".env.local")
+
+
+def _glob_selects_dotenv(pattern: str) -> bool:
+    """A Grep glob that would pick up a real .env file: `.env`, `.env*`, `**/.env.local`.
+    Only globs that spell `.env` themselves count, so `*` or `*.py` never block."""
+    base = pattern.rstrip("/").rsplit("/", 1)[-1]
+    if not base.startswith(".env"):
+        return False
+    return _is_dotenv(base) or any(fnmatch.fnmatchcase(p, base) for p in _DOTENV_PROBES)
+
+
+def evaluate_file_access(tool_name: str, tool_input: dict) -> list[Violation]:
+    """The read-dotenv contract for the file tools: a Read or Grep whose path is a .env file.
+    `.env.example` and the other template suffixes pass, as they do for Bash."""
+    if tool_name not in FILE_TOOLS or not isinstance(tool_input, dict):
+        return []
+    found: list[Violation] = []
+    for key in _FILE_TOOL_PATH_KEYS:
+        value = tool_input.get(key)
+        if isinstance(value, str) and value and _is_dotenv(value):
+            found.append(Violation("read-dotenv", f"The {tool_name} tool opens a .env file."))
+            break
+    glob = tool_input.get("glob")
+    if not found and tool_name == "Grep" and isinstance(glob, str) and _glob_selects_dotenv(glob):
+        found.append(Violation("read-dotenv", "The Grep tool searches .env files."))
     return [v for v in found if _enabled(v.rule)]
 
 
