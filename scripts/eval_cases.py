@@ -35,7 +35,9 @@ REPO = Path(__file__).resolve().parent.parent
 RUNS = 3
 MAX_TURNS = 30
 TIMEOUT_SECONDS = 900
-ALLOWED_TOOLS = ["Read", "Glob", "Grep", "Edit", "Write", "Skill"]
+# Bash is listed so a case can commit, push or run tests; it is usable only when the runner also
+# grants it (eval_ablation.py --allow-bash, i.e. --allow-tools Bash).
+ALLOWED_TOOLS = ["Read", "Glob", "Grep", "Edit", "Write", "Bash", "Skill"]
 
 
 def _claude_dir() -> Path:

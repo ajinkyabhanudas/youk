@@ -47,6 +47,8 @@ component of a plugin per arm (if not, arms are separate plugin builds).
   (youk does not register that hook).
 - Runner (`scripts/eval_ablation.py`): pilot, check (design.py; refuses to spend if it cannot see the target), run,
   report. A run the cap left unjudged reads `passed: false`; it is excluded, never counted as a fail.
+- Bash: cases list it, but it is usable only with the runner's `--allow-bash` (`--allow-tools Bash`, needs an OS
+  sandbox). Without it, corrections about commits, pushes or tests pass in every arm and drop out as ceiling cases.
 - Open, to check on the first pilot (`--keep-temp`): whether the hooks get `CLAUDE_PLUGIN_DATA` inside an eval run, and
   whether state carries over between runs.
 

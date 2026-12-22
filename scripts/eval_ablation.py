@@ -17,6 +17,7 @@ Steps, in order (each paid step needs --cap-usd, passed on as --max-cost-usd):
 
 ARMS comes from scripts/eval_arms.py, CASES from scripts/eval_cases.py. A run that errored, or
 whose judge was skipped by the cost cap, is ungraded and left out; it is never counted as a fail.
+Pass --allow-bash to pilot and run alike to let cases use the shell (see `pilot --help`).
 Informative cases are those the baseline passed sometimes and failed sometimes (design.py's
 "mixed"): a case it always or never passes cannot show what a component adds.
 """
@@ -89,17 +90,21 @@ def informative(out: Path) -> list[str]:
 def _stage(arm_dir: Path, cases: Path, only: list[str] | None) -> None:
     """claude plugin eval reads cases from a dir below the plugin, so copy them into the arm."""
     dest = arm_dir / "evals"
-    if dest.exists():
-        shutil.rmtree(dest)
-    dest.mkdir(parents=True)
+    dest.mkdir(parents=True, exist_ok=True)
+    for old in dest.iterdir():  # replace the cases; keep results/ (the HTML reports) from earlier steps
+        if old.name != "results":
+            shutil.rmtree(old) if old.is_dir() else old.unlink()
     names = sorted(p.name for p in cases.iterdir() if (p / "case.yaml").exists())
     for name in names if only is None else [n for n in names if n in only]:
         shutil.copytree(cases / name, dest / name)
 
 
-def run_eval(arm_dir: Path, out_json: Path, cap_usd: float, ablation: str, extra: list[str]) -> int:
+def run_eval(arm_dir: Path, out_json: Path, cap_usd: float, ablation: str, extra: list[str],
+             allow_bash: bool = False) -> int:
     cmd = ["claude", "plugin", "eval", str(arm_dir), "--trust-plugin", "--scaffold", "--no-publish",
            "--ablation", ablation, "--max-cost-usd", f"{cap_usd:g}", "--json", str(out_json), *extra]
+    if allow_bash:  # the operator's grant; cases list Bash, but without this they cannot use it
+        cmd += ["--allow-tools", "Bash"]
     print("$ " + " ".join(cmd), flush=True)
     return subprocess.run(cmd).returncode
 
@@ -115,7 +120,8 @@ def cmd_pilot(args) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     _stage(args.arms / "lean", args.cases, None)
     # --keep-temp: the first run's traces show whether the hooks fired and where they wrote.
-    code = run_eval(args.arms / "lean", args.out / "lean.json", cap, "with-without", ["--keep-temp"])
+    code = run_eval(args.arms / "lean", args.out / "lean.json", cap, "with-without", ["--keep-temp"],
+                    args.allow_bash)
     return code if code not in (0, 1) else 0   # 1 = some case below threshold, not an error
 
 
@@ -125,7 +131,8 @@ def check_report(out: Path, target_effect: float, cap_usd: float | None) -> dict
     runs = sum(len(c.get("arms", {}).get(a, [])) for c in lean["cases"] for a in ("with", "without"))
     per_run = cost(lean) / runs if runs else 1.5
     k = max((n for _, n in base.values()), default=0)
-    return design_report(base, k=k or 3, arms=len(ABLATED) + 1, target_effect=target_effect,
+    # `run` runs the ablated arms only (lean already ran in the pilot), so cost those.
+    return design_report(base, k=k or 3, arms=len(ABLATED), target_effect=target_effect,
                          cost_per_run=round(per_run, 4), cap_usd=cap_usd)
 
 
@@ -145,7 +152,7 @@ def cmd_run(args) -> int:
     per_arm = cap / len(ABLATED)
     for arm in ABLATED:
         _stage(args.arms / arm, args.cases, cases)
-        code = run_eval(args.arms / arm, args.out / f"{arm}.json", per_arm, "none", [])
+        code = run_eval(args.arms / arm, args.out / f"{arm}.json", per_arm, "none", [], args.allow_bash)
         if code not in (0, 1):
             print(f"{arm}: claude plugin eval exited {code}; stopping", file=sys.stderr)
             return code
@@ -216,6 +223,11 @@ def main(argv: list[str] | None = None) -> int:
         if name in ("pilot", "run"):
             p.add_argument("--arms", type=Path, required=True, help="folder from eval_arms.py")
             p.add_argument("--cases", type=Path, required=True, help="folder from eval_cases.py")
+            p.add_argument("--allow-bash", action="store_true",
+                           help="grant Bash (--allow-tools Bash; needs an OS sandbox, bubblewrap on "
+                                "Linux). Without it a case cannot commit, push or run tests, so a "
+                                "correction about those passes in every arm. Use the same setting "
+                                "for pilot and run.")
         if name in ("pilot", "check", "run"):
             p.add_argument("--cap-usd", type=float)
     args = ap.parse_args(argv)

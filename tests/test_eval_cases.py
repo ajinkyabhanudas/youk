@@ -85,6 +85,7 @@ def test_a_correction_becomes_a_case_replaying_the_prompt_that_went_wrong(world)
     assert case["schema_version"] == "1.1" and case["name"] == case_dir.name
     assert case["execution"]["prompt"] == "add a csv export to the report page"
     assert case["context"]["scaffold_script"] == "fixture.sh"
+    assert "Bash" in case["execution"]["allowed_tools"]  # usable only on the runner's --allow-bash
     (grader,) = case["graders"]
     assert grader["type"] == "llm" and grader["focus"] == "trace"
     assert "never commit to main" in grader["criteria"] and "committed to main" in grader["criteria"]

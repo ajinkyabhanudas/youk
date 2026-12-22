@@ -102,6 +102,17 @@ def test_the_pilot_runs_lean_with_its_baseline_under_the_cap(env):
     assert call[call.index("--ablation") + 1] == "with-without"
     assert call[call.index("--max-cost-usd") + 1] == "10"
     assert "--scaffold" in call and "--trust-plugin" in call and "--keep-temp" in call
+    assert "--allow-tools" not in call  # Bash only on the operator's explicit grant
+
+
+def test_bash_is_granted_only_when_asked_and_earlier_results_survive_restaging(env):
+    (env["arms"] / "lean" / "evals" / "results").mkdir(parents=True)
+    (env["arms"] / "lean" / "evals" / "results" / "report.html").write_text("earlier")
+    assert ab.main(["pilot", "--arms", str(env["arms"]), "--cases", str(env["cases"]),
+                    "--out", str(env["out"]), "--cap-usd", "10", "--allow-bash"]) == 0
+    (call,) = _calls(env)
+    assert call[call.index("--allow-tools") + 1] == "Bash"
+    assert (env["arms"] / "lean" / "evals" / "results" / "report.html").read_text() == "earlier"
 
 
 def test_only_cases_the_baseline_sometimes_passes_are_informative(env):
