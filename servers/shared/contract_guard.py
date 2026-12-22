@@ -18,7 +18,8 @@ Design limits, stated so a reviewer can judge them:
 `YOUK_GUARD_OFF=rule-id,other-id` (or `all`) turns rules off for a session. That is an explicit
 decision by whoever launched it.
 
-Stdlib only and import-light: the hook starts a fresh interpreter for each call.
+Stdlib only and import-light: the hook starts a fresh interpreter for each call, and Read calls
+it on most turns. Hence no dataclasses (it pulls in inspect) and subprocess only where git runs.
 """
 from __future__ import annotations
 
@@ -26,9 +27,8 @@ import fnmatch
 import os
 import re
 import shlex
-import subprocess
+from collections import namedtuple
 from collections.abc import Callable
-from dataclasses import dataclass
 
 DEFAULT_BRANCHES = frozenset({"main", "master"})
 
@@ -80,10 +80,8 @@ _PACKAGE_MANAGERS = frozenset({"npm", "pnpm", "yarn"})
 _INSTALL_VERBS = frozenset({"install", "i", "ci", "add", "update", "upgrade"})
 
 
-@dataclass(frozen=True)
-class Violation:
-    rule: str
-    message: str
+class Violation(namedtuple("Violation", "rule message")):
+    __slots__ = ()
 
     def text(self) -> str:
         said, instead = RULES[self.rule]
@@ -122,6 +120,7 @@ def _git_call(tokens: list[str]) -> tuple[str, list[str], str | None] | None:
 
 
 def _run_git(cwd: str, *args: str) -> str:
+    import subprocess
     try:
         out = subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, timeout=5)
         return out.stdout if out.returncode == 0 else ""
