@@ -1,20 +1,23 @@
 # youk, next version (preview)
 
-**What you learn building one product shows up when you build the next one, and git keeps score of whether it was right.**
+**Your coding agent knows what everyone knows. youk gives it what only you know, in every project, and git keeps score of whether it was right.**
 
-Coding agents already plan well. What they lack is your experience: what went wrong in your last project, in a different
-field, that is about to happen again in this one. youk does that one job.
+You learned in your billing product that small firms' accountants reject split months. Next year you build payroll. Your agent splits the
+month, because that is the sensible default. With youk it does not, and it tells you why.
 
-1. **Before a feature**, the agent looks up lessons from all your projects and uses the few whose situation matches,
-   translated into this project's tables, states and steps.
-2. **You accept or turn down** each point. Both are recorded.
-3. **Git settles it.** Built and still there after real changes: held. Built and ripped out: reworked. Turned down, then
-   built anyway: it was right. No news stays open.
-4. **It adjusts.** Lessons that hold are offered again. Lessons that keep failing are dropped. Kinds of advice that are
-   mostly wrong go quiet.
+We tried exactly that. Of 14 agents without the lesson, none built what experience called for. Of 8 with it, 7 did.
+[Method, code and limits](eval/trial/README.md), including the run where youk made no difference.
 
-One skill and one Python file. No server, no hooks, no network, no always-on cost beyond the skill's description (and two lines if you
-run `init`). Any agent that can read a file and run a command can use it.
+## What it does
+
+1. **Before a feature**, the agent looks through the lessons from all your projects and uses the few whose situation matches.
+2. **You decide.** Your request always wins over an old lesson. The agent tells you when they disagree.
+3. **Git settles it.** Built and still there after real changes: held. Removed: reworked, with the commit. Turned down, then built anyway:
+   it was right.
+4. **It adjusts.** Advice that keeps failing is dropped. Kinds of advice that are mostly wrong go quiet.
+
+One skill and one Python file. No server, no hooks, no network, no account, no telemetry. Any agent that can read a file and run a command can
+use it.
 
 ## Install
 
@@ -31,34 +34,46 @@ Any other agent: copy `next/before-you-build` into its skills folder. Then, in a
 python3 <skill folder>/scripts/youk.py init        # two lines in AGENTS.md or CLAUDE.md; init --remove takes them out
 ```
 
-## Start with what you know
+## Your first five minutes
 
-An empty memory helps nobody. Teach it five things you learned the hard way:
+An empty memory helps nobody. Ask your agent to **"find lessons in this project's history with youk"**. It reads what you kept fixing or
+built and undid, and proposes a few lessons with the commit behind each. Keep what is true.
 
-```
-python3 <skill folder>/scripts/youk.py teach "when a reviewer approves many items a day, approval becomes a reflex"
-```
+Then add what git cannot know: "teach youk: when ..., ...". A good lesson passes one test: **would a good agent have got this wrong without
+you?** If not, leave it out.
 
-Say the situation and what goes wrong, not the fix. `score` shows how often the advice was right; `forget` removes a lesson.
+| Worth keeping | Not worth keeping |
+|---|---|
+| when a price changes mid-month, small firms' accountants reject the split amount | validate input before saving |
+| when clinics share one login, "last edited by" means nothing | write tests first |
 
-## Privacy
+`score` shows how often the advice was right. `forget` removes a lesson.
 
-Calls stay in `.youk/calls.jsonl` in the project. Your own file, `~/.local/share/youk/patterns.jsonl`, gets only the general
-lesson, its kind, result, model and date: no feature, call or project name. The agent words the lesson, so read it before you agree.
+## Privacy and safety
+
+- Calls stay in the project, in `.youk/calls.jsonl`. Your own file, `~/.local/share/youk/patterns.jsonl`, gets the general lesson, its
+  kind, result, model and date, never the feature or project name. The agent words the lesson, so read it before you agree, above all if you work
+  under an NDA.
+- A repository you clone cannot add to your lessons, and its text is printed as plain data. It can still say anything in its own files,
+  as with any agent.
+- It never runs stored text.
 
 ## How it compares
 
-Read from each tool's own instructions on 2026-12-22, not from a full review.
+From each tool's own docs, read on 2026-12-22. "Not found" means not found in what we read, not that it does not exist.
 
-| | Plans before code | Brings outside knowledge | Lessons from your other projects | Checks later if its advice held |
-|---|---|---|---|---|
-| Spec Kit, OpenSpec | yes | little | not found | not found |
-| Superpowers | yes | mostly asks you | not found | not found |
-| gstack | yes | yes, web search | searches past learnings | flags past reverts |
-| youk next | yes | the model's own | yes | yes, from git |
+| | How lessons are kept | Across your projects | Checks later against git |
+|---|---|---|---|
+| Claude Code memory | automatic notes | one repository | not found |
+| compound-engineering | a command, into the repo | one repository by default, shared packs exist | not found |
+| claude-mem | automatic, hooks and a local service | not found | not found |
+| everything-claude-code, learning v2 | automatic, hooks | project, with a global option | confidence from your corrections |
+| youk next | you approve each one | yes | yes |
 
-## What is proven and what is not
+Want a full record of past sessions? Use one of the others; youk works beside them. It keeps a handful of things worth knowing, and
+finds out which were true.
 
-[Small tests](eval/README.md) show that lessons carry over to other fields, with two model sizes. They also showed that a
-clever planning prompt adds nothing over one plain sentence, so there is none here. Not shown yet: that features built this
-way turn out better in real use.
+## What is not proven
+
+It costs about 21,000 more tokens per feature with 150 lessons, so it is wrong for small edits and skips them. The trial used one app and one lesson, and we wrote
+both. Nobody has yet used it for months, which is when git's scoring starts to matter. "Held" means the code stayed, not that customers were happy.

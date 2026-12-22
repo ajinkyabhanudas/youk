@@ -16,11 +16,13 @@ plan wrote the marking sheet (`rubric.md`). Two models marked the shuffled plans
 The long method was dropped and the skill now uses the nudge. In `key.json`: x plain, y nudge, z long method.
 Run `python3 tally.py marks_1.json marks_2.json` in this folder to recompute.
 
-## Do lessons carry over to other fields? Yes, in this small test.
+## Do lessons change what gets built? Only when they hold something the model does not know.
 
-24 lessons from unrelated fields (`mem.jsonl`), six of them planted to match one request each by situation (`truth.json`).
-The agent ran the real skill and script. Both a mid-size and a small model used the right lesson in 6 of 6 cases, and
-turned it into a named field or step (`used_*.json`). They also used 4 and 7 lessons that were not planted; most fit, a few added little.
+See [`trial/`](trial/README.md): with the lesson 7 of 8 agents built the right thing, without it 0 of 14. An earlier lesson that only
+stated common sense changed nothing, 0 of 3.
 
-Limits: the same person wrote the lessons, the matches and the skill, and the lessons were written to be clear. Not tested:
-lessons written during real work, a store of hundreds, or whether the resulting features do better.
+## Can an agent match a lesson from another field? Yes.
+
+24 lessons from unrelated fields (`mem.jsonl`), six planted to match one request each by situation (`truth.json`). A mid-size and a small
+model both picked the right one in 6 of 6 cases (`used_*.json`). This shows matching only. The trial above shows that a match is not
+yet a benefit.
