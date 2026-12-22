@@ -4,12 +4,45 @@ Protects against concurrent writers interleaving or losing writes to the
 same file. Uses flock, not a sidecar .lock file, so a crashed writer can
 never leave a stale lock blocking others -- the lock releases automatically
 on close or process exit.
+
+On Windows there is no fcntl, so the lock is msvcrt.locking on the file's first byte. It is
+always exclusive (Windows has no shared byte-range lock here) and is also released when the
+handle closes. Without this the module failed to import on Windows, and with it every hook.
 """
 from __future__ import annotations
 
-import fcntl
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import IO, Any
+
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None  # type: ignore[assignment]
+    import msvcrt
+
+
+@contextmanager
+def _locked(f: IO[str], shared: bool = False) -> Iterator[None]:
+    """Hold a lock on open file `f` for the block. Leaves the file position at 0 on Windows,
+    where the lock is taken at byte 0; callers that read seek themselves, and append-mode writes
+    go to the end regardless of the position."""
+    if fcntl is not None:
+        fcntl.flock(f.fileno(), fcntl.LOCK_SH if shared else fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+        return
+    f.seek(0)
+    msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)  # retries for about 10 s, then raises OSError
+    try:
+        yield
+    finally:
+        f.flush()
+        f.seek(0)
+        msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 def locked_jsonl_append(path: Path, line: str) -> None:
@@ -20,12 +53,9 @@ def locked_jsonl_append(path: Path, line: str) -> None:
     leaves a stale lock blocking future writers."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
-        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
-        try:
+        with _locked(f):
             f.write(line + "\n")
             f.flush()
-        finally:
-            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
 
 
 def locked_append_if_id_absent(path: Path, entry_id: str, line: str) -> bool:
@@ -37,8 +67,7 @@ def locked_append_if_id_absent(path: Path, entry_id: str, line: str) -> bool:
 
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a+", encoding="utf-8") as f:
-        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
-        try:
+        with _locked(f):
             f.seek(0)
             for existing_line in f:
                 if not existing_line.strip():
@@ -51,8 +80,6 @@ def locked_append_if_id_absent(path: Path, entry_id: str, line: str) -> bool:
             f.write(line + "\n")
             f.flush()
             return True
-        finally:
-            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
 
 
 def locked_jsonl_read_all(path: Path) -> list[dict[str, Any]]:
@@ -65,11 +92,8 @@ def locked_jsonl_read_all(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
     with path.open("r", encoding="utf-8") as f:
-        fcntl.flock(f.fileno(), fcntl.LOCK_SH)
-        try:
+        with _locked(f, shared=True):
             lines = f.readlines()
-        finally:
-            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
     result = []
     for line in lines:
         if not line.strip():
