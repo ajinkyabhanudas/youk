@@ -20,6 +20,7 @@ import re
 from pathlib import Path
 
 from jsonl_lock import locked_jsonl_read_all
+from memory_verification import contract_id, demoted_ids
 
 DEFAULT_GLOBAL_CAP = 50
 
@@ -56,7 +57,9 @@ def ranked_global_lessons(root: Path, room: int) -> list[str] | None:
     if not store.exists():
         return None
     try:
-        rows = [r for r in effective_patterns(locked_jsonl_read_all(store)) if r.get("statement")]
+        demoted = demoted_ids(root)
+        rows = [r for r in effective_patterns(locked_jsonl_read_all(store))
+                if r.get("statement") and r.get("id") not in demoted]
     except Exception:
         return None
     if not rows:
@@ -66,8 +69,14 @@ def ranked_global_lessons(root: Path, room: int) -> list[str] | None:
     return [f"- [{r.get('sub_domain', 'general')}] {r['statement']}" for r in rows[:room]]
 
 
-def project_contracts(root: Path, slug: str) -> list[str]:
-    return _lines(Path(root) / "knowledge" / "projects" / slug / "contracts.md")
+def project_contracts(root: Path, slug: str, include_demoted: bool = False) -> list[str]:
+    """This project's contract lines, minus those the S21 consolidation pass demoted (unconfirmed
+    for N sessions; kept in the file and restorable, see memory_verification.py)."""
+    lines = _lines(Path(root) / "knowledge" / "projects" / slug / "contracts.md")
+    if include_demoted or not lines:
+        return lines
+    demoted = demoted_ids(root)
+    return [ln for ln in lines if contract_id(slug, ln) not in demoted] if demoted else lines
 
 
 def global_contracts(root: Path, cap: int = DEFAULT_GLOBAL_CAP,

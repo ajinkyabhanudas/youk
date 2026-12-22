@@ -12,6 +12,15 @@ Upgrade path: `git pull --rebase && make update`. Breaking changes are marked **
 
 ### Added
 
+- Verified memory (`scripts/consolidate_memory.py`, run by hand, report only unless `--apply`): each
+  project contract and global pattern carries `verified_by` and `last_confirmed`. A later correction
+  in the same project that restates an entry flags it for the owner; an entry unconfirmed for 20
+  sessions is demoted from the always-on set, kept in its file, and comes back with `--restore`.
+  Uses the event ledger and corrections log only. `/learn` now says what memory is for and records
+  how each note was verified, instead of a fixed rule about what to write.
+- Ablation tooling for `claude plugin eval` (`scripts/eval_arms.py`, `eval_cases.py`,
+  `eval_ablation.py`): one plugin folder per removed component, cases built from the owner's own
+  corrections, a design check that refuses an underpowered paid run, and a per-component table.
 - Plugin install for Claude Code without Docker: the repository root is a plugin and its own
   marketplace (`/plugin marketplace add ajinkyabhanudas/youk`, `/plugin install youk@youk`). It installs
   the hooks and the 20 skills that need no youk server (`scripts/lean_skills.py` decides), not the MCP servers. Hooks run as a plugin keep their state in

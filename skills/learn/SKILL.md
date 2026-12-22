@@ -266,8 +266,12 @@ This file is read by `optimize_intent` at the start of every session via `interp
 Write learnings to the appropriate knowledge files. Read `references/knowledge-structure.md`
 for the file organization.
 
-**Rule:** Only write what is genuinely worth accumulating. Obvious patterns, already-known
-facts, and one-off debugging details do not belong in the knowledge base.
+**What memory is for:** a later session reads this and acts on it without checking it. Write
+what would change what that session does, in your judgement of what mattered here, not by a
+checklist of what kinds of thing count. Say how you know it, so a wrong note can be caught: a
+note that is wrong, or that has drifted, keeps being trusted. The consolidation pass
+(`scripts/consolidate_memory.py`) flags and demotes contracts and patterns that later sessions
+contradict or never confirm.
 
 **Write to the domain knowledge file:**
 
@@ -284,6 +288,7 @@ Create the file if it doesn't exist. Create `knowledge/domain/` if the directory
 **Where the analogy breaks:** {the gap}
 **Project example:** {where this was applied, with a concrete reference}
 **When to reach for this:** {the condition that suggests this pattern is relevant}
+**Verified by:** {a test, a guard block, the owner's confirmation, or "not yet": say which}
 ```
 
 **Update the gap log** if a gap was identified:
