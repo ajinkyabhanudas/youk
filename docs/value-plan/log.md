@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- hand test of `premise.md`: FAIL. 10 stored lessons translated to 2 projects; the owner saw little transferable value in most, and gave no item counts. the store holds engineering hygiene, so translating it gives more hygiene. steps 2 and 3 of the premise do not start.
+  owner's new target: consultant-level judgement across technical, business and subject matter. not built. next: one real decision, plain model against a structured method, judged blind by the owner.
+
 - the stop call below covers youk as built, not its premise, which was never tested (G1 had 8% power and one-off tasks). the owner restated the premise: lessons that transfer between projects, any model, kept honest by an automatic loop. written up in `premise.md` with its limits and order of tests. all else is frozen. next: the hand test.
 
 - claim replay on the owner's data: FAIL. 113 closing "tests pass" claims in 12 of 16 coding sessions: 65 backed, 10 with the gap admitted, 38 unclear, 0 not backed. bar was 1 in 10 sessions. unclear is a third, so a few could hide there, but inconclusive is not keep.
