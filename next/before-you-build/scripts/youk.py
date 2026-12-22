@@ -415,6 +415,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         with locked(shared_file()):
             args.run(args)
+            sys.stdout.flush()
+    except BrokenPipeError:                   # the reader, such as `head`, has what it wanted
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
     except OSError as e:
         if args.command not in ("look", "mine", "score"):
             die(f"cannot write {e.filename}: {e.strerror}. Nothing was recorded; allow writing there or set YOUK_PATTERNS")
