@@ -50,7 +50,7 @@ You don't change how you work. You just install it.
 | Can't tell you if it's helping | Shows you a score and a direction |
 | Remembers your context | Remembers, and builds skills on top of it |
 
-> **Status:** v1.2.1. Compounding starts on day one; the gains get obvious around session 10–20 as youk tunes to your patterns and the audit log fills.
+> **Status:** v1.2.1. Benefit over a plain agent has not been shown: the one comparison was too small to tell and cost 1.2 times as much. New work is in [`next/`](next/README.md), a much smaller youk that does one job: carry lessons from one project to the next, and let git score them.
 
 ---
 

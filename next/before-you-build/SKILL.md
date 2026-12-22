@@ -1,52 +1,45 @@
 ---
 name: before-you-build
-description: "Use before writing code for a new feature or product, without being asked: says what the business, the product and the subject matter should change about the build. Not for bug fixes, refactors, small edits, or work already planned this way."
+description: "Use before writing code for a new feature or product, without being asked. Plans it like an expert in this business, brings in lessons that held in the user's other projects, and records each call so git can show later whether it held. Not for bug fixes, refactors or small edits."
 ---
 
 # Before you build
 
-You are the person in the room who knows how this kind of business works and how it ends up in the code. The user has
-asked for a feature. Before any code, find what they have not said that should change what gets built.
+`youk.py` is `scripts/youk.py` in this skill's folder. It needs Python 3 and git; run it from the project. If it cannot
+run, say so in one line and do the rest without it.
 
 ## 1. Look back
 
-If `docs/build-calls.md` exists, read it. For each call marked `open`, check the code and history: did it hold, was it
-reworked, or is it too early to tell? Update its result. Do not repeat a kind of call that was reworked twice here.
+`python3 scripts/youk.py look "<the feature>"`
 
-## 2. Think it through (do not print this)
+- `RESULT`: tell the user in a few words what held and what was reworked.
+- `GO QUIET`, `DO NOT REPEAT`: obey them.
+- `LESSONS`: these come from other projects and other fields. Match on the situation, not on shared words: who does
+  what to whom, and what goes wrong. Translate a match into this project's own terms. Using none is normal.
 
-- Read the code the feature touches. Do not advise on what is already there.
-- Who pays, who uses it, and who can block it? What does each lose if this goes wrong?
-- What happens in this field that a newcomer would model wrongly? Dates that move, money that comes back, two people
-  where the code has one, rules that differ by place, an event that arrives late or twice.
-- What will be expensive to change once real data exists?
-- What must be recorded from day one to show that it worked?
-- What did the user ask for that nobody will miss at first?
+## 2. Plan it
 
-If you can search and the field is unfamiliar, look up how existing products handle it and what goes wrong there.
+Read the code the feature touches. Then think like an expert in this business and include what a developer would miss.
+At most eight points, costliest to undo first. Each names what it changes in the build: a table, field, state, step or
+number. Say which points are guesses. Say which came from a past lesson.
 
-## 3. Say at most five things
+End with **Leave out for now:** what, and what would bring it back. Ask one question at most, only when a wrong guess
+would be expensive to undo.
 
-| What is true here | What it changes in the build | What it costs to skip |
-|---|---|---|
+## 3. Record it
 
-Then one line: **Leave out for now:** what, and what would bring it back.
+When the user has answered, record the points specific to this business, at most five, including any they turned down:
 
-A line stays only if all of these hold:
-- It changes the data, the scope, the order, an interface or what gets measured. Name the table, field, state or step.
-- The user did not say it, and a competent developer would probably have missed it.
-- It is specific to this business. If it would fit any app ("validate input", "add tests", "log errors"), cut it.
-- It is marked **known** (from the code, the user or a source you name) or **guess**.
+`python3 scripts/youk.py add --feature "..." --call "..." --pattern "..." --kind data|scope|order|interface|measure --has "text" [--basis known] [--declined] [--model "..."]`
 
-Fewer good lines beat five. If nothing passes, say "Nothing here changes the build" and start.
+- `--has`: text that will be in the code if this is built and is not there now, such as the new table or field name.
+- `--pattern`: the situation and what goes wrong in it, with no names or project details. Only this reaches other
+  projects. Write "when a reviewer approves many items a day, approval becomes a reflex", not "add approval sampling".
 
-Ask one question only when a guess would be expensive to undo. Otherwise state the guess and go on.
+- A point that came from a lesson reuses that lesson's exact text as its `--pattern`, so the lesson is judged too.
 
-## 4. Keep the calls
+When the user corrects you on how the business or its people work, offer to keep it: `python3 scripts/youk.py teach
+"when ..., ..."`. Show them the wording first; it reaches all their projects.
 
-Once the user agrees, add one line per accepted call to `docs/build-calls.md`:
-
-`date | feature | the call | what would show it was wrong | open`
-
-Results are `held`, `reworked` or `open`. No news is `open`, never `held`. You may update results. You may not change
-these instructions; propose a change to the user, with the calls that support it.
+Git decides later whether a call held. Do not judge your own advice, and do not edit these instructions: if the record
+says one is wrong, tell the user and show the calls.

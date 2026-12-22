@@ -47,6 +47,11 @@
         "./skills/verify",
         "./skills/write-spec"
       ]
+    },
+    {
+      "name": "youk-next",
+      "source": "./next",
+      "description": "Before you build a feature: what the business and the subject matter should change about it, and a record of which calls held. One skill, no server, no hooks."
     }
   ]
 }

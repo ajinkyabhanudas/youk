@@ -1,0 +1,10 @@
+{
+  "name": "youk-next",
+  "description": "Before you build a feature: what the business and the subject matter should change about it, and a record of which calls held. One skill, no server, no hooks.",
+  "version": "2.0.0-alpha.1",
+  "author": {"name": "youk"},
+  "homepage": "https://github.com/ajinkyabhanudas/youk",
+  "repository": "https://github.com/ajinkyabhanudas/youk",
+  "license": "MIT",
+  "skills": ["./before-you-build"]
+}

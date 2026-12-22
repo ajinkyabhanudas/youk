@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- reset by the owner: build the most competitive youk. it is `next/`: one skill, one stdlib script, no server or hook. lessons from every project are offered before a feature, and git settles whether each call held, was reworked, or was declined and came back.
+  tested on 6 made-up features, one run each (`next/eval`): a long planning method did not beat one plain sentence, so it was cut. planted lessons from other fields were matched and translated 6 of 6 by two model sizes. this replaces the hand test's verdict on engineering-hygiene lessons, not on lessons about how people and money behave.
+  not shown: better features in real use. next: the owner teaches it five lessons and uses it on one real feature.
+
 - new target: the moment before code is written. what the business and subject matter should change about the build, five lines at most, checked later. `next/before-you-build/SKILL.md` is the whole thing: one page, no server, no hook, any model.
   market read (prompt files): spec-kit and OpenSpec structure what the user said; gstack brings in outside market knowledge and flags past reverts, so it is the closest; none seen that scores its own planning calls. BMAD's analyst prompts and Kiro's own docs were not read.
   first test: two sample features, plain model against the page, same model and format, one run each, judged blind by the owner. pass: the page is preferred on both. otherwise it is not worth shipping as is.
