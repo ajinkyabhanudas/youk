@@ -270,8 +270,8 @@ for the file organization.
 what would change what that session does, in your judgement of what mattered here, not by a
 checklist of what kinds of thing count. Say how you know it, so a wrong note can be caught: a
 note that is wrong, or that has drifted, keeps being trusted. The consolidation pass
-(`scripts/consolidate_memory.py`) flags and demotes contracts and patterns that later sessions
-contradict or never confirm.
+(`scripts/consolidate_memory.py`) flags contracts and patterns that later sessions
+contradict and lists those nothing has confirmed.
 
 **Write to the domain knowledge file:**
 

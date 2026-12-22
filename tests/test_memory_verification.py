@@ -1,5 +1,5 @@
 """S21: the consolidation pass on a synthetic ledger. A contradicted entry is flagged, an unused
-one demoted (and drops out of the always-on set, restorable), a confirmed one kept."""
+one listed but still loaded, a confirmed one kept. Only the owner demotes."""
 from __future__ import annotations
 
 import json
@@ -53,10 +53,10 @@ def _by_text(root: Path) -> dict[str, dict]:
     return {r["text"].removeprefix("- "): r for r in mv.load(root).values()}
 
 
-def test_contradicted_flagged_unused_demoted_confirmed_kept(root: Path) -> None:
+def test_contradicted_flagged_unused_listed_confirmed_kept(root: Path) -> None:
     first = mv.consolidate(root, sessions=5, now=_iso(T0), apply=True)
     assert first["entries"] == 3 and first["new"] == 3 and first["changed"] == 3
-    assert not (first["flagged"] or first["demoted"])
+    assert not (first["flagged"] or first["unconfirmed"])
 
     later = T0 + timedelta(days=1)
     _sessions(root, 6, later)
@@ -73,18 +73,21 @@ def test_contradicted_flagged_unused_demoted_confirmed_kept(root: Path) -> None:
     assert rows[GUARDED]["status"] == "active" and rows[GUARDED]["verified_by"] == "gate"
     assert rows[CONTRADICTED]["status"] == "flagged"
     assert len(rows[CONTRADICTED]["flags"]) == 1  # the other project's correction does not count
-    assert rows[UNUSED]["status"] == "demoted"
+    # Silence is not evidence: listed for the owner, still loaded.
+    assert report["unconfirmed"] == [rows[UNUSED]["id"]] and rows[UNUSED]["status"] == "active"
+    assert len(contracts.project_contracts(root, SLUG)) == 3
     assert report["texts"][rows[UNUSED]["id"]] == f"- {UNUSED}"
 
-    # Demoted leaves the always-on set but stays in the file; restore brings it back.
+    # Only the owner demotes. It leaves the always-on set but stays in the file.
+    mv.set_status(root, rows[UNUSED]["id"], "demote")
     loaded = contracts.project_contracts(root, SLUG)
     assert f"- {UNUSED}" not in loaded and f"- {GUARDED}" in loaded and f"- {CONTRADICTED}" in loaded
     assert f"- {UNUSED}" in contracts.project_contracts(root, SLUG, include_demoted=True)
     mv.set_status(root, rows[UNUSED]["id"], "restore")
     assert f"- {UNUSED}" in contracts.project_contracts(root, SLUG)
-    # Restored counts afresh: the same sessions do not demote it again.
+    # Restored counts afresh: the same sessions do not list it again.
     again = mv.consolidate(root, sessions=5, now=_iso(later + timedelta(hours=3)), apply=True)
-    assert again["demoted"] == [] and again["flagged"] == []  # the old flag is not re-raised
+    assert again["unconfirmed"] == [] and again["flagged"] == []  # the old flag is not re-raised
 
 
 def test_the_correction_that_wrote_a_pattern_never_flags_it(root: Path) -> None:
@@ -109,6 +112,9 @@ def test_demoted_pattern_leaves_the_ranked_lessons(root: Path) -> None:
                                          "created_at": _iso(T0), "confirmed_count": 0}) + "\n" for i in (1, 2)))
     _sessions(root, 3, T0 + timedelta(days=1))
     mv.consolidate(root, sessions=3, now=_iso(T0 + timedelta(days=2)), apply=True)
+    assert len(contracts.ranked_global_lessons(root, 10)) == 2  # the pass alone demotes nothing
+    for i in (1, 2):
+        mv.set_status(root, f"gp-{i}", "demote")
     assert contracts.ranked_global_lessons(root, 10) is None  # both demoted: nothing always-on
     mv.set_status(root, "gp-2", "confirm")
     assert contracts.ranked_global_lessons(root, 10) == ["- [git] Lesson number 2 about branches."]
