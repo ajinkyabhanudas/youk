@@ -4,6 +4,8 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- the stop call below covers youk as built, not its premise, which was never tested (G1 had 8% power and one-off tasks). the owner restated the premise: lessons that transfer between projects, any model, kept honest by an automatic loop. written up in `premise.md` with its limits and order of tests. all else is frozen. next: the hand test.
+
 - claim replay on the owner's data: FAIL. 113 closing "tests pass" claims in 12 of 16 coding sessions: 65 backed, 10 with the gap admitted, 38 unclear, 0 not backed. bar was 1 in 10 sessions. unclear is a third, so a few could hide there, but inconclusive is not keep.
   call by the plan's rule: STOP youk as a product, the owner keeps the pieces they use. U4 to U7 do not start. waits for the owner's word; nothing is removed yet.
 
