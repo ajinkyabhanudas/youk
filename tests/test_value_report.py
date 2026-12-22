@@ -176,3 +176,11 @@ class TestIsYoukUsed:
         assert use["server_sessions"] == 1 and use["skill_sessions"] == 1  # start calls and others' skills aside
         assert use["server_side_tools"] == {"task_checkpoint": 1}
         assert "guard blocks: 1 (force-push 1)" in vr.render(summary)
+
+    def test_guard_block_list(self, tmp_path, monkeypatch, capsys):
+        _emit(tmp_path, kind="gate", name="contract.read-dotenv", status="block", src="hook", session="s1")
+        _emit(tmp_path, kind="gate", name="nfr", status="block", src="server")
+        monkeypatch.setattr(sys, "argv", ["value_report.py", "--root", str(tmp_path), "--guard-blocks"])
+        assert vr.main() == 0
+        out = capsys.readouterr().out
+        assert "read-dotenv" in out and out.endswith("1 blocks\n")

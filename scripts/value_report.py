@@ -293,9 +293,18 @@ def main() -> int:
     parser.add_argument("--since", help="YYYY-MM-DD")
     parser.add_argument("--by", default="arm", help="arm, week or arm,week")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--guard-blocks", action="store_true",
+                        help="only list what the command guard blocked: when, project, rule")
     args = parser.parse_args()
     root = args.root or default_root()
     since = datetime.fromisoformat(args.since).replace(tzinfo=UTC) if args.since else None
+    if args.guard_blocks:
+        rows = [e for e in load(root, args.project, since) if e["kind"] == "gate"
+                and e["name"].startswith("contract.") and e.get("status") == "block"]
+        for e in sorted(rows, key=lambda e: e["ts"]):
+            print(f"{e['ts'][:16]}  {e['_project']:24}  {e['name'].removeprefix('contract.')}")
+        print(f"{len(rows)} blocks")
+        return 0
     by = tuple(d for d in args.by.split(",") if d in ("arm", "week")) or ("arm",)
     summary = summarize(load(root, args.project, since), by=by, footprint=_footprint(root))
     print(json.dumps(summary, indent=2, default=list) if args.json else render(summary))
