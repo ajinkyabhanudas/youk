@@ -12,6 +12,10 @@ Upgrade path: `git pull --rebase && make update`. Breaking changes are marked **
 
 ### Added
 
+- E2 compounding test (`scripts/sim/run_sequence.py`): a repo's battery tasks in commit order, run as
+  memory off, memory on (a no-tools learn step after each task writes contracts the next task's brief
+  loads) and an irrelevant-text control of the same length. Paid runs need a cap and a pilot that
+  passes the design check.
 - Verified memory (`scripts/consolidate_memory.py`, run by hand, report only unless `--apply`): each
   project contract and global pattern carries `verified_by` and `last_confirmed`. A later correction
   in the same project that restates an entry flags it for the owner; an entry unconfirmed for 20
@@ -63,6 +67,9 @@ Upgrade path: `git pull --rebase && make update`. Breaking changes are marked **
 
 ### Fixed
 
+- The per-prompt brief showed whichever project's active task was written last, and a fresh session
+  inherited the previous session's. It now reads only this project's, cleared on startup and clear,
+  kept on resume and compact.
 - `youk://context/{project}` read one host's per-project memory folder at a path containing the
   author's username, so it returned nothing for anyone else. It now serves `knowledge/projects/{project}/`.
 - `youk_remove_fenced_block` and the old inline fence removal could not clobber an instructions file

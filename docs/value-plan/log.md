@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- E2 tooling (branch claude/loving-cray-k9yuqm). verify-first: headless runs write nothing a later session reads, so memory on would equal off. owner chose a learn step: a no-tools turn after each task writes contracts from the task, hidden-test result and diff, under /learn's purpose text. control = same-length unrelated text in CLAUDE.md, length measured from the real hook.
+  also fixed: the brief showed another project's active task, and a fresh session inherited the last one's. limits: 25 tasks make 4 sequences, too few for the design check; config-dir CLAUDE.md loading unconfirmed. next: mine more tasks, then the owner's pilot; then S13.
+
 - S21 verified memory (branch claude/loving-cray-k9yuqm). consolidation pass, by hand only: confirmed by a guard block or a confirmed pattern; flagged by a later same-project correction (never demoted); demoted after 20 unconfirmed sessions, restorable. /learn states the purpose of memory and a "Verified by" line.
   found: contract lines carry no date, so they count from the first pass. a flagged rule was first being demoted too; fixed, a restated rule matters. next: owner runs it on real data; then E2.
 
