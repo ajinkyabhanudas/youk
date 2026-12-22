@@ -44,6 +44,9 @@ _YOUK_CORE_URL = os.environ.get("YOUK_CORE_URL", "http://127.0.0.1:8001")
 _TIMEOUT_SECONDS = 8
 
 
+# Session sources that begin a new task: the last session's working state does not carry over.
+FRESH_SOURCES = ("startup", "clear")
+
 def _open_session(data: dict, cwd: str) -> str:
     """Choose this session's arm, record it where the server can read it, and log the start.
     Returns the arm. Never raises, never blocks; on failure the session runs as `full`."""
@@ -60,6 +63,8 @@ def _open_session(data: dict, cwd: str) -> str:
         slug = project_slug(cwd)
         write_session_arm(root, slug, arm)
         source = str(data.get("source") or "startup")
+        if source in FRESH_SOURCES:  # a new session is a new task; resume and compact keep it
+            (root / "state" / "sessions" / slug / "active_task.json").unlink(missing_ok=True)
         emit(root, slug, kind="session", name=f"start.{source}"[:64],
              session=str(data.get("session_id", "")), arm=arm, src="hook")
         return arm or DEFAULT_ARM

@@ -114,16 +114,18 @@ def load_session_plan(root: Path, slug: str) -> list[str]:
 
 
 def load_active_task(root: Path, slug: str = "") -> dict:
+    """The working state post_tool_use keeps for a project. With a slug, that project's file or
+    the legacy flat file, never another project's: the most recent one could be anywhere."""
     if slug:
         f = root / "state" / "sessions" / slug / "active_task.json"
         if f.exists():
             try:
                 return json.loads(f.read_text())
             except Exception:
-                pass
-    # Fallback: scan sessions dir for most-recently-written active_task.json
+                return {}
+    # Without a slug (old callers): the most recently written active_task.json
     sessions_dir = root / "state" / "sessions"
-    if sessions_dir.exists():
+    if not slug and sessions_dir.exists():
         candidates = sorted(
             sessions_dir.glob("*/active_task.json"),
             key=lambda p: p.stat().st_mtime,
@@ -220,7 +222,7 @@ def build_intent_gated_brief(
     matching = [c for c in all_contracts if contract_matches_intent(c, intent_keywords)]
     non_matching_count = len(all_contracts) - len(matching)
 
-    active_task = load_active_task(root) if include_active_task else {}
+    active_task = load_active_task(root, slug) if include_active_task else {}
     decisions = load_decisions(root, slug, max_decisions=3)
     plan = load_session_plan(root, slug)
     resume_item = next((p for p in plan if p and not p.startswith("⚠")), "")

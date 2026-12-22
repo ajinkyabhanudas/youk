@@ -45,7 +45,7 @@ def build_pre_compact_brief(root: Path, slug: str, cwd: str) -> str:
     """
     contracts = load_contracts(root, slug)
     global_contracts = load_global_contracts(root)
-    active_task = load_active_task(root)
+    active_task = load_active_task(root, slug)
     plan = load_session_plan(root, slug)
     decisions = load_decisions(root, slug, max_decisions=5)
 
