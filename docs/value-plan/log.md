@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- S21 verified memory (branch claude/loving-cray-k9yuqm). consolidation pass, by hand only: confirmed by a guard block or a confirmed pattern; flagged by a later same-project correction (never demoted); demoted after 20 unconfirmed sessions, restorable. /learn states the purpose of memory and a "Verified by" line.
+  found: contract lines carry no date, so they count from the first pass. a flagged rule was first being demoted too; fixed, a restated rule matters. next: owner runs it on real data; then E2.
+
 - S20 tooling (branch claude/loving-cray-k9yuqm). arms = separate plugin folders (eval has only with-without); cases from the owner's corrections, replayed at the commit of the time, llm-judged; runner with the design check as a hard gate and a component table.
   real result fields read from one live eval load. that load ran because this environment has a credential: it spent $0.043 before its $0.01 cap stopped it. no paid run starts from here again without the owner's cap.
   open for the first pilot: CLAUDE_PLUGIN_DATA inside eval runs; state carry-over between runs. next: the owner's pilot, then S21.
