@@ -1,5 +1,8 @@
 # What was tested, 2026-12-22
 
+**Start with [`field/`](field/README.md):** six tests on real mistakes from public products. They outweigh the small made-up cases below, and
+youk passed none of them.
+
 One run each, on six made-up feature requests (`cases.md`). Small samples: a direction, not proof.
 
 ## Does a prompt make better plans? No.

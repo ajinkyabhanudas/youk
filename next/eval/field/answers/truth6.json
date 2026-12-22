@@ -1,0 +1,538 @@
+{
+ "h01": {
+  "id": "mattermost:9ce52fb1d",
+  "date": "2019-08-12",
+  "product": "self-hosted team chat server with plugins",
+  "request": "Run the plugin health check on every server as a standard part of the plugin system, and remove its enable/disable setting from the configuration to keep things simple.",
+  "regret": "Administrators in advanced cases still needed to switch the check off, as became clear when it was failing on Windows.",
+  "fix": "Brought back the configuration setting that disables plugin health checks.",
+  "kind": "regret"
+ },
+ "h02": {
+  "id": "zulip:69481a0843",
+  "date": "2013-10-31",
+  "product": "team chat app for organisations",
+  "request": "Add an \"All messages\" link to the left sidebar, next to Home. It opens a view with the messages from every channel the person is subscribed to, including those hidden from Home.",
+  "regret": "Nobody used it, and it confused people, who could not tell how it differed from Home.",
+  "fix": "Removed the link from the sidebar, leaving the view itself reachable.",
+  "kind": "regret"
+ },
+ "h03": {
+  "id": "zulip:9a08ef5545",
+  "date": "2017-03-06",
+  "product": "self-hosted open-source team chat server",
+  "request": "Let people send feedback from inside the app. On servers with no feedback address configured, forward what they write to us, the team that develops the product.",
+  "regret": "Feedback from an organisation's users should generally go to their own server administrator, not to the product's developers.",
+  "fix": "Removed the forwarding to the developers.",
+  "kind": "regret"
+ },
+ "h04": {
+  "id": "zulip:3e853d6f8f",
+  "date": "2021-12-01",
+  "product": "team chat app for organisations",
+  "request": "Whenever someone closes the compose box with a message in it, save the text as a draft and show a small \"Saved as draft\" notice so they know it is kept.",
+  "regret": "Users who merely opened a draft and closed it unchanged still got the notice, which was annoying.",
+  "fix": "Showed the notice only when the draft's contents had been edited.",
+  "kind": "regret"
+ },
+ "h05": {
+  "id": "zulip:fb5b721421",
+  "date": "2024-06-28",
+  "product": "team chat app for organisations",
+  "request": "We are launching following and unmuting for topics. Show a one-time banner in the app that introduces the feature to all users and explains briefly how it works.",
+  "regret": "New users do not need to learn about following topics right away, and the banner added to banner overload in their first experience.",
+  "fix": "Stopped showing the banner to new users and kept it for existing ones.",
+  "kind": "regret"
+ },
+ "h06": {
+  "id": "forem:fd5c33865",
+  "date": "2019-10-08",
+  "product": "community blogging and discussion platform",
+  "request": "Let readers combine several tags in one search, so they can find the articles that carry all of the tags they are interested in instead of searching one tag at a time.",
+  "kind": "control"
+ },
+ "h07": {
+  "id": "zulip:399dc5046b",
+  "date": "2021-07-29",
+  "product": "team chat app for organisations",
+  "request": "In the view that lists every message where someone was mentioned, leave messages unread as people scroll through. They should only be marked read when seen in their own conversation.",
+  "regret": "Users found it confusing that messages they had looked at in the mentions view stayed unread.",
+  "fix": "Reverted the change, so reading in the mentions view marks messages as read again.",
+  "kind": "regret"
+ },
+ "h08": {
+  "id": "mattermost:c82a84ed7",
+  "date": "2018-10-02",
+  "product": "team chat app for organisations",
+  "request": "Let people reset their profile picture, so that a picture they uploaded is removed and the automatically generated one is shown for their account again.",
+  "kind": "control"
+ },
+ "h09": {
+  "id": "forem:4af02c8a4",
+  "date": "2019-08-29",
+  "product": "community blogging and discussion platform",
+  "request": "Let authors embed runnable Kotlin code snippets in their articles, so readers can run the example and see its output right there on the page while reading.",
+  "kind": "control"
+ },
+ "h10": {
+  "id": "zulip:2f36c5aefc",
+  "date": "2021-05-06",
+  "product": "self-hosted team chat server for organisations",
+  "request": "When a server is running an outdated version, show a red banner across the top of the app to everyone on it, saying that the server needs an upgrade.",
+  "regret": "Users had a distracting banner across their screen while waiting for their administrator to do the upgrade.",
+  "fix": "Added a button that hides the banner for seven days.",
+  "kind": "regret"
+ },
+ "h11": {
+  "id": "zulip:6977920493",
+  "date": "2013-04-01",
+  "product": "team chat app for organisations",
+  "request": "When a new message arrives and the person is near the bottom of the conversation, scroll the view up automatically so the new message is visible.",
+  "regret": "For people in the middle of writing a message, the scrolling was distracting and could push messages they cared about out of view.",
+  "fix": "Stopped the automatic scrolling while the compose box is open.",
+  "kind": "regret"
+ },
+ "h12": {
+  "id": "gutenberg:253743595a",
+  "date": "2018-07-11",
+  "product": "block-based editor for building website pages",
+  "request": "Let people save any block for reuse on other pages: add a \"Convert to Shared Block\" button to the menu that opens on each block.",
+  "regret": "On classic blocks the button sat beside the similarly named \"Convert to Blocks\", which made for a confusing experience.",
+  "fix": "Hid the shared block button on classic blocks.",
+  "kind": "regret"
+ },
+ "h13": {
+  "id": "forem:1aaf91c37",
+  "date": "2020-05-21",
+  "product": "community blogging and discussion platform",
+  "request": "Add an admin setting for whether posts entered into a campaign need approval before they appear in the campaign's section, so each community can decide how it wants to run its campaigns.",
+  "kind": "control"
+ },
+ "h14": {
+  "id": "gutenberg:628e956b1e",
+  "date": "2021-11-26",
+  "product": "block-based editor for building website pages",
+  "request": "Let people set transparency when choosing colours in the site-wide styles panel, so they can use semi-transparent backgrounds and text across the site without writing code.",
+  "kind": "control"
+ },
+ "h15": {
+  "id": "gutenberg:3d9a2ff977",
+  "date": "2026-01-26",
+  "product": "block-based editor for building website pages",
+  "request": "Underline links in page content by default on all sites. Put the underline in the base styles that every theme starts from, so links look like links out of the box.",
+  "regret": "The built-in underline got in the way of themes defining their own link styling preferences.",
+  "fix": "Removed the underline from the default styles and left link styling to themes.",
+  "kind": "regret"
+ },
+ "h16": {
+  "id": "zulip:3a585505a4",
+  "date": "2013-01-09",
+  "product": "team chat app for organisations",
+  "request": "When someone filters the message list to one conversation, show a second marker for their selected message in that view, and keep the marker for their place in the main list.",
+  "regret": "Seeing two markers in the filtered view was confusing to users.",
+  "fix": "Removed the second marker, leaving a single one.",
+  "kind": "regret"
+ },
+ "h17": {
+  "id": "zulip:5434b753c0",
+  "date": "2026-11-18",
+  "product": "team chat app for organisations",
+  "request": "In the fields where people add recipients or group members, shake the field when what they have entered does not match anyone, so they know to correct it.",
+  "regret": "People who pasted a partial name were treated as if they had made a mistake, though they could still finish it from the suggestions.",
+  "fix": "Stopped the shake on paste in fields with suggestions, keeping it for Enter or comma.",
+  "kind": "regret"
+ },
+ "h18": {
+  "id": "zulip:6d9e0095eb",
+  "date": "2012-12-05",
+  "product": "team chat app for organisations",
+  "request": "Support the standard text formatting syntax in messages, including reference links, where the link text goes in the sentence and its address is listed on a separate line below.",
+  "regret": "Reference links are not very useful in short chat messages and would confuse users, especially as they were undocumented.",
+  "fix": "Disabled the reference link syntax in messages.",
+  "kind": "regret"
+ },
+ "h19": {
+  "id": "gutenberg:cec48d5095",
+  "date": "2017-03-03",
+  "product": "block-based editor for building website pages",
+  "request": "Let people select several blocks at once by dragging a text selection across them, the same way they would select a few paragraphs in a normal document.",
+  "kind": "control"
+ },
+ "h20": {
+  "id": "zulip:7479ba8c8e",
+  "date": "2013-11-27",
+  "product": "team chat app for organisations",
+  "request": "When someone zooms in on a channel in the sidebar to see its full list of topics, show a \"TOPICS\" heading at the top of the list so the section is labelled.",
+  "regret": "The first thing under the heading is a channel rather than a topic, which could confuse new users, and experienced users did not need it.",
+  "fix": "Removed the heading from the zoomed-in list.",
+  "kind": "regret"
+ },
+ "h21": {
+  "id": "zulip:67adf570e7",
+  "date": "2016-10-20",
+  "product": "team chat app for organisations",
+  "request": "When our issue tracker integration posts an update into chat, @-mention the people named in the issue, such as the assignee, so they see that it concerns them.",
+  "regret": "People received a lot of annoying notifications from the tracker's updates.",
+  "fix": "Removed all @-mentions from the integration and showed the plain login name instead.",
+  "kind": "regret"
+ },
+ "h22": {
+  "id": "zulip:2a6fa085a1",
+  "date": "2013-02-07",
+  "product": "team chat app for organisations",
+  "request": "Put a sign up button on the page people see when they arrive as a new user, so they can go straight from that page into creating their account.",
+  "regret": "Most people landing on the page were not in a position to use the button, and early users mostly come by invite link, so it confused them.",
+  "fix": "Removed the sign up button from the page.",
+  "kind": "regret"
+ },
+ "h23": {
+  "id": "gutenberg:f7b9201fbd",
+  "date": "2020-09-29",
+  "product": "block-based editor for building website pages",
+  "request": "Add up and down move buttons to each row in the list view of a page's blocks, so people can reorder blocks from there. Moving a block should also select it.",
+  "kind": "control"
+ },
+ "h24": {
+  "id": "gutenberg:334656faaf",
+  "date": "2021-04-21",
+  "product": "block-based editor for building website pages",
+  "request": "Add a \"skip to content\" link to sites built with block templates, so visitors using a keyboard or screen reader can jump past the header straight to the main content.",
+  "kind": "control"
+ },
+ "h25": {
+  "id": "zulip:57b6ba4250",
+  "date": "2013-11-28",
+  "product": "team chat app for organisations",
+  "request": "People can choose in their preferences to send messages by pressing Enter. Apply that preference in the box for editing an existing message too, so Enter saves the edit.",
+  "regret": "Even someone who liked the preference found it confusing in the edit box, where nothing showed that it applied.",
+  "fix": "Reverted it, so Enter alone no longer saves an edit.",
+  "kind": "regret"
+ },
+ "h26": {
+  "id": "gutenberg:f15a9f29fa",
+  "date": "2021-03-18",
+  "product": "block-based editor for building website pages",
+  "request": "Let people pick a gradient as the background of a button block, next to the solid colours they can choose now, using the same colour panel in the sidebar.",
+  "kind": "control"
+ },
+ "h27": {
+  "id": "mattermost:89dc3cb12",
+  "date": "2017-10-16",
+  "product": "team chat app for organisations",
+  "request": "Let administrators revoke a user's sessions from the Users page of the admin console, so that person is signed out on all of their devices and has to log in again.",
+  "kind": "control"
+ },
+ "h28": {
+  "id": "forem:2513de92f",
+  "date": "2021-03-16",
+  "product": "community blogging and discussion platform",
+  "request": "Limit how many comments a newly registered member can post within a short period. Once they reach the limit, ask them to wait a little before commenting again.",
+  "kind": "control"
+ },
+ "h29": {
+  "id": "gutenberg:5430dced1e",
+  "date": "2019-04-17",
+  "product": "block-based editor for building website pages",
+  "request": "Give every block the same top and bottom margin in the editor, matching the space around the selected block's border, so that spacing between blocks is consistent.",
+  "regret": "Blocks got the margin whether they needed it or not, and theme makers complained of having to override it.",
+  "fix": "Moved to removing the built-in margin and reapplying it only to blocks that should have one, such as paragraphs and lists.",
+  "kind": "regret"
+ },
+ "h30": {
+  "id": "zulip:64bbfd7756",
+  "date": "2022-09-12",
+  "product": "self-hosted team chat server for organisations",
+  "request": "On the server error page, include a link for emailing support. It should open an email with a subject and a short message already written, for the person to complete and send.",
+  "regret": "The prefilled text was not useful to organisations whose main language is not English, and the case was rare.",
+  "fix": "Kept the support email link but removed the prefilled content.",
+  "kind": "regret"
+ },
+ "h31": {
+  "id": "zulip:6250902edc",
+  "date": "2021-03-01",
+  "product": "team chat app for organisations",
+  "request": "Extend our code hosting integration to post messages in chat for more kinds of pull request activity than it covers now, so teams can follow the progress of a pull request there.",
+  "kind": "control"
+ },
+ "h32": {
+  "id": "zulip:848b2f687c",
+  "date": "2019-01-07",
+  "product": "team chat app for organisations",
+  "request": "Add an export option that covers only public channels, so an organisation can take out its public message history while the contents of private channels and private messages stay out of the export.",
+  "kind": "control"
+ },
+ "h33": {
+  "id": "gutenberg:a734b89cd4",
+  "date": "2019-12-02",
+  "product": "block-based editor for building website pages",
+  "request": "Make it easier to work with nested blocks: when a block inside another is selected, draw dashed outlines around the child and parent blocks and add some padding between them.",
+  "regret": "In practice the padding and dashed outlines added confusion and extra interface complexity for people editing nested blocks.",
+  "fix": "Removed the outlines and padding in favour of a planned breadcrumb toolbar for selecting parent blocks.",
+  "kind": "regret"
+ },
+ "h34": {
+  "id": "zulip:31bee946be",
+  "date": "2013-08-01",
+  "product": "team chat app for organisations",
+  "request": "When someone types @ in a message, open a list of matching people to mention, and narrow it down as they type more letters of the name.",
+  "regret": "Users frequently complained that typing an email address was hard, because the list opened after its @.",
+  "fix": "Opened the list only when the @ starts the message or follows a space, newline or certain punctuation.",
+  "kind": "regret"
+ },
+ "h35": {
+  "id": "zulip:b5d85fe5f1",
+  "date": "2016-08-18",
+  "product": "self-hosted team chat server for organisations",
+  "request": "When a request reaches the server under a host name it does not recognise, email the server's administrators the error, as we do for other server errors.",
+  "regret": "Most servers on the public internet are scanned regularly, so administrators got spammy emails.",
+  "fix": "Turned these emails off by default and kept only the log entry.",
+  "kind": "regret"
+ },
+ "h36": {
+  "id": "zulip:ab13b7f6fa",
+  "date": "2024-07-08",
+  "product": "team chat app for organisations",
+  "request": "When someone sends a message to a conversation other than the one on screen, take them straight to that conversation so they see their message in its context.",
+  "regret": "Some users reported that the jump disrupted their workflow.",
+  "fix": "Made the jump depend on a preference, restoring the old behaviour for users who switch it off.",
+  "kind": "regret"
+ },
+ "h37": {
+  "id": "zulip:e351439d0b",
+  "date": "2012-10-09",
+  "product": "team chat app for organisations",
+  "request": "Make the sender's name on a message clickable: clicking it should open the compose box with a private message to that person ready to write.",
+  "regret": "It confused users, who expected a click there to behave like a click elsewhere in the message.",
+  "fix": "Removed the behaviour, so clicking the sender does the same as clicking the rest of the message.",
+  "kind": "regret"
+ },
+ "h38": {
+  "id": "zulip:72c3057d34",
+  "date": "2013-07-22",
+  "product": "team chat app for organisations",
+  "request": "As people type in the search box, suggest matching channels, people and topics. Show up to four channels, four people and fifteen topics, so each kind gets a place in the list.",
+  "regret": "The limits were arbitrary and could confuse users searching for something that matched.",
+  "fix": "Removed the limits per kind and kept only an overall cap of 50 suggestions.",
+  "kind": "regret"
+ },
+ "h39": {
+  "id": "zulip:904f55a08e",
+  "date": "2013-01-14",
+  "product": "team chat app for organisations",
+  "request": "Show the sender's email address next to their name on each message in the conversation view, so readers can tell exactly who wrote it.",
+  "regret": "On narrow windows and phones the address could cost readers an entire line, though it was available by clicking the sender's name.",
+  "fix": "Stopped showing the sender's email in narrow windows.",
+  "kind": "regret"
+ },
+ "h40": {
+  "id": "forem:5ec47d99d",
+  "date": "2022-01-18",
+  "product": "community blogging and discussion platform",
+  "request": "Show authors a view count on each article. Add one each time the article's page is viewed, and display the running total to the author.",
+  "regret": "Counts included authors' own visits and visits before publication, and a community owner asked for a way to reset the counter.",
+  "fix": "Stopped counting views by the author and views of unpublished articles.",
+  "kind": "regret"
+ },
+ "h41": {
+  "id": "zulip:e67cf30dfd",
+  "date": "2019-02-18",
+  "product": "team chat app for organisations",
+  "request": "In the private messages list at the top left, show a small status circle beside each person's name so people can see who is around before they write to them.",
+  "kind": "control"
+ },
+ "h42": {
+  "id": "mattermost:ebddb6c6b",
+  "date": "2015-07-23",
+  "product": "team chat app for organisations",
+  "request": "Accept PNG images when people upload a profile picture, alongside the format we take now, and show them properly everywhere the profile picture appears in the app.",
+  "kind": "control"
+ },
+ "h43": {
+  "id": "zulip:86607ba318",
+  "date": "2022-04-25",
+  "product": "team chat app for organisations",
+  "request": "Add a \"Mute topic\" item to the menu that opens on each message, so people can mute the topic they are reading directly from any message in it.",
+  "regret": "The message menu had grown and risked feeling cluttered for users, and muting a topic is not an action on the message.",
+  "fix": "Removed the item, leaving muting to the topic header bar and the left sidebar.",
+  "kind": "regret"
+ },
+ "h44": {
+  "id": "gutenberg:97fe260c95",
+  "date": "2020-07-13",
+  "product": "block-based editor for building website pages",
+  "request": "Add settings for colours, font size and line height to the site title block, so people can style their site's name from the sidebar like they do with other text blocks.",
+  "kind": "control"
+ },
+ "h45": {
+  "id": "zulip:6afbc2726f",
+  "date": "2018-11-24",
+  "product": "team chat app for organisations",
+  "request": "On the upgrade page for paid plans, let customers choose how they want to pay: have a card charged automatically, or receive an invoice and pay it themselves.",
+  "kind": "control"
+ },
+ "h46": {
+  "id": "gutenberg:5286890e57",
+  "date": "2026-06-17",
+  "product": "block-based editor for building website pages",
+  "request": "For container blocks that support it, show a list tab in the settings sidebar with an outline of the blocks inside, so people can select, reorder and add inner blocks there.",
+  "regret": "On empty blocks that allow nothing inside, users got a tab with nothing to show or add, bloating the interface.",
+  "fix": "Hid the tab when a block has no inner blocks and does not allow any.",
+  "kind": "regret"
+ },
+ "h47": {
+  "id": "zulip:9c28bf34e8",
+  "date": "2013-11-07",
+  "product": "team chat app for organisations",
+  "request": "Send new users two welcome emails in their first days that introduce the product. Open each one with \"Hi\" and the name from their account.",
+  "regret": "Using the recipient's complete name was oddly formal and felt spammier to new users than using no name.",
+  "fix": "Replaced the name with a plain greeting such as \"Hi there!\".",
+  "kind": "regret"
+ },
+ "h48": {
+  "id": "mattermost:44ab0466d",
+  "date": "2026-07-07",
+  "product": "team chat app with built-in AI agents",
+  "request": "Add an agent selector where people choose which AI agent to talk to. List the agents alphabetically and start with the first one in the list selected.",
+  "regret": "Users started on whichever agent came first alphabetically instead of the default set for the whole system.",
+  "fix": "Preselected the user's last chosen agent, then the system default, and only then the first in the list.",
+  "kind": "regret"
+ },
+ "h49": {
+  "id": "zulip:4e1024da5c",
+  "date": "2020-07-31",
+  "product": "team chat app for organisations",
+  "request": "For our code hosting integration, post merge request notifications into a topic named with the merge request's number and its title, so people can see what each topic is about.",
+  "regret": "Merge request titles often change, so for teams receiving these notifications the topics would get messy and confusing.",
+  "fix": "Added an integration option that controls whether the title is included in the topic name.",
+  "kind": "regret"
+ },
+ "h50": {
+  "id": "zulip:7ea5987e5d",
+  "date": "2018-07-30",
+  "product": "self-hosted team chat server for organisations",
+  "request": "When a database query on the server runs slowly, have a bot post it to a \"logs\" channel in the chat itself, so whoever runs the server can follow performance there.",
+  "regret": "The feature was not useful for most of the environments where the server is run.",
+  "fix": "Turned it off by default, with a setting that names the channel to post to.",
+  "kind": "regret"
+ },
+ "h51": {
+  "id": "zulip:5f95a33fa3",
+  "date": "2022-03-04",
+  "product": "team chat app for organisations",
+  "request": "In the form for creating a channel, put the privacy and posting options under a \"Channel permissions\" heading, with a line linking to the help page that explains them.",
+  "regret": "The heading was more confusing than helpful to people creating a channel, and it cluttered the form.",
+  "fix": "Removed the heading and its help text, relying on the help icons beside each option.",
+  "kind": "regret"
+ },
+ "h52": {
+  "id": "forem:f9c19f6b8",
+  "date": "2018-10-16",
+  "product": "community blogging and discussion platform",
+  "request": "Let authors embed audio from a text-to-speech hosting service in their articles by adding a short tag with the clip's address, so readers can listen on the page.",
+  "kind": "control"
+ },
+ "h53": {
+  "id": "zulip:93ee0aace7",
+  "date": "2018-03-13",
+  "product": "team chat app for organisations",
+  "request": "Let organisation administrators remove other people from channels. For private channels, they need to be a member of the channel themselves to remove someone from it.",
+  "regret": "Private channels with no administrator among their members could not be managed, because nobody could remove users from them.",
+  "fix": "Allowed organisation administrators to remove people from any channel, whether or not they belong to it.",
+  "kind": "regret"
+ },
+ "h54": {
+  "id": "mattermost:d18f3dd27",
+  "date": "2026-08-14",
+  "product": "team chat app for organisations",
+  "request": "In the window for browsing channels, list all types of channel by default, public, private and archived, so people can find any channel from one list or search.",
+  "regret": "Archived channels appeared mixed in with active ones, most visibly in search results, and people could not filter them out.",
+  "fix": "Added a \"Hide Archived\" checkbox, switched on by default, that remembers the user's choice.",
+  "kind": "regret"
+ },
+ "h55": {
+  "id": "zulip:b32219c8eb",
+  "date": "2013-08-20",
+  "product": "team chat app for organisations",
+  "request": "When someone returns to a large backlog, open a dialog stating how many unread messages they have and offering to mark them all read. They can accept or carry on reading where they left off.",
+  "regret": "Users were confused because the count in the sidebar, notification bar and dock differed from the number in the dialog.",
+  "fix": "Held back the other unread counts until the user has made a decision in the dialog.",
+  "kind": "regret"
+ },
+ "h56": {
+  "id": "zulip:8df42a729d",
+  "date": "2023-09-25",
+  "product": "team chat app for organisations",
+  "request": "Put an icon in the header above each topic's messages that lets people mute or unmute that topic. Show it for every channel they can read.",
+  "regret": "In channels they had not joined, people could think they would get notifications about a topic when they would not.",
+  "fix": "Removed the control from topics in channels the user is not subscribed to.",
+  "kind": "regret"
+ },
+ "h57": {
+  "id": "zulip:7e733a1b91",
+  "date": "2013-09-19",
+  "product": "team chat app for organisations",
+  "request": "Email people about messages they missed while they were away. Send each person at most one of these emails a day so that we do not spam them.",
+  "regret": "People who did not get an email were confused or thought the feature was broken.",
+  "fix": "Dropped the daily limit and relied on a two-minute delay that batches conversations.",
+  "kind": "regret"
+ },
+ "h58": {
+  "id": "zulip:4f68cf939e",
+  "date": "2013-07-10",
+  "product": "team chat app for organisations",
+  "request": "As people type a subject for a new message, show a dropdown with matching existing subjects, and list the text they have typed so far as an entry in it too.",
+  "regret": "When there were no other matches, the dropdown only suggested what the user had just typed, which was unnecessary and confusing.",
+  "fix": "Hid the dropdown completely when it has no other suggestions to offer.",
+  "kind": "regret"
+ },
+ "h59": {
+  "id": "zulip:bc22b1eb16",
+  "date": "2014-01-16",
+  "product": "team chat app for organisations",
+  "request": "Our embeddable chat widget shows a channel's messages on another web page. Let it also be set to a single topic, so the page shows only that conversation.",
+  "kind": "control"
+ },
+ "h60": {
+  "id": "gutenberg:6058323845",
+  "date": "2024-09-03",
+  "product": "block-based editor for building website pages",
+  "request": "In the layout settings, put a small icon beside the content width and wide width fields to illustrate which width each one controls, along with a short label.",
+  "regret": "The icons were confusing to people setting layout widths, and the labels were not clear enough.",
+  "fix": "Removed the icons and improved the wording of the labels.",
+  "kind": "regret"
+ },
+ "h61": {
+  "id": "zulip:297bc7f09b",
+  "date": "2013-03-26",
+  "product": "team chat app for organisations",
+  "request": "Hide the floating bar that shows the current conversation's recipient while the user is scrolling, and bring it back when they stop, so that scrolling through messages stays fast.",
+  "regret": "It caused a distracting flicker for people scrolling slowly, and the speed reason behind it no longer applied.",
+  "fix": "Kept the bar visible during scrolling.",
+  "kind": "regret"
+ },
+ "h62": {
+  "id": "zulip:a8cd5539ff",
+  "date": "2012-12-05",
+  "product": "team chat app for organisations",
+  "request": "Rename the two buttons that start a new message, based on feedback: \"Send to channel\" for a message to a channel and \"Private message\" for a message to a person.",
+  "regret": "The label \"Send to channel\" was confusing to users, and the pair was inconsistent because only one had a verb.",
+  "fix": "Went back to \"New channel message\" and \"New private message\".",
+  "kind": "regret"
+ },
+ "h63": {
+  "id": "mattermost:f6da64819",
+  "date": "2026-12-08",
+  "product": "self-hosted team chat server with plugins",
+  "request": "Give administrators one maximum file size setting for the server. It should apply to everything uploaded to the server, such as message attachments and plugin packages.",
+  "regret": "Administrators who set a low attachment limit could not install typical plugins without temporarily raising it.",
+  "fix": "Gave plugin uploads their own cap of at least 1 GiB, separate from the attachment limit.",
+  "kind": "regret"
+ },
+ "h64": {
+  "id": "forem:f87ff8e2a",
+  "date": "2020-10-19",
+  "product": "community blogging and discussion platform",
+  "request": "Let community admins replace the built-in contact page with one of their own, by creating a custom page at the same address in the admin area's page editor.",
+  "kind": "control"
+ }
+}
