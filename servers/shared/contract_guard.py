@@ -8,8 +8,8 @@ PreToolUse hook, so they cost no always-on tokens and cannot be skipped.
 Design limits, stated so a reviewer can judge them:
 - Bash commands are checked in full. For the Read and Grep tools only the read-dotenv rule
   applies, on the path they open (evaluate_file_access). The hook answers those calls before its
-  heavy imports, so a Read costs about one bare interpreter start. Glob is not checked: it lists
-  paths and never prints a file's contents.
+  heavy imports, loading only this module. Glob is not checked: it lists paths and never prints
+  a file's contents.
 - Pattern checks work on the command text. A command built through a variable or a script is not
   seen. This is a guard against the model's mistakes, not a sandbox.
 - Rules prefer a miss to a false block: secrets and screenshots are checked on files being

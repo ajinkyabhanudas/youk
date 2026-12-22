@@ -36,7 +36,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash|Edit|Write|mcp__youk-core__.*|mcp__youk-code__.*",
+        "matcher": "Bash|Edit|Write|Read|Grep|mcp__youk-core__.*|mcp__youk-code__.*",
         "hooks": [
           {
             "type": "command",
