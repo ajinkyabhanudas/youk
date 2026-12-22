@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- new target: the moment before code is written. what the business and subject matter should change about the build, five lines at most, checked later. `next/before-you-build/SKILL.md` is the whole thing: one page, no server, no hook, any model.
+  market read (prompt files): spec-kit and OpenSpec structure what the user said; gstack brings in outside market knowledge and flags past reverts, so it is the closest; none seen that scores its own planning calls. BMAD's analyst prompts and Kiro's own docs were not read.
+  first test: two sample features, plain model against the page, same model and format, one run each, judged blind by the owner. pass: the page is preferred on both. otherwise it is not worth shipping as is.
+
 - hand test of `premise.md`: FAIL. 10 stored lessons translated to 2 projects; the owner saw little transferable value in most, and gave no item counts. the store holds engineering hygiene, so translating it gives more hygiene. steps 2 and 3 of the premise do not start.
   owner's new target: consultant-level judgement across technical, business and subject matter. not built. next: one real decision, plain model against a structured method, judged blind by the owner.
 
