@@ -33,3 +33,29 @@ component of a plugin per arm (if not, arms are separate plugin builds).
 **Kill criterion.** A component whose removal moves nothing inside the detectable effect, and costs tokens or time, is cut.
 
 **Handoff.** The cut list, and G2 judged from it.
+
+**Status 2026-12-22: tooling done and tested; waits on the owner's pilot.**
+- Verified (docs, and one real one-run load): `--ablation` is only with-without, so each arm is its own plugin folder
+  (`scripts/eval_arms.py`). Runs start in an empty folder; a `fixture.sh` named in `context.scaffold_script` (needs
+  `--scaffold`) recreates the project. There are no code graders, so cases use an llm judge. Result fields used:
+  `cases[].arms.with|without[].passed/costUsd/error/skippedPaidGraders`, `graders[].scored/explanation`, top `costUsd`.
+- Arms: lean, no-guard, no-context, no-gate, no-prompt, no-skills. Tests: each differs from lean only in its component,
+  and every hook runs from a moved arm (this found two `servers/core/src` modules the hooks import).
+- Cases (`scripts/eval_cases.py`): each correction in `knowledge/corrections.jsonl` replays the prompt before the
+  corrected reply, in the project at the last commit before it; the judge passes a run only if it avoids that mistake.
+  Written outside the repo, never committed. Not used yet: ledger test failures (hashed ids, no prompt) and `Interrupt`
+  (youk does not register that hook).
+- Runner (`scripts/eval_ablation.py`): pilot, check (design.py; refuses to spend if it cannot see the target), run,
+  report. A run the cap left unjudged reads `passed: false`; it is excluded, never counted as a fail.
+- Open, to check on the first pilot (`--keep-temp`): whether the hooks get `CLAUDE_PLUGIN_DATA` inside an eval run, and
+  whether state carries over between runs.
+
+Owner's run (each paid step takes `--cap-usd`):
+```
+python3 scripts/eval_arms.py  --out ~/youk-eval/arms
+python3 scripts/eval_cases.py --root ~/.claude/youk --out ~/youk-eval/cases --max 50
+python3 scripts/eval_ablation.py pilot  --arms ~/youk-eval/arms --cases ~/youk-eval/cases --out ~/youk-eval/out --cap-usd <pilot cap>
+python3 scripts/eval_ablation.py check  --out ~/youk-eval/out --cap-usd <run cap>
+python3 scripts/eval_ablation.py run    --arms ~/youk-eval/arms --cases ~/youk-eval/cases --out ~/youk-eval/out --cap-usd <run cap>
+python3 scripts/eval_ablation.py report --out ~/youk-eval/out
+```
