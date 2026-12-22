@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- utility plan (`utility-plan.md`), asked for by the owner: vet usefulness at every step. order is now U1 real use, U2 guard, U3 servers, U4 S20 ablation, U5 S13, U6 E2, U7 cut and publish, with the keep and cut rules fixed in advance.
+  why: G1 is the only comparison and is inconclusive at 1.20x cost, and S20 covers only the server-free plugin, so the servers had no test. S12b, S14 and S15 wait on U3. next: U1 on the owner's data.
+
 - E2 tooling (branch claude/loving-cray-k9yuqm). verify-first: headless runs write nothing a later session reads, so memory on would equal off. owner chose a learn step: a no-tools turn after each task writes contracts from the task, hidden-test result and diff, under /learn's purpose text. control = same-length unrelated text in CLAUDE.md, length measured from the real hook.
   also fixed: the brief showed another project's active task, and a fresh session inherited the last one's. limits: 25 tasks make 4 sequences, too few for the design check; config-dir CLAUDE.md loading unconfirmed. next: mine more tasks, then the owner's pilot; then S13.
 
