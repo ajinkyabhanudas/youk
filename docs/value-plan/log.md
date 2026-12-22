@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- claim replay on the owner's data: FAIL. 113 closing "tests pass" claims in 12 of 16 coding sessions: 65 backed, 10 with the gap admitted, 38 unclear, 0 not backed. bar was 1 in 10 sessions. unclear is a third, so a few could hide there, but inconclusive is not keep.
+  call by the plan's rule: STOP youk as a product, the owner keeps the pieces they use. U4 to U7 do not start. waits for the owner's word; nothing is removed yet.
+
 - `scripts/claim_replay.py` built: how often a closing "tests pass" had nothing behind it, from past sessions, nothing turned on. bar (1 in 10 coding sessions) and the stop rule are in the utility plan, set before the first run. next: the owner runs it.
 
 - guard replay on the owner's data: 74 sessions, 7,694 shell commands. 32 safety hits went through, in 7 sessions: 17 .env reads, 10 pushes to and 5 commits on the default branch. 86 ms a command, 9 s a session for the guard, 24 s for all hooks. not labelled.
