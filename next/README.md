@@ -1,20 +1,26 @@
-# youk, next version (preview)
+# youk, next version (experiment)
 
-**Your coding agent knows what everyone knows. youk gives it what only you know, in every project, and git keeps score of whether it was right.**
+**Status: no proven benefit yet.** We tested youk six times against real mistakes from 15 public products, with the pass mark written down before
+each run. It missed the mark every time. [All results, with the failures](eval/field/README.md).
 
-You learned in your billing product that small firms' accountants reject split months. Next year you build payroll. Your agent splits the
-month, because that is the sensible default. With youk it does not, and it tells you why.
+| Does youk help with... | Without | With | Verdict |
+|---|---|---|---|
+| planning, using lessons from other products | 29 and 30 of 40 mistakes avoided | 29 and 28 | no |
+| writing code that avoids a known mistake | 31 of 40 builds right | 32 | no |
+| product decisions, when nobody asks for advice | 41% of later regrets avoided | 49% | maybe a little; we required 15 points and got 8 |
 
-We tried exactly that. Of 14 agents without the lesson, none built what experience called for. Of 8 with it, 7 did.
-[Method, code and limits](eval/trial/README.md), including the run where youk made no difference.
+Today's coding agents already foresee most of this. The one gap we found: asked for advice, an agent named 65 to 73% of the product decisions
+that real teams later took back; told to just build, it avoided about 36%. youk now works only on that gap, and has not closed it.
 
 ## What it does
 
-1. **Before a feature**, the agent looks through the lessons from all your projects and uses the few whose situation matches.
-2. **You decide.** Your request always wins over an old lesson. The agent tells you when they disagree.
-3. **Git settles it.** Built and still there after real changes: held. Removed: reworked, with the commit. Turned down, then built anyway:
-   it was right.
-4. **It adjusts.** Advice that keeps failing is dropped. Kinds of advice that are mostly wrong go quiet.
+1. **Before a feature**, the agent writes itself the advice you did not ask for: who gains, who is worse off, what people who never asked for it
+   get by default, whether something smaller would do.
+2. **It builds what you asked**, with whatever fits inside the request.
+3. **It tells you** the one or two things you are most likely to regret.
+
+If you want it to, it also carries lessons from one of your projects to the next and lets git check later whether each held. In our
+field test that changed no outcome. In a made-up case, where the lesson went against common sense, [it did](eval/trial/README.md).
 
 One skill and one Python file. No server, no hooks, no network, no account, no telemetry. Any agent that can read a file and run a command can
 use it.
@@ -34,12 +40,12 @@ Any other agent: copy `next/before-you-build` into its skills folder. Then, in a
 python3 <skill folder>/scripts/youk.py init        # two lines in AGENTS.md or CLAUDE.md; init --remove takes them out
 ```
 
-## Your first five minutes
+## Lessons, optional
 
-An empty memory helps nobody. Ask your agent to **"find lessons in this project's history with youk"**. It reads what you kept fixing or
+Ask your agent to **"find lessons in this project's history with youk"**. It reads what you kept fixing or
 built and undid, and proposes a few lessons with the commit behind each. Keep what is true.
 
-Then add what git cannot know: "teach youk: when ..., ...". A good lesson passes one test: **would a good agent have got this wrong without
+You can add what git cannot know: "teach youk: when ..., ...". A good lesson passes one test: **would a good agent have got this wrong without
 you?** If not, leave it out.
 
 | Worth keeping | Not worth keeping |
@@ -75,5 +81,6 @@ finds out which were true.
 
 ## What is not proven
 
-It costs about 21,000 more tokens per feature with 150 lessons, so it is wrong for small edits and skips them. The trial used one app and one lesson, and we wrote
-both. Nobody has yet used it for months, which is when git's scoring starts to matter. "Held" means the code stayed, not that customers were happy.
+Any benefit; see the top. The product tests judged descriptions of what would be built, written by one model and marked by two others, not
+finished software or real customers. Lessons cost about 21,000 more tokens per feature with 150 of them, so they are off until you ask for them.
+Nobody has yet used it for months. "Held" means the code stayed, not that customers were happy.

@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- six field tests on real mistakes from 15 public products (`next/eval/field`), pass marks set first. youk passed none: lessons from other projects changed 0 of 40 outcomes, planning first gave 32 of 40 right builds against 31.
+  the owner asked for a product manager layer. asked for advice, an agent already gives that view. when nobody asks, making it advise itself first avoided 49% of real product regrets against 41%; the mark was 15 points. no more variants tried, on purpose.
+  so the skill now does only that, lessons are optional and off, and the readme leads with the failures. fixed: `youk.py look | head` crashed. stage 1 of the old revival plan (owner tries it) is withdrawn.
+
 - revival plan written (`revival-plan.md`) after a trial with 22 separate agents. a lesson that states common sense changed nothing (0 of 3). a lesson that contradicts the default, from another field, did: 7 of 8 with it, 0 of 14 without. one app, one lesson, both ours.
   so only surprises are offered now. also added: lessons drafted from git history, protection against cloned repositories planting lessons, a lock for parallel sessions, reading in a sandbox.
   not shown: real lessons on real work. that is stage 1, and it needs the owner.
