@@ -276,3 +276,17 @@ def test_a_choice_nobody_confirmed_is_not_called_accepted(make):
     p = make()
     p.add("participants", "--unanswered")
     assert '"decision": "unanswered"' in (p.path / ".youk" / "calls.jsonl").read_text()
+
+
+@pytest.mark.skipif(os.name == "nt", reason="pipes close differently on Windows")
+def test_output_cut_short_by_a_pipe_is_not_an_error_and_does_not_run_twice(make):
+    p = make()
+    for n in range(40):
+        p.youk("teach", f"when case number {n} comes up in the field, the usual choice goes wrong")
+    read, write = os.pipe()
+    os.close(read)
+    done = subprocess.run([sys.executable, str(SCRIPT), "look", "a feature"], cwd=p.path, stdout=write,
+                          stderr=subprocess.PIPE, text=True, env=p.env)
+    os.close(write)
+    assert done.returncode == 0
+    assert done.stderr == ""
