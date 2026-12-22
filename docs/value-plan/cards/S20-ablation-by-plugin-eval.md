@@ -61,3 +61,4 @@ python3 scripts/eval_ablation.py check  --out ~/youk-eval/out --cap-usd <run cap
 python3 scripts/eval_ablation.py run    --arms ~/youk-eval/arms --cases ~/youk-eval/cases --out ~/youk-eval/out --cap-usd <run cap>
 python3 scripts/eval_ablation.py report --out ~/youk-eval/out
 ```
+- 2026-12-22, after U1: recorded corrections could not be matched to transcripts (wrong session id, fixed), so existing ones build no cases. Use `eval_cases.py --from-transcripts`.
