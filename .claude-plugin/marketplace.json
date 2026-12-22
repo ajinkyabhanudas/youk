@@ -51,7 +51,7 @@
     {
       "name": "youk-next",
       "source": "./next",
-      "description": "Before you build a feature: what the business and the subject matter should change about it, and a record of which calls held. One skill, no server, no hooks."
+      "description": "Before you build a feature: looks at it as the product owner first and tells you what you may regret. Optional lessons across projects, checked by git. One skill, no server, no hooks. Experimental: no proven benefit yet."
     }
   ]
 }
