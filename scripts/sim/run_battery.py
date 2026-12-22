@@ -197,9 +197,11 @@ def is_infra_failure(data: dict) -> bool:
 
 
 def make_claude_agent(work: Path, superpowers_dir: Path | None, model: str | None,
-                      max_run_usd: float, timeout_s: int, auth: str = "subscription") -> Agent:
+                      max_run_usd: float, timeout_s: int, auth: str = "subscription",
+                      setup_fn: Callable[[RunSpec], dict] | None = None) -> Agent:
+    """setup_fn(spec) replaces arm_setup for runners with their own arms (run_sequence.py)."""
     def agent(spec: RunSpec, workdir: Path, ctx: dict) -> AgentOutcome:
-        setup = arm_setup(spec.arm, work, superpowers_dir)
+        setup = setup_fn(spec) if setup_fn else arm_setup(spec.arm, work, superpowers_dir)
         mcp_file = None
         if setup["mcp"]:
             mcp_file = setup["config_dir"] / "mcp.json"
