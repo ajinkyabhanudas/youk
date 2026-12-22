@@ -31,7 +31,7 @@ Work in a git worktree off `origin/main`; do not switch branches in `~/.claude/y
 **Status.** S00 to S10 are merged. G1 is recorded (see DECISIONS.md 2026-10-06 and log.md): full did not beat bare in a measurable way (+0.07, interval +0.00 to +0.21, 14 tasks), at 1.20x cost. By the gate's rule S11 and S12 are the priority. The reading is inconclusive rather than negative; a k=3 rerun (about $75 notional) would tighten it.
 The live install is on main and the ledger collects real events from the battery root only.
 
-**Resume here: S20** (S19 and S17 packaging done 2026-12-21, see `log.md`; S17 lite generation still open). E1 closed without a comparison, so G2 is now judged by S20 (one-component ablation through `claude plugin eval` on tasks from real failures), not by a paid one-shot battery. Order: S19 host-drift fixes, S17 plugin packaging (brought forward), S20 ablation, S21 verified memory, then E2. S13 and S15 follow as before. No paid run starts without the design check.
+**Resume here: S20 pilot (owner's paid run), then S21** (S19 and S17 done; S20 tooling done 2026-12-22, see `log.md` and the S20 card for the commands). E1 closed without a comparison, so G2 is now judged by S20 (one-component ablation through `claude plugin eval` on tasks from real failures), not by a paid one-shot battery. Order: S19 host-drift fixes, S17 plugin packaging (brought forward), S20 ablation, S21 verified memory, then E2. S13 and S15 follow as before. No paid run starts without the design check.
 
 ## First goal (M1: youk can see itself)
 
