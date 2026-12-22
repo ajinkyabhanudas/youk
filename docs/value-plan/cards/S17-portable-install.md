@@ -47,7 +47,7 @@ the plugin; skills from MCP servers are generally available (2.1.353), so youk-c
 - youk-lite is not generated from the lean arm: one is a memory template, the other a rules list, and generating one
   from the other fits neither. Instead tests hold `no-server.md` to the lean rules and to the youk-lite direction gate,
   word for word.
-- Windows: a `windows-latest` CI job runs the same install check through Git Bash. Its first result is recorded in
-  `log.md`.
+- Windows: a `windows-latest` CI job runs the same install check through Git Bash. Its first run found every hook
+  failing to import on Windows (`jsonl_lock` imported `fcntl`); fixed, and the job is green (install 2 s).
 - Found, queued separately: the PreToolUse matcher does not include Read, so reading `.env` is blocked only from the
   shell, in both install modes.

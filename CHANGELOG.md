@@ -25,6 +25,11 @@ Upgrade path: `git pull --rebase && make update`. Breaking changes are marked **
   `--show`, `--check`). Keys live in `state/inference-keys/<provider>.key` (0600); config stays credential-free.
   `install.sh` seeds the Anthropic key from `ANTHROPIC_API_KEY` on first install only; `doctor.sh` runs `--check`.
 
+### Fixed (Windows)
+
+- Every youk hook failed to import on Windows: `servers/shared/jsonl_lock.py` imported `fcntl`, which
+  Windows lacks. It now locks with `msvcrt.locking` there. Found by the new Windows plugin install job.
+
 ### Fixed (Claude Code config dir)
 
 - Since Claude Code 2.1.347, setting `CLAUDE_CONFIG_DIR` stops `~/.claude` instructions loading. youk
