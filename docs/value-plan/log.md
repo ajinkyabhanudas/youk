@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- revival plan written (`revival-plan.md`) after a trial with 22 separate agents. a lesson that states common sense changed nothing (0 of 3). a lesson that contradicts the default, from another field, did: 7 of 8 with it, 0 of 14 without. one app, one lesson, both ours.
+  so only surprises are offered now. also added: lessons drafted from git history, protection against cloned repositories planting lessons, a lock for parallel sessions, reading in a sandbox.
+  not shown: real lessons on real work. that is stage 1, and it needs the owner.
+
 - reset by the owner: build the most competitive youk. it is `next/`: one skill, one stdlib script, no server or hook. lessons from every project are offered before a feature, and git settles whether each call held, was reworked, or was declined and came back.
   tested on 6 made-up features, one run each (`next/eval`): a long planning method did not beat one plain sentence, so it was cut. planted lessons from other fields were matched and translated 6 of 6 by two model sizes. this replaces the hand test's verdict on engineering-hygiene lessons, not on lessons about how people and money behave.
   not shown: better features in real use. next: the owner teaches it five lessons and uses it on one real feature.
