@@ -12,6 +12,7 @@ The cases hold the owner's prompts and paths, so they are written outside the re
 never committed. Every correction that does not become a case is counted with its reason.
 
     python3 scripts/eval_cases.py --root ~/.claude/youk --out ~/youk-eval/cases
+    python3 scripts/eval_cases.py --root ~/.claude/youk --out DIR --from-transcripts
     python3 scripts/eval_cases.py --root ~/.claude/plugins/data/youk-youk --out DIR --max 50
 
 The project is cloned at the last commit before the task, so uncommitted work of the time is not
@@ -32,6 +33,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "servers" / "shared"))
+from phrases import reports_mistake  # noqa: E402
+
 RUNS = 3
 MAX_TURNS = 30
 TIMEOUT_SECONDS = 900
@@ -93,6 +97,52 @@ def find_task(transcript: Path, correction_text: str) -> dict | None:
     return None
 
 
+def _reply_before(entries: list[dict], i: int) -> str:
+    """The end of the last assistant text before entry i, back to the prompt it answered."""
+    for entry in reversed(entries[:i]):
+        if entry.get("type") == "assistant":
+            content = (entry.get("message") or {}).get("content")
+            if isinstance(content, list):
+                content = " ".join(b.get("text", "") for b in content
+                                   if isinstance(b, dict) and b.get("type") == "text")
+            if isinstance(content, str) and content.strip():
+                return content.strip()[-200:]
+        elif _text(entry) is not None:
+            return ""
+    return ""
+
+
+def mine_transcripts(projects: Path, stats: Counter) -> list[dict]:
+    """Corrections read straight from the transcripts Claude Code keeps, for the time before the
+    hook recorded them properly. Local and rule-based (phrases.reports_mistake): no model reads
+    them. A row carries its task, already found, under "_task"."""
+    rows = []
+    for path in sorted(projects.glob("*/*.jsonl")):
+        entries = []
+        for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            try:
+                entry = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(entry, dict) and not entry.get("isSidechain"):
+                entries.append(entry)
+        stats["transcripts read"] += 1
+        prior = None
+        for i, entry in enumerate(entries):
+            text = _text(entry)
+            if text is None:
+                continue
+            if prior is not None and reports_mistake(text):
+                reply = _reply_before(entries, i)
+                if reply and prior.get("cwd") and prior.get("timestamp"):
+                    rows.append({"ts": entry.get("timestamp", ""), "session_id": path.stem,
+                                 "correction_text": text[:300], "prior_assistant_excerpt": reply,
+                                 "_task": {"prompt": _text(prior), "cwd": prior["cwd"],
+                                           "ts": prior["timestamp"]}})
+            prior = entry
+    return rows
+
+
 def commit_before(cwd: str, ts: str) -> str | None:
     """The commit HEAD pointed at, at time `ts` (ISO), in the checkout at `cwd`; None if not git."""
     try:
@@ -144,8 +194,7 @@ def build_case(row: dict, task: dict, sha: str) -> tuple[str, dict, str]:
     return name, case, fixture
 
 
-def build(root: Path, out: Path, projects: Path, max_cases: int | None = None) -> Counter:
-    stats: Counter = Counter()
+def _recorded(root: Path, stats: Counter) -> list[dict]:
     path = root / "knowledge" / "corrections.jsonl"
     if not path.exists():
         raise FileNotFoundError(f"no corrections recorded at {path}")
@@ -155,15 +204,24 @@ def build(root: Path, out: Path, projects: Path, max_cases: int | None = None) -
             rows.append(json.loads(line))
         except json.JSONDecodeError:
             stats["skipped: unreadable row"] += 1
+    return rows
+
+
+def build(root: Path, out: Path, projects: Path, max_cases: int | None = None,
+          from_transcripts: bool = False) -> Counter:
+    stats: Counter = Counter()
+    rows = mine_transcripts(projects, stats) if from_transcripts else _recorded(root, stats)
     rows.sort(key=lambda r: r.get("ts", 0), reverse=True)  # newest first, for --max
     seen: set[str] = set()
     for row in rows:
         stats["corrections"] += 1
-        transcript = _transcript(projects, str(row.get("session_id", "")))
-        if transcript is None:
-            stats["skipped: transcript not found"] += 1
-            continue
-        task = find_task(transcript, str(row.get("correction_text", "")))
+        task = row.get("_task")
+        if task is None:
+            transcript = _transcript(projects, str(row.get("session_id", "")))
+            if transcript is None:
+                stats["skipped: transcript not found"] += 1
+                continue
+            task = find_task(transcript, str(row.get("correction_text", "")))
         if task is None:
             stats["skipped: task prompt not found in transcript"] += 1
             continue
@@ -195,13 +253,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, required=True, help="eval dir to write cases into")
     ap.add_argument("--projects", type=Path, help="Claude Code transcripts (default <Claude dir>/projects)")
     ap.add_argument("--max", type=int, help="keep at most this many cases, newest first")
+    ap.add_argument("--from-transcripts", action="store_true",
+                    help="find corrections in the transcripts themselves (local rules, no model)")
     args = ap.parse_args(argv)
     out = args.out.expanduser().resolve()
     if out == REPO or REPO in out.parents:
         print(f"refusing to write the owner's prompts inside the repository ({out})", file=sys.stderr)
         return 2
     stats = build(args.root.expanduser(), out, (args.projects or _claude_dir() / "projects").expanduser(),
-                  args.max)
+                  args.max, args.from_transcripts)
     stamp = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     print(json.dumps({"built_at": stamp, "out": str(out), **stats}, indent=2))
     return 0 if stats["cases written"] else 1
