@@ -33,7 +33,9 @@ what happened next. The owner labels the ones that went through.
 - Right: at least 9 in 10 of those stops would have been right.
 - Worth having: at least 1 right catch per 20 sessions.
 - Cheap: under 100 ms per shell command, and no tokens unless it stops something.
-- All three pass: turn on the safety rules alone, in one project, for two weeks, then compare live blocks to the replay.
+- Not free already: Claude Code's own settings, git or GitHub cannot do most of it (added after the first run; it was
+  missing from the bar, and it only makes the bar harder).
+- All pass: turn on the safety rules alone, in one project, for two weeks, then compare live blocks to the replay.
 - Any one fails: the guard does not go on globally. If only the cost fails, fix it and rerun.
 - PR style rules are counted apart. They do not help the guard pass, and are not part of the first turn-on.
 
