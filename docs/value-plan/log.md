@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- the hooks went silent because the owner removed them: they cost more than they gave. that is a verdict on youk as shipped. they stay off until the value is shown, then one project, then global.
+  next: `scripts/guard_replay.py` on the owner's past sessions. it needs nothing turned on. bars are in the utility plan, set before the first run.
+
 - U1 second run, fixed tools: still FIX FIRST. correction: 29 sessions, not 40 (13 and 27 share some). the hooks recorded nothing after October while 75 transcripts exist, so `scripts/hooks_alive.py` now compares the two and tests each link. 2 cases from 75 transcripts (needs 15), so U4 does not start and nothing is spent.
   U3 call, by its rule: servers become OPTIONAL. a youk server tool beyond start and end was used in 1 of 29 sessions (rule: under 1 in 5). the servers' own log agrees and does not depend on the hooks: 488 calls in October, 10 in November, 0 in December. S12b, S14 and S15 are dropped. changing the default install waits for the owner's yes.
   U2: 19 blocks, 14 of them about PR wording and layout, 5 about .env or the default branch. the owner labels them (`value_report.py --guard-blocks`). next: why the hooks went silent.

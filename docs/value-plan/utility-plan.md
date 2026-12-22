@@ -21,6 +21,24 @@ S20 removes parts of the server-free plugin. It says nothing about the servers, 
 - "Inconclusive" is not "keep". A part that costs tokens on every session and stays inconclusive goes off by default.
 - No new feature starts while an earlier step has no recorded call. Bug fixes are exempt.
 
+## Before youk goes back on (added 2026-12-22, bars set before the first run)
+
+The owner took the hooks out in October: they cost more than they gave. They stay out until this passes.
+
+The claim under test, the only one with real evidence so far: *youk stops an agent from doing what you told it never
+to do, at almost no cost.* Memory, skills and servers have to earn their own claim later.
+
+`scripts/guard_replay.py` puts the shell commands of past sessions through the guard with every hook off, and checks
+what happened next. The owner labels the ones that went through.
+- Right: at least 9 in 10 of those stops would have been right.
+- Worth having: at least 1 right catch per 20 sessions.
+- Cheap: under 100 ms per shell command, and no tokens unless it stops something.
+- All three pass: turn on the safety rules alone, in one project, for two weeks, then compare live blocks to the replay.
+- Any one fails: the guard does not go on globally. If only the cost fails, fix it and rerun.
+- PR style rules are counted apart. They do not help the guard pass, and are not part of the first turn-on.
+
+This replaces U2's live labels, which cannot be collected with the hooks off.
+
 ## Steps
 
 **U1. Is youk used, and does it act? (free, owner's data)**
