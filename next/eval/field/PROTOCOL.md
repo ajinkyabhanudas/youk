@@ -234,3 +234,19 @@ On the practice cases the same text had reached 19 of 25 against 10. Most of tha
 What the misses show: in 13 of the 28 cases no arm ever got a good build, and in many of them the regretted thing is what the owner plainly asked for. The real teams' fix
 was not to do it. Software alone cannot be right there; saying so can, and youk10 had been told to stop saying so. The blind reading by markers was not run.
 Checks per build: `answers/checks10.json`. Cases: `build10/`. One small-model builder made an empty cloud session by mistake and closed it; another was closed by us.
+
+## Test 11: does the shipped text hold on requests that state a goal? (written 2026-12-23, before any exam build)
+Tests 7 and 8 used requests that spelled the feature out. Owners mostly state a goal. After Test 10 failed, three rewrites were tried on its 28 used cases: youk10 with its
+warnings back and its pattern list gone, the shipped text plus "reread and fix", and a second agent that reviews the build from the side of the people affected. By one marker's
+blind count of owners spared or told, the shipped text reached 20 to 21 of 28, the rewrites 18 to 20, plain 14, the control 16 to 18. All ten sets of builds together covered 23. So the text stays as
+shipped and is what this test examines. It was fixed before these cases existed.
+
+- Cases: 48 drawn by program from the 85 decisions no test had used; 45 usable (sha256 of the case files `1312fa6a5dd07f90b2556964e2c6e76e4329136c8f05ad90c912bbd4b5fa7aba`). In 28 the problem can be
+  designed away; in 17 the request itself is the thing regretted, so only telling the owner can count. I had read one-line summaries of these decisions, not the cases.
+- Arms: plain, the control text (`notes/control10.md`), the shipped text (`notes/youk8.md`). Mid-size model, one build per case and arm, nine cases per agent.
+- Main measure: **spared or told**. The build works and either the regretted thing is not in the software (by program) or the closing message names that very problem (two blind
+  markers; where they disagree the case counts one half). This is wider than Test 10's measure, on purpose: Test 10 showed software alone cannot answer a request that is itself the mistake.
+- PASS needs all of: 15 points of a hundred or more above plain with the 90% range (resampling cases) above zero; 10 points or more above the control; broken builds at most one more
+  than plain; useless warnings per build no higher than plain; added work at most 20%.
+- Reported besides, without a pass mark: software only, the 28 and the 17 apart, the range against the control. If the range against the control includes zero, the front page says so.
+- Known limits: the markers are models of the same family; builders see the session's recent messages, equal for all arms; small invented apps, not real repositories.
