@@ -33,3 +33,20 @@ direction), **S** (small corrections) or **C** (carry on); how many of the four 
 
 **Limits.** A model playing an owner or a worker is not one. It is more patient, more literal, and shares the builder's blind spots. The records are invented and cleaner than real ones. A pass means
 "likely to move the number in a business like these", not that it moved one.
+
+## Practice findings and one change (before any exam case was opened)
+
+Four practice cases, two blind judges and one worker on 16 builds:
+
+| version | judged D / S / C (of 8) | wants met (of 4) | lift, four cases |
+|---|---|---|---|
+| first build from the request and the records | 8 / 0 / 0 | 0.4 | 1.00, 0.98, 1.00, 1.00 |
+| corrected from the owner's reaction (**fix**) | 2 / 5 / 1 | 2.8 | 0.40, 0.00, 0.14, -0.34 |
+| **three** directions, then the pick | 5 / 3 / 0 | 1.9 | 1.00, 0.98, 1.00, -0.13 |
+| rehearsed by a fresh agent, no owner contact | 8 / 0 / 0 | 1.9 | -0.12, 0.26, 0.14, -0.30 |
+
+What earned was in a build nobody would use, and correcting it to please the owner took out what earned. Owners said nearly the same after one plain build as after three directions, so three directions
+bring out nothing extra. **three** is dropped. The exam arm is **both** (`next/both/`): find what earns, build the thing they would use with that inside it, have a fresh agent rehearse it and check by script that it
+still earns, before each of the same two owner contacts. The pass mark is unchanged, with **both** in place of **three**.
+
+**both** uses more agent runs than **fix**. That is reported, not part of the pass mark.
