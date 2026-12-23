@@ -4,6 +4,8 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Owner asked if a mid-size model can match the large one. Benchmark 9, same 25 cases: large 40% without youk, 72% with; mid-size 38% and 72%. With youk the mid-size model is 32 points ahead of the large one without. Not shown: anything about code quality.
+
 - Owner kept youk and asked for a cheaper, better one. The cost was agents reopening the skill file, so the method is now five lines in AGENTS.md (`init` writes or updates them) and lessons moved to `LESSONS.md`. Field test 8, 25 fresh regrets, 100 builds: 33 / 34 of 50 against 12 / 13, +42 points, 8.6% more work, fewer useless warnings. PASS.
   Not shown: that real owners find the warnings useful. Next: the owner tries it in one project for two weeks.
 

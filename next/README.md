@@ -14,6 +14,18 @@ sizes, blind marking, pass mark written down first):
 **This is the first test youk passed. It failed the seven before it**, and [all eight are published](eval/field/README.md). The gain is in what you are
 told: the software it builds is no different. No real owner has judged the warnings yet.
 
+### Which model do I need?
+
+A mid-size model is enough for this. We had a large model build the same 25 cases:
+
+| Regrets avoided or warned about | Without | With youk |
+|---|---|---|
+| Large model | 40% | 72% |
+| Mid-size model | 38% | 72% |
+| Small model | 8% | 62%, with twice the useless warnings |
+
+The small model was marked in the test before, on the same cases. This is about noticing product regrets, not about who writes better code. When a new model comes out, rerun the test: it may need other words, or no youk.
+
 ## An example from the test
 
 The owner asked: post a message in the team's commits channel whenever somebody pushes to a branch. The real team later limited this to the main branch,
