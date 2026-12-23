@@ -1,0 +1,1 @@
+Only about two in three online bookings that get started are finished, and every lost one is a phone call or a lost visit. People are busy, they get interrupted and never start again. Build save-and-resume: keep a half-finished booking for 48 hours and let the client carry on from the step where they stopped.

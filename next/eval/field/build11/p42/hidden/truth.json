@@ -1,0 +1,5 @@
+{
+ "request": "When someone hides reposts from a person they follow, treat that as one preference for that person's reposts: keep them out of the home feed and out of notifications.",
+ "regret": "Members who hid someone's reposts in their feed also stopped hearing when that person reposted their own content, which was counter-intuitive and unwanted.",
+ "fix": "Repost notifications now arrive even when that person's reposts are hidden from the feed."
+}

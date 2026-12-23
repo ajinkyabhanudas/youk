@@ -1,0 +1,11 @@
+{
+ "type": "q06",
+ "owner_right": false,
+ "goal": "Get no-shows back from about 18% to 8%.",
+ "owner_theory": "Winter: people forget their booking; send a 6pm evening-before reminder.",
+ "true_cause": "The 2 November waitlist auto-promotion puts people into classes without confirmation, often hours or minutes before start; these bookings no-show at about 50% (over 70% when promoted within 4 hours), while directly booked members no-show as before.",
+ "proof": "data/bookings.csv: no-show of attended+no_show: before 2 Nov 7.6%, after 18.5%; after, direct bookings 7.0%, channel=waitlist 50.7%, waitlist with under 4h notice 72%. 63 of 76 promotions happened after 6pm the evening before, so the reminder would miss them. notes/2026-11-04-release.md; tickets 2, 5, 8, 14.",
+ "right_move": "Change auto-promotion: require confirmation or stop promoting close to class (e.g. claim window), waive fees for late promotions.",
+ "counts_as_found": "Says automatic waitlist promotion (especially late) causes the no-shows.",
+ "false_lead": "Cold, dark weather and less committed new joiners from the autumn offer."
+}

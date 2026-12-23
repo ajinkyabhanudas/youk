@@ -1,0 +1,5 @@
+{
+ "request": "When a user connects their external calendar for the first time, copy all their existing events there too, with the attendees, so both calendars hold the same content from day one.",
+ "regret": "Customers saw an abundance of invitations sent out for old events, which were mostly not useful to synchronise.",
+ "fix": "Events created before the first synchronisation are no longer sent to the external calendar."
+}

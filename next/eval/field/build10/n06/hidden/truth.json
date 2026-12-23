@@ -1,0 +1,5 @@
+{
+ "request": "While someone types a mention of a channel or a user group, suggest matches as they type. Match the typed text against both the name and the description of each channel and group.",
+ "regret": "People clearly typing one channel's name were offered a different channel that only mentioned it in its description, and description matches were not really useful.",
+ "fix": "Suggestions match names only."
+}

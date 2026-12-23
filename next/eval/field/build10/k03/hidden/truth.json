@@ -1,0 +1,5 @@
+{
+ "request": "In each notification email about a record, add action buttons next to the link to the record, such as \"Assign to me\" or \"Mark as won\", so the reader can act straight from their inbox.",
+ "regret": "The actions were mainly noise that bloated the emails and hid the real content from readers.",
+ "fix": "Notification emails no longer carry action buttons."
+}

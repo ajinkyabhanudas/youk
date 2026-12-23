@@ -1,0 +1,5 @@
+{
+ "request": "Give each contact a \"customer\" flag and a \"supplier\" flag. When choosing a contact on a quotation, list only customers; on a purchase order, list only suppliers.",
+ "regret": "Users could not find the contact they needed, did not see why, and created duplicates.",
+ "fix": "The flags were removed; all contacts can be chosen, with the most frequent ones for that kind of order first."
+}

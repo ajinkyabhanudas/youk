@@ -1,0 +1,5 @@
+{
+ "request": "Links in our confirmation emails should keep working for a while after first use, in case people click twice. Add a site setting for the number of hours so admins can choose.",
+ "regret": "The setting just caused confusion and was not something admins should be using.",
+ "fix": "Removed the setting; links simply stop working once confirmed."
+}

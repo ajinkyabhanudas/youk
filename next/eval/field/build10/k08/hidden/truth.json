@@ -1,0 +1,5 @@
+{
+ "request": "Show staff a What's New notification in the admin area for the entries in our product changelog that they have not seen yet, so everyone hears about what we have released.",
+ "regret": "New users were notified about updates published before their account existed, which confused them because everything was new to them.",
+ "fix": "Only changelog entries published after a user first visits the admin area trigger a notification."
+}

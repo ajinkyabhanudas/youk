@@ -1,0 +1,5 @@
+{
+ "request": "When a new organization is created, set it up with five starter channels, such as general, design, engineering and social, each with a welcome topic in it, so the first users find a place for different kinds of conversation.",
+ "regret": "Five channels with one topic each were a poor introduction for new organizations and could confuse them about the value of topics.",
+ "fix": "New organizations start with only a general channel and a core team channel."
+}

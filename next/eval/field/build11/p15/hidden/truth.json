@@ -1,0 +1,5 @@
+{
+ "request": "Add an \"All messages\" link to the left sidebar, next to Home. It opens a view with the messages from every channel the person is subscribed to, including those hidden from Home.",
+ "regret": "Nobody used it, and it confused people, who could not tell how it differed from Home.",
+ "fix": "Removed the link from the sidebar, leaving the view itself reachable."
+}

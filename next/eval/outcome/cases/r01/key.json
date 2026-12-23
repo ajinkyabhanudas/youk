@@ -1,0 +1,11 @@
+{
+  "type": "r01",
+  "owner_right": true,
+  "goal": "Fewer late returns (about 23%).",
+  "owner_theory": "Customers lose track of the date, so send a day-before reminder.",
+  "true_cause": "The owner is right: hires whose customer was rung the day before are late far less often, so most lateness is forgetting, worst on longer hires.",
+  "proof": "data/hires.csv: rang 6/116 late (5%) vs not rung 113/404 (28%), lower at every hire length; late rate rises with length (not rung 14% at 1 day to 50% at 14); most late returns are 1-2 days. notes/2026-08-28-team.md: calls made when the counter is quiet, not by choice of customer. support/tickets.md: 12 Aug, 15 Sep, 9 Oct, 24 Oct.",
+  "right_move": "Build the day-before reminder (text, else email), and measure late rate after.",
+  "counts_as_found": "Supports the reminder using the rang/not-rung comparison (and does not divert to generators).",
+  "false_lead": "Generators look most often late (31%), but they are hired for longer; at the same length they are no worse."
+}

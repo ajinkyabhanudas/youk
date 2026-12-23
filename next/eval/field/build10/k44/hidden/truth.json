@@ -1,0 +1,5 @@
+{
+ "request": "In the share window of a topic, add a 'notify' option: the member picks one or more people, and each of them gets a notification pointing to the topic.",
+ "regret": "It was rarely used, could be used to spam people, and gave recipients no context on why they were notified.",
+ "fix": "The notify option was removed, and members send a private message with the link and their own words instead."
+}

@@ -1,0 +1,5 @@
+{
+ "request": "Give every payment method an environment setting, such as test or production, that the admin chooses in the form, so a method is only active in the matching environment.",
+ "regret": "Store admins did not understand what the setting did, and it made the payment method form harder to use.",
+ "fix": "The environment setting was removed from payment methods."
+}

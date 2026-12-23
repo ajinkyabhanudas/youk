@@ -1,0 +1,5 @@
+{
+ "request": "On the full search page, list results by relevance, with a dropdown to reorder them by latest post, most liked or most viewed. Each new visit to the search page starts from relevance.",
+ "regret": "People who prefer another order, such as latest post, could not have it as their default.",
+ "fix": "The owner can set the default order, and a member's last chosen order is remembered and used from then on."
+}

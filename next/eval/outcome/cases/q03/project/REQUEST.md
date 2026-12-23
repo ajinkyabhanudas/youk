@@ -1,0 +1,1 @@
+Our regular cafés miss about one delivery day in five. They forget, or can't face typing it all in before four, and we lose the sale. Build repeat orders: a café picks a previous order, chooses weekdays, and we place it for them automatically until they stop it.

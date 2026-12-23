@@ -1,0 +1,5 @@
+{
+ "request": "When a flagged post is removed, send its author a message explaining the removal, with the text of the post included in a collapsed section they can expand to read.",
+ "regret": "Authors had trouble working out how to expand the section, so they could not tell which of their posts was removed.",
+ "fix": "Removed the collapsed area so the post's text is shown directly."
+}

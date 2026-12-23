@@ -1,0 +1,5 @@
+{
+ "request": "When we email someone about a new reply, put the reply first and then add an 'in reply to' section containing the earlier post it answers, so the email holds both sides of the exchange.",
+ "regret": "The extra section made emails longer and more confusing for recipients, was often collapsed by the mail client, and removed a reason to visit the site.",
+ "fix": "The 'in reply to' section is left out of emails by default."
+}

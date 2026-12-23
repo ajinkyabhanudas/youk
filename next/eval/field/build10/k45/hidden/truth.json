@@ -1,0 +1,5 @@
+{
+ "request": "Keep the member list tidy: a daily job should delete accounts that have never posted and have not been seen for two years. The number of days is a site setting, with 730 as the value new sites start with.",
+ "regret": "Having the clean-up on by default led to confusion for many sites.",
+ "fix": "The clean-up still exists but is off by default, and owners choose to turn it on."
+}

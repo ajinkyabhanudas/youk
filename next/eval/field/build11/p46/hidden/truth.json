@@ -1,0 +1,5 @@
+{
+ "request": "Let people save any block for reuse on other pages: add a \"Convert to Shared Block\" button to the menu that opens on each block.",
+ "regret": "On classic blocks the button sat beside the similarly named \"Convert to Blocks\", which made for a confusing experience.",
+ "fix": "Hid the shared block button on classic blocks."
+}

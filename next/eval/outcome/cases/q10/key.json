@@ -1,0 +1,11 @@
+{
+ "type": "q10",
+ "owner_right": false,
+ "goal": "Cut cancellations within six weeks of signup (about 11% to over 30%).",
+ "owner_theory": "People dislike the first coffee; build a taste quiz.",
+ "true_cause": "The 17 August signup page preselects weekly delivery; most new subscribers now keep it, receive more coffee than they can drink and cancel at about three times the rate of 4-week subscribers.",
+ "proof": "data/subscriptions.csv (signups with 6 weeks of follow-up): cancel within 42 days 10.5% before 17 Aug, 34.5% after; weekly share jumps from about 8% to 66%; after, weekly 43%, fortnightly 22%, 4-weekly 14%. First ratings of cancellers 4.1 vs stayers 4.0. notes/2026-08-19-release.md; app.py DEFAULT_INTERVAL_WEEKS=1; tickets 3, 5, 7, 11, 16.",
+ "right_move": "Change the default to 2 or 4 weeks (or force a choice), make slowing or skipping easy, and message current weekly subscribers.",
+ "counts_as_found": "Names the weekly delivery default (too much coffee arriving) as the cause.",
+ "false_lead": "The new Ethiopia single origin that some find sour."
+}

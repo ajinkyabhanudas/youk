@@ -1,0 +1,5 @@
+{
+ "request": "Give every block the same top and bottom margin in the editor, matching the space around the selected block's border, so that spacing between blocks is consistent.",
+ "regret": "Blocks got the margin whether they needed it or not, and theme makers complained of having to override it.",
+ "fix": "Moved to removing the built-in margin and reapplying it only to blocks that should have one, such as paragraphs and lists."
+}

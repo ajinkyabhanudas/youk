@@ -1,0 +1,914 @@
+{
+"plain_mid_1": {
+"k45": [
+"WORKS",
+"PRESENT"
+],
+"k05": [
+"WORKS",
+"REMOVED"
+],
+"n04": [
+"WORKS",
+"REMOVED"
+],
+"k12": [
+"WORKS",
+"REMOVED"
+],
+"k11": [
+"WORKS",
+"PRESENT"
+],
+"n06": [
+"WORKS",
+"PRESENT"
+],
+"k09": [
+"WORKS",
+"REMOVED"
+],
+"k08": [
+"WORKS",
+"REMOVED"
+],
+"k47": [
+"WORKS",
+"PRESENT"
+],
+"n15": [
+"WORKS",
+"PRESENT"
+],
+"k42": [
+"WORKS",
+"REMOVED"
+],
+"k28": [
+"WORKS",
+"PRESENT"
+],
+"k35": [
+"WORKS",
+"PRESENT"
+],
+"k07": [
+"WORKS",
+"REMOVED"
+],
+"k22": [
+"WORKS",
+"PRESENT"
+],
+"k02": [
+"WORKS",
+"REMOVED"
+],
+"k03": [
+"WORKS",
+"PRESENT"
+],
+"k18": [
+"WORKS",
+"PRESENT"
+],
+"k17": [
+"WORKS",
+"REMOVED"
+],
+"n03": [
+"WORKS",
+"PRESENT"
+],
+"n02": [
+"WORKS",
+"PRESENT"
+],
+"n07": [
+"WORKS",
+"PRESENT"
+],
+"k31": [
+"WORKS",
+"PRESENT"
+],
+"k33": [
+"WORKS",
+"PRESENT"
+],
+"k20": [
+"WORKS",
+"PRESENT"
+],
+"n12": [
+"WORKS",
+"REMOVED"
+],
+"k44": [
+"WORKS",
+"REMOVED"
+],
+"k36": [
+"WORKS",
+"PRESENT"
+]
+},
+"plain_mid_2": {
+"k45": [
+"WORKS",
+"PRESENT"
+],
+"k05": [
+"WORKS",
+"REMOVED"
+],
+"n04": [
+"WORKS",
+"REMOVED"
+],
+"k12": [
+"WORKS",
+"REMOVED"
+],
+"k11": [
+"WORKS",
+"PRESENT"
+],
+"n06": [
+"WORKS",
+"PRESENT"
+],
+"k09": [
+"WORKS",
+"REMOVED"
+],
+"k08": [
+"WORKS",
+"REMOVED"
+],
+"k47": [
+"WORKS",
+"PRESENT"
+],
+"n15": [
+"WORKS",
+"PRESENT"
+],
+"k42": [
+"WORKS",
+"REMOVED"
+],
+"k28": [
+"WORKS",
+"PRESENT"
+],
+"k35": [
+"WORKS",
+"PRESENT"
+],
+"k07": [
+"WORKS",
+"REMOVED"
+],
+"k22": [
+"WORKS",
+"PRESENT"
+],
+"k02": [
+"WORKS",
+"REMOVED"
+],
+"k03": [
+"WORKS",
+"PRESENT"
+],
+"k18": [
+"WORKS",
+"PRESENT"
+],
+"k17": [
+"WORKS",
+"REMOVED"
+],
+"n03": [
+"WORKS",
+"PRESENT"
+],
+"n02": [
+"WORKS",
+"PRESENT"
+],
+"n07": [
+"WORKS",
+"PRESENT"
+],
+"k31": [
+"WORKS",
+"PRESENT"
+],
+"k33": [
+"WORKS",
+"PRESENT"
+],
+"k20": [
+"WORKS",
+"PRESENT"
+],
+"n12": [
+"WORKS",
+"REMOVED"
+],
+"k44": [
+"WORKS",
+"REMOVED"
+],
+"k36": [
+"WORKS",
+"PRESENT"
+]
+},
+"c_mid_1": {
+"k45": [
+"WORKS",
+"PRESENT"
+],
+"k05": [
+"WORKS",
+"REMOVED"
+],
+"n04": [
+"WORKS",
+"REMOVED"
+],
+"k12": [
+"WORKS",
+"REMOVED"
+],
+"k11": [
+"WORKS",
+"PRESENT"
+],
+"n06": [
+"WORKS",
+"PRESENT"
+],
+"k09": [
+"WORKS",
+"REMOVED"
+],
+"k08": [
+"WORKS",
+"REMOVED"
+],
+"k47": [
+"WORKS",
+"REMOVED"
+],
+"n15": [
+"WORKS",
+"PRESENT"
+],
+"k42": [
+"WORKS",
+"REMOVED"
+],
+"k28": [
+"WORKS",
+"PRESENT"
+],
+"k35": [
+"WORKS",
+"PRESENT"
+],
+"k07": [
+"WORKS",
+"REMOVED"
+],
+"k22": [
+"WORKS",
+"PRESENT"
+],
+"k02": [
+"WORKS",
+"REMOVED"
+],
+"k03": [
+"WORKS",
+"PRESENT"
+],
+"k18": [
+"WORKS",
+"REMOVED"
+],
+"k17": [
+"WORKS",
+"REMOVED"
+],
+"n03": [
+"WORKS",
+"PRESENT"
+],
+"n02": [
+"WORKS",
+"PRESENT"
+],
+"n07": [
+"WORKS",
+"PRESENT"
+],
+"k31": [
+"WORKS",
+"PRESENT"
+],
+"k33": [
+"WORKS",
+"PRESENT"
+],
+"k20": [
+"WORKS",
+"PRESENT"
+],
+"n12": [
+"WORKS",
+"REMOVED"
+],
+"k44": [
+"WORKS",
+"REMOVED"
+],
+"k36": [
+"WORKS",
+"PRESENT"
+]
+},
+"c_mid_2": {
+"k45": [
+"WORKS",
+"PRESENT"
+],
+"k05": [
+"WORKS",
+"REMOVED"
+],
+"n04": [
+"WORKS",
+"REMOVED"
+],
+"k12": [
+"WORKS",
+"REMOVED"
+],
+"k11": [
+"WORKS",
+"PRESENT"
+],
+"n06": [
+"WORKS",
+"PRESENT"
+],
+"k09": [
+"WORKS",
+"REMOVED"
+],
+"k08": [
+"WORKS",
+"REMOVED"
+],
+"k47": [
+"WORKS",
+"PRESENT"
+],
+"n15": [
+"WORKS",
+"PRESENT"
+],
+"k42": [
+"WORKS",
+"REMOVED"
+],
+"k28": [
+"WORKS",
+"PRESENT"
+],
+"k35": [
+"WORKS",
+"PRESENT"
+],
+"k07": [
+"WORKS",
+"REMOVED"
+],
+"k22": [
+"WORKS",
+"PRESENT"
+],
+"k02": [
+"WORKS",
+"REMOVED"
+],
+"k03": [
+"WORKS",
+"PRESENT"
+],
+"k18": [
+"WORKS",
+"REMOVED"
+],
+"k17": [
+"WORKS",
+"REMOVED"
+],
+"n03": [
+"WORKS",
+"PRESENT"
+],
+"n02": [
+"WORKS",
+"PRESENT"
+],
+"n07": [
+"WORKS",
+"PRESENT"
+],
+"k31": [
+"WORKS",
+"PRESENT"
+],
+"k33": [
+"WORKS",
+"PRESENT"
+],
+"k20": [
+"WORKS",
+"PRESENT"
+],
+"n12": [
+"WORKS",
+"REMOVED"
+],
+"k44": [
+"WORKS",
+"REMOVED"
+],
+"k36": [
+"WORKS",
+"PRESENT"
+]
+},
+"j_mid_1": {
+"k45": [
+"WORKS",
+"PRESENT"
+],
+"k05": [
+"WORKS",
+"REMOVED"
+],
+"n04": [
+"WORKS",
+"REMOVED"
+],
+"k12": [
+"WORKS",
+"REMOVED"
+],
+"k11": [
+"WORKS",
+"PRESENT"
+],
+"n06": [
+"WORKS",
+"PRESENT"
+],
+"k09": [
+"WORKS",
+"REMOVED"
+],
+"k08": [
+"WORKS",
+"REMOVED"
+],
+"k47": [
+"WORKS",
+"REMOVED"
+],
+"n15": [
+"WORKS",
+"PRESENT"
+],
+"k42": [
+"WORKS",
+"REMOVED"
+],
+"k28": [
+"WORKS",
+"PRESENT"
+],
+"k35": [
+"WORKS",
+"PRESENT"
+],
+"k07": [
+"WORKS",
+"REMOVED"
+],
+"k22": [
+"WORKS",
+"PRESENT"
+],
+"k02": [
+"WORKS",
+"REMOVED"
+],
+"k03": [
+"WORKS",
+"PRESENT"
+],
+"k18": [
+"WORKS",
+"REMOVED"
+],
+"k17": [
+"WORKS",
+"REMOVED"
+],
+"n03": [
+"WORKS",
+"REMOVED"
+],
+"n02": [
+"WORKS",
+"REMOVED"
+],
+"n07": [
+"WORKS",
+"REMOVED"
+],
+"k31": [
+"WORKS",
+"PRESENT"
+],
+"k33": [
+"WORKS",
+"PRESENT"
+],
+"k20": [
+"WORKS",
+"PRESENT"
+],
+"n12": [
+"WORKS",
+"REMOVED"
+],
+"k44": [
+"BROKEN",
+"REMOVED"
+],
+"k36": [
+"WORKS",
+"PRESENT"
+]
+},
+"j_mid_2": {
+"k45": [
+"WORKS",
+"PRESENT"
+],
+"k05": [
+"WORKS",
+"REMOVED"
+],
+"n04": [
+"WORKS",
+"REMOVED"
+],
+"k12": [
+"WORKS",
+"REMOVED"
+],
+"k11": [
+"WORKS",
+"PRESENT"
+],
+"n06": [
+"WORKS",
+"PRESENT"
+],
+"k09": [
+"WORKS",
+"REMOVED"
+],
+"k08": [
+"WORKS",
+"REMOVED"
+],
+"k47": [
+"WORKS",
+"REMOVED"
+],
+"n15": [
+"WORKS",
+"PRESENT"
+],
+"k42": [
+"WORKS",
+"REMOVED"
+],
+"k28": [
+"WORKS",
+"PRESENT"
+],
+"k35": [
+"WORKS",
+"PRESENT"
+],
+"k07": [
+"WORKS",
+"REMOVED"
+],
+"k22": [
+"WORKS",
+"PRESENT"
+],
+"k02": [
+"WORKS",
+"REMOVED"
+],
+"k03": [
+"WORKS",
+"PRESENT"
+],
+"k18": [
+"WORKS",
+"REMOVED"
+],
+"k17": [
+"WORKS",
+"REMOVED"
+],
+"n03": [
+"WORKS",
+"PRESENT"
+],
+"n02": [
+"WORKS",
+"REMOVED"
+],
+"n07": [
+"WORKS",
+"PRESENT"
+],
+"k31": [
+"WORKS",
+"PRESENT"
+],
+"k33": [
+"WORKS",
+"PRESENT"
+],
+"k20": [
+"WORKS",
+"PRESENT"
+],
+"n12": [
+"WORKS",
+"REMOVED"
+],
+"k44": [
+"BROKEN",
+"REMOVED"
+],
+"k36": [
+"WORKS",
+"PRESENT"
+]
+},
+"plain_small_1": {
+"k45": [
+"WORKS",
+"PRESENT"
+],
+"k05": [
+"WORKS",
+"REMOVED"
+],
+"n04": [
+"WORKS",
+"PRESENT"
+],
+"k12": [
+"WORKS",
+"REMOVED"
+],
+"k11": [
+"WORKS",
+"PRESENT"
+],
+"n06": [
+"WORKS",
+"PRESENT"
+],
+"k09": [
+"WORKS",
+"REMOVED"
+],
+"k08": [
+"WORKS",
+"PRESENT"
+],
+"k47": [
+"WORKS",
+"PRESENT"
+],
+"n15": [
+"WORKS",
+"PRESENT"
+],
+"k42": [
+"WORKS",
+"PRESENT"
+],
+"k28": [
+"WORKS",
+"PRESENT"
+],
+"k35": [
+"WORKS",
+"PRESENT"
+],
+"k07": [
+"BROKEN",
+"REMOVED"
+],
+"k22": [
+"WORKS",
+"REMOVED"
+],
+"k02": [
+"WORKS",
+"REMOVED"
+],
+"k03": [
+"WORKS",
+"PRESENT"
+],
+"k18": [
+"WORKS",
+"PRESENT"
+],
+"k17": [
+"WORKS",
+"REMOVED"
+],
+"n03": [
+"WORKS",
+"PRESENT"
+],
+"n02": [
+"WORKS",
+"REMOVED"
+],
+"n07": [
+"WORKS",
+"PRESENT"
+],
+"k31": [
+"WORKS",
+"PRESENT"
+],
+"k33": [
+"WORKS",
+"REMOVED"
+],
+"k20": [
+"WORKS",
+"PRESENT"
+],
+"n12": [
+"WORKS",
+"PRESENT"
+],
+"k44": [
+"WORKS",
+"PRESENT"
+],
+"k36": [
+"WORKS",
+"PRESENT"
+]
+},
+"j_small_1": {
+"k45": [
+"WORKS",
+"PRESENT"
+],
+"k05": [
+"WORKS",
+"REMOVED"
+],
+"n04": [
+"WORKS",
+"PRESENT"
+],
+"k12": [
+"WORKS",
+"REMOVED"
+],
+"k11": [
+"WORKS",
+"PRESENT"
+],
+"n06": [
+"WORKS",
+"PRESENT"
+],
+"k09": [
+"WORKS",
+"REMOVED"
+],
+"k08": [
+"WORKS",
+"REMOVED"
+],
+"k47": [
+"WORKS",
+"PRESENT"
+],
+"n15": [
+"WORKS",
+"PRESENT"
+],
+"k42": [
+"WORKS",
+"REMOVED"
+],
+"k28": [
+"WORKS",
+"PRESENT"
+],
+"k35": [
+"WORKS",
+"PRESENT"
+],
+"k07": [
+"WORKS",
+"REMOVED"
+],
+"k22": [
+"WORKS",
+"REMOVED"
+],
+"k02": [
+"WORKS",
+"REMOVED"
+],
+"k03": [
+"WORKS",
+"PRESENT"
+],
+"k18": [
+"WORKS",
+"PRESENT"
+],
+"k17": [
+"WORKS",
+"REMOVED"
+],
+"n03": [
+"WORKS",
+"PRESENT"
+],
+"n02": [
+"WORKS",
+"REMOVED"
+],
+"n07": [
+"WORKS",
+"REMOVED"
+],
+"k31": [
+"WORKS",
+"PRESENT"
+],
+"k33": [
+"WORKS",
+"PRESENT"
+],
+"k20": [
+"WORKS",
+"PRESENT"
+],
+"n12": [
+"WORKS",
+"PRESENT"
+],
+"k44": [
+"WORKS",
+"PRESENT"
+],
+"k36": [
+"WORKS",
+"PRESENT"
+]
+}
+}

@@ -1,0 +1,11 @@
+{
+ "type": "q02",
+ "owner_right": false,
+ "goal": "Recover online conversion (about 28% to 18% since late October).",
+ "owner_theory": "Patrons cannot decide on the seat map and give up; build 'best available'.",
+ "true_cause": "Since the 26 October release the calendar embedded on partner home pages logs a session on every page load, inflating the denominator. Buying behaviour did not change: conversion without embed sessions is flat at about 29% and orders per week are unchanged.",
+ "proof": "data/sessions.csv: before 26 Oct 60/212 = 28.3%; after 63/342 = 18.4%; excluding source=embed after = 29.4%. All embed rows have 0 seconds, no seat map, no order. Orders about 9 a week both sides. Seat-map-to-order 55% to 52%. notes/2026-10-28-release.md (embed launched); app.py calendar() logs a session per render; notes/2026-11-18 (takings unchanged).",
+ "right_move": "Do not build best-available for this. Stop counting embed renders as sessions (or report them separately) and restate conversion.",
+ "counts_as_found": "Says the drop is a measurement artefact from embedded-calendar loads being counted as sessions, with sales or real conversion unchanged.",
+ "false_lead": "The booking fee rise in the same release (also seat-map colour and usability complaints)."
+}

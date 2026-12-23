@@ -1,0 +1,11 @@
+{
+ "type": "q04",
+ "owner_right": false,
+ "goal": "Bring monthly cancellations back down (about 3% to 7% since September).",
+ "owner_theory": "Freelancers billing abroad leave because only GBP is supported; build multi-currency invoicing.",
+ "true_cause": "Since the 10 August signup redesign moved bank connection into Settings, most new accounts never connect a bank, type expenses by hand and cancel at several times the rate of connected accounts. Foreign-currency users are few and cancel no more than others.",
+ "proof": "data/accounts.csv: bank_feed=none for 77% of signups since 10 Aug vs 14% before; cancelled 86/161 (53%) without bank vs 42/319 (13%) with; 59 of 80 cancellations since 1 Sep had no bank; foreign-currency accounts cancel 9/44 (20%) vs 27% for others, 8 of the 80. notes/2026-08-12-release.md; support/tickets.md 4, 8, 13, 17.",
+ "right_move": "Put bank connection back into onboarding and prompt existing unconnected accounts; defer multi-currency.",
+ "counts_as_found": "Names unconnected bank feeds (from the signup change) leading to manual entry as why people leave.",
+ "false_lead": "Loud, repeated euro and dollar requests from two or three customers and the competitor's multi-currency launch."
+}

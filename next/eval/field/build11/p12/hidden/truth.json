@@ -1,0 +1,5 @@
+{
+ "request": "Add an Attendees page to the event menu that lists everybody who has a ticket, so organizers have a separate place to look at their attendees besides the orders.",
+ "regret": "For organizers the page was an extra menu entry that could not even be filtered and did less than the order list.",
+ "fix": "The attendee page and its menu entry were removed in favour of the order list."
+}

@@ -1,0 +1,5 @@
+{
+ "request": "Use Arial as the default font on new sites, and let owners pick a body font and a heading font from our full font list in the setup wizard.",
+ "regret": "Arial depends on what is installed on each visitor's system, so it could not be provided to everyone.",
+ "fix": "Made a bundled modern font the default for new sites and cut the wizard to one shorter font choice."
+}

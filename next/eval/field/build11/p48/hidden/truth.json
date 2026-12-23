@@ -1,0 +1,5 @@
+{
+ "request": "Let store staff add products to an order directly on the shipments page in the admin, so they do not have to go back to the cart page.",
+ "regret": "Changing the order from the shipments screen confused store staff and led to many errors.",
+ "fix": "Adding products was removed from the shipments page and is only possible on the cart page."
+}

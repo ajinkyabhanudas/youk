@@ -1,0 +1,5 @@
+{
+ "request": "Add a setting to mirror your own camera picture in video calls. New accounts start with it switched off, so the local preview shows the camera image as it was captured.",
+ "regret": "People found the unmirrored picture confusing at first because other video chat apps, phone cameras and real mirrors all flip it.",
+ "fix": "Mirroring the local video feed is now on by default."
+}

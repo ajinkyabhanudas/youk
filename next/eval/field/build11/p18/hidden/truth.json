@@ -1,0 +1,5 @@
+{
+ "request": "Members can invite people by email. Add an \"allow email invites\" switch to the site settings page, on by default, so admins can decide whether their community uses it.",
+ "regret": "Turning it off is a power-user need, so for most admins it was a setting best not shown.",
+ "fix": "Hid the setting from the admin settings page while keeping email invites on."
+}

@@ -1,0 +1,5 @@
+{
+ "request": "Run the plugin health check on every server as a standard part of the plugin system, and remove its enable/disable setting from the configuration to keep things simple.",
+ "regret": "Administrators in advanced cases still needed to switch the check off, as became clear when it was failing on Windows.",
+ "fix": "Brought back the configuration setting that disables plugin health checks."
+}

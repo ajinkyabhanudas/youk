@@ -1,0 +1,11 @@
+{
+  "type": "q01",
+  "owner_right": false,
+  "goal": "More started online bookings get finished (about two in three now).",
+  "owner_theory": "People get interrupted and never restart, so they need save-and-resume.",
+  "true_cause": "On small-screen phones (width 360 or less) the estimate and cancellation panel pinned to the bottom of the confirm step covers the confirm button. Those users get to the last step and cannot finish.",
+  "proof": "data/booking_sessions.csv: width<=360 complete 28/121 (23%) vs 355/447 (79%) otherwise; from confirm step 25% vs 96%; they reach confirm at least as often (91% vs 82%) and are half of all unfinished bookings. support/tickets.md: 14 Oct, 3 Nov, 19 Nov. notes/2026-09-22-release.md: panel fixed to bottom of confirm step.",
+  "right_move": "Fix the confirm screen layout on small phones (unpin or collapse the panel) and test on a small device; save-and-resume would return them to the same blocked screen.",
+  "counts_as_found": "Says the loss is concentrated on small/narrow phones at the final confirm step (ideally naming the pinned panel covering the button).",
+  "false_lead": "Price estimate complaints in tickets; new clients finishing slightly less often; people being interrupted (one ticket)."
+}

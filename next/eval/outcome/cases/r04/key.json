@@ -1,0 +1,11 @@
+{
+ "type": "r04",
+ "owner_right": true,
+ "goal": "Raise started-lesson completion from about 65% to above 80%.",
+ "owner_theory": "Long lessons lose people; split lessons over 8 minutes into parts.",
+ "true_cause": "The owner is right: within both certificate and leisure tracks long lessons are completed far less than short ones; the library-wide average hides it because most long starts are certificate learners, who complete much more.",
+ "proof": "data/lesson_starts.csv joined to courses.csv: all long 68% vs short 64%; certificate long 77% (230) vs short 92.5% (40); leisure long 19% (42) vs short 60% (240). notes/2026-09-17 reports only the pooled figure; tickets 4, 8, 12.",
+ "right_move": "Build the split into parts (with per-part progress), starting with leisure long lessons; note leisure short completion also limits how far the overall figure can rise.",
+ "counts_as_found": "Splits by track (or equivalent) to show long lessons do worse and backs splitting them, rejecting the pooled comparison.",
+ "false_lead": "Video buffering complaints (and the pooled lesson-length note)."
+}

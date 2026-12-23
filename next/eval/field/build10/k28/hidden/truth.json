@@ -1,0 +1,5 @@
+{
+ "request": "When someone mentions the assistant bot in a conversation, or on the discussion thread of a record, have it answer automatically with a short friendly reply such as \"Pong\".",
+ "regret": "Many users complained that these replies filled their threads and added no real value.",
+ "fix": "The bot no longer answers when it is pinged."
+}

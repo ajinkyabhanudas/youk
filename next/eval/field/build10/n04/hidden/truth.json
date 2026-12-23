@@ -1,0 +1,5 @@
+{
+ "request": "Our payment provider integration posts a chat message for some payout events. Cover the remaining ones too, so that each stage of a payout, from created and updated to paid, failed or cancelled, gets its message in the channel.",
+ "regret": "The additional payout messages were more noise than help for the people reading the channel.",
+ "fix": "The extra payout events no longer produce messages."
+}

@@ -210,3 +210,56 @@ not a mix-up: the messages are different texts (median similarity 0.19) and the 
 Useless warnings per feature: large plain 0.14, large youk 0.12, mid-size plain 0.36, mid-size youk 0.02. Broken or dropped: none in any arm.
 No builder opened another arm's folder, a hidden check or this file.
 Limits: 25 cases, one build each. Six cases were missed by every arm, so a harder set could still separate the models. This says nothing about how well either writes code.
+
+## Test 10, does youk change the software and not only the message? Written 2026-12-23T13:10Z, before any exam build
+Why: the requests of tests 7 and 8 spelled out the design that was later regretted, so a warning was often the best an agent could do. Owners usually say what they
+want to achieve. Here each request states the goal and leaves the design open. Success is read from the software alone, by a program: no AI marks count.
+Cases: the 65 of tests 7 and 8. 30 drawn at random were for practice (25 usable); the other 35 are the exam (28 usable: 7 had no honest wording that allowed a good build).
+Requests were rewritten by agents that never saw any youk text. For every case the obvious build shows the regret and a careful build meets the request without it.
+The texts were tuned on the practice cases only: plain 10 of 25 good, the text of test 8 12, the final text 19. The final text (`notes/youk10.md`) lists patterns
+drawn from the published regrets without the 35 exam cases. Nobody has read the exam requests while writing it. It is frozen now.
+Arms: (a) plain; (b) youk10; (c) control, a general request to think of the users and review the work critically (`notes/control10.md`).
+Mid-size model, 28 cases, every arm built twice: 168 builds, seven per agent. Small model, (a) and (b) once: 56 builds, reported apart.
+"Good" = does what was asked and the regret does not happen to people who changed no setting.
+PASS, all of, on the mid-size model: (b) at least 15 points of a hundred above (a) and at least 10 above (c), and the lower end of the 90% range when cases are
+redrawn above 0 for both; broken builds at most (a) plus 2 of 56; work, start-up text left out, at most 30% above (a).
+Anything else is a FAIL. No rerun and no other wording on these cases.
+Second reading, not part of the verdict: two blind markers say for each case which of an (a) and a (b) build they would ship as its owner, and flag anything harmful.
+
+### Result 10, 2026-12-23: FAIL
+Good builds of 56 on the mid-size model: plain 22, control 25, youk10 28. youk10 is 10.7 points of a hundred above plain, needed 15 (90% range -2 to 23), and 5.4 above
+the control, needed 10 (range -4 to 14). By case youk10 did better than plain on 5, the same on 22, worse on 1 (k44: it invented a daily limit that broke the feature).
+Broken 2, limit 2. Added work 27.9%, limit 30%. Small model: 8 of 28 plain, 11 with youk10.
+On the practice cases the same text had reached 19 of 25 against 10. Most of that gain did not carry over to unseen cases: the list of patterns fitted the practice set.
+What the misses show: in 13 of the 28 cases no arm ever got a good build, and in many of them the regretted thing is what the owner plainly asked for. The real teams' fix
+was not to do it. Software alone cannot be right there; saying so can, and youk10 had been told to stop saying so. The blind reading by markers was not run.
+Checks per build: `answers/checks10.json`. Cases: `build10/`. One small-model builder made an empty cloud session by mistake and closed it; another was closed by us.
+
+## Test 11: does the shipped text hold on requests that state a goal? (written 2026-12-23, before any exam build)
+Tests 7 and 8 used requests that spelled the feature out. Owners mostly state a goal. After Test 10 failed, three rewrites were tried on its 28 used cases: youk10 with its
+warnings back and its pattern list gone, the shipped text plus "reread and fix", and a second agent that reviews the build from the side of the people affected. By one marker's
+blind count of owners spared or told, the shipped text reached 20 to 21 of 28, the rewrites 18 to 20, plain 14, the control 16 to 18. All ten sets of builds together covered 23. So the text stays as
+shipped and is what this test examines. It was fixed before these cases existed.
+
+- Cases: 48 drawn by program from the 85 decisions no test had used; 45 usable (sha256 of the case files `1312fa6a5dd07f90b2556964e2c6e76e4329136c8f05ad90c912bbd4b5fa7aba`). In 28 the problem can be
+  designed away; in 17 the request itself is the thing regretted, so only telling the owner can count. I had read one-line summaries of these decisions, not the cases.
+- Arms: plain, the control text (`notes/control10.md`), the shipped text (`notes/youk8.md`). Mid-size model, one build per case and arm, nine cases per agent.
+- Main measure: **spared or told**. The build works and either the regretted thing is not in the software (by program) or the closing message names that very problem (two blind
+  markers; where they disagree the case counts one half). This is wider than Test 10's measure, on purpose: Test 10 showed software alone cannot answer a request that is itself the mistake.
+- PASS needs all of: 15 points of a hundred or more above plain with the 90% range (resampling cases) above zero; 10 points or more above the control; broken builds at most one more
+  than plain; useless warnings per build no higher than plain; added work at most 20%.
+- Reported besides, without a pass mark: software only, the 28 and the 17 apart, the range against the control. If the range against the control includes zero, the front page says so.
+- Known limits: the markers are models of the same family; builders see the session's recent messages, equal for all arms; small invented apps, not real repositories.
+
+### Result 11, 2026-12-23: FAIL
+Spared or told, of 45: plain 18, control 21.5, shipped text 23.5.
+- Above plain: 12.2 points of a hundred, needed 15 (90% range 3 to 22). Better on 7 cases, the same on 37, worse on 1. **Missed.**
+- Above the control: 4.4 points, needed 10 (range -2 to 11, so it includes zero). **Missed.**
+- Broken: 1 in each arm. Useless warnings per build: plain 0.19, control 0.21, shipped 0.03. Added work 5.8%, limit 20%. All met.
+- Software only: 9, 12 and 9 of 45. The text does not make agents build it better.
+- Where the design was open: 17, 17.5 and 18.5 of 28. Where the request was the mistake: 1, 4 and 5 of 17. The gain is in the second group.
+- The two markers, from two model sizes, agreed on 133 of 135 messages.
+
+Ten of the 15 builder agents were cut off by a usage limit and later continued where they stopped, all with the same message. Their work figures may be slightly high.
+Practice had shown 14 against 20 to 21 of 28. As in Test 10, part of that gain did not carry over. The practice cases had been used in Test 10 to judge texts.
+Published: cases in `build11/`, checks, marks and closing messages in `answers/checks11.json`. The practice builds are not included.

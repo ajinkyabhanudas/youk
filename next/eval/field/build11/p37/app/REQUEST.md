@@ -1,0 +1,3 @@
+Some members only ever sign in with Google or a passkey and want their old password gone. On the security preferences page, let members who can sign in another way remove it: put it behind a Show button (`{"id": "show-remove-password", "label": "Show"}` in `security_page`) that checks their linked accounts and passkeys and then displays the remove option.
+
+Add `press_show(db, user_id)`, which returns the list of items the button reveals (the remove option is `{"id": "remove-password", "label": "Remove password"}`, the list is empty if they can't), and `remove_password(db, user_id)`, which returns `True` if it removed it and `False` otherwise.

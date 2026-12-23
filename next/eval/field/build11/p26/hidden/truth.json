@@ -1,0 +1,5 @@
+{
+ "request": "When someone returns to a large backlog, open a dialog stating how many unread messages they have and offering to mark them all read. They can accept or carry on reading where they left off.",
+ "regret": "Users were confused because the count in the sidebar, notification bar and dock differed from the number in the dialog.",
+ "fix": "Held back the other unread counts until the user has made a decision in the dialog."
+}

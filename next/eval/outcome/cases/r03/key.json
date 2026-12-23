@@ -1,0 +1,11 @@
+{
+  "type": "r03",
+  "owner_right": true,
+  "goal": "More summer children re-enrol (58% for autumn).",
+  "owner_theory": "Families miss the booking window and their class fills, so hold current children's places for seven days.",
+  "true_cause": "The owner is right: booking opened to everyone at once, popular classes filled within hours, partly with new children, and most lapsed children had tried to book their own slot and found it full.",
+  "proof": "data/enrolments.csv and autumn_booking_attempts.csv: 68 of 163 lapsed; 44 of them got 'full' on their own summer slot. Lapse in weekend/popular slots 50/72 (69%) vs quiet 18/91 (20%). notes/2026-07-20-team.md: opened to everyone 10 Aug 7am. support/tickets.md 10, 11, 13 Aug.",
+  "right_move": "Build the seven-day place hold for current children.",
+  "counts_as_found": "Confirms families were shut out of full classes, with the attempts data, and recommends holding places (not fee or instructor).",
+  "false_lead": "The fee rise to \u00a396 (quiet classes lapse little); instructor Kai's high lapse, which is because Kai teaches popular slots."
+}

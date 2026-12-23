@@ -4,6 +4,12 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Owner: we were in a local optimum; find the real one without adding sunk cost. Test 12 asked if agents need youk to serve an outcome instead of a request. Plain agents found the true cause in 10 of 10 once data, complaints and notes lay beside the code, so the stop rule ended it. No software was built.
+  Learned: agents lack evidence, not judgment. Written up as a page, `docs/evidence.md`. Recommended: no more prompts, servers or tests on invented products. Not shown: that it holds on a real product.
+
+- Owner: youk should be a developer with product instincts, not only a warner. Tests 10 and 11 tried that and failed: a longer text built slightly better but not enough (+11 of the 15 points needed), and the five lines gave +12 on goal-style requests, 4 above a plain "review your work" note. Three rewrites and a second reviewing agent did no better.
+  Learned: text cannot supply what only use reveals. 5 of 28 regrets were foreseen by none of ten sets of builds. Next idea, untested: use facts from the running product. Not shown: any version that designs better than a plain agent.
+
 - Owner: make this the right product and find the right fit. The front page now is the five lines; the old one moved to `docs/classic.md`. Fit read from tests 7 and 8 by kind and product type: `fit.md`. A paste-in critic was considered and not built, since agents already do that well when asked. Not shown: any fit with real people.
 
 - Owner asked if a mid-size model can match the large one. Benchmark 9, same 25 cases: large 40% without youk, 72% with; mid-size 38% and 72%. With youk the mid-size model is 32 points ahead of the large one without. Not shown: anything about code quality.

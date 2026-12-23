@@ -1,0 +1,5 @@
+{
+ "request": "On the server error page, include a link for emailing support. It should open an email with a subject and a short message already written, for the person to complete and send.",
+ "regret": "The prefilled text was not useful to organisations whose main language is not English, and the case was rare.",
+ "fix": "Kept the support email link but removed the prefilled content."
+}

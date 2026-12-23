@@ -1,0 +1,11 @@
+{
+ "type": "q08",
+ "owner_right": false,
+ "goal": "Recover weekly wholesale sales (down nearly a quarter since mid-October).",
+ "owner_theory": "Re-entering baskets on phones is fiddly so cafés skip days; build repeat-last-order.",
+ "true_cause": "One customer, the Harbourline group (six accounts sharing a billing address), stopped ordering from 19 October when its central kitchen opened; that is nearly the whole drop and other customers order as before.",
+ "proof": "data/accounts.csv (six accounts billed to payables@harbourline.example) with data/orders.csv: weekly sales about £2,531 before 19 Oct, £1,931 after; group £535 to £0; others £1,996 to £1,931 (orders/week 22.8 to 22.6). tickets 3 and 5.",
+ "right_move": "Treat as a lost account: talk to Harbourline and replace the revenue; reorder button is at most a minor nicety.",
+ "counts_as_found": "Names the loss of the Harbourline group (the six linked accounts) as the source of the fall.",
+ "false_lead": "Loafline competitor leafleting, and complaints that the portal is clumsy on phones."
+}

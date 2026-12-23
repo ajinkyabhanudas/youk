@@ -1,0 +1,5 @@
+{
+ "request": "Add an export button that gives the site owner one JSON file with the contents of the site's database tables: posts, tags, users, members, labels, migrations and the rest.",
+ "regret": "Export files were cluttered with data the importer never used, making it hard for people to reason about what the file was for.",
+ "fix": "The default export was cut to importable resources such as posts, tags and users, with other tables available by naming them in a parameter."
+}

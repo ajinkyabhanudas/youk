@@ -1,0 +1,5 @@
+{
+  "request": "Show authors a view count on each article. Add one each time the article's page is viewed, and display the running total to the author.",
+  "regret": "Counts included authors' own visits and visits before publication, and a community owner asked for a way to reset the counter.",
+  "fix": "Stopped counting views by the author and views of unpublished articles."
+}

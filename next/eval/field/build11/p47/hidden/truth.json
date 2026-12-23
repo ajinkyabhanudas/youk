@@ -1,0 +1,5 @@
+{
+ "request": "When someone filters the message list to one conversation, show a second marker for their selected message in that view, and keep the marker for their place in the main list.",
+ "regret": "Seeing two markers in the filtered view was confusing to users.",
+ "fix": "Removed the second marker, leaving a single one."
+}

@@ -1,0 +1,5 @@
+{
+ "request": "When a new message arrives and the person is near the bottom of the conversation, scroll the view up automatically so the new message is visible.",
+ "regret": "For people in the middle of writing a message, the scrolling was distracting and could push messages they cared about out of view.",
+ "fix": "Stopped the automatic scrolling while the compose box is open."
+}

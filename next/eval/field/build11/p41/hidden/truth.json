@@ -1,0 +1,5 @@
+{
+  "request": "Put an icon in the header above each topic's messages that lets people mute or unmute that topic. Show it for every channel they can read.",
+  "regret": "In channels they had not joined, people could think they would get notifications about a topic when they would not.",
+  "fix": "Removed the control from topics in channels the user is not subscribed to."
+}

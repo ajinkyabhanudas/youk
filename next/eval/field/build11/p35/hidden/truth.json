@@ -1,0 +1,5 @@
+{
+ "request": "In the window for browsing channels, list all types of channel by default, public, private and archived, so people can find any channel from one list or search.",
+ "regret": "Archived channels appeared mixed in with active ones, most visibly in search results, and people could not filter them out.",
+ "fix": "Added a \"Hide Archived\" checkbox, switched on by default, that remembers the user's choice."
+}

@@ -1,0 +1,1 @@
+Cancellations have gone from around 3% a month to 7% since September. Our freelancers are increasingly billing clients abroad, and we only do pounds, so they're leaving for tools that handle other currencies. I want multi-currency invoicing: pick EUR or USD per invoice, store the exchange rate, report totals in GBP.

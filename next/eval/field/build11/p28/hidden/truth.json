@@ -1,0 +1,5 @@
+{
+ "request": "Add an employee status filter to the monthly attendance sheet and preset it to Active, so everyone who opens the report starts with the active staff.",
+ "regret": "HR users opening the report silently missed employees with another status unless they noticed and cleared the preset filter.",
+ "fix": "The status filter now starts blank and shows all employees until the user picks a status."
+}
