@@ -68,6 +68,7 @@ useless. That is the evidence youk lacks.
 
 ## More
 
+- [Give your agent your users, not more instructions](docs/evidence.md): what twelve tests point to, and it needs no youk
 - [`next/`](next/README.md): a script that adds and updates the note, the Claude Code plugin, optional lessons across projects
 - [150 product decisions that teams took back](next/eval/field/regrets.json), each with its public commit: test your own tool on them
 - [youk classic](docs/classic.md): the first version, with servers, hooks and memory. Kept, but never shown to beat a plain agent
