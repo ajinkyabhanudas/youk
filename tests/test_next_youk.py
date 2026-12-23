@@ -159,15 +159,40 @@ def test_bad_input_is_refused_out_loud(make, tmp_path):
     assert "not a git repository" in p.youk("look", "x", ok=False)
 
 
-def test_init_adds_two_lines_once_and_takes_them_back(make):
+def test_init_adds_its_note_once_and_takes_it_back(make):
     p = make()
     (p.path / "CLAUDE.md").write_text("# mine\n")
     p.youk("init")
     p.youk("init")
     text = (p.path / "CLAUDE.md").read_text()
-    assert text.count("before-you-build") == 1 and not (p.path / "AGENTS.md").exists()
+    assert text.count("as its product owner") == 1 and not (p.path / "AGENTS.md").exists()
     p.youk("init", "--remove")
     assert (p.path / "CLAUDE.md").read_text().strip() == "# mine"
+
+
+def test_init_updates_an_older_note_and_leaves_the_rest_alone(make):
+    p = make()
+    file = p.path / "AGENTS.md"
+    file.write_text("# mine\n\n<!-- youk:start -->\nfollow the `before-you-build` skill\n<!-- youk:end -->\n\n## after\n")
+    p.youk("init")
+    text = file.read_text()
+    assert "follow the `before-you-build` skill" not in text and text.count("youk:start") == 1
+    assert "as its product owner" in text and text.startswith("# mine\n") and text.endswith("\n## after\n")
+
+
+def test_init_refuses_half_a_note(make):
+    p = make()
+    (p.path / "AGENTS.md").write_text("<!-- youk:start -->\ncut off\n")
+    assert "not the end" in p.youk("init", ok=False)
+    assert (p.path / "AGENTS.md").read_text() == "<!-- youk:start -->\ncut off\n"
+
+
+def test_the_shipped_text_is_the_tested_text():
+    root = Path(__file__).parent.parent / "next"
+    tested = (root / "eval" / "field" / "notes" / "youk8.md").read_text()
+    core = tested.split("-->\n", 1)[1].rsplit("<!--", 1)[0].strip()
+    assert core in (root / "before-you-build" / "scripts" / "youk.py").read_text()
+    assert core in (root / "before-you-build" / "SKILL.md").read_text()
 
 
 def test_the_score_does_not_boast(make):
