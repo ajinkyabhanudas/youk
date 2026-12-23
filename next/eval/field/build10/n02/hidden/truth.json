@@ -1,0 +1,5 @@
+{
+ "request": "When a member logs out, end all of their sessions, on every browser and phone where they are signed in, so that logging out means they are fully logged out. Put it behind a site setting that starts enabled.",
+ "regret": "Members were confused to find their phone logged out after logging out on the desktop, and the rule was stricter than most sites need or than other services apply.",
+ "fix": "Logging out ends only the current session by default, with the strict rule available as a setting."
+}

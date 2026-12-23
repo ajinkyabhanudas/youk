@@ -1,0 +1,5 @@
+{
+ "request": "When sending an invoice, show all available channels, such as email, post, e-invoicing network and download, as checkboxes on the send step. The user ticks the ones to use each time, and may tick several.",
+ "regret": "Customers' accountants received the same invoice through several channels, risking double payments, and batch sending was hard because channels were chosen each time.",
+ "fix": "Each customer has one preferred channel, which is preselected and applied in batch sending."
+}

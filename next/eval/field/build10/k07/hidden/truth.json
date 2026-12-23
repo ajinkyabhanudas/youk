@@ -1,0 +1,5 @@
+{
+ "request": "Add a \"reset password\" option to the login, which emails the user a reset link. Make it a setting that the administrator enables in the general settings; it starts disabled on a new installation.",
+ "regret": "Users who forgot their password were blocked because nobody had activated the setting beforehand.",
+ "fix": "Password reset is enabled by default."
+}

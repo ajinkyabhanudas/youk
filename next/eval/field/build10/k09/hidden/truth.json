@@ -1,0 +1,5 @@
+{
+ "request": "When a mailing is set to go to mailing lists, the mailing list field is mandatory: check that at least one list is chosen when the mailing is saved, and report the missing field otherwise.",
+ "regret": "People just trying to save their template were blocked, which was frustrating and confusing.",
+ "fix": "The mailing list is no longer required to save the mailing."
+}

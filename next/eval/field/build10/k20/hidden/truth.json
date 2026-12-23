@@ -1,0 +1,5 @@
+{
+ "request": "When the user opens the task analysis report, group the figures by project and, within each project, by the person assigned, so managers see straight away who is carrying which tasks.",
+ "regret": "The forced two-level grouping made the report unusable for companies with a lot of data, and people mostly work in the same few projects anyway.",
+ "fix": "The default grouping by person was removed."
+}

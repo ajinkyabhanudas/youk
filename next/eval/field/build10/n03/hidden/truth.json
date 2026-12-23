@@ -1,0 +1,5 @@
+{
+ "request": "The organization settings list the panels a person can open. Show the panel of deactivated users in that list for all members as well as administrators, so everybody can look up who has left.",
+ "regret": "Ordinary members have little use for that panel and could be distracted by it.",
+ "fix": "For non-administrators the panel is hidden by default, behind the extra click that reveals administrator panels."
+}

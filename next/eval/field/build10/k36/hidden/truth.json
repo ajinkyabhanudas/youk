@@ -1,0 +1,5 @@
+{
+ "request": "Some design options reload the page being edited, and the content is saved just before that. After each such reload, show the user a notification saying that their content has been saved.",
+ "regret": "The notification was annoying to editors, who could not do anything about it.",
+ "fix": "The content is saved silently, with no notification."
+}

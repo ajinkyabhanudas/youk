@@ -1,0 +1,5 @@
+{
+ "request": "Members can bookmark a post and set a reminder time on it. After the reminder has been sent, keep the bookmark and its reminder as they are. Members can choose another behaviour, such as deleting the bookmark, in their preferences.",
+ "regret": "Members were left with a lot of expired reminders on their bookmarks that were a pain to clean up.",
+ "fix": "By default the bookmark is kept but its reminder is cleared once it has been sent."
+}

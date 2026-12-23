@@ -1,0 +1,5 @@
+{
+ "request": "When an invoice is posted, generate the electronic XML, embed it inside the invoice PDF, and also attach the XML file to the invoice's message history so it is on record there.",
+ "regret": "Users were confused by all the XML files in the history, although each was already inside the PDF.",
+ "fix": "The XML is no longer attached to the invoice, only embedded in the PDF."
+}

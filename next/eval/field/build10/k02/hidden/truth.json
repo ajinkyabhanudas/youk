@@ -1,0 +1,5 @@
+{
+ "request": "Make the padlock in an encrypted room's header open the unknown devices dialog, so members can look at the devices in the room and their verification state.",
+ "regret": "The dialog opened even when there were no unknown devices, leaving users unsure what to believe and less confident in the app.",
+ "fix": "The padlock no longer opens the unknown devices dialog."
+}

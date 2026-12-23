@@ -1,0 +1,5 @@
+{
+ "request": "On time-off requests, include archived employees in the employee field as well, so requests of people who have left still show their name and picture in the lists.",
+ "regret": "Archived people added noise to the views and could cause issues when creating time off for employees who left and came back.",
+ "fix": "Archived employees are no longer included in the field."
+}

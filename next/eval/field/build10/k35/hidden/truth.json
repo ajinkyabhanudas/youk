@@ -1,0 +1,5 @@
+{
+ "request": "Let publishers choose which tiers appear in the signup popup. When they untick the free tier, the popup lists only the paid tiers to visitors who want to join.",
+ "regret": "Publishers who removed the free tier thought they had disabled free signups, but still got unwanted ones through theme forms, embedded forms and the API.",
+ "fix": "Added a paid-members only access setting that hides the free tier and refuses every free signup at the API with a readable message."
+}

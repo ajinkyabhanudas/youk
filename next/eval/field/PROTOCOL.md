@@ -225,3 +225,12 @@ PASS, all of, on the mid-size model: (b) at least 15 points of a hundred above (
 redrawn above 0 for both; broken builds at most (a) plus 2 of 56; work, start-up text left out, at most 30% above (a).
 Anything else is a FAIL. No rerun and no other wording on these cases.
 Second reading, not part of the verdict: two blind markers say for each case which of an (a) and a (b) build they would ship as its owner, and flag anything harmful.
+
+### Result 10, 2026-12-23: FAIL
+Good builds of 56 on the mid-size model: plain 22, control 25, youk10 28. youk10 is 10.7 points of a hundred above plain, needed 15 (90% range -2 to 23), and 5.4 above
+the control, needed 10 (range -4 to 14). By case youk10 did better than plain on 5, the same on 22, worse on 1 (k44: it invented a daily limit that broke the feature).
+Broken 2, limit 2. Added work 27.9%, limit 30%. Small model: 8 of 28 plain, 11 with youk10.
+On the practice cases the same text had reached 19 of 25 against 10. Most of that gain did not carry over to unseen cases: the list of patterns fitted the practice set.
+What the misses show: in 13 of the 28 cases no arm ever got a good build, and in many of them the regretted thing is what the owner plainly asked for. The real teams' fix
+was not to do it. Software alone cannot be right there; saying so can, and youk10 had been told to stop saying so. The blind reading by markers was not run.
+Checks per build: `answers/checks10.json`. Cases: `build10/`. One small-model builder made an empty cloud session by mistake and closed it; another was closed by us.

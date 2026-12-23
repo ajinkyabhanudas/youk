@@ -1,0 +1,5 @@
+{
+ "request": "Followers of a manufacturing order can subscribe to its state changes. Offer a separate notification type for each state: confirmed, planned, in progress, to close, done and cancelled.",
+ "regret": "Six types were unnecessary granularity and clutter for people choosing what to follow.",
+ "fix": "One \"order state\" notification type covers all state changes."
+}
