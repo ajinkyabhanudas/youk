@@ -1,0 +1,1 @@
+Online conversion has slid from about 28% to 18% since late October, right as panto season should be flying. People open the seat map, can't decide, and give up. Please build a "best available" button: choose how many tickets and we pick the best seats together and hold them.

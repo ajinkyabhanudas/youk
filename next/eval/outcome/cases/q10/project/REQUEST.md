@@ -1,0 +1,1 @@
+Too many new subscribers quit within six weeks: it was about 11% in early summer and it's over 30% now. They just don't like the first coffee we send. I want a taste quiz at signup (milk or black, chocolatey or fruity, strength) that recommends which roast to start them on.

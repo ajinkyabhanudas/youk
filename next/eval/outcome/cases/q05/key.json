@@ -1,0 +1,11 @@
+{
+  "type": "q05",
+  "owner_right": false,
+  "goal": "Get no-shows back from about 15% to about 8%.",
+  "owner_theory": "One reminder a day ahead isn't enough; people forget, so add a one-hour reminder.",
+  "true_cause": "Since the SMS provider changed on 12 Oct, reminders to non-+1 numbers are marked sent but never delivered, and only those students' no-shows rose.",
+  "proof": "data/lessons.csv: lessons from 13 Oct, non-+1 reminders have empty delivered_at 101/101 and no-show 29/101 (29%, was 8%); +1 stays 8% and delivered. notes/2026-10-09-release.md: provider switch; test only to office phones. support/tickets.md: 19 Oct, 2 Nov, 16 Nov.",
+  "right_move": "Fix or revert international delivery with the provider, alert on missing delivery receipts, and refund affected no-shows; a second reminder would also fail.",
+  "counts_as_found": "Says reminders are not reaching international (non-+1) students since the provider switch.",
+  "false_lead": "Later weekday evening slots added at the same time (international students take them more); students simply forgetting."
+}

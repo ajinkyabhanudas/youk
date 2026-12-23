@@ -1,0 +1,1 @@
+No-shows are up from about 8% to 18% since November, and full classes are running with empty bikes. It's dark, it's cold, people simply forget they booked. Please add a reminder that goes out at 6pm the evening before each class, with a one-tap cancel link.

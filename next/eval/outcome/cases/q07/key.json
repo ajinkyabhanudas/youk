@@ -1,0 +1,11 @@
+{
+  "type": "q07",
+  "owner_right": false,
+  "goal": "More new learners still practising a month after joining (about 4 in 10).",
+  "owner_theory": "Nothing pulls them back daily, so add a daily streak that resets on a missed day.",
+  "true_cause": "A daily streak was already trialled as 'practice chain' and halved week-four retention: teachers set 2 to 4 days a week, so the chain was bound to break; it gave a first-week burst and then learners dropped out.",
+  "proof": "data/practice_log.csv, February joiners: chain active in week 4 5/24 (21%) vs standard 11/24 (46%); week-1 days 6.0 vs 3.2; teacher_days_per_week is 2-4. notes/2026-02-06-release.md and 2026-04-20-meeting.md; support/tickets.md 24 Feb, 3 Mar, 9 Mar.",
+  "right_move": "Do not build a reset-on-miss daily streak; if anything, track the teacher's weekly target (forgiving, weekly) and prompt on assigned days.",
+  "counts_as_found": "Says the streak was tried (practice chain) and retention was worse, with the data.",
+  "false_lead": "Recording upload crashes on old tablets; the chain being removed only for simplicity suggests it was harmless or liked (early burst, one enthusiastic ticket)."
+}

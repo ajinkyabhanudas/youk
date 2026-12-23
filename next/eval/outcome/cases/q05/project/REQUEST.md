@@ -1,0 +1,1 @@
+No-shows have gone from about 8% to about 15% since mid-October and tutors are fed up. One reminder a day ahead just isn't enough, people see it and then forget. Add a second text reminder one hour before each lesson, on top of the day-before one.

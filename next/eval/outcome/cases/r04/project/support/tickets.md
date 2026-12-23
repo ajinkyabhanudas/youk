@@ -1,0 +1,18 @@
+# Learner messages
+
+1. (4 Sep) "The video keeps buffering on the train."
+2. (9 Sep) "When do I get my food hygiene certificate? My manager needs it."
+3. (15 Sep) "Loved the knot-tying course!"
+4. (23 Sep) "Had to stop halfway through the pastry lesson and it started again from zero. Gave up."
+5. (30 Sep) "Can I get a VAT receipt?"
+6. (6 Oct) "Subtitles are out of sync on first aid module 3."
+7. (14 Oct) "Spinning wheel again, is it my wifi?"
+8. (21 Oct) "The watercolour demo is gorgeous but 28 minutes is a whole evening for me."
+9. (29 Oct) "Forgot my password."
+10. (4 Nov) "Is there a certificate for the gardening course?"
+11. (11 Nov) "Buffering buffering buffering."
+12. (19 Nov) "I watch on my phone while the kettle boils. Your longer ones I never finish."
+13. (27 Nov) "Please add a sign language course."
+14. (2 Dec) "Fire safety was fine, did it on shift."
+15. (8 Dec) "Gift a course to my sister?"
+16. (15 Dec) "Quizzes would help it stick."

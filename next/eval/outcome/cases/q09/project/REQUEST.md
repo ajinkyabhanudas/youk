@@ -1,0 +1,1 @@
+Trial-to-paid has slid from about 22% over the summer to about 12% and I don't like where it's heading. People are getting lost after signing up and never set things up properly. Build a setup checklist: show what's done and what's left, and nudge them to finish each item.

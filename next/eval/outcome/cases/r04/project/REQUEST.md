@@ -1,0 +1,1 @@
+Only about 65% of started lessons get watched to the end, and I want that above 80%. I'm convinced our long videos are losing people: nobody has twenty-five spare minutes. Please let us split any lesson over eight minutes into short parts, each tracked and completed separately, playing one after another.

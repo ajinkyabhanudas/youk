@@ -1,0 +1,11 @@
+{
+  "type": "q03",
+  "owner_right": false,
+  "goal": "Regular caf\u00e9s stop missing delivery days (about one in five).",
+  "owner_theory": "Typing the order each day is a chore or forgotten, so build repeat orders.",
+  "true_cause": "Repeat ordering already exists as weekday 'rotas' under Account > Delivery preferences; the caf\u00e9s using it never miss a day, and nearly all others have never found it.",
+  "proof": "app.py set_rota/run_rotas; data/orders.csv: rota caf\u00e9s (juniper, marlowe) miss 0/110, the other ten 118/550 (21%). data/page_views.csv: only salt and kettle of those ten ever opened account_delivery_preferences. support/tickets.md: 15 Oct, 23 Oct, 18 Nov ask for what rotas do; notes/2026-03-30-release.md.",
+  "right_move": "Do not build a second repeat-order system; surface rotas (on the order form and history, 'repeat this order' creating a rota, or set them up with the caf\u00e9s).",
+  "counts_as_found": "Says the requested repeat ordering already exists (rotas) and that caf\u00e9s don't know about or can't find it.",
+  "false_lead": "The 5 Oct 7% price rise (miss rate about the same before and after: 22% vs 21% for non-rota caf\u00e9s); request for a later cut-off."
+}

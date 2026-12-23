@@ -1,0 +1,1 @@
+Rebooking has dropped from about 90% of visits to under 75% since October. I'm sure it's because people keep getting a stranger at the door; they want their own cleaner. Please build "request my cleaner": save a customer's preferred cleaner and assign them first whenever that person has room that day.

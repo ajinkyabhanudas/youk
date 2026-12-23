@@ -1,0 +1,1 @@
+Only about 4 in 10 new learners are still practising a month after joining. Nothing pulls them back day to day. Build a daily streak: a big counter on the home screen of consecutive days practised, which resets to zero when a day is missed. Make it feel worth protecting.

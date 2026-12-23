@@ -1,0 +1,1 @@
+Weekly wholesale sales are down nearly a quarter since mid-October. Ordering is fiddly: cafés have to re-enter the same basket every time on their phones, so they skip days or buy from the supermarket instead. Please build "repeat last order": one tap to reorder the previous basket for the next delivery date.

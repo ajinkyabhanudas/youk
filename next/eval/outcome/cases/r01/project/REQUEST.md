@@ -1,0 +1,1 @@
+About 23% of hires come back late, and then the next customer turns up to an empty shelf. I think most people aren't chancing it, they just lose track of the date. Build an automatic reminder the day before a hire is due, by text, or email if there's no mobile.

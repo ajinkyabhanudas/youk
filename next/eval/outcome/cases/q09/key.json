@@ -1,0 +1,11 @@
+{
+  "type": "q09",
+  "owner_right": false,
+  "goal": "Recover trial-to-paid from about 12% back to about 22%.",
+  "owner_theory": "People get lost in setup, so build a setup checklist.",
+  "true_cause": "The fall is entirely mix: since 16 Sept the free-invoice-template page and its ads bring many one-off users who almost never pay; conversion of everyone else is unchanged.",
+  "proof": "data/signups.csv: before 16 Sept 51/230 (22%); after, other pages 37/170 (22%), /free-invoice-template 4/160 (2%). Setup completion of other signups rose 67% to 74% after the redesign. notes/2026-09-15-release.md; support/tickets.md 24 Sep, 6 Oct, 21 Oct, 12 Nov.",
+  "right_move": "Do not build the checklist for this; change the ads/template page (give the file without an account, or retarget) and report conversion by source.",
+  "counts_as_found": "Says the drop comes from the free template page/ads bringing the wrong people, with other sources unchanged.",
+  "false_lead": "The setup screen redesigned the same day (one ticket about VAT toggle)."
+}

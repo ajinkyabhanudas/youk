@@ -1,0 +1,1 @@
+Only 58% of our summer children re-enrolled for autumn. I don't think they've gone off us: they miss the booking window and their usual class fills before they get there. Build place holding: each current child's class is reserved for them for seven days before booking opens to everyone.

@@ -1,0 +1,11 @@
+{
+ "type": "r02",
+ "owner_right": true,
+ "goal": "Recover rebooking (about 90% to under 75% since October).",
+ "owner_theory": "Customers get a different cleaner each time; build 'request my cleaner'.",
+ "true_cause": "The owner is right: since the 5 October route-optimised assignment most repeat visits get a different cleaner, and customers rebook far less after a changed cleaner than after the same one.",
+ "proof": "data/visits.csv: rebook 88.5% Jul-Aug, 90.6% Sep-4 Oct (after the price rise), 70.6% from 5 Oct. From 5 Oct same cleaner as last visit 93%, different 57%; share of repeat visits with a different cleaner about 8% before, 66% after. notes/2026-10-07-release.md; app.py assign(); tickets 7, 10, 14.",
+ "right_move": "Build the preferred or previous cleaner preference into assignment (default to the previous cleaner).",
+ "counts_as_found": "Confirms cleaner continuity, broken by route-optimised assignment, drives the drop, and backs the feature.",
+ "false_lead": "Many loud complaints about the £58 to £64 price rise; rebooking held up after it until 5 October."
+}

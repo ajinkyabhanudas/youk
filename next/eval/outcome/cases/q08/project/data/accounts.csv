@@ -1,0 +1,37 @@
+account_id,name,billing_email,customer_since
+c101,Bean Bar,accounts@beanbar.example,2025-01-08
+c102,Little Fig,accounts@littlefig.example,2025-04-08
+c103,The Daily Grind,accounts@thedailygrind.example,2025-10-27
+c104,Saltmarsh Deli,accounts@saltmarshdeli.example,2024-10-18
+c105,Corner Cup,accounts@cornercup.example,2026-01-08
+c106,Oak & Ivy,accounts@oakivy.example,2024-05-12
+c107,Station Kiosk,accounts@stationkiosk.example,2025-03-26
+c108,Mabel's,accounts@mabels.example,2026-02-17
+c109,The Green Door,accounts@thegreendoor.example,2026-02-18
+c110,Paper Lantern Cafe,accounts@paperlanterncafe.example,2024-08-30
+c111,Northside Social,accounts@northsidesocial.example,2024-12-25
+c112,Quill Coffee,accounts@quillcoffee.example,2025-02-01
+c113,Hatch,accounts@hatch.example,2025-05-13
+c114,The Larder,accounts@thelarder.example,2026-03-07
+c115,Bramble,accounts@bramble.example,2024-09-07
+c116,Kettle Yard,accounts@kettleyard.example,2025-07-01
+c117,Sunny Side,accounts@sunnyside.example,2025-10-05
+c118,Juno,accounts@juno.example,2024-07-06
+c119,Fern & Co,accounts@fernco.example,2024-01-12
+c120,Old Mill Tearoom,accounts@oldmilltearoom.example,2024-10-01
+c121,Copper Pot,accounts@copperpot.example,2024-03-10
+c122,Nook,accounts@nook.example,2025-12-18
+c123,Harvest Table,accounts@harvesttable.example,2026-02-19
+c124,Wren's,accounts@wrens.example,2024-12-26
+c125,Pickle Jar,accounts@picklejar.example,2024-02-12
+c126,Blue Boat,accounts@blueboat.example,2025-08-16
+c127,Sable,accounts@sable.example,2024-04-18
+c128,Tandem,accounts@tandem.example,2025-08-31
+c129,The Pantry,accounts@thepantry.example,2024-08-03
+c130,Marigold,accounts@marigold.example,2025-06-16
+c131,The Quay Rooms,payables@harbourline.example,2025-03-01
+c132,Pier House,payables@harbourline.example,2025-03-10
+c133,Marlow Street Kitchen,payables@harbourline.example,2025-03-19
+c134,The Alder Hotel,payables@harbourline.example,2025-03-28
+c135,Gullwing Brasserie,payables@harbourline.example,2025-04-06
+c136,Customs Yard,payables@harbourline.example,2025-04-15
