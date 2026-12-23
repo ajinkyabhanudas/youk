@@ -4,6 +4,8 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Field test 7 (2026-12-23), on working software: 40 fresh regrets, 160 builds, two model sizes. youk 50 / 49 of 80 against plain 28 / 29, +26 points (needed 10); 13.1% more tokens (limit 10%). FAIL under the rule. All of the gain is in warnings to the owner. Agents of tests 4 to 7 were also shown a message about customer value, on both sides; disclosed. Archive or keep: owner decides.
+
 - six field tests on real mistakes from 15 public products (`next/eval/field`), pass marks set first. youk passed none: lessons from other projects changed 0 of 40 outcomes, planning first gave 32 of 40 right builds against 31.
   the owner asked for a product manager layer. asked for advice, an agent already gives that view. when nobody asks, making it advise itself first avoided 49% of real product regrets against 41%; the mark was 15 points. no more variants tried, on purpose.
   so the skill now does only that, lessons are optional and off, and the readme leads with the failures. fixed: `youk.py look | head` crashed. stage 1 of the old revival plan (owner tries it) is withdrawn.

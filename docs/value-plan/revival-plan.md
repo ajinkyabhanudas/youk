@@ -1,12 +1,15 @@
 # Reviving youk: where it stands and what would justify going on
 
-2026-12-22. Replaces the plan of the same day, which was written before the field tests and bet on lessons across projects. Evidence:
+2026-12-23, after the seventh and last field test. Evidence:
 [`next/eval/field`](../../next/eval/field/README.md).
 
 ## Verdict
 
-**youk is not ready to launch, to be turned on globally, or to be tried by its owner.** It failed all six field tests on real mistakes from public
-products. No launch text is kept here, because no claim in it would be true yet.
+**Under the rule set beforehand, youk is archived.** The last test asked for at least 10 points of benefit and at most 10% more tokens. youk gave 26
+points and cost 13% more. The rule needs both, so this is a fail, and the limit is not moved after the fact.
+
+Nothing has been archived yet. The benefit was much larger than expected, so the owner decides: apply the rule, or knowingly accept the cost.
+Accepting it would be an exception, not a pass.
 
 ## What the evidence says about each idea
 
@@ -16,7 +19,8 @@ products. No launch text is kept here, because no claim in it would be true yet.
 | A better planning method | no gain over one sentence, in made-up and real cases | dropped |
 | Plan, build, prove with tests | 32 of 40 against 31 | dropped |
 | Product manager questions, when asked for advice | +2 points of a hundred | not needed; agents do this when asked |
-| Product view when nobody asks | +9 and +8 points, marks were 10 and 15 | the only idea still alive |
+| Product view when nobody asks, described builds | +9 and +8 points, marks were 10 and 15 | missed |
+| Product view when nobody asks, working software | +26 points, mark was 10; 13% more tokens, limit was 10% | benefit shown, cost missed; owner decides |
 
 ## The product view
 
@@ -29,16 +33,20 @@ that, but mostly do so only when asked. The skill now asks for them, before each
 
 Not tested: whether this view helps growth. Git history shows what teams took back, not what customers paid for or left over.
 
-## What would change the verdict
+## The last test, as set beforehand
 
-One new test, on running software rather than descriptions, with fresh cases and the skill as it is now:
+On running software rather than descriptions, with fresh cases and the skill as it is now:
 
 1. At least 40 real product regrets, built as small working apps, hidden checks, two model sizes.
 2. *Pass:* the regret is removed or named at least 10 points of a hundred more often than with no skill, with no request dropped, and at most
    a tenth more tokens.
 3. *Stop:* anything less. Then archive youk and publish the results as the useful part.
 
-Only after a pass: five outside builders with the skill switched on, then a public launch that leads with the failures.
+Known weaknesses: both sides had been shown a message about customer value, which may have lifted the plain side; the whole gain is in warnings, not in the
+software; useless warnings were not counted; models did the marking.
+
+If the owner keeps youk, the open question is whether real builders find the warnings worth reading. The next step would be the owner and then five outside
+builders, before any public launch.
 
 ## Who it would be for
 
@@ -59,5 +67,5 @@ If agent makers have their agents offer this view unasked, youk has no job left.
 
 ## The owner decides
 
-- Whether the one further test is worth its cost, or youk stops here.
+- Whether to archive youk under the rule, or keep it as an experiment that costs about 2,500 more tokens per feature.
 - What happens to the old servers. They have not been touched.

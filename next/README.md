@@ -1,16 +1,18 @@
 # youk, next version (experiment)
 
-**Status: no proven benefit yet.** We tested youk six times against real mistakes from 15 public products, with the pass mark written down before
-each run. It missed the mark every time. [All results, with the failures](eval/field/README.md).
+**Status: experimental, no test passed.** We tested youk seven times against real mistakes from public products, with the pass mark written down before
+each run. It missed the mark every time. The last test showed a clear benefit but cost more than we allowed. [All results, with the failures](eval/field/README.md).
 
 | Does youk help with... | Without | With | Verdict |
 |---|---|---|---|
 | planning, using lessons from other products | 29 and 30 of 40 mistakes avoided | 29 and 28 | no |
 | writing code that avoids a known mistake | 31 of 40 builds right | 32 | no |
-| product decisions, when nobody asks for advice | 41% of later regrets avoided | 49% | maybe a little; we required 15 points and got 8 |
+| product decisions, described builds | 41% of later regrets avoided | 49% | too little; we required 15 points and got 8 |
+| product decisions, working software | 36% avoided or warned about | 62% | yes, but 13% more tokens; our limit was 10% |
 
 Today's coding agents already foresee most of this. The one gap we found: asked for advice, an agent named 65 to 73% of the product decisions
-that real teams later took back; told to just build, it avoided about 36%. youk now works only on that gap, and has not closed it.
+that real teams later took back; told to just build, it avoided about 36%. youk now works only on that gap. It narrows it by warning you: the
+software it builds is no different.
 
 ## What it does
 
@@ -81,6 +83,6 @@ finds out which were true.
 
 ## What is not proven
 
-Any benefit; see the top. The product tests judged descriptions of what would be built, written by one model and marked by two others, not
-finished software or real customers. Lessons cost about 21,000 more tokens per feature with 150 of them, so they are off until you ask for them.
+That the benefit is worth its cost, or that real owners find the warnings useful: models marked them, and nobody counted the useless ones.
+The apps were small. Lessons cost about 21,000 more tokens per feature with 150 of them, so they are off until you ask for them.
 Nobody has yet used it for months. "Held" means the code stayed, not that customers were happy.
