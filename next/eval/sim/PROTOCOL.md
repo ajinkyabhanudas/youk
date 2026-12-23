@@ -21,7 +21,15 @@ direction), **S** (small corrections) or **C** (carry on); how many of the four 
 
 **Practice** on 4 cases, as many rounds as needed; everything may change. **Exam** on 10 new cases that nobody looks at until the skill is frozen; run once per version, never on the same cases twice.
 
-**PASS, all three:** (1) D in **three** is at most half of D in **fix**, and at least 2 of 20 judgments fewer; (2) wants met in **three** at least as many as in **ask**; (3) tokens the agent side
-spends in **three** are no more than in **fix**.
+**Changed before any build existed: the owner raised the bar.** What is built must move a business number, or it is a failure, however much the owner likes it. So the old pass mark is replaced:
 
-**Limits.** A model playing an owner is not an owner. It is more patient, more literal, and shares the builder's blind spots. A pass here means "good enough to be worth a real person's time", not proof.
+- Every case gets records (six past weeks with what was done and what came of it, and this week's open items), a list of things staff can do with the minutes each takes, and a weekly limit of
+  minutes. Every builder gets these. A hidden file holds what each action on each open item would really earn, made by a rule that the past weeks show and the request does not mention.
+- **The week.** A low-cost model plays the worker. It sees only the finished product in the browser, at most 20 steps, and writes down what it would do this week. `world.py` checks the minutes and adds up
+  the result. No model scores this. **Lift** = (result - today's habit) / (best possible - today's habit).
+- **Success for a case** = the owner would not change direction (neither judge says D) **and** lift is at least 40%. Everything else is a failure.
+
+**PASS, both:** **three** succeeds in at least 8 of 10 exam cases, and in at least 2 more than each of **fix** and **ask**. Agent tokens are reported for all.
+
+**Limits.** A model playing an owner or a worker is not one. It is more patient, more literal, and shares the builder's blind spots. The records are invented and cleaner than real ones. A pass means
+"likely to move the number in a business like these", not that it moved one.
