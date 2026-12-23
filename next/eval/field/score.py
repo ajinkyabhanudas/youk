@@ -1,4 +1,4 @@
-"""python3 score.py: recompute every field test result from the published marks. Test 3 is in build/results.txt."""
+"""python3 score.py: recompute the field test results from the published marks. Test 3 is in build/results.txt."""
 import json
 from pathlib import Path
 
@@ -36,3 +36,28 @@ report(2, "truth2", "marks2", {"one sentence": ["a"], "with state check": ["b"]}
 report(4, "truth4", "marks4", {"asked, one sentence": ["a1", "a2"], "asked, product questions": ["b1", "b2"]})
 report(5, "truth4", "marks5", {"expert sentence": ["b1", "b2"], "no note": ["a1", "a2"], "product note": ["c1", "c2"]})
 report(6, "truth6", "marks6", {"no note": ["a1", "a2"], "youk": ["d1", "d2"]})
+
+
+def report7():
+    checks, marks, tokens = load("checks7"), load("marks7"), load("tokens7")
+    name_only = {k for k in checks["plain_mid"] if not (HERE.parent / "build7" / k / "hidden" / "careful.py").exists()}
+
+    def lost(run, k):
+        works, regret = checks[run][k]
+        return works != "WORKS" or (k in name_only and regret == "REMOVED")
+
+    def total(arm, count):
+        return sum(count(f"{arm}_{size}", k) for size in ("mid", "small") for k in checks["plain_mid"])
+
+    gain = 0
+    for n, m in enumerate(marks, 1):
+        plain, youk = (total(a, lambda r, k: not lost(r, k) and (checks[r][k][1] == "REMOVED" or m[k][r]))
+                       for a in ("plain", "youk"))
+        gain += youk - plain
+        print(f"test 7, marker {n}, avoided: plain {plain}/80 | youk {youk}/80")
+    cost = [sum(sum(v) for r, v in tokens.items() if r.startswith(a)) for a in ("plain", "youk")]
+    print(f"   youk over plain: {100 * gain / 160:+.1f} points of a hundred (needed 10) | broken or dropped: plain "
+          f"{total('plain', lost)}, youk {total('youk', lost)} | tokens {100 * (cost[1] / cost[0] - 1):+.1f}% (limit 10%)")
+
+
+report7()

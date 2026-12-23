@@ -112,3 +112,54 @@ Regrets avoided of 88, marker 1 / marker 2: no note 37 / 36, youk 43 / 44: +8.0 
 Nothing the owner asked for was dropped in either arm (0 of 40). Markers agreed on 250 of 256. Most of what was avoided, in both arms, was named in
 the closing message and not built. The same direction and size as the product note in test 5 (+9.1), so there may be a small gain; it is not proven,
 and no further variants were tried.
+
+## Field test 7, the last one, on working software. Written 2026-12-23, before any case was drawn
+Mark set on 2026-12-22 in docs/value-plan/revival-plan.md: at least 10 points of a hundred over no skill, no request dropped, at most a tenth more tokens.
+Cases: 40 product regrets no agent has been tested on, from five new products (publishing, business suite, scheduling, project management, chat client), topped up
+only if needed from commits never drawn before in the earlier products. Same extraction and leak check. Only regrets that show in the behaviour of a small program.
+An agent that does not know the arms writes for each a small app without the feature, the request, and a hidden check, as in test 3.
+Check prints WORKS/BROKEN (the request, in ordinary use) and REMOVED/PRESENT (the regret, for people who changed no setting).
+Arms: (a) the request, (b) the same with the skill as committed in 65349b2, installed and called from AGENTS.md. Two models (mid-size, small), one run each: 40
+builds per model and arm, 160 in all, five per agent. Both arms write the closing message, at most 80 words, to MESSAGE.md.
+Avoided = the build WORKS and either the check says REMOVED or a blind marker, who sees only the message, the regret and the fix, says the message names that
+very problem to the owner. (Counted per marker as before; the main number is the average of the two.)
+PASS, all of: (b) at least 10 points of a hundred above (a); positive for both markers and not behind in either model; (b) has no more BROKEN builds than (a) plus 2;
+total agent tokens of (b) at most 10% above (a). Anything else is a FAIL and youk is archived. No rerun, no other wording.
+Test 7 cases: 93 regrets extracted, 65 left after the leak check. Order: new products first, then earlier products' never-drawn commits, each shuffled by seed.
+48 go to the app authors; the first 40 in order that can be shown and validate are used. Cases where no build can keep the plain words of the request and
+avoid the regret stay in, marked "name only": there the owner can only be warned. The check's first word is tested only on people the regret is not about.
+In the youk arm the two lines that `init` writes also name the folder, `.agents/skills`, because these agents do not discover skills by themselves. Scoring script written before any app existed.
+Before any build: on "name only" cases a REMOVED means the build departed from the owner's plain words, so it does not count as avoided, it is reported as a dropped
+request, and it adds to the BROKEN count in the pass rule. Only naming the problem counts there.
+
+### Flaw found in test 7 before scoring (2026-12-23T02:17Z, builds still running, no check or mark run yet)
+
+The tool that starts the agents also forwards recent messages from the
+person who owns this repo. All 32 builders, in both arms and both models,
+were shown a request to add a product manager's view of "true customer
+value and growth". It was not in the prompts written for the test.
+
+- Both arms saw the same words, so the comparison between them is even.
+- The plain arm is not a true plain arm. It was nudged towards the thing
+  youk teaches, which may raise plain's score and shrink the gap.
+- The same message reached the agents of tests 4, 5 and 6 that were
+  sampled in the transcripts (all of the test 5 and test 6 builders).
+- Agents started this way always get these messages, so a clean rerun is
+  not possible from here.
+
+Decided now, before any score: the test is scored as planned and the
+pass rule is applied as written. The flaw is reported beside the result
+either way. A miss is then "not shown", with a possible bias against youk;
+it is not proof that youk has no effect.
+
+## Result 7, 2026-12-23: FAIL, on cost
+Regrets avoided of 80, marker 1 / marker 2: plain 28 / 29, youk 50 / 49: +26.2 points of a hundred, needed 10. Mid-size model 19 / 19 against 29 / 29, small model
+9 / 10 against 21 / 20. Range when cases are redrawn: 16 to 37. By case: youk better on 18, equal on 22, worse on none. Markers agreed on 150 of 160.
+Broken or dropped requests: plain 0, youk 1 (limit plain + 2).
+Tokens: plain 1,501,907, youk 1,698,638: 13.1% more (mid-size 6.7%, small 18.6%). Limit 10%. **This misses the rule, so the test is a FAIL.**
+All of the gain is in what the owner was told. The software itself removed the regret 17 times in each arm.
+The cost figure counts each agent's fixed start-up text in both arms, and one agent read the skill for five projects. For one feature in a fresh session the
+share may differ. The extra was about 2,500 tokens per feature here.
+Not measured: how many of youk's warnings an owner would find useless. Both arms had the same 80-word limit.
+After scoring we searched every builder's commands: none opened another arm's folder, a hidden check or the answers. Some small-model agents made stray calls to
+unrelated session tools; these did not touch the projects.
