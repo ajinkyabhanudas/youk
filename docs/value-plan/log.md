@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 13: would showing several directions put the owner's next request on the table? FAIL: one 1 of 11, three 0, three separate agents 1. Guessing what he will say is finished as an idea.
+  What is left: he spots a wrong thing once he can use it. `next/three-ways/` gives him three directions to click through before the build. A cold try worked in 63 seconds. Unproven until he uses it; rule in `next/eval/show/PROTOCOL.md`.
+
 - Owner: the problem is one he has himself; people have to supply the direction that agents never question. Tested on his own past sessions from five other pieces of work (kept private): could a fresh agent raise his objection before he did? Bar set first: match 40% of direction changes, speak in at most 25% of moments he was content with. Two prompts, 33 moments.
   FAIL. The stepping-back prompt spoke at 9 of 11 direction changes but clearly made his point at only 3, and it spoke at 11 of 22 content moments. A one-line question: 6 of 11 and 8 of 22. Read by the session that ran it, not by a blind marker.
   Learned: about 1 in 6 of his replies changed the direction, and most repeated something he had said before. Next, untested: a few standing rules in his own words, measured by whether that share falls.

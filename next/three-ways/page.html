@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#f1f4f5);--dim:light-dark(#4d5a61,#a9b8bf);--panel:light-dark(#e3ecf0,#1b2930);--card:light-dark(#ffffff,#22333b);--line:light-dark(#b9c8cf,#3a4d56);--slate:light-dark(#2e6f8e,#7fc0de);--red:light-dark(#c90f0a,#ff7a70);--on:light-dark(#ffffff,#10191e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:26px}h3{font-size:20px}p{margin:0 0 10px;max-width:66ch}small,.dim{color:var(--dim);font-size:14px}
+button,input,textarea{font:inherit;color:inherit}button{min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:none;cursor:pointer;border-radius:4px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.go{background:var(--ink);color:var(--bg)}
+input,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+header,main>section{padding:28px max(5vw,16px)}header>*,main>section>*{max-width:1160px;margin-inline:auto}
+header{border-top:10px solid var(--red);padding-bottom:20px}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 max(5vw,16px);max-width:calc(1160px + 10vw);margin:auto;gap:6px}
+#tabs button{text-align:left;border:0;border-radius:6px 6px 0 0;padding:14px;background:none;border-bottom:3px solid var(--line)}
+#tabs button b{display:block;font:600 19px/1.15 "Source Serif 4",Georgia,serif}#tabs button span{font-size:14px;color:var(--dim)}
+#tabs [aria-selected=true]{background:var(--panel);border-color:var(--red)}
+main>section{background:var(--panel);padding-bottom:40px}
+[data-part]{background:var(--card);border-radius:6px;padding:18px;margin-block:14px}
+.mark{display:flex;gap:6px;justify-content:flex-end;margin-top:14px}.mark button{font-size:14px;padding:6px 12px;border-color:var(--line);color:var(--dim)}
+.mark [aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:var(--on)}.mark .no[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+main>section>.bet{font-size:18px;max-width:1160px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+footer{padding:28px max(5vw,16px) 40px}footer>*{max-width:1160px;margin-inline:auto}
+#reply{white-space:pre-wrap;border-left:0;background:var(--panel);padding:16px;border-radius:6px;margin-block:14px}
+@media(max-width:640px){#tabs button{padding:10px 8px}#tabs button b{font-size:16px}#tabs button span{display:none}}
+</style>
+</head>
+<body>
+<header><h1>{{QUESTION}}</h1><p>{{SUBLINE}}</p></header>
+<div id="tabs" role="tablist"></div>
+<main>
+<!-- Three of these. data-part names a piece the owner can call right or wrong. Give everything he can click a real effect.
+<section data-way="Short name" data-bet="One line: what has to be true for this to be the right one">
+  <p class="bet">...</p>
+  <div data-part="the path a goal takes">...</div>
+  <p class="dim">What you give up: ...</p>
+</section>
+-->
+{{WAYS}}
+</main>
+<footer>
+<h2>Your answer</h2>
+<div class="row" id="picks"></div>
+<p style="margin-top:14px"><label for="note">Anything none of them got</label><input id="note" autocomplete="off"></p>
+<div id="reply" aria-live="polite"></div>
+<div class="row"><button class="go" id="copy">Copy my answer</button><small id="copied"></small></div>
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i),ways=[...document.querySelectorAll('[data-way]')];
+let s={at:0,pick:-1,marks:{},note:''};
+const el=(t,p,txt)=>{const e=Object.assign(document.createElement(t),p);if(txt)e.textContent=txt;return e};
+ways.forEach((w,i)=>{
+  const b=el('button',{type:'button',id:'tab'+i,onclick:()=>{s.at=i;draw()}});b.setAttribute('role','tab');
+  b.append(el('b',{},w.dataset.way),el('span',{},w.dataset.bet));$('tabs').append(b);
+  $('picks').append(el('button',{type:'button',id:'pick'+i,onclick:()=>{s.pick=s.pick===i?-1:i;draw()}},'Build “'+w.dataset.way+'”'));
+  w.querySelectorAll('[data-part]').forEach(p=>{
+    const k=i+'|'+p.dataset.part,m=el('div',{className:'mark'});
+    for(const [v,t] of [['yes','Keep this'],['no','Not this']]){const c=el('button',{type:'button',className:v,onclick:()=>{s.marks[k]===v?delete s.marks[k]:s.marks[k]=v;draw()}},t);c.dataset.k=k;c.dataset.v=v;c.setAttribute('aria-label',t+': '+p.dataset.part);m.append(c)}
+    p.append(m)})});
+$('picks').append(el('button',{type:'button',id:'pick-2',onclick:()=>{s.pick=s.pick===-2?-1:-2;draw()}},'None of these'));
+const list=v=>Object.entries(s.marks).filter(([k,x])=>x===v&&ways[+k.split('|')[0]]).map(([k])=>{const [i,p]=k.split('|');return '- '+p+' (from “'+ways[i].dataset.way+'”)'}).join('\n');
+function text(){const y=list('yes'),n=list('no');
+  return [s.pick>=0?'Build “'+ways[s.pick].dataset.way+'”.':s.pick===-2?'None of these three. Show me three new ones, not versions of these.':'',y&&'Keep:\n'+y,n&&'Leave out:\n'+n,s.note&&'Missing from all three: '+s.note].filter(Boolean).join('\n\n')}
+function draw(){
+  ways.forEach((w,i)=>{w.hidden=i!==s.at;$('tab'+i).setAttribute('aria-selected',i===s.at)});
+  [0,1,2,-2].forEach(i=>{const b=$('pick'+i);if(b)b.className=s.pick===i?'go':''});
+  document.querySelectorAll('.mark button').forEach(b=>b.setAttribute('aria-pressed',s.marks[b.dataset.k]===b.dataset.v));
+  $('reply').textContent=text()||'Pick one, or mark parts as you go. Your answer writes itself here.';$('copied').textContent=''}
+$('note').oninput=e=>{s.note=e.target.value.trim();draw()};
+$('copy').onclick=async()=>{if(!text())return $('copied').textContent='Pick one or mark a part first.';
+  try{await navigator.clipboard.writeText(text());$('copied').textContent='Copied. Paste it to your agent.'}
+  catch{getSelection().selectAllChildren($('reply'));$('copied').textContent='Selected. Copy it with your keyboard.'}};
+const start=d=>{if(d&&d.marks){s=d;$('note').value=s.note}draw()},hot=self.claude?.hot;
+hot?.snapshot?.(()=>s);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

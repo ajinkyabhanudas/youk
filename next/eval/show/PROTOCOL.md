@@ -17,3 +17,15 @@ the main thing his reply asks for. Unsure is a miss. A hit counts only if both m
 as much, unless **apart** hits at least 2 more.
 
 **Limits.** One owner, few moments, and the idea came from reading some of the same moments. This tests whether the right direction is on the table, not whether he would pick it.
+
+## Result (2026-12-23): not met
+
+Moments hit, both markers agreeing: **one 1 of 11, three 0 of 11, apart 1 of 11.** Each marker alone gave every set 1 of 11. Four of the 11 **one** answers ran 2 to 9 words over the limit.
+Several directions written in words do not put the owner's next request on the table. With the stepping-back agent before it, this is the end of trying to guess what he will say.
+
+**What it does not test.** Whether an owner who can click through a direction rejects a wrong one sooner than an owner who reads about it. Only a person can answer that. `next/three-ways/` is
+built to ask it, and is **unproven**: it is not in the plugin. One cold try by a low-cost agent on an unrelated request made a working page with three different products in 63 seconds
+(about 90,000 tokens in all, most of them the session's own starting context).
+
+**How it will be judged:** the owner uses it on his next real choices. Keep it if in at least 3 of the first 5 he picks a direction or parts of one, and what is built from that pick does not
+have to change direction. Otherwise drop it.
