@@ -1,15 +1,19 @@
 ---
-name: youk changed (or failed to change) what I built
-about: The most useful thing you can tell us. No code or client names needed.
+name: How the warnings did
+about: The most useful thing you can tell us, good or bad. No code or client names needed.
 labels: result
 ---
 
-**The lesson, in general words:**
+**Features built with the five lines in place:**
 
-**What you were building:**
+**Warnings that were useful** (changed what you did, or you were glad to know):
 
-**What the agent would probably have built without it:**
+**Warnings you already knew:**
 
-**What happened:** it helped / it was wrong / it was ignored / it got in the way
+**Useless warnings:**
+
+**Are the lines still in your project, and why?**
+
+**You are:** building your own product / building for clients / an engineer on a team / other
 
 **Agent and model:**

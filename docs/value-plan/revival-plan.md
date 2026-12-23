@@ -39,7 +39,7 @@ Not tested: whether this view helps growth. Git history shows what teams took ba
 
 1. **The owner, two weeks.** Put the five lines in one real project. After each feature, note one word per warning: useful, known or useless.
    *Go on* if at least half were useful. *Stop* if most were useless: then the marking models were wrong about people.
-2. **Five outside builders, same count.** Only after step 1.
+2. **Nine outside builders, in three groups.** Only after step 1. Groups and limits: [`fit.md`](fit.md).
 3. **Public launch.** Lead with the test and the seven failures before it. The five lines are the pitch: nothing to install, works with any agent.
 
 ## What makes it different
