@@ -4,7 +4,7 @@
 Standard library only, no network, no model. Git decides the results, not the model that gave the
 advice. Nothing stored here is ever run as a command.
 
-    youk.py init                      add two lines to AGENTS.md or CLAUDE.md so agents use youk
+    youk.py init                      add youk's note to AGENTS.md or CLAUDE.md, or update an older one
     youk.py look "feature"            settle what git can settle, then show what matters here
     youk.py add --feature F --call C --pattern P --kind data --has TEXT [--declined|--unanswered] [--basis known]
     youk.py settle ID held|reworked|open --why "..."
@@ -47,9 +47,13 @@ MINE_COMMITS, MINE_DAYS, MINE_SHOW = 5000, 120, 12
 KINDS = ("data", "scope", "order", "interface", "measure")
 RIGHT, WRONG = ("held", "returned"), ("reworked",)
 FENCE = ("<!-- youk:start -->", "<!-- youk:end -->")
+# This exact text passed field test 8 (next/eval/field). Changing a word means testing again.
 BLOCK = f"""{FENCE[0]}
-Before writing code for a new feature, follow the `before-you-build` skill, without being asked.
-Skip it for bug fixes, refactors and small edits.
+Before writing code for a new feature, first ask yourself, as its product owner: who is worse off, what do people who never asked for it get by
+default, where do customers differ too much for one rule, would something smaller do? Build in what keeps to the request; where a point goes against
+the request, build the request. End the closing message with the one or two points about the people it affects that the owner is most likely to
+regret, each with what you did or suggest. Never code, tests or setup there; if nothing qualifies, leave it out. No extra files or steps. Skip all
+this for fixes, refactors and small edits.
 {FENCE[1]}
 """
 
@@ -371,11 +375,18 @@ def cmd_init(args: argparse.Namespace) -> None:
                 path.write_text(new, encoding="utf-8")
                 print(f"removed from {path.name}")
         return
-    if FENCE[0] in text:
+    if BLOCK in text:
         print(f"already in {target.name}")
         return
+    if FENCE[0] in text:
+        if FENCE[1] not in text:
+            die(f"{target.name} has the start of the youk lines but not the end; delete what is left of them and run init again")
+        pattern = re.escape(FENCE[0]) + r".*?" + re.escape(FENCE[1]) + r"\n?"
+        target.write_text(re.sub(pattern, lambda _: BLOCK, text, count=1, flags=re.S), encoding="utf-8")
+        print(f"updated the youk lines in {target.name}; undo with: init --remove")
+        return
     target.write_text((text.rstrip("\n") + "\n\n" if text else "") + BLOCK, encoding="utf-8")
-    print(f"added two lines to {target.name}; undo with: init --remove")
+    print(f"added a short note to {target.name}; undo with: init --remove")
 
 
 def main(argv: list[str] | None = None) -> int:
