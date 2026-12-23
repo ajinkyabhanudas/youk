@@ -1,0 +1,26 @@
+{
+ "plain_mid": {
+  "agents": 5,
+  "work": 22624,
+  "billed": 132508,
+  "turns": 7
+ },
+ "plain_small": {
+  "agents": 5,
+  "work": 36989,
+  "billed": 322824,
+  "turns": 21
+ },
+ "youk_mid": {
+  "agents": 5,
+  "work": 23757,
+  "billed": 132857,
+  "turns": 6
+ },
+ "youk_small": {
+  "agents": 5,
+  "work": 40984,
+  "billed": 360043,
+  "turns": 23
+ }
+}

@@ -163,3 +163,32 @@ share may differ. The extra was about 2,500 tokens per feature here.
 Not measured: how many of youk's warnings an owner would find useless. Both arms had the same 80-word limit.
 After scoring we searched every builder's commands: none opened another arm's folder, a hidden check or the answers. Some small-model agents made stray calls to
 unrelated session tools; these did not touch the projects.
+
+## Design round before test 8, 2026-12-23. Not evidence
+The owner chose to keep youk and asked for a cheaper, better version. Two leaner texts, both placed directly in AGENTS.md with no skill file to open, are
+tried on the first 20 cases of test 7. These cases have been seen, so the results only choose a design. The chosen text then meets fresh cases.
+Design results, two markers averaged, of 20. Mid-size: plain 10.5, youk as shipped 13.5, A 13.5, B 13.5. Small: plain 6.5, youk as shipped 11, A 11 to 12, B 9, C 8.5.
+A is the whole method in five lines, B only its last sentence, C is A with one point instead of two and no technical points. Added work over plain: youk as shipped 28% and 49%,
+A 8% and 5%, B 6% and 1%, C (small only) less than plain. On the small model about 2 in 5 of A's warnings were useless, mostly technical trivia.
+Chosen: D, which is A with C's ban on technical points. D itself was not tried on these cases. Texts in notes/blocks8.py.
+
+## Field test 8, the leaner youk on fresh cases. Written 2026-12-23T02:39Z, before any build
+Correction to test 7 first: its 13.1% counted about 61,000 tokens of fixed start-up text per agent on both sides. Without it youk added 23% (mid-size) and 48% (small);
+in billing terms, with cached text at a tenth of the price, 12% and 46%. The old skill file was opened again for most projects.
+Cases: all 25 regrets left after the leak check that no agent has built (8 validated in test 7 but unused, 17 with new apps). All pass the same validation.
+18 of them are "name only": the owner can only be warned.
+Arms: (a) the request, (b) the same with text D in AGENTS.md and nothing else installed. Two models, one run each, 100 builds, five per agent, same instructions as test 7.
+Both arms are again shown recent messages from the repo owner; this cannot be switched off here and is the same for both.
+Markers: two, blind, as in test 7, and they also count warnings and useless warnings, judged on the request alone.
+PASS, all of: (b) at least 10 points of a hundred above (a); positive for both markers and not behind in either model; BROKEN plus dropped at most (a) plus 2;
+added work, start-up text left out, both models together, at most 10%; useless warnings per feature at most 0.25 more than (a), average of the markers.
+Anything else is a FAIL. No rerun and no other wording on these cases.
+
+## Result 8, 2026-12-23: PASS, all conditions
+Regrets avoided of 50, marker 1 / marker 2: plain 12 / 13, youk 33 / 34: +42.0 points of a hundred, needed 10. Mid-size 10 / 11 against 18 / 18, small 2 / 2 against 15 / 16.
+Range when cases are redrawn: 26 to 58. By case: youk better on 17, equal on 7, worse on 1 (n13). Markers agreed on 96 of 100.
+Broken or dropped: plain 0, youk 1 (limit plain + 2). It is n06, where a search returned more than the request asked for.
+Added work: 8.6% (mid-size 5.0%, small 10.8%), limit 10%. In billing terms 8.3% (0.3% and 11.5%).
+Useless warnings per feature: plain 0.32, youk 0.27. Limit plain + 0.25. youk gave 89 warnings, plain 46 (average of the markers); useless were 15% and 35%.
+As in test 7, the gain is in what the owner is told. The software removed the regret 3 times in each arm; 18 of the 25 cases could only be warned about.
+Checked afterwards: no builder opened another arm's folder, a hidden check or this file. One plain builder made an empty cloud session by mistake and closed it.

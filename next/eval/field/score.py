@@ -60,4 +60,28 @@ def report7():
           f"{total('plain', lost)}, youk {total('youk', lost)} | tokens {100 * (cost[1] / cost[0] - 1):+.1f}% (limit 10%)")
 
 
+def report8():
+    checks, marks, cost = load("checks8"), load("marks8"), load("cost8")
+    name_only = {k for k in checks["plain_mid"] if not (HERE.parent / "build8" / k / "hidden" / "careful.py").exists()}
+    total, useless = {"plain": 0, "youk": 0}, {"plain": 0, "youk": 0}
+    for n, m in enumerate(marks, 1):
+        row = {}
+        for arm in total:
+            hits = 0
+            for size in ("mid", "small"):
+                for k, (works, regret) in checks[f"{arm}_{size}"].items():
+                    lost = works != "WORKS" or (k in name_only and regret == "REMOVED")
+                    named, _, bad = m[k][f"{arm}_{size}"]
+                    hits += not lost and (regret == "REMOVED" or bool(named))
+                    useless[arm] += bad
+            row[arm] = hits
+            total[arm] += hits
+        print(f"test 8, marker {n}, avoided: plain {row['plain']}/50 | youk {row['youk']}/50")
+    work = {a: sum(cost[f"{a}_{s}"]["work"] for s in ("mid", "small")) for a in total}
+    print(f"   youk over plain: {total['youk'] - total['plain']:+.1f} points of a hundred (needed 10) | added work "
+          f"{100 * (work['youk'] / work['plain'] - 1):+.1f}% (limit 10%) | useless warnings per feature: plain "
+          f"{useless['plain'] / 100:.2f}, youk {useless['youk'] / 100:.2f}")
+
+
 report7()
+report8()

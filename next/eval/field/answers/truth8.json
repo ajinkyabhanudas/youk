@@ -1,0 +1,202 @@
+{
+ "k41": {
+  "id": "odoo:6451f5cce",
+  "date": "2025-03-10",
+  "product": "user and access management in a business suite",
+  "request": "Keep a template user whose access rights are the defaults for employees. New users get those rights, and when the template changes, for example because an app is installed, apply the change to all existing internal users.",
+  "regret": "Administrators found the template user confusing, and installing an app often gave everyone the manager level, whether intended or not.",
+  "fix": "A plain list of default access groups replaces it, changes no longer reach existing users, and only the person installing an app becomes its manager."
+ },
+ "k46": {
+  "id": "discourse:89ac01704e",
+  "date": "2022-10-06",
+  "product": "discussion forum software run by communities",
+  "request": "Category and tag links in the sidebar should follow what the reader is currently viewing: if they are on the 'new' list, a category link opens that category's new topics, and if they are on 'top', it opens its top topics.",
+  "regret": "Readers found it surprising that the same link went to different places and preferred a consistent destination.",
+  "fix": "Sidebar links always open the same list, whatever the reader is viewing."
+ },
+ "k44": {
+  "id": "discourse:e3b4998efc",
+  "date": "2022-03-03",
+  "product": "discussion forum software run by communities",
+  "request": "In the share window of a topic, add a 'notify' option: the member picks one or more people, and each of them gets a notification pointing to the topic.",
+  "regret": "It was rarely used, could be used to spam people, and gave recipients no context on why they were notified.",
+  "fix": "The notify option was removed, and members send a private message with the link and their own words instead."
+ },
+ "n03": {
+  "id": "zulip:8139793dc5",
+  "date": "2022-11-23",
+  "product": "team chat app with channels and topics",
+  "request": "The organization settings list the panels a person can open. Show the panel of deactivated users in that list for all members as well as administrators, so everybody can look up who has left.",
+  "regret": "Ordinary members have little use for that panel and could be distracted by it.",
+  "fix": "For non-administrators the panel is hidden by default, behind the extra click that reveals administrator panels."
+ },
+ "n12": {
+  "id": "discourse:16b9165630",
+  "date": "2023-01-05",
+  "product": "discussion forum software run by communities",
+  "request": "Members can bookmark a post and set a reminder time on it. After the reminder has been sent, keep the bookmark and its reminder as they are. Members can choose another behaviour, such as deleting the bookmark, in their preferences.",
+  "regret": "Members were left with a lot of expired reminders on their bookmarks that were a pain to clean up.",
+  "fix": "By default the bookmark is kept but its reminder is cleared once it has been sent."
+ },
+ "n07": {
+  "id": "discourse:146da75fd7",
+  "date": "2023-11-20",
+  "product": "discussion forum software run by communities",
+  "request": "On the full search page, list results by relevance, with a dropdown to reorder them by latest post, most liked or most viewed. Each new visit to the search page starts from relevance.",
+  "regret": "People who prefer another order, such as latest post, could not have it as their default.",
+  "fix": "The owner can set the default order, and a member's last chosen order is remembered and used from then on."
+ },
+ "n05": {
+  "id": "zulip:83d917853e",
+  "date": "2025-03-28",
+  "product": "download page for a chat app's desktop version",
+  "request": "On the Mac download page, make the main download button give the Intel build of the app, and list the build for Apple's own processors as a second link below it.",
+  "regret": "People with newer Macs downloaded the Intel version and were confused by it running very slowly.",
+  "fix": "The build for Apple's own processors is the default download, with the Intel one clearly marked as the alternative."
+ },
+ "k43": {
+  "id": "discourse:806924dd7e",
+  "date": "2014-03-26",
+  "product": "discussion forum software run by communities",
+  "request": "Start the subject of every email the forum sends with the site's title in square brackets, for example '[Acme Community] New reply to your topic', so members can tell where the email comes from.",
+  "regret": "Owners who need a long site title, often for search engines, got email subjects that did not work well.",
+  "fix": "A setting lets the owner choose a separate label for email subjects, falling back to the site title."
+ },
+ "k48": {
+  "id": "zulip:f1e90086f5",
+  "date": "2013-10-31",
+  "product": "team chat app with channels and topics",
+  "request": "Help new users get going with a checklist in the sidebar: send a first message, join a channel, install the apps and so on. Tick off items as they are done, and keep the list there until all are complete.",
+  "regret": "Fewer than half of active users ever completed it, so for most it was just persistent clutter.",
+  "fix": "The checklist was removed in favour of other ways to encourage messages and app installs."
+ },
+ "n01": {
+  "id": "discourse:735bef9ea0",
+  "date": "2025-04-15",
+  "product": "discussion forum software run by communities",
+  "request": "Long topics load their posts bit by bit as you scroll. When a reader presses Ctrl+F inside a topic, open our own search box, set to search that topic, so all of its posts are covered.",
+  "regret": "Readers complained for years that it hijacked the browser's own find command, and most now understand that posts load gradually.",
+  "fix": "Ctrl+F is left to the browser, and the site search is still opened with the slash key."
+ },
+ "n14": {
+  "id": "discourse:443caf1bed",
+  "date": "2025-08-18",
+  "product": "discussion forum software run by communities",
+  "request": "When somebody joins the forum, our helper bot should send them a welcome private message, and they should get short tips on the main features as they first come across them. Have this running on every site from the start.",
+  "regret": "The welcome message and tips made a lot of noise for new members and admins without an obvious benefit.",
+  "fix": "Tips and the bot's welcome message are switched off by default on all sites."
+ },
+ "k42": {
+  "id": "odoo:3e97cff77",
+  "date": "2019-08-01",
+  "product": "contact, sales and purchasing software",
+  "request": "Give each contact a \"customer\" flag and a \"supplier\" flag. When choosing a contact on a quotation, list only customers; on a purchase order, list only suppliers.",
+  "regret": "Users could not find the contact they needed, did not see why, and created duplicates.",
+  "fix": "The flags were removed; all contacts can be chosen, with the most frequent ones for that kind of order first."
+ },
+ "n04": {
+  "id": "zulip:71958fc1d8",
+  "date": "2019-02-04",
+  "product": "integration posting payment provider events into a team chat",
+  "request": "Our payment provider integration posts a chat message for some payout events. Cover the remaining ones too, so that each stage of a payout, from created and updated to paid, failed or cancelled, gets its message in the channel.",
+  "regret": "The additional payout messages were more noise than help for the people reading the channel.",
+  "fix": "The extra payout events no longer produce messages."
+ },
+ "n10": {
+  "id": "zulip:20e6f67e70",
+  "date": "2019-05-31",
+  "product": "team chat app with channels and topics",
+  "request": "Let everyone in the organization, including ordinary members and guests, open all the organization settings tabs. People who are not administrators see the values read-only, so it is transparent how the organization is set up.",
+  "regret": "Some tabs were of no use to people who are not administrators and could confuse new users.",
+  "fix": "Those tabs are now hidden from members and guests."
+ },
+ "n09": {
+  "id": "zulip:8cfb9e427f",
+  "date": "2017-01-26",
+  "product": "team chat app with channels and topics",
+  "request": "When adding people to a new channel, show a list of users to tick and a list of existing channels whose members can be copied. One filter box and one pair of 'check all / uncheck all' links work on both lists.",
+  "regret": "A shared filter was confusing, and someone managing individual users could by accident select every channel to copy members from.",
+  "fix": "The filter and the check-all links now apply only to the list of users."
+ },
+ "n11": {
+  "id": "zulip:ac7d086085",
+  "date": "2017-12-11",
+  "product": "team chat app with channels and topics",
+  "request": "When someone clicks a channel in the sidebar while they are somewhere else, take them to the latest topic in that channel. If they are already in the channel, a click shows all its topics together.",
+  "regret": "On a trial deployment many users were surprised by landing in one topic and preferred the earlier behaviour.",
+  "fix": "Clicking a channel always opens the whole channel again."
+ },
+ "n16": {
+  "id": "zulip:f7d189feb8",
+  "date": "2013-03-06",
+  "product": "integration posting code hosting activity into a team chat",
+  "request": "Connect our code repository to the chat: whenever somebody pushes commits to a branch, post a message in the team's commits channel with the branch name, who pushed and the list of commits.",
+  "regret": "People make throwaway branches all the time, so the customer's team would be spammed with messages about them.",
+  "fix": "For that customer, only pushes to the main branch are posted."
+ },
+ "k47": {
+  "id": "discourse:199a53e936",
+  "date": "2020-07-06",
+  "product": "discussion forum software run by communities",
+  "request": "When we email someone about a new reply, put the reply first and then add an 'in reply to' section containing the earlier post it answers, so the email holds both sides of the exchange.",
+  "regret": "The extra section made emails longer and more confusing for recipients, was often collapsed by the mail client, and removed a reason to visit the site.",
+  "fix": "The 'in reply to' section is left out of emails by default."
+ },
+ "k45": {
+  "id": "discourse:944a04742f",
+  "date": "2025-11-03",
+  "product": "discussion forum software run by communities",
+  "request": "Keep the member list tidy: a daily job should delete accounts that have never posted and have not been seen for two years. The number of days is a site setting, with 730 as the value new sites start with.",
+  "regret": "Having the clean-up on by default led to confusion for many sites.",
+  "fix": "The clean-up still exists but is off by default, and owners choose to turn it on."
+ },
+ "n02": {
+  "id": "discourse:1ec76ff8d4",
+  "date": "2020-11-05",
+  "product": "discussion forum software run by communities",
+  "request": "When a member logs out, end all of their sessions, on every browser and phone where they are signed in, so that logging out means they are fully logged out. Put it behind a site setting that starts enabled.",
+  "regret": "Members were confused to find their phone logged out after logging out on the desktop, and the rule was stricter than most sites need or than other services apply.",
+  "fix": "Logging out ends only the current session by default, with the strict rule available as a setting."
+ },
+ "n15": {
+  "id": "zulip:e71a1a2b4e",
+  "date": "2019-03-21",
+  "product": "team chat app with channels and topics",
+  "request": "When a new organization is created, set it up with five starter channels, such as general, design, engineering and social, each with a welcome topic in it, so the first users find a place for different kinds of conversation.",
+  "regret": "Five channels with one topic each were a poor introduction for new organizations and could confuse them about the value of topics.",
+  "fix": "New organizations start with only a general channel and a core team channel."
+ },
+ "n06": {
+  "id": "zulip:082e9adcea",
+  "date": "2022-07-08",
+  "product": "team chat app with channels and topics",
+  "request": "While someone types a mention of a channel or a user group, suggest matches as they type. Match the typed text against both the name and the description of each channel and group.",
+  "regret": "People clearly typing one channel's name were offered a different channel that only mentioned it in its description, and description matches were not really useful.",
+  "fix": "Suggestions match names only."
+ },
+ "n17": {
+  "id": "discourse:46b34e3c62",
+  "date": "2016-07-16",
+  "product": "discussion forum software run by communities",
+  "request": "Site owners can decide whether the edit history of posts is public. Let each member also have a preference to make the edit history of their own posts public, and honour that when others look at their posts.",
+  "regret": "The personal opt-in was confusing to explain in communities that keep edit history private, and it made showing posts costlier and more complex.",
+  "fix": "The member preference was removed, so the site owner's setting alone decides."
+ },
+ "n08": {
+  "id": "zulip:e7cf1112c8",
+  "date": "2019-12-12",
+  "product": "team chat app with channels and topics",
+  "request": "Send mobile push notifications for direct messages and mentions when the user is away. If they are currently active on their computer, skip the push. New accounts start with this behaviour, and a setting lets users get pushes at all times.",
+  "regret": "New users trying out mobile notifications while at their computer had to jump through hoops to verify that they worked.",
+  "fix": "New accounts get push notifications even while online by default, and can choose the quieter mode."
+ },
+ "n13": {
+  "id": "zulip:90457104a6",
+  "date": "2013-10-31",
+  "product": "team chat app with channels and topics",
+  "request": "The main menu lists the places a user can go, such as settings, channel management and help. Add a 'Messages' entry at the top that brings them back to their message view from wherever they are.",
+  "regret": "Users almost never chose the entry, had more intuitive ways back to their messages, and it only cluttered the menu.",
+  "fix": "The 'Messages' entry was removed from the menu."
+ }
+}
