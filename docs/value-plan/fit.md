@@ -20,6 +20,9 @@ Tests 7 and 8 together, 65 cases (`python3 next/eval/field/score.py`). Share of 
 - Most of the business cases come from test 7, which used a longer text than the one we ship.
 - **It still misses what only use reveals:** a menu entry nobody clicks, or how accountants really work. It does not replace talking to users.
 
+**Test 11 narrows this.** With requests that only state a goal, youk went from 40% to 52% on 45 fresh cases, and a general "review your work" note
+reached 48%. Nearly all the gain came where the request itself was the mistake. It does not make the agent a better designer.
+
 ## What that means for the product
 
 | Option | Decision | Why |
@@ -27,11 +30,12 @@ Tests 7 and 8 together, 65 cases (`python3 next/eval/field/score.py`). Share of 
 | Five lines where the agent already works | **this is youk** | agents miss these problems when nobody asks, and that is where the gain is |
 | A tool you paste an idea into for critique | not built | asked for advice, plain agents already named 65 to 73%, and youk added 2 points |
 | Lessons carried between projects | optional, off | changed 0 of 40 outcomes |
+| A longer text, or a second agent that reviews the build | not built | test 10 and its follow-up: no better than the five lines |
 | Servers, hooks and memory | kept as [classic](../classic.md), not offered first | never shown to beat a plain agent |
 
 ## Who we think it fits
 
-**First: people who decide what gets built and hand it straight to an agent**, for a product that others already use. Nobody stands between the idea and
+**First: people who decide exactly what gets built and hand it straight to an agent**, for a product that others already use. Nobody stands between the idea and
 the code, so nobody asks. **Second: freelancers and agencies**, who can pass the warning on to a client.
 
 Both are guesses until people confirm them.

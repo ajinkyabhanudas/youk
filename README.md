@@ -43,8 +43,12 @@ We took 25 features that real product teams shipped and later changed or removed
 | Extra work for the agent | | +9% |
 | Useless warnings per feature | 0.32 | 0.27 |
 
-A mid-size model with youk (72%) did better than a large one without it (40%). Seven earlier tests failed, and
-[all of them are published](next/eval/field/README.md).
+A mid-size model with youk (72%) did better than a large one without it (40%).
+
+**It depends on how you ask.** Those requests spelled the feature out. On 45 others that only stated a goal, youk went from 40% to 52%, and a plain
+"review your work" note reached 48%, too close to call. So youk helps most when you already know what you want built, and that is the mistake.
+
+youk passed this one test and failed nine others. [All of them are published](next/eval/field/README.md).
 
 **Not proven:** AI models did the marking, and no outside user has judged the warnings yet. The apps were small. The gain is in what you are told, not in
 better software.

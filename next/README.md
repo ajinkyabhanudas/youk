@@ -11,7 +11,9 @@ sizes, blind marking, pass mark written down first):
 | Extra work for the agent | | +9% |
 | Useless warnings per feature | 0.32 | 0.27 |
 
-**This is the first test youk passed. It failed the seven before it**, and [all eight are published](eval/field/README.md). The gain is in what you are
+Those requests spelled the feature out. On 45 others that only stated a goal youk went from 40% to 52%, and a plain "review your work" note reached 48%.
+
+**youk passed this one test and failed nine others**, and [all are published](eval/field/README.md). The gain is in what you are
 told: the software it builds is no different. No real owner has judged the warnings yet.
 
 ### Which model do I need?
