@@ -1,0 +1,1502 @@
+[
+ {
+  "id": "discourse:3df3a908ac",
+  "product": "Discourse",
+  "year": "2014",
+  "kind": "confusing",
+  "request": "Let people start topics by email. Admins enter one incoming address for the site and the ID number of the category where emailed topics should be created.",
+  "regret": "Admins were confused by having to give the category as a number, and per-category addresses already covered the need.",
+  "fix": "Removed both site settings in favour of an incoming address on each category.",
+  "commit": "https://github.com/discourse/discourse/commit/3df3a908ac8ba987e9f0a110101674c6ad21bf5f"
+ },
+ {
+  "id": "mastodon:33a71e8f7",
+  "product": "Mastodon",
+  "year": "2018",
+  "kind": "default",
+  "request": "When someone hides reposts from a person they follow, treat that as one preference for that person's reposts: keep them out of the home feed and out of notifications.",
+  "regret": "Members who hid someone's reposts in their feed also stopped hearing when that person reposted their own content, which was counter-intuitive and unwanted.",
+  "fix": "Repost notifications now arrive even when that person's reposts are hidden from the feed.",
+  "commit": "https://github.com/mastodon/mastodon/commit/33a71e8f7cd28aad5aa690a6d77aa83fe289f69c"
+ },
+ {
+  "id": "mastodon:e11796432",
+  "product": "Mastodon",
+  "year": "2019",
+  "kind": "confusing",
+  "request": "On the admin dashboard, list the server's main features with a status icon beside each: a green tick when it is enabled and a red cross when it is not.",
+  "regret": "Red crosses told admins that something was bad or unexpected when the features were simply optional.",
+  "fix": "Replaced the crosses with a neutral green or grey power icon.",
+  "commit": "https://github.com/mastodon/mastodon/commit/e11796432514afb49f3d891f805973a37f00fcf1"
+ },
+ {
+  "id": "discourse:6242826eaf",
+  "product": "Discourse",
+  "year": "2026",
+  "kind": "clutter",
+  "request": "Members can invite people by email. Add an \"allow email invites\" switch to the site settings page, on by default, so admins can decide whether their community uses it.",
+  "regret": "Turning it off is a power-user need, so for most admins it was a setting best not shown.",
+  "fix": "Hid the setting from the admin settings page while keeping email invites on.",
+  "commit": "https://github.com/discourse/discourse/commit/6242826eaf205abd9d339d0d42ef36103cf6f4cc"
+ },
+ {
+  "id": "discourse:eb2db23b40",
+  "product": "Discourse",
+  "year": "2016",
+  "kind": "confusing",
+  "request": "Links in our confirmation emails should keep working for a while after first use, in case people click twice. Add a site setting for the number of hours so admins can choose.",
+  "regret": "The setting just caused confusion and was not something admins should be using.",
+  "fix": "Removed the setting; links simply stop working once confirmed.",
+  "commit": "https://github.com/discourse/discourse/commit/eb2db23b4024c666e8570b7873665d23b98eaabc"
+ },
+ {
+  "id": "discourse:6cc063b845",
+  "product": "Discourse",
+  "year": "2025",
+  "kind": "default",
+  "request": "Show posts translated into each reader's chosen interface language when we have a translation in that language. For all other readers, show the post in the language it was written in.",
+  "regret": "Readers whose language the site does not support were left with posts in assorted foreign languages.",
+  "fix": "They now get the version in the site's default language, through a setting that is on by default.",
+  "commit": "https://github.com/discourse/discourse/commit/6cc063b845104c782272931d854b65dcca6fb0fd"
+ },
+ {
+  "id": "pretix:1e276b9d0",
+  "product": "pretix",
+  "year": "2016",
+  "kind": "clutter",
+  "request": "Add an Attendees page to the event menu that lists everybody who has a ticket, so organizers have a separate place to look at their attendees besides the orders.",
+  "regret": "For organizers the page was an extra menu entry that could not even be filtered and did less than the order list.",
+  "fix": "The attendee page and its menu entry were removed in favour of the order list.",
+  "commit": "https://github.com/pretix/pretix/commit/1e276b9d0a3177a44d11f8ae638a61930ef15ace"
+ },
+ {
+  "id": "discourse:b0f06b8ed0",
+  "product": "Discourse",
+  "year": "2021",
+  "kind": "noise",
+  "request": "Some people take part only by email and have a placeholder account. Let staff set which categories and tags those accounts watch, so they get updates on the subjects relevant to them.",
+  "regret": "These people could receive many emails they never asked for and mark them as spam, hurting the site's email deliverability.",
+  "fix": "Staff can no longer set this by default; a site setting enables it where needed.",
+  "commit": "https://github.com/discourse/discourse/commit/b0f06b8ed09e49a5121948f2d91c7d9ff5d5f773"
+ },
+ {
+  "id": "solidus:75e5ae4a7",
+  "product": "Solidus",
+  "year": "2017",
+  "kind": "way",
+  "request": "Give store admins pages in the settings where they can add, edit and delete countries and states themselves, so they can keep the address data right without a developer.",
+  "regret": "Ordinary store admins could make a small edit with dramatic consequences for the whole store.",
+  "fix": "Editing countries and states was removed from the admin and left to developers.",
+  "commit": "https://github.com/solidusio/solidus/commit/75e5ae4a7fdc41f0dfdd3bd921377a137fe1d3ef"
+ },
+ {
+  "id": "hrms:a97c521c8",
+  "product": "Frappe HR",
+  "year": "2026",
+  "kind": "default",
+  "request": "Add an employee status filter to the monthly attendance sheet and preset it to Active, so everyone who opens the report starts with the active staff.",
+  "regret": "HR users opening the report silently missed employees with another status unless they noticed and cleared the preset filter.",
+  "fix": "The status filter now starts blank and shows all employees until the user picks a status.",
+  "commit": "https://github.com/frappe/hrms/commit/a97c521c8fedb71a2726927719284ba03a532acb"
+ },
+ {
+  "id": "kimai:d481f682",
+  "product": "Kimai",
+  "year": "2023",
+  "kind": "clutter",
+  "request": "Let new people sign up for an account themselves from the login page, and give admins a switch for this self-registration in the system settings screen.",
+  "regret": "The maintainers concluded that hardly any installation needed public sign-up, so it was an unnecessary option for admins.",
+  "fix": "Self-registration was switched off and its setting taken off the screen, with reactivation only through a config file.",
+  "commit": "https://github.com/kimai/kimai/commit/d481f6826612055101d9642cf85de6bfb80189a9"
+ },
+ {
+  "id": "lago-api:5659eca09",
+  "product": "Lago",
+  "year": "2026",
+  "kind": "way",
+  "request": "When a client updates a plan through the API, require the full list of charges in the request, so every update describes the complete pricing of the plan.",
+  "regret": "Integrators had to resend the whole list of charges even to change something unrelated such as the plan name.",
+  "fix": "The charges became optional on update and stay untouched when left out.",
+  "commit": "https://github.com/getlago/lago-api/commit/5659eca0934dbe93057f5b5e9d65f420c429dca1"
+ },
+ {
+  "id": "hrms:72b7073d3",
+  "product": "Frappe HR",
+  "year": "2026",
+  "kind": "clutter",
+  "request": "The leave balance report should list every active employee against every leave type, with opening balance, new allocation, leaves taken, expired and closing balance, so the overview is complete.",
+  "regret": "HR users got a slow report padded with rows where every value was zero.",
+  "fix": "Rows with only zeros, and employees without records for a leave type, are left out.",
+  "commit": "https://github.com/frappe/hrms/commit/72b7073d3dc77de9989616bf4fece69937c7f789"
+ },
+ {
+  "id": "discourse:f95464ba81",
+  "product": "Discourse",
+  "year": "2025",
+  "kind": "way",
+  "request": "The admin area now has its own sidebar, so hide the category list on the settings page and open it on all settings with the search box focused. Admins come here to find one exact setting.",
+  "regret": "Admin feedback went against it: about 250 settings were not represented in the main sidebar and the full list lacked matching visual grouping.",
+  "fix": "Restored the settings category sidebar until grouping and coverage are in place.",
+  "commit": "https://github.com/discourse/discourse/commit/f95464ba8180019431b25c138f892654fc4ab59d"
+ },
+ {
+  "id": "solidus:20856128a",
+  "product": "Solidus",
+  "year": "2019",
+  "kind": "confusing",
+  "request": "Let store staff add products to an order directly on the shipments page in the admin, so they do not have to go back to the cart page.",
+  "regret": "Changing the order from the shipments screen confused store staff and led to many errors.",
+  "fix": "Adding products was removed from the shipments page and is only possible on the cart page.",
+  "commit": "https://github.com/solidusio/solidus/commit/20856128a189383a009cde24bf09e9f485b8c5f8"
+ },
+ {
+  "id": "discourse:97a812f022",
+  "product": "Discourse",
+  "year": "2023",
+  "kind": "confusing",
+  "request": "The admin plugins page should list every plugin running on the site, including the ones that ship with the product such as chat and checklists, with version and settings for each.",
+  "regret": "Listing built-in plugins could confuse the people running sites.",
+  "fix": "Hid the built-in plugins from the list.",
+  "commit": "https://github.com/discourse/discourse/commit/97a812f022f3e7baa51f354e8f632bec0683fb6d"
+ },
+ {
+  "id": "solidus:084e37763",
+  "product": "Solidus",
+  "year": "2015",
+  "kind": "confusing",
+  "request": "Give every payment method an environment setting, such as test or production, that the admin chooses in the form, so a method is only active in the matching environment.",
+  "regret": "Store admins did not understand what the setting did, and it made the payment method form harder to use.",
+  "fix": "The environment setting was removed from payment methods.",
+  "commit": "https://github.com/solidusio/solidus/commit/084e377630d824c167807c08ffa109f029a810b8"
+ },
+ {
+  "id": "discourse:78a857931c",
+  "product": "Discourse",
+  "year": "2025",
+  "kind": "default",
+  "request": "Use Arial as the default font on new sites, and let owners pick a body font and a heading font from our full font list in the setup wizard.",
+  "regret": "Arial depends on what is installed on each visitor's system, so it could not be provided to everyone.",
+  "fix": "Made a bundled modern font the default for new sites and cut the wizard to one shorter font choice.",
+  "commit": "https://github.com/discourse/discourse/commit/78a857931c1bfbc3d309ec6706fdfd3a612b68df"
+ },
+ {
+  "id": "discourse:91ee3fb6e3",
+  "product": "Discourse",
+  "year": "2021",
+  "kind": "default",
+  "request": "In the moderation queue, give flags a priority based on their score. Set the low priority threshold to 1 on new sites, and have the queue open on low priority and above.",
+  "regret": "Moderators were confused because flags with low scores were hidden unless they chose the \"any\" filter.",
+  "fix": "Changed the default threshold to 0 and left each site to raise it.",
+  "commit": "https://github.com/discourse/discourse/commit/91ee3fb6e3fc0a2ce63a087a02d0e5fb82357fc0"
+ },
+ {
+  "id": "discourse:4a604f0a7c",
+  "product": "Discourse",
+  "year": "2025",
+  "kind": "confusing",
+  "request": "In the colour palette preference, preselect the palette that the current theme uses, by name. Show a \"Theme default\" entry when the theme's own palette is not one that members can select.",
+  "regret": "Members were confused by an option that came and went, and later changes to the theme's palette were not reflected in their selection.",
+  "fix": "\"Theme default\" is now always offered and follows whatever the theme uses.",
+  "commit": "https://github.com/discourse/discourse/commit/4a604f0a7ce30cd2bb9494a566eb4e9eb620d760"
+ },
+ {
+  "id": "chatwoot:cacfdfdd5",
+  "product": "Chatwoot",
+  "year": "2026",
+  "kind": "clutter",
+  "request": "Ring agents' mobile phones when a customer calls in. Make it a separate feature switch in the admin console, which we enable per account alongside the voice channel.",
+  "regret": "For admins turning on voice, the separate switch was one more thing to find, and it did nothing on its own.",
+  "fix": "Phone ringing is now on by default and hidden from the feature list, so enabling voice is the only step.",
+  "commit": "https://github.com/chatwoot/chatwoot/commit/cacfdfdd5ea93d29ec5a3e33688404b53b14024a"
+ },
+ {
+  "id": "discourse:ebb1a49ea3",
+  "product": "Discourse",
+  "year": "2025",
+  "kind": "confusing",
+  "request": "On the security preferences page, let members who can sign in another way remove their password. Put it behind a Show button that checks their linked accounts and then displays the remove option.",
+  "regret": "Members had to click a cryptic button that might or might not lead to the option they wanted.",
+  "fix": "The check now runs when the page opens and the remove button is shown up front.",
+  "commit": "https://github.com/discourse/discourse/commit/ebb1a49ea3216e5e5549f90f9f20202a72e03cc2"
+ },
+ {
+  "id": "solidus:3363a846e",
+  "product": "Solidus",
+  "year": "2016",
+  "kind": "way",
+  "request": "When an admin edits a payment amount in the order's payment table, save the new amount automatically as soon as they leave the field, without pressing a save button.",
+  "regret": "Store staff could change a payment by accident, even while trying to cancel, because nothing told them that leaving the field saves it.",
+  "fix": "Leaving the field no longer saves the payment.",
+  "commit": "https://github.com/solidusio/solidus/commit/3363a846e92a56586bdad284022ed72f8027a5f0"
+ },
+ {
+  "id": "discourse:4bc030f76f",
+  "product": "Discourse",
+  "year": "2024",
+  "kind": "confusing",
+  "request": "Let's simplify the invite window. When an invite is restricted to a specific email address, creating it sends the invitation to that address, so we can drop the separate choice about emailing.",
+  "regret": "People creating invites were confused about whether an email would be sent or not.",
+  "fix": "Brought back the option to create an address-restricted invite without emailing it.",
+  "commit": "https://github.com/discourse/discourse/commit/4bc030f76f0c032474d11b1791df7ef8d225e272"
+ },
+ {
+  "id": "lago-api:7453168f4",
+  "product": "Lago",
+  "year": "2025",
+  "kind": "noise",
+  "request": "Email all admins of an organization when a webhook still fails after its retries, at most once an hour, so they learn quickly that their endpoint has a problem.",
+  "regret": "Many customers have test endpoints that are expected to fail, so admins got emails they did not need and could not tell which organization or endpoint was meant.",
+  "fix": "The email was disabled right away and the feature was then removed completely.",
+  "commit": "https://github.com/getlago/lago-api/commit/7453168f4b4e4f2b5c359851afe90484410de5c2"
+ },
+ {
+  "id": "discourse:db7723b686",
+  "product": "Discourse",
+  "year": "2026",
+  "kind": "confusing",
+  "request": "Admins have a page listing upcoming changes to the product, with a status filter. Include all the statuses in the dropdown: experimental, beta, stable and permanent.",
+  "regret": "Permanent changes appear on a different page, so offering that filter here was confusing to admins.",
+  "fix": "Removed the permanent choice from the dropdown.",
+  "commit": "https://github.com/discourse/discourse/commit/db7723b6867db49aad7ca5fe6dbcb2c94ee073e7"
+ },
+ {
+  "id": "discourse:39ba3f8291",
+  "product": "Discourse",
+  "year": "2021",
+  "kind": "confusing",
+  "request": "When a flagged post is removed, send its author a message explaining the removal, with the text of the post included in a collapsed section they can expand to read.",
+  "regret": "Authors had trouble working out how to expand the section, so they could not tell which of their posts was removed.",
+  "fix": "Removed the collapsed area so the post's text is shown directly.",
+  "commit": "https://github.com/discourse/discourse/commit/39ba3f8291321f7db36edc5a0fe9c7613c525013"
+ },
+ {
+  "id": "easyappointments:bb7a604a",
+  "product": "Easy!Appointments",
+  "year": "2025",
+  "kind": "way",
+  "request": "When an admin creates a provider, secretary or another admin, make the phone number a required field next to name and email, so we have full contact details for every staff account.",
+  "regret": "Businesses were forced to enter a phone number for every staff account even when they had none to give or no need for it.",
+  "fix": "The phone number became optional for all staff accounts.",
+  "commit": "https://github.com/alextselegidis/easyappointments/commit/bb7a604a1d7c4ab8ded7402a624fd617d2803619"
+ },
+ {
+  "id": "discourse:91282252cd",
+  "product": "Discourse",
+  "year": "2026",
+  "kind": "default",
+  "request": "On support topics, add a \"me too\" button with a count of people experiencing the same issue. The person who opened the topic counts as the first, so it starts at 1.",
+  "regret": "Community feedback was that the topic's author should not be included in the count of others sharing the issue.",
+  "fix": "Excluded the author, so the counter starts at 0.",
+  "commit": "https://github.com/discourse/discourse/commit/91282252cd7fdaae2cec8e0168deb7b6b0d917d3"
+ },
+ {
+  "id": "hrms:64f83e6ca",
+  "product": "Frappe HR",
+  "year": "2026",
+  "kind": "default",
+  "request": "Open the organizational chart to all employees, so anybody in the company can look up the teams and see who reports to whom.",
+  "regret": "Companies that did not want the whole reporting structure visible to every employee could not restrict it.",
+  "fix": "An HR setting was added that limits the chart to HR and others who can read all employees.",
+  "commit": "https://github.com/frappe/hrms/commit/64f83e6ca736c74bc9db5a51e5cc50a87ab02ce3"
+ },
+ {
+  "id": "discourse:09ad3ed41d",
+  "product": "Discourse",
+  "year": "2021",
+  "kind": "clutter",
+  "request": "To cut down on spam, brand new members should not be able to put web addresses in topic titles. They can do so once they have earned the first trust level.",
+  "regret": "The rule was not needed: it added complexity for no good reason and duplicated the job of dedicated anti-spam tools.",
+  "fix": "Allowed new members to put web addresses in titles again.",
+  "commit": "https://github.com/discourse/discourse/commit/09ad3ed41d98e1df358f4da89145e6e7d27936e3"
+ },
+ {
+  "id": "solidus:b1eeb1963",
+  "product": "Solidus",
+  "year": "2017",
+  "kind": "noise",
+  "request": "On the stock transfer page, empty the product variant dropdown and open it automatically whenever the form is reset, so warehouse staff can start searching for the next item right away.",
+  "regret": "Staff who work with stock transfers found it infuriating that the dropdown kept opening by itself.",
+  "fix": "The dropdown no longer opens automatically.",
+  "commit": "https://github.com/solidusio/solidus/commit/b1eeb1963b1364403f2a337a2f57c3b2c5f12f73"
+ },
+ {
+  "id": "discourse:d81faa1226",
+  "product": "Discourse",
+  "year": "2025",
+  "kind": "default",
+  "request": "Posts carry a language so they can be translated for readers. In the editor, prefill it for the writer: their profile language for a new post, or the language of the post they are replying to.",
+  "regret": "Members often do not write in the language set on their profile, so the prefilled value did not match what they wrote.",
+  "fix": "The language field now defaults to none for new posts and replies.",
+  "commit": "https://github.com/discourse/discourse/commit/d81faa122626dd93a3fdfbc3447a8df11e06d726"
+ },
+ {
+  "id": "discourse:624b1b3820",
+  "product": "Discourse",
+  "year": "2022",
+  "kind": "confusing",
+  "request": "When saving a bookmark, members can choose when it gets deleted automatically. Remember the choice they made last and use it as the starting value for their next bookmark.",
+  "regret": "Members wanting it for a single bookmark were confused, because they had to remember to change it back on the next one.",
+  "fix": "Stopped remembering the last choice and added an explicit default in personal preferences.",
+  "commit": "https://github.com/discourse/discourse/commit/624b1b3820f98ed777037a3129bbd273db58d63a"
+ },
+ {
+  "id": "pretix:94900cd38",
+  "product": "pretix",
+  "year": "2022",
+  "kind": "default",
+  "request": "When a customer requests a cancellation that the organizer has to approve, show the cancellation fee on the request page, so the customer knows the amount before sending it.",
+  "regret": "Organizers who decide on the fee only while reviewing a request were made to show customers an amount up front.",
+  "fix": "An option was added not to show the fee when a cancellation is requested.",
+  "commit": "https://github.com/pretix/pretix/commit/94900cd386eaca3a4563fa1065aca612b390a5c0"
+ },
+ {
+  "id": "pretix:429f30fca",
+  "product": "pretix",
+  "year": "2017",
+  "kind": "default",
+  "request": "Whenever an organizer changes an order in the backend, automatically send the customer an email saying that the order has been changed, so they are always informed.",
+  "regret": "Organizers could not make a change without an email going out to the customer, even when they did not want one.",
+  "fix": "A checkbox on the change form now decides whether the customer is notified.",
+  "commit": "https://github.com/pretix/pretix/commit/429f30fca72e7fe240ac7bbf096b163ea75feaa2"
+ },
+ {
+  "id": "discourse:bdb4e1e9e6",
+  "product": "Discourse",
+  "year": "2026",
+  "kind": "way",
+  "request": "In threaded topics, show a minimap alongside the replies that also holds sorting, tracking and the other topic controls, as a side rail on desktop and a drawer on mobile.",
+  "regret": "Sites that preferred not to show the minimap lost the controls along with it when they hid it through custom styling.",
+  "fix": "Added a site setting to turn the minimap off, which moves its controls elsewhere on the page.",
+  "commit": "https://github.com/discourse/discourse/commit/bdb4e1e9e674219c0af5588379c22051edc711e1"
+ },
+ {
+  "id": "pretix:771f4f5d1",
+  "product": "pretix",
+  "year": "2026",
+  "kind": "default",
+  "request": "Add emails to the individual attendees of an order as well as the buyer, with an option per email type. For new events they start switched off and the organizer enables them.",
+  "regret": "Most organizers were better served with attendee emails on, but got events where attendees heard nothing unless each option was found and enabled.",
+  "fix": "Attendee emails are switched on by default for new events.",
+  "commit": "https://github.com/pretix/pretix/commit/771f4f5d1e743cb932d1c04be0c956716fa209e2"
+ },
+ {
+  "id": "discourse:b4406861ae",
+  "product": "Discourse",
+  "year": "2024",
+  "kind": "confusing",
+  "request": "When a member clicks a desktop notification and has several of our tabs open, take them to the tab already showing that kind of content, for example the chat tab for a chat mention.",
+  "regret": "Members were confused when the notification opened in a background tab while they had an active tab in front of them.",
+  "fix": "Dropped the tab-matching logic and simplified how desktop notifications open.",
+  "commit": "https://github.com/discourse/discourse/commit/b4406861aecdb14fb26dc2fa919a363f0dc9c320"
+ },
+ {
+  "id": "discourse:d2d79d290e",
+  "product": "Discourse",
+  "year": "2026",
+  "kind": "confusing",
+  "request": "Let admins choose the site's homepage through the top menu setting: whichever item they place first in the menu is the page visitors land on.",
+  "regret": "Admins did not find it intuitive to change the homepage by editing the menu.",
+  "fix": "Added an explicit default homepage setting, with the first menu item as the fallback.",
+  "commit": "https://github.com/discourse/discourse/commit/d2d79d290e49be6db87d6f9a5376e24d240af027"
+ },
+ {
+  "id": "discourse:30450f0449",
+  "product": "Discourse",
+  "year": "2025",
+  "kind": "clutter",
+  "request": "Give private messages their own section in the main sidebar, next to categories and tags, so members can reach their inbox and message folders from any page.",
+  "regret": "The extra section cluttered the sidebar for members.",
+  "fix": "Removed the section and put a single My Messages link in the top section.",
+  "commit": "https://github.com/discourse/discourse/commit/30450f0449b4cacbcfe9cfeff77b49a2180fb90a"
+ },
+ {
+  "id": "mattermost:9ce52fb1d",
+  "product": "Mattermost",
+  "year": "2019",
+  "kind": "default",
+  "request": "Run the plugin health check on every server as a standard part of the plugin system, and remove its enable/disable setting from the configuration to keep things simple.",
+  "regret": "Administrators in advanced cases still needed to switch the check off, as became clear when it was failing on Windows.",
+  "fix": "Brought back the configuration setting that disables plugin health checks.",
+  "commit": "https://github.com/mattermost/mattermost/commit/9ce52fb1dabe8389c43f9616524a92f09c7ef3a7"
+ },
+ {
+  "id": "zulip:69481a0843",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "clutter",
+  "request": "Add an \"All messages\" link to the left sidebar, next to Home. It opens a view with the messages from every channel the person is subscribed to, including those hidden from Home.",
+  "regret": "Nobody used it, and it confused people, who could not tell how it differed from Home.",
+  "fix": "Removed the link from the sidebar, leaving the view itself reachable.",
+  "commit": "https://github.com/zulip/zulip/commit/69481a0843e8f368a2e4ce76ecec885a15892f86"
+ },
+ {
+  "id": "zulip:9a08ef5545",
+  "product": "Zulip",
+  "year": "2017",
+  "kind": "default",
+  "request": "Let people send feedback from inside the app. On servers with no feedback address configured, forward what they write to us, the team that develops the product.",
+  "regret": "Feedback from an organisation's users should generally go to their own server administrator, not to the product's developers.",
+  "fix": "Removed the forwarding to the developers.",
+  "commit": "https://github.com/zulip/zulip/commit/9a08ef5545575c61d40363681c2b113db8279dce"
+ },
+ {
+  "id": "zulip:3e853d6f8f",
+  "product": "Zulip",
+  "year": "2021",
+  "kind": "noise",
+  "request": "Whenever someone closes the compose box with a message in it, save the text as a draft and show a small \"Saved as draft\" notice so they know it is kept.",
+  "regret": "Users who merely opened a draft and closed it unchanged still got the notice, which was annoying.",
+  "fix": "Showed the notice only when the draft's contents had been edited.",
+  "commit": "https://github.com/zulip/zulip/commit/3e853d6f8f42ac086487114c9c609cf982aedb53"
+ },
+ {
+  "id": "zulip:fb5b721421",
+  "product": "Zulip",
+  "year": "2024",
+  "kind": "noise",
+  "request": "We are launching following and unmuting for topics. Show a one-time banner in the app that introduces the feature to all users and explains briefly how it works.",
+  "regret": "New users do not need to learn about following topics right away, and the banner added to banner overload in their first experience.",
+  "fix": "Stopped showing the banner to new users and kept it for existing ones.",
+  "commit": "https://github.com/zulip/zulip/commit/fb5b7214218469097ab5c3e74a4386e38e13729d"
+ },
+ {
+  "id": "zulip:399dc5046b",
+  "product": "Zulip",
+  "year": "2021",
+  "kind": "confusing",
+  "request": "In the view that lists every message where someone was mentioned, leave messages unread as people scroll through. They should only be marked read when seen in their own conversation.",
+  "regret": "Users found it confusing that messages they had looked at in the mentions view stayed unread.",
+  "fix": "Reverted the change, so reading in the mentions view marks messages as read again.",
+  "commit": "https://github.com/zulip/zulip/commit/399dc5046b27ecd92e4fe2885064cda2e14eb5b5"
+ },
+ {
+  "id": "zulip:2f36c5aefc",
+  "product": "Zulip",
+  "year": "2021",
+  "kind": "noise",
+  "request": "When a server is running an outdated version, show a red banner across the top of the app to everyone on it, saying that the server needs an upgrade.",
+  "regret": "Users had a distracting banner across their screen while waiting for their administrator to do the upgrade.",
+  "fix": "Added a button that hides the banner for seven days.",
+  "commit": "https://github.com/zulip/zulip/commit/2f36c5aefc812799f3a48bad432a2ffaf2dcac66"
+ },
+ {
+  "id": "zulip:6977920493",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "noise",
+  "request": "When a new message arrives and the person is near the bottom of the conversation, scroll the view up automatically so the new message is visible.",
+  "regret": "For people in the middle of writing a message, the scrolling was distracting and could push messages they cared about out of view.",
+  "fix": "Stopped the automatic scrolling while the compose box is open.",
+  "commit": "https://github.com/zulip/zulip/commit/6977920493573d53fa4a442f82f92943b96c37f0"
+ },
+ {
+  "id": "gutenberg:253743595a",
+  "product": "WordPress editor",
+  "year": "2018",
+  "kind": "confusing",
+  "request": "Let people save any block for reuse on other pages: add a \"Convert to Shared Block\" button to the menu that opens on each block.",
+  "regret": "On classic blocks the button sat beside the similarly named \"Convert to Blocks\", which made for a confusing experience.",
+  "fix": "Hid the shared block button on classic blocks.",
+  "commit": "https://github.com/WordPress/gutenberg/commit/253743595a349197fdc62c0b91af4600d91f7f0a"
+ },
+ {
+  "id": "gutenberg:3d9a2ff977",
+  "product": "WordPress editor",
+  "year": "2026",
+  "kind": "default",
+  "request": "Underline links in page content by default on all sites. Put the underline in the base styles that every theme starts from, so links look like links out of the box.",
+  "regret": "The built-in underline got in the way of themes defining their own link styling preferences.",
+  "fix": "Removed the underline from the default styles and left link styling to themes.",
+  "commit": "https://github.com/WordPress/gutenberg/commit/3d9a2ff977c8f19ab0b0ef43da2af6e90dcb7abc"
+ },
+ {
+  "id": "zulip:3a585505a4",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "confusing",
+  "request": "When someone filters the message list to one conversation, show a second marker for their selected message in that view, and keep the marker for their place in the main list.",
+  "regret": "Seeing two markers in the filtered view was confusing to users.",
+  "fix": "Removed the second marker, leaving a single one.",
+  "commit": "https://github.com/zulip/zulip/commit/3a585505a4c83e7e59e8ed2009f646c56d74494c"
+ },
+ {
+  "id": "zulip:5434b753c0",
+  "product": "Zulip",
+  "year": "2026",
+  "kind": "confusing",
+  "request": "In the fields where people add recipients or group members, shake the field when what they have entered does not match anyone, so they know to correct it.",
+  "regret": "People who pasted a partial name were treated as if they had made a mistake, though they could still finish it from the suggestions.",
+  "fix": "Stopped the shake on paste in fields with suggestions, keeping it for Enter or comma.",
+  "commit": "https://github.com/zulip/zulip/commit/5434b753c01e3f6ad7e7991f24bf7681bb0418fd"
+ },
+ {
+  "id": "zulip:6d9e0095eb",
+  "product": "Zulip",
+  "year": "2012",
+  "kind": "clutter",
+  "request": "Support the standard text formatting syntax in messages, including reference links, where the link text goes in the sentence and its address is listed on a separate line below.",
+  "regret": "Reference links are not very useful in short chat messages and would confuse users, especially as they were undocumented.",
+  "fix": "Disabled the reference link syntax in messages.",
+  "commit": "https://github.com/zulip/zulip/commit/6d9e0095ebab74b664d950b1e2b5e66c6a74bd39"
+ },
+ {
+  "id": "zulip:7479ba8c8e",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "confusing",
+  "request": "When someone zooms in on a channel in the sidebar to see its full list of topics, show a \"TOPICS\" heading at the top of the list so the section is labelled.",
+  "regret": "The first thing under the heading is a channel rather than a topic, which could confuse new users, and experienced users did not need it.",
+  "fix": "Removed the heading from the zoomed-in list.",
+  "commit": "https://github.com/zulip/zulip/commit/7479ba8c8eec91ebbe3489017b884c495f91d31f"
+ },
+ {
+  "id": "zulip:67adf570e7",
+  "product": "Zulip",
+  "year": "2016",
+  "kind": "noise",
+  "request": "When our issue tracker integration posts an update into chat, @-mention the people named in the issue, such as the assignee, so they see that it concerns them.",
+  "regret": "People received a lot of annoying notifications from the tracker's updates.",
+  "fix": "Removed all @-mentions from the integration and showed the plain login name instead.",
+  "commit": "https://github.com/zulip/zulip/commit/67adf570e766f9d33d2101c19112f2db21042b6a"
+ },
+ {
+  "id": "zulip:2a6fa085a1",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "confusing",
+  "request": "Put a sign up button on the page people see when they arrive as a new user, so they can go straight from that page into creating their account.",
+  "regret": "Most people landing on the page were not in a position to use the button, and early users mostly come by invite link, so it confused them.",
+  "fix": "Removed the sign up button from the page.",
+  "commit": "https://github.com/zulip/zulip/commit/2a6fa085a11f0134182ffc9a5979d8d6110d00d6"
+ },
+ {
+  "id": "zulip:57b6ba4250",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "confusing",
+  "request": "People can choose in their preferences to send messages by pressing Enter. Apply that preference in the box for editing an existing message too, so Enter saves the edit.",
+  "regret": "Even someone who liked the preference found it confusing in the edit box, where nothing showed that it applied.",
+  "fix": "Reverted it, so Enter alone no longer saves an edit.",
+  "commit": "https://github.com/zulip/zulip/commit/57b6ba425035b7b83959fd8fde87433e57e0f13f"
+ },
+ {
+  "id": "gutenberg:5430dced1e",
+  "product": "WordPress editor",
+  "year": "2019",
+  "kind": "default",
+  "request": "Give every block the same top and bottom margin in the editor, matching the space around the selected block's border, so that spacing between blocks is consistent.",
+  "regret": "Blocks got the margin whether they needed it or not, and theme makers complained of having to override it.",
+  "fix": "Moved to removing the built-in margin and reapplying it only to blocks that should have one, such as paragraphs and lists.",
+  "commit": "https://github.com/WordPress/gutenberg/commit/5430dced1e3594ca28f5a9c829aa9baac8905e27"
+ },
+ {
+  "id": "zulip:64bbfd7756",
+  "product": "Zulip",
+  "year": "2022",
+  "kind": "default",
+  "request": "On the server error page, include a link for emailing support. It should open an email with a subject and a short message already written, for the person to complete and send.",
+  "regret": "The prefilled text was not useful to organisations whose main language is not English, and the case was rare.",
+  "fix": "Kept the support email link but removed the prefilled content.",
+  "commit": "https://github.com/zulip/zulip/commit/64bbfd7756e4bed2c7d7280000ed00d768f498db"
+ },
+ {
+  "id": "gutenberg:a734b89cd4",
+  "product": "WordPress editor",
+  "year": "2019",
+  "kind": "clutter",
+  "request": "Make it easier to work with nested blocks: when a block inside another is selected, draw dashed outlines around the child and parent blocks and add some padding between them.",
+  "regret": "In practice the padding and dashed outlines added confusion and extra interface complexity for people editing nested blocks.",
+  "fix": "Removed the outlines and padding in favour of a planned breadcrumb toolbar for selecting parent blocks.",
+  "commit": "https://github.com/WordPress/gutenberg/commit/a734b89cd45ecfb593033929becdb4d5ec6afcac"
+ },
+ {
+  "id": "zulip:31bee946be",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "way",
+  "request": "When someone types @ in a message, open a list of matching people to mention, and narrow it down as they type more letters of the name.",
+  "regret": "Users frequently complained that typing an email address was hard, because the list opened after its @.",
+  "fix": "Opened the list only when the @ starts the message or follows a space, newline or certain punctuation.",
+  "commit": "https://github.com/zulip/zulip/commit/31bee946be63d1be4a554a4cb140f7d67971d0e5"
+ },
+ {
+  "id": "zulip:b5d85fe5f1",
+  "product": "Zulip",
+  "year": "2016",
+  "kind": "noise",
+  "request": "When a request reaches the server under a host name it does not recognise, email the server's administrators the error, as we do for other server errors.",
+  "regret": "Most servers on the public internet are scanned regularly, so administrators got spammy emails.",
+  "fix": "Turned these emails off by default and kept only the log entry.",
+  "commit": "https://github.com/zulip/zulip/commit/b5d85fe5f1f737148dd1968732b41e2c730df177"
+ },
+ {
+  "id": "zulip:ab13b7f6fa",
+  "product": "Zulip",
+  "year": "2024",
+  "kind": "way",
+  "request": "When someone sends a message to a conversation other than the one on screen, take them straight to that conversation so they see their message in its context.",
+  "regret": "Some users reported that the jump disrupted their workflow.",
+  "fix": "Made the jump depend on a preference, restoring the old behaviour for users who switch it off.",
+  "commit": "https://github.com/zulip/zulip/commit/ab13b7f6fad034fd22e16c90c3331e2fde754495"
+ },
+ {
+  "id": "zulip:e351439d0b",
+  "product": "Zulip",
+  "year": "2012",
+  "kind": "confusing",
+  "request": "Make the sender's name on a message clickable: clicking it should open the compose box with a private message to that person ready to write.",
+  "regret": "It confused users, who expected a click there to behave like a click elsewhere in the message.",
+  "fix": "Removed the behaviour, so clicking the sender does the same as clicking the rest of the message.",
+  "commit": "https://github.com/zulip/zulip/commit/e351439d0b6b8aba826975c3dd8d86ac5e8e0be7"
+ },
+ {
+  "id": "zulip:72c3057d34",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "way",
+  "request": "As people type in the search box, suggest matching channels, people and topics. Show up to four channels, four people and fifteen topics, so each kind gets a place in the list.",
+  "regret": "The limits were arbitrary and could confuse users searching for something that matched.",
+  "fix": "Removed the limits per kind and kept only an overall cap of 50 suggestions.",
+  "commit": "https://github.com/zulip/zulip/commit/72c3057d340034545a3fcce915e01b8aeef0a95f"
+ },
+ {
+  "id": "zulip:904f55a08e",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "clutter",
+  "request": "Show the sender's email address next to their name on each message in the conversation view, so readers can tell exactly who wrote it.",
+  "regret": "On narrow windows and phones the address could cost readers an entire line, though it was available by clicking the sender's name.",
+  "fix": "Stopped showing the sender's email in narrow windows.",
+  "commit": "https://github.com/zulip/zulip/commit/904f55a08e443376d8be6e2aef57dbce55734d30"
+ },
+ {
+  "id": "forem:5ec47d99d",
+  "product": "Forem",
+  "year": "2022",
+  "kind": "confusing",
+  "request": "Show authors a view count on each article. Add one each time the article's page is viewed, and display the running total to the author.",
+  "regret": "Counts included authors' own visits and visits before publication, and a community owner asked for a way to reset the counter.",
+  "fix": "Stopped counting views by the author and views of unpublished articles.",
+  "commit": "https://github.com/forem/forem/commit/5ec47d99dc56105a7d457c3702ad69fa64e465f4"
+ },
+ {
+  "id": "zulip:86607ba318",
+  "product": "Zulip",
+  "year": "2022",
+  "kind": "clutter",
+  "request": "Add a \"Mute topic\" item to the menu that opens on each message, so people can mute the topic they are reading directly from any message in it.",
+  "regret": "The message menu had grown and risked feeling cluttered for users, and muting a topic is not an action on the message.",
+  "fix": "Removed the item, leaving muting to the topic header bar and the left sidebar.",
+  "commit": "https://github.com/zulip/zulip/commit/86607ba31845323a3528ae705c7d60d7139326a3"
+ },
+ {
+  "id": "gutenberg:5286890e57",
+  "product": "WordPress editor",
+  "year": "2026",
+  "kind": "clutter",
+  "request": "For container blocks that support it, show a list tab in the settings sidebar with an outline of the blocks inside, so people can select, reorder and add inner blocks there.",
+  "regret": "On empty blocks that allow nothing inside, users got a tab with nothing to show or add, bloating the interface.",
+  "fix": "Hid the tab when a block has no inner blocks and does not allow any.",
+  "commit": "https://github.com/WordPress/gutenberg/commit/5286890e5757196afa99f48e6c2de0a742ba8d91"
+ },
+ {
+  "id": "zulip:9c28bf34e8",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "noise",
+  "request": "Send new users two welcome emails in their first days that introduce the product. Open each one with \"Hi\" and the name from their account.",
+  "regret": "Using the recipient's complete name was oddly formal and felt spammier to new users than using no name.",
+  "fix": "Replaced the name with a plain greeting such as \"Hi there!\".",
+  "commit": "https://github.com/zulip/zulip/commit/9c28bf34e838ee5f9ba3d2d6c3bc31194cc8abed"
+ },
+ {
+  "id": "mattermost:44ab0466d",
+  "product": "Mattermost",
+  "year": "2026",
+  "kind": "default",
+  "request": "Add an agent selector where people choose which AI agent to talk to. List the agents alphabetically and start with the first one in the list selected.",
+  "regret": "Users started on whichever agent came first alphabetically instead of the default set for the whole system.",
+  "fix": "Preselected the user's last chosen agent, then the system default, and only then the first in the list.",
+  "commit": "https://github.com/mattermost/mattermost/commit/44ab0466d2fcb931a54093d0980e46d5f82a02ce"
+ },
+ {
+  "id": "zulip:4e1024da5c",
+  "product": "Zulip",
+  "year": "2020",
+  "kind": "confusing",
+  "request": "For our code hosting integration, post merge request notifications into a topic named with the merge request's number and its title, so people can see what each topic is about.",
+  "regret": "Merge request titles often change, so for teams receiving these notifications the topics would get messy and confusing.",
+  "fix": "Added an integration option that controls whether the title is included in the topic name.",
+  "commit": "https://github.com/zulip/zulip/commit/4e1024da5c29197448736838b12f7868c7578c98"
+ },
+ {
+  "id": "zulip:7ea5987e5d",
+  "product": "Zulip",
+  "year": "2018",
+  "kind": "clutter",
+  "request": "When a database query on the server runs slowly, have a bot post it to a \"logs\" channel in the chat itself, so whoever runs the server can follow performance there.",
+  "regret": "The feature was not useful for most of the environments where the server is run.",
+  "fix": "Turned it off by default, with a setting that names the channel to post to.",
+  "commit": "https://github.com/zulip/zulip/commit/7ea5987e5d061ef22bebef5fdb1d6bba0010e8d1"
+ },
+ {
+  "id": "zulip:5f95a33fa3",
+  "product": "Zulip",
+  "year": "2022",
+  "kind": "confusing",
+  "request": "In the form for creating a channel, put the privacy and posting options under a \"Channel permissions\" heading, with a line linking to the help page that explains them.",
+  "regret": "The heading was more confusing than helpful to people creating a channel, and it cluttered the form.",
+  "fix": "Removed the heading and its help text, relying on the help icons beside each option.",
+  "commit": "https://github.com/zulip/zulip/commit/5f95a33fa342725b1c800b5d10fc00b054e83ca8"
+ },
+ {
+  "id": "zulip:93ee0aace7",
+  "product": "Zulip",
+  "year": "2018",
+  "kind": "way",
+  "request": "Let organisation administrators remove other people from channels. For private channels, they need to be a member of the channel themselves to remove someone from it.",
+  "regret": "Private channels with no administrator among their members could not be managed, because nobody could remove users from them.",
+  "fix": "Allowed organisation administrators to remove people from any channel, whether or not they belong to it.",
+  "commit": "https://github.com/zulip/zulip/commit/93ee0aace73d701fe243477e169c1ddfbdb6b4f0"
+ },
+ {
+  "id": "mattermost:d18f3dd27",
+  "product": "Mattermost",
+  "year": "2026",
+  "kind": "clutter",
+  "request": "In the window for browsing channels, list all types of channel by default, public, private and archived, so people can find any channel from one list or search.",
+  "regret": "Archived channels appeared mixed in with active ones, most visibly in search results, and people could not filter them out.",
+  "fix": "Added a \"Hide Archived\" checkbox, switched on by default, that remembers the user's choice.",
+  "commit": "https://github.com/mattermost/mattermost/commit/d18f3dd278889d2644007f96fda3ccc7ebe0d4c6"
+ },
+ {
+  "id": "zulip:b32219c8eb",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "confusing",
+  "request": "When someone returns to a large backlog, open a dialog stating how many unread messages they have and offering to mark them all read. They can accept or carry on reading where they left off.",
+  "regret": "Users were confused because the count in the sidebar, notification bar and dock differed from the number in the dialog.",
+  "fix": "Held back the other unread counts until the user has made a decision in the dialog.",
+  "commit": "https://github.com/zulip/zulip/commit/b32219c8ebdee6a0827c6491ccf6844c42ed40c0"
+ },
+ {
+  "id": "zulip:8df42a729d",
+  "product": "Zulip",
+  "year": "2023",
+  "kind": "confusing",
+  "request": "Put an icon in the header above each topic's messages that lets people mute or unmute that topic. Show it for every channel they can read.",
+  "regret": "In channels they had not joined, people could think they would get notifications about a topic when they would not.",
+  "fix": "Removed the control from topics in channels the user is not subscribed to.",
+  "commit": "https://github.com/zulip/zulip/commit/8df42a729debc47bbe865eb5de3922dc15165916"
+ },
+ {
+  "id": "zulip:7e733a1b91",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "confusing",
+  "request": "Email people about messages they missed while they were away. Send each person at most one of these emails a day so that we do not spam them.",
+  "regret": "People who did not get an email were confused or thought the feature was broken.",
+  "fix": "Dropped the daily limit and relied on a two-minute delay that batches conversations.",
+  "commit": "https://github.com/zulip/zulip/commit/7e733a1b91426c6a9db0cf9f58e4ff278103180e"
+ },
+ {
+  "id": "zulip:4f68cf939e",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "clutter",
+  "request": "As people type a subject for a new message, show a dropdown with matching existing subjects, and list the text they have typed so far as an entry in it too.",
+  "regret": "When there were no other matches, the dropdown only suggested what the user had just typed, which was unnecessary and confusing.",
+  "fix": "Hid the dropdown completely when it has no other suggestions to offer.",
+  "commit": "https://github.com/zulip/zulip/commit/4f68cf939e9fefbfe35dbdab11de3d0dde11e6a0"
+ },
+ {
+  "id": "gutenberg:6058323845",
+  "product": "WordPress editor",
+  "year": "2024",
+  "kind": "confusing",
+  "request": "In the layout settings, put a small icon beside the content width and wide width fields to illustrate which width each one controls, along with a short label.",
+  "regret": "The icons were confusing to people setting layout widths, and the labels were not clear enough.",
+  "fix": "Removed the icons and improved the wording of the labels.",
+  "commit": "https://github.com/WordPress/gutenberg/commit/6058323845a92811293a613c88a7d874c7aa5622"
+ },
+ {
+  "id": "zulip:297bc7f09b",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "noise",
+  "request": "Hide the floating bar that shows the current conversation's recipient while the user is scrolling, and bring it back when they stop, so that scrolling through messages stays fast.",
+  "regret": "It caused a distracting flicker for people scrolling slowly, and the speed reason behind it no longer applied.",
+  "fix": "Kept the bar visible during scrolling.",
+  "commit": "https://github.com/zulip/zulip/commit/297bc7f09b35b8da6e00fa63d59652e086471cd2"
+ },
+ {
+  "id": "zulip:a8cd5539ff",
+  "product": "Zulip",
+  "year": "2012",
+  "kind": "confusing",
+  "request": "Rename the two buttons that start a new message, based on feedback: \"Send to channel\" for a message to a channel and \"Private message\" for a message to a person.",
+  "regret": "The label \"Send to channel\" was confusing to users, and the pair was inconsistent because only one had a verb.",
+  "fix": "Went back to \"New channel message\" and \"New private message\".",
+  "commit": "https://github.com/zulip/zulip/commit/a8cd5539ff94bd8c2dfef62144a75ed4e890f5de"
+ },
+ {
+  "id": "mattermost:f6da64819",
+  "product": "Mattermost",
+  "year": "2026",
+  "kind": "default",
+  "request": "Give administrators one maximum file size setting for the server. It should apply to everything uploaded to the server, such as message attachments and plugin packages.",
+  "regret": "Administrators who set a low attachment limit could not install typical plugins without temporarily raising it.",
+  "fix": "Gave plugin uploads their own cap of at least 1 GiB, separate from the attachment limit.",
+  "commit": "https://github.com/mattermost/mattermost/commit/f6da64819250e7f0a4f1490f2aa50b943051836d"
+ },
+ {
+  "id": "odoo:5e9f70e1e",
+  "product": "Odoo",
+  "year": "2026",
+  "kind": "way",
+  "request": "At checkout for event tickets, ask the buyer for their full billing address before payment, the same way we do for every other order in the shop, so taxes and invoices are based on a complete address.",
+  "regret": "Ticket buyers had to give details again after already filling in the registration, for an address that rarely matters to event taxes.",
+  "fix": "Event orders use a quick checkout without full billing details by default, with a system setting for those who need the address.",
+  "commit": "https://github.com/odoo/odoo/commit/5e9f70e1ef08a0e46926e4259295cde2378963f8"
+ },
+ {
+  "id": "element-web:77a06756e",
+  "product": "Element",
+  "year": "2019",
+  "kind": "confusing",
+  "request": "Make the padlock in an encrypted room's header open the unknown devices dialog, so members can look at the devices in the room and their verification state.",
+  "regret": "The dialog opened even when there were no unknown devices, leaving users unsure what to believe and less confident in the app.",
+  "fix": "The padlock no longer opens the unknown devices dialog.",
+  "commit": "https://github.com/element-hq/element-web/commit/77a06756e3c9ff354dfd5b81202b3c78ec821cc5"
+ },
+ {
+  "id": "odoo:97cfd4964",
+  "product": "Odoo",
+  "year": "2024",
+  "kind": "noise",
+  "request": "In each notification email about a record, add action buttons next to the link to the record, such as \"Assign to me\" or \"Mark as won\", so the reader can act straight from their inbox.",
+  "regret": "The actions were mainly noise that bloated the emails and hid the real content from readers.",
+  "fix": "Notification emails no longer carry action buttons.",
+  "commit": "https://github.com/odoo/odoo/commit/97cfd4964b30f985dff49445123e6cb8ae4b784d"
+ },
+ {
+  "id": "odoo:4cb1f56ab",
+  "product": "Odoo",
+  "year": "2021",
+  "kind": "noise",
+  "request": "Let a chat channel follow a record in the same way a person can. Whenever something is posted on that record, the message is also delivered to the channel, so its members see it there.",
+  "regret": "Channels following records mainly added noise for people with little added value.",
+  "fix": "Only people can follow records; channels can no longer be followers.",
+  "commit": "https://github.com/odoo/odoo/commit/4cb1f56aba5899a7dbf1b08daf9c3987d2637189"
+ },
+ {
+  "id": "Ghost:ffd866ce",
+  "product": "Ghost",
+  "year": "2021",
+  "kind": "clutter",
+  "request": "Add an export button that gives the site owner one JSON file with the contents of the site's database tables: posts, tags, users, members, labels, migrations and the rest.",
+  "regret": "Export files were cluttered with data the importer never used, making it hard for people to reason about what the file was for.",
+  "fix": "The default export was cut to importable resources such as posts, tags and users, with other tables available by naming them in a parameter.",
+  "commit": "https://github.com/TryGhost/Ghost/commit/ffd866cedcff9daa10a35f6218bd9ca9f48907ea"
+ },
+ {
+  "id": "odoo:5a26c2d3e",
+  "product": "Odoo",
+  "year": "2015",
+  "kind": "way",
+  "request": "In the country field of an address, let the user type a name. If no country with that name exists yet, create it on the spot and use it, as we do for other selection fields.",
+  "regret": "Users created near-duplicates by mistake, such as \"Belgium\" with a trailing space, and used both without noticing.",
+  "fix": "A country can no longer be created from the address field.",
+  "commit": "https://github.com/odoo/odoo/commit/5a26c2d3ec1321721772936b2d96d6ecfd98cddd"
+ },
+ {
+  "id": "odoo:1414470d3",
+  "product": "Odoo",
+  "year": "2019",
+  "kind": "default",
+  "request": "Add a \"reset password\" option to the login, which emails the user a reset link. Make it a setting that the administrator enables in the general settings; it starts disabled on a new installation.",
+  "regret": "Users who forgot their password were blocked because nobody had activated the setting beforehand.",
+  "fix": "Password reset is enabled by default.",
+  "commit": "https://github.com/odoo/odoo/commit/1414470d346ba9cf63c62295e40e088b3a9b4e57"
+ },
+ {
+  "id": "Ghost:6c594c74",
+  "product": "Ghost",
+  "year": "2025",
+  "kind": "confusing",
+  "request": "Show staff a What's New notification in the admin area for the entries in our product changelog that they have not seen yet, so everyone hears about what we have released.",
+  "regret": "New users were notified about updates published before their account existed, which confused them because everything was new to them.",
+  "fix": "Only changelog entries published after a user first visits the admin area trigger a notification.",
+  "commit": "https://github.com/TryGhost/Ghost/commit/6c594c7480b2a2abc9d5197afd001a44c3ed480b"
+ },
+ {
+  "id": "odoo:59622abfa",
+  "product": "Odoo",
+  "year": "2024",
+  "kind": "way",
+  "request": "When a mailing is set to go to mailing lists, the mailing list field is mandatory: check that at least one list is chosen when the mailing is saved, and report the missing field otherwise.",
+  "regret": "People just trying to save their template were blocked, which was frustrating and confusing.",
+  "fix": "The mailing list is no longer required to save the mailing.",
+  "commit": "https://github.com/odoo/odoo/commit/59622abfa66855ac1e6d3d4279b2c4cfcde9e9d1"
+ },
+ {
+  "id": "odoo:029d1baf3",
+  "product": "Odoo",
+  "year": "2016",
+  "kind": "confusing",
+  "request": "Every user should get their own email alias when the account is created, and messages they send from the system should use that alias as the from address, so people can write to them directly.",
+  "regret": "Aliases were often not correctly configured and people confused them with private channels.",
+  "fix": "No alias is created for users any more and it is not used as sender; anyone who wants one sets it up by hand.",
+  "commit": "https://github.com/odoo/odoo/commit/029d1baf359eabb7ed531287f3cb2b3b8d586d39"
+ },
+ {
+  "id": "element-web:d638691fb",
+  "product": "Element",
+  "year": "2025",
+  "kind": "default",
+  "request": "Add a setting to mirror your own camera picture in video calls. New accounts start with it switched off, so the local preview shows the camera image as it was captured.",
+  "regret": "People found the unmirrored picture confusing at first because other video chat apps, phone cameras and real mirrors all flip it.",
+  "fix": "Mirroring the local video feed is now on by default.",
+  "commit": "https://github.com/element-hq/element-web/commit/d638691fbde9722ef35ea42f1d72091ac228e49f"
+ },
+ {
+  "id": "odoo:cc64fd0bf",
+  "product": "Odoo",
+  "year": "2025",
+  "kind": "noise",
+  "request": "When a user connects their external calendar for the first time, copy all their existing events there too, with the attendees, so both calendars hold the same content from day one.",
+  "regret": "Customers saw an abundance of invitations sent out for old events, which were mostly not useful to synchronise.",
+  "fix": "Events created before the first synchronisation are no longer sent to the external calendar.",
+  "commit": "https://github.com/odoo/odoo/commit/cc64fd0bfdb1b0484ad46f74c4d0f0b6ad0d3604"
+ },
+ {
+  "id": "odoo:4652cf25b",
+  "product": "Odoo",
+  "year": "2026",
+  "kind": "noise",
+  "request": "In the \"add followers\" automation rule, let the administrator pick which notification types the new followers are subscribed to. If the field is left empty, subscribe them to all types.",
+  "regret": "Followers were spammed with irrelevant notification types when the administrator left the field empty.",
+  "fix": "An empty field now subscribes followers to the default types only.",
+  "commit": "https://github.com/odoo/odoo/commit/4652cf25bef53592f2782a928a8f00e885b09a50"
+ },
+ {
+  "id": "odoo:c8c500c64",
+  "product": "Odoo",
+  "year": "2019",
+  "kind": "confusing",
+  "request": "When a company is set up, create its transit location, the place goods sit while moving between warehouses, and have it active along with the other stock locations, so it is ready to pick from the start.",
+  "regret": "Users who had no transfers between warehouses were confused by seeing transit locations.",
+  "fix": "Transit locations become active only when a resupply route between warehouses is created.",
+  "commit": "https://github.com/odoo/odoo/commit/c8c500c64dcc3a3fa195bc42aa2e918526bdbfd4"
+ },
+ {
+  "id": "odoo:be95b9e53",
+  "product": "Odoo",
+  "year": "2026",
+  "kind": "confusing",
+  "request": "When the user opens the list of lots and serial numbers, show it grouped by storage location, with each lot under the location where it is kept, so they see what is stored where.",
+  "regret": "Lots present in several locations landed in a \"None\" group, making the overview confusing.",
+  "fix": "The list opens ungrouped and grouping by location stays available as a manual choice.",
+  "commit": "https://github.com/odoo/odoo/commit/be95b9e530813f9f392dc11cbca9c41d064f0ee8"
+ },
+ {
+  "id": "openproject:95b886d65",
+  "product": "OpenProject",
+  "year": "2025",
+  "kind": "confusing",
+  "request": "In the formula editor for calculated fields, suggest the available mathematical operators as the user types: plus, minus, multiply, divide, percent and parentheses.",
+  "regret": "The percent sign can mean either modulo or a percentage calculation, so suggesting it might confuse people writing formulas.",
+  "fix": "The percent sign was removed from the suggestions but can still be typed manually.",
+  "commit": "https://github.com/opf/openproject/commit/95b886d65c7c8a621dcc896f05428c3608582020"
+ },
+ {
+  "id": "odoo:65c9ed39b",
+  "product": "Odoo",
+  "year": "2023",
+  "kind": "clutter",
+  "request": "On time-off requests, include archived employees in the employee field as well, so requests of people who have left still show their name and picture in the lists.",
+  "regret": "Archived people added noise to the views and could cause issues when creating time off for employees who left and came back.",
+  "fix": "Archived employees are no longer included in the field.",
+  "commit": "https://github.com/odoo/odoo/commit/65c9ed39b2d0107902b8f57ee71aad9645e5f9d0"
+ },
+ {
+  "id": "odoo:9e769e1b1",
+  "product": "Odoo",
+  "year": "2024",
+  "kind": "way",
+  "request": "When sending an invoice, show all available channels, such as email, post, e-invoicing network and download, as checkboxes on the send step. The user ticks the ones to use each time, and may tick several.",
+  "regret": "Customers' accountants received the same invoice through several channels, risking double payments, and batch sending was hard because channels were chosen each time.",
+  "fix": "Each customer has one preferred channel, which is preselected and applied in batch sending.",
+  "commit": "https://github.com/odoo/odoo/commit/9e769e1b11f22890e5245859053bc8dd31e42634"
+ },
+ {
+  "id": "odoo:01b87f123",
+  "product": "Odoo",
+  "year": "2024",
+  "kind": "way",
+  "request": "When a payment is registered on an invoice, create its accounting entry automatically on the outstanding payments account, falling back to the company's default account if the payment method has none. The entry is later matched with the bank transaction.",
+  "regret": "Payment entries cluttered customer and vendor balances, and made bank matching complex and error-prone for users.",
+  "fix": "A payment creates an entry only if an outstanding account is set, and the company fallback is gone.",
+  "commit": "https://github.com/odoo/odoo/commit/01b87f1230beac0568f4e3b1b76e547909506892"
+ },
+ {
+  "id": "odoo:1455e34cd",
+  "product": "Odoo",
+  "year": "2021",
+  "kind": "default",
+  "request": "When the user opens the task analysis report, group the figures by project and, within each project, by the person assigned, so managers see straight away who is carrying which tasks.",
+  "regret": "The forced two-level grouping made the report unusable for companies with a lot of data, and people mostly work in the same few projects anyway.",
+  "fix": "The default grouping by person was removed.",
+  "commit": "https://github.com/odoo/odoo/commit/1455e34cd5e9723e4d85df401ba7116e1b1c452c"
+ },
+ {
+  "id": "odoo:9444d25db",
+  "product": "Odoo",
+  "year": "2020",
+  "kind": "clutter",
+  "request": "On the public events page, give visitors filters by category and by country, plus a sidebar. Turn these on for every new site; the organiser can switch them off in the customise menu.",
+  "regret": "Most organisers do not have enough events to justify those filters.",
+  "fix": "The filters and sidebar are off by default and can be activated.",
+  "commit": "https://github.com/odoo/odoo/commit/9444d25db9b6671d709624b1029501dd07a7cc8a"
+ },
+ {
+  "id": "odoo:39358b956",
+  "product": "Odoo",
+  "year": "2020",
+  "kind": "clutter",
+  "request": "When an invoice is posted, generate the electronic XML, embed it inside the invoice PDF, and also attach the XML file to the invoice's message history so it is on record there.",
+  "regret": "Users were confused by all the XML files in the history, although each was already inside the PDF.",
+  "fix": "The XML is no longer attached to the invoice, only embedded in the PDF.",
+  "commit": "https://github.com/odoo/odoo/commit/39358b9564ac0f6aa1d62a8f9e38eb574b7c21e1"
+ },
+ {
+  "id": "odoo:79c602521",
+  "product": "Odoo",
+  "year": "2023",
+  "kind": "confusing",
+  "request": "The page list in the back office covers several websites. Open it on \"All websites\", showing the shared default pages together with the website-specific ones, and offer a filter to pick a single website.",
+  "regret": "The mix of default and website-specific pages in one list was confusing for users.",
+  "fix": "The list opens on the current website, or the first one, and \"All websites\" is offered only in debug mode.",
+  "commit": "https://github.com/odoo/odoo/commit/79c6025213768c716ff83d6257718b3b5277e7d0"
+ },
+ {
+  "id": "openproject:3f53f1569",
+  "product": "OpenProject",
+  "year": "2022",
+  "kind": "way",
+  "request": "When we sync users from the company directory, also sync their status: activate accounts for people found in the directory and deactivate accounts for people who are no longer in it.",
+  "regret": "Many customers complained because users were being reactivated by themselves, and status by directory presence turned out to be an edge case.",
+  "fix": "Status synchronization was turned off by default and made opt-in.",
+  "commit": "https://github.com/opf/openproject/commit/3f53f156940e4ac1950002cc1fbcc42410a7bbb9"
+ },
+ {
+  "id": "openproject:684d0491c",
+  "product": "OpenProject",
+  "year": "2023",
+  "kind": "confusing",
+  "request": "Support single sign-on through external identity providers. A login from a provider is matched to the account created with it; if the login name already belongs to another account, refuse the sign-in.",
+  "regret": "Users with existing manual or directory accounts were confused when they could not move to single sign-on until a setting was changed through the console.",
+  "fix": "Remapping existing accounts to a new authentication provider is now allowed by default.",
+  "commit": "https://github.com/opf/openproject/commit/684d0491ccaf0a141ca0ea73b22b5db4c7a18d92"
+ },
+ {
+  "id": "odoo:817441b09",
+  "product": "Odoo",
+  "year": "2018",
+  "kind": "default",
+  "request": "Support barcode scanners at the till. Add a \"barcode scanner\" option to the till's settings; when it is enabled, load the barcode rules so that scanning a product adds it to the order.",
+  "regret": "Shops plugged in a scanner and began using it without enabling the option, then complained that scans only worked in the search field.",
+  "fix": "The option was removed and the default barcode rules are always loaded.",
+  "commit": "https://github.com/odoo/odoo/commit/817441b0914ae7a3b1192051c1b35f47fdb30620"
+ },
+ {
+  "id": "odoo:ec7cb4581",
+  "product": "Odoo",
+  "year": "2026",
+  "kind": "clutter",
+  "request": "When a user puts an image inside the text of a message, store it as an attachment of that message and list it with the message's other attachments, so every file sent is listed in one place.",
+  "regret": "Images appeared twice, once in the text and once in the attachments, which felt cluttered to readers.",
+  "fix": "Images already shown in the text are left out of the message's attachment list.",
+  "commit": "https://github.com/odoo/odoo/commit/ec7cb4581fbc1acf627655f7759a7ed82de5ed73"
+ },
+ {
+  "id": "odoo:3ba718675",
+  "product": "Odoo",
+  "year": "2020",
+  "kind": "noise",
+  "request": "When someone mentions the assistant bot in a conversation, or on the discussion thread of a record, have it answer automatically with a short friendly reply such as \"Pong\".",
+  "regret": "Many users complained that these replies filled their threads and added no real value.",
+  "fix": "The bot no longer answers when it is pinged.",
+  "commit": "https://github.com/odoo/odoo/commit/3ba7186752e3766e897118f13e2df9b1a6484b5b"
+ },
+ {
+  "id": "odoo:af69310b3",
+  "product": "Odoo",
+  "year": "2023",
+  "kind": "default",
+  "request": "In the send-invoice step, offer to generate the electronic XML version alongside the PDF. If the format is enabled for the invoice, tick that option by default, and run the format's validation checks when generating.",
+  "regret": "For some customers the XML had problems, so senders met error messages and had to untick the box before sending.",
+  "fix": "A company setting decides whether the electronic format is ticked by default.",
+  "commit": "https://github.com/odoo/odoo/commit/af69310b3802cad37955a20a022836691e993a76"
+ },
+ {
+  "id": "odoo:c2b099ef7",
+  "product": "Odoo",
+  "year": "2021",
+  "kind": "confusing",
+  "request": "Build each event's web address from its name plus its start and end dates, for example \"spring-fair-2021-04-10-to-2021-04-12\", and include the dates in the event's default display name too.",
+  "regret": "When an organiser changed the dates, links already sent by email showed the old ones and misled people.",
+  "fix": "Dates are left out of the event address and default name.",
+  "commit": "https://github.com/odoo/odoo/commit/c2b099ef765942ac93d601768139ec8eca59cdc5"
+ },
+ {
+  "id": "odoo:6edf23e99",
+  "product": "Odoo",
+  "year": "2026",
+  "kind": "clutter",
+  "request": "Followers of a manufacturing order can subscribe to its state changes. Offer a separate notification type for each state: confirmed, planned, in progress, to close, done and cancelled.",
+  "regret": "Six types were unnecessary granularity and clutter for people choosing what to follow.",
+  "fix": "One \"order state\" notification type covers all state changes.",
+  "commit": "https://github.com/odoo/odoo/commit/6edf23e99be8f837959b6c1d6c26f28522cf8687"
+ },
+ {
+  "id": "element-web:6283b200f",
+  "product": "Element",
+  "year": "2016",
+  "kind": "confusing",
+  "request": "Add an /encrypt slash command that people can type in a room to turn on encryption for that room, listed with the other commands in the help.",
+  "regret": "Once rooms had an encryption setting, the command was redundant and confused users because it conflicted with that setting.",
+  "fix": "The command was removed, leaving the room setting as the way to enable encryption.",
+  "commit": "https://github.com/element-hq/element-web/commit/6283b200fb629c04990f09d58092482fa81f2808"
+ },
+ {
+  "id": "odoo:2950c449d",
+  "product": "Odoo",
+  "year": "2023",
+  "kind": "way",
+  "request": "The \"print original bills\" action merges the original documents of the selected entries into one PDF. It applies to vendor bills: if the selection contains customer invoices, refuse with a message saying only vendor bills can be printed.",
+  "regret": "Accounting firms used this same feature to print customer invoices and were refused.",
+  "fix": "The restriction was removed, so customer invoices can be printed as well.",
+  "commit": "https://github.com/odoo/odoo/commit/2950c449deff6366ba9d7b4c0b7408128ce70d57"
+ },
+ {
+  "id": "openproject:b009937e9",
+  "product": "OpenProject",
+  "year": "2025",
+  "kind": "confusing",
+  "request": "When someone saves a table view whose chosen columns are the same as the system's default columns, store no column list and have that view follow the default columns.",
+  "regret": "Users' saved views changed columns unexpectedly when the defaults were edited later, and the project column could not be removed from the global list.",
+  "fix": "Saved views keep their chosen columns even when they match the defaults; only new and default views rely on the default columns.",
+  "commit": "https://github.com/opf/openproject/commit/b009937e9a8d239e4db4c177a77ba06608b13576"
+ },
+ {
+  "id": "Ghost:e67e2411",
+  "product": "Ghost",
+  "year": "2024",
+  "kind": "confusing",
+  "request": "Let publishers choose which tiers appear in the signup popup. When they untick the free tier, the popup lists only the paid tiers to visitors who want to join.",
+  "regret": "Publishers who removed the free tier thought they had disabled free signups, but still got unwanted ones through theme forms, embedded forms and the API.",
+  "fix": "Added a paid-members only access setting that hides the free tier and refuses every free signup at the API with a readable message.",
+  "commit": "https://github.com/TryGhost/Ghost/commit/e67e2411f230da65b10ba997ae5a919641ab013c"
+ },
+ {
+  "id": "odoo:86dd61f6f",
+  "product": "Odoo",
+  "year": "2025",
+  "kind": "noise",
+  "request": "Some design options reload the page being edited, and the content is saved just before that. After each such reload, show the user a notification saying that their content has been saved.",
+  "regret": "The notification was annoying to editors, who could not do anything about it.",
+  "fix": "The content is saved silently, with no notification.",
+  "commit": "https://github.com/odoo/odoo/commit/86dd61f6fdad0c712040eb921878eafafee19464"
+ },
+ {
+  "id": "element-web:10e25f306",
+  "product": "Element",
+  "year": "2021",
+  "kind": "default",
+  "request": "Add chat effects: when a message with a celebration emoji such as confetti arrives in a room, play the matching full-screen animation for the people viewing that room.",
+  "regret": "Some users prefer reduced motion and were still shown the animations.",
+  "fix": "Chat effects are disabled when the browser or operating system says the user prefers reduced motion.",
+  "commit": "https://github.com/element-hq/element-web/commit/10e25f306fafea9f059376089fe16e7d61d2159e"
+ },
+ {
+  "id": "element-web:7845a6350",
+  "product": "Element",
+  "year": "2019",
+  "kind": "confusing",
+  "request": "Add a Welcome entry to the account menu at the top left, next to settings and sign out, that takes the signed-in user to the welcome page.",
+  "regret": "The welcome page is designed for logged-out people, with a sign-in button and no way back, so users thought they had been logged out.",
+  "fix": "The Welcome entry was removed from the menu.",
+  "commit": "https://github.com/element-hq/element-web/commit/7845a6350655bf4c1fc01676390968ab4206f3dd"
+ },
+ {
+  "id": "odoo:328f6dbc9",
+  "product": "Odoo",
+  "year": "2020",
+  "kind": "default",
+  "request": "When someone installs the HR app, install the chat assistant bot along with it, so the employee's user form can show the notification settings and the bot's state for that person.",
+  "regret": "Everyone installing an HR app got a bot they may not want and could not uninstall separately.",
+  "fix": "HR no longer depends on the bot; a small bridge adds the integration only when both are installed.",
+  "commit": "https://github.com/odoo/odoo/commit/328f6dbc984312049e94413fe9a46284cffcb3cb"
+ },
+ {
+  "id": "odoo:d3707cf95",
+  "product": "Odoo",
+  "year": "2023",
+  "kind": "way",
+  "request": "When an invoice is sent by email, the invoice PDF and the other generated documents are attached automatically. The attachment list shows them as fixed entries, and the user can add further files of their own.",
+  "regret": "Some users had actively relied on removing the attachments and sending the invoice email without the document.",
+  "fix": "The generated attachments can be removed from the email again, without deleting the PDF from the invoice.",
+  "commit": "https://github.com/odoo/odoo/commit/d3707cf95410bfa79bd43cfabd00245b4d59db25"
+ },
+ {
+  "id": "odoo:6451f5cce",
+  "product": "Odoo",
+  "year": "2025",
+  "kind": "way",
+  "request": "Keep a template user whose access rights are the defaults for employees. New users get those rights, and when the template changes, for example because an app is installed, apply the change to all existing internal users.",
+  "regret": "Administrators found the template user confusing, and installing an app often gave everyone the manager level, whether intended or not.",
+  "fix": "A plain list of default access groups replaces it, changes no longer reach existing users, and only the person installing an app becomes its manager.",
+  "commit": "https://github.com/odoo/odoo/commit/6451f5cce5b1fca770a95f766fe1fb99a9f56bd3"
+ },
+ {
+  "id": "odoo:3e97cff77",
+  "product": "Odoo",
+  "year": "2019",
+  "kind": "way",
+  "request": "Give each contact a \"customer\" flag and a \"supplier\" flag. When choosing a contact on a quotation, list only customers; on a purchase order, list only suppliers.",
+  "regret": "Users could not find the contact they needed, did not see why, and created duplicates.",
+  "fix": "The flags were removed; all contacts can be chosen, with the most frequent ones for that kind of order first.",
+  "commit": "https://github.com/odoo/odoo/commit/3e97cff7797c4f7e695d20def6b920561b6a6525"
+ },
+ {
+  "id": "discourse:806924dd7e",
+  "product": "Discourse",
+  "year": "2014",
+  "kind": "default",
+  "request": "Start the subject of every email the forum sends with the site's title in square brackets, for example '[Acme Community] New reply to your topic', so members can tell where the email comes from.",
+  "regret": "Owners who need a long site title, often for search engines, got email subjects that did not work well.",
+  "fix": "A setting lets the owner choose a separate label for email subjects, falling back to the site title.",
+  "commit": "https://github.com/discourse/discourse/commit/806924dd7e08a25a746bb86d73b660b373f72fd6"
+ },
+ {
+  "id": "discourse:e3b4998efc",
+  "product": "Discourse",
+  "year": "2022",
+  "kind": "clutter",
+  "request": "In the share window of a topic, add a 'notify' option: the member picks one or more people, and each of them gets a notification pointing to the topic.",
+  "regret": "It was rarely used, could be used to spam people, and gave recipients no context on why they were notified.",
+  "fix": "The notify option was removed, and members send a private message with the link and their own words instead.",
+  "commit": "https://github.com/discourse/discourse/commit/e3b4998efc2d62dfa8401af17fa6a543572c6ddf"
+ },
+ {
+  "id": "discourse:944a04742f",
+  "product": "Discourse",
+  "year": "2025",
+  "kind": "default",
+  "request": "Keep the member list tidy: a daily job should delete accounts that have never posted and have not been seen for two years. The number of days is a site setting, with 730 as the value new sites start with.",
+  "regret": "Having the clean-up on by default led to confusion for many sites.",
+  "fix": "The clean-up still exists but is off by default, and owners choose to turn it on.",
+  "commit": "https://github.com/discourse/discourse/commit/944a04742f4573f29d63187e5d02d1f13236718e"
+ },
+ {
+  "id": "discourse:89ac01704e",
+  "product": "Discourse",
+  "year": "2022",
+  "kind": "confusing",
+  "request": "Category and tag links in the sidebar should follow what the reader is currently viewing: if they are on the 'new' list, a category link opens that category's new topics, and if they are on 'top', it opens its top topics.",
+  "regret": "Readers found it surprising that the same link went to different places and preferred a consistent destination.",
+  "fix": "Sidebar links always open the same list, whatever the reader is viewing.",
+  "commit": "https://github.com/discourse/discourse/commit/89ac01704e60abaa328aeb9ff14c555340bffa31"
+ },
+ {
+  "id": "discourse:199a53e936",
+  "product": "Discourse",
+  "year": "2020",
+  "kind": "clutter",
+  "request": "When we email someone about a new reply, put the reply first and then add an 'in reply to' section containing the earlier post it answers, so the email holds both sides of the exchange.",
+  "regret": "The extra section made emails longer and more confusing for recipients, was often collapsed by the mail client, and removed a reason to visit the site.",
+  "fix": "The 'in reply to' section is left out of emails by default.",
+  "commit": "https://github.com/discourse/discourse/commit/199a53e9365a415635471b0d9511639f53f4367e"
+ },
+ {
+  "id": "zulip:f1e90086f5",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "clutter",
+  "request": "Help new users get going with a checklist in the sidebar: send a first message, join a channel, install the apps and so on. Tick off items as they are done, and keep the list there until all are complete.",
+  "regret": "Fewer than half of active users ever completed it, so for most it was just persistent clutter.",
+  "fix": "The checklist was removed in favour of other ways to encourage messages and app installs.",
+  "commit": "https://github.com/zulip/zulip/commit/f1e90086f56d1f34e000f408aef93e81239f1f45"
+ },
+ {
+  "id": "zulip:8139793dc5",
+  "product": "Zulip",
+  "year": "2022",
+  "kind": "clutter",
+  "request": "The organization settings list the panels a person can open. Show the panel of deactivated users in that list for all members as well as administrators, so everybody can look up who has left.",
+  "regret": "Ordinary members have little use for that panel and could be distracted by it.",
+  "fix": "For non-administrators the panel is hidden by default, behind the extra click that reveals administrator panels.",
+  "commit": "https://github.com/zulip/zulip/commit/8139793dc5c15ce19ab1b596f57b481cc9cdef59"
+ },
+ {
+  "id": "discourse:16b9165630",
+  "product": "Discourse",
+  "year": "2023",
+  "kind": "clutter",
+  "request": "Members can bookmark a post and set a reminder time on it. After the reminder has been sent, keep the bookmark and its reminder as they are. Members can choose another behaviour, such as deleting the bookmark, in their preferences.",
+  "regret": "Members were left with a lot of expired reminders on their bookmarks that were a pain to clean up.",
+  "fix": "By default the bookmark is kept but its reminder is cleared once it has been sent.",
+  "commit": "https://github.com/discourse/discourse/commit/16b9165630565eb02fb477ce5cc22d3af8dc7c08"
+ },
+ {
+  "id": "discourse:146da75fd7",
+  "product": "Discourse",
+  "year": "2023",
+  "kind": "default",
+  "request": "On the full search page, list results by relevance, with a dropdown to reorder them by latest post, most liked or most viewed. Each new visit to the search page starts from relevance.",
+  "regret": "People who prefer another order, such as latest post, could not have it as their default.",
+  "fix": "The owner can set the default order, and a member's last chosen order is remembered and used from then on.",
+  "commit": "https://github.com/discourse/discourse/commit/146da75fd703aeda466356d0736aac6d3591e0c2"
+ },
+ {
+  "id": "zulip:83d917853e",
+  "product": "Zulip",
+  "year": "2025",
+  "kind": "default",
+  "request": "On the Mac download page, make the main download button give the Intel build of the app, and list the build for Apple's own processors as a second link below it.",
+  "regret": "People with newer Macs downloaded the Intel version and were confused by it running very slowly.",
+  "fix": "The build for Apple's own processors is the default download, with the Intel one clearly marked as the alternative.",
+  "commit": "https://github.com/zulip/zulip/commit/83d917853e7e71738703e72a9b05165b5dc00ac2"
+ },
+ {
+  "id": "discourse:735bef9ea0",
+  "product": "Discourse",
+  "year": "2025",
+  "kind": "way",
+  "request": "Long topics load their posts bit by bit as you scroll. When a reader presses Ctrl+F inside a topic, open our own search box, set to search that topic, so all of its posts are covered.",
+  "regret": "Readers complained for years that it hijacked the browser's own find command, and most now understand that posts load gradually.",
+  "fix": "Ctrl+F is left to the browser, and the site search is still opened with the slash key.",
+  "commit": "https://github.com/discourse/discourse/commit/735bef9ea0d497ae7e04bd4a104bd86e928fc472"
+ },
+ {
+  "id": "discourse:443caf1bed",
+  "product": "Discourse",
+  "year": "2025",
+  "kind": "noise",
+  "request": "When somebody joins the forum, our helper bot should send them a welcome private message, and they should get short tips on the main features as they first come across them. Have this running on every site from the start.",
+  "regret": "The welcome message and tips made a lot of noise for new members and admins without an obvious benefit.",
+  "fix": "Tips and the bot's welcome message are switched off by default on all sites.",
+  "commit": "https://github.com/discourse/discourse/commit/443caf1bed8257c7f4f50669dc512c26936b40d2"
+ },
+ {
+  "id": "zulip:71958fc1d8",
+  "product": "Zulip",
+  "year": "2019",
+  "kind": "noise",
+  "request": "Our payment provider integration posts a chat message for some payout events. Cover the remaining ones too, so that each stage of a payout, from created and updated to paid, failed or cancelled, gets its message in the channel.",
+  "regret": "The additional payout messages were more noise than help for the people reading the channel.",
+  "fix": "The extra payout events no longer produce messages.",
+  "commit": "https://github.com/zulip/zulip/commit/71958fc1d83609ef469904c2c845dba818c05fb0"
+ },
+ {
+  "id": "zulip:20e6f67e70",
+  "product": "Zulip",
+  "year": "2019",
+  "kind": "clutter",
+  "request": "Let everyone in the organization, including ordinary members and guests, open all the organization settings tabs. People who are not administrators see the values read-only, so it is transparent how the organization is set up.",
+  "regret": "Some tabs were of no use to people who are not administrators and could confuse new users.",
+  "fix": "Those tabs are now hidden from members and guests.",
+  "commit": "https://github.com/zulip/zulip/commit/20e6f67e70c614bea60f5faa9bad2e939854917a"
+ },
+ {
+  "id": "zulip:8cfb9e427f",
+  "product": "Zulip",
+  "year": "2017",
+  "kind": "confusing",
+  "request": "When adding people to a new channel, show a list of users to tick and a list of existing channels whose members can be copied. One filter box and one pair of 'check all / uncheck all' links work on both lists.",
+  "regret": "A shared filter was confusing, and someone managing individual users could by accident select every channel to copy members from.",
+  "fix": "The filter and the check-all links now apply only to the list of users.",
+  "commit": "https://github.com/zulip/zulip/commit/8cfb9e427f8bd1e29ff5b594c1121fde7a782c1e"
+ },
+ {
+  "id": "zulip:ac7d086085",
+  "product": "Zulip",
+  "year": "2017",
+  "kind": "confusing",
+  "request": "When someone clicks a channel in the sidebar while they are somewhere else, take them to the latest topic in that channel. If they are already in the channel, a click shows all its topics together.",
+  "regret": "On a trial deployment many users were surprised by landing in one topic and preferred the earlier behaviour.",
+  "fix": "Clicking a channel always opens the whole channel again.",
+  "commit": "https://github.com/zulip/zulip/commit/ac7d08608558adb7fcc5572b0eeb7b929564b58b"
+ },
+ {
+  "id": "zulip:f7d189feb8",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "noise",
+  "request": "Connect our code repository to the chat: whenever somebody pushes commits to a branch, post a message in the team's commits channel with the branch name, who pushed and the list of commits.",
+  "regret": "People make throwaway branches all the time, so the customer's team would be spammed with messages about them.",
+  "fix": "For that customer, only pushes to the main branch are posted.",
+  "commit": "https://github.com/zulip/zulip/commit/f7d189feb8c126434e5ea39dbc87913cac2607c5"
+ },
+ {
+  "id": "discourse:1ec76ff8d4",
+  "product": "Discourse",
+  "year": "2020",
+  "kind": "default",
+  "request": "When a member logs out, end all of their sessions, on every browser and phone where they are signed in, so that logging out means they are fully logged out. Put it behind a site setting that starts enabled.",
+  "regret": "Members were confused to find their phone logged out after logging out on the desktop, and the rule was stricter than most sites need or than other services apply.",
+  "fix": "Logging out ends only the current session by default, with the strict rule available as a setting.",
+  "commit": "https://github.com/discourse/discourse/commit/1ec76ff8d4e4a6f7490b82a0ed66ac57cf7dd9cc"
+ },
+ {
+  "id": "zulip:e71a1a2b4e",
+  "product": "Zulip",
+  "year": "2019",
+  "kind": "confusing",
+  "request": "When a new organization is created, set it up with five starter channels, such as general, design, engineering and social, each with a welcome topic in it, so the first users find a place for different kinds of conversation.",
+  "regret": "Five channels with one topic each were a poor introduction for new organizations and could confuse them about the value of topics.",
+  "fix": "New organizations start with only a general channel and a core team channel.",
+  "commit": "https://github.com/zulip/zulip/commit/e71a1a2b4ef5afc7f9b87d79a7688381e377d2ab"
+ },
+ {
+  "id": "zulip:082e9adcea",
+  "product": "Zulip",
+  "year": "2022",
+  "kind": "confusing",
+  "request": "While someone types a mention of a channel or a user group, suggest matches as they type. Match the typed text against both the name and the description of each channel and group.",
+  "regret": "People clearly typing one channel's name were offered a different channel that only mentioned it in its description, and description matches were not really useful.",
+  "fix": "Suggestions match names only.",
+  "commit": "https://github.com/zulip/zulip/commit/082e9adcea416e30089ff4fe065a6661f4fcf241"
+ },
+ {
+  "id": "discourse:46b34e3c62",
+  "product": "Discourse",
+  "year": "2016",
+  "kind": "confusing",
+  "request": "Site owners can decide whether the edit history of posts is public. Let each member also have a preference to make the edit history of their own posts public, and honour that when others look at their posts.",
+  "regret": "The personal opt-in was confusing to explain in communities that keep edit history private, and it made showing posts costlier and more complex.",
+  "fix": "The member preference was removed, so the site owner's setting alone decides.",
+  "commit": "https://github.com/discourse/discourse/commit/46b34e3c624d13fa7ade1af6580075d042aeeeba"
+ },
+ {
+  "id": "zulip:e7cf1112c8",
+  "product": "Zulip",
+  "year": "2019",
+  "kind": "default",
+  "request": "Send mobile push notifications for direct messages and mentions when the user is away. If they are currently active on their computer, skip the push. New accounts start with this behaviour, and a setting lets users get pushes at all times.",
+  "regret": "New users trying out mobile notifications while at their computer had to jump through hoops to verify that they worked.",
+  "fix": "New accounts get push notifications even while online by default, and can choose the quieter mode.",
+  "commit": "https://github.com/zulip/zulip/commit/e7cf1112c8f716712a38db6008e20c88de8fe6cd"
+ },
+ {
+  "id": "zulip:90457104a6",
+  "product": "Zulip",
+  "year": "2013",
+  "kind": "clutter",
+  "request": "The main menu lists the places a user can go, such as settings, channel management and help. Add a 'Messages' entry at the top that brings them back to their message view from wherever they are.",
+  "regret": "Users almost never chose the entry, had more intuitive ways back to their messages, and it only cluttered the menu.",
+  "fix": "The 'Messages' entry was removed from the menu.",
+  "commit": "https://github.com/zulip/zulip/commit/90457104a65895a5c6fb7e73a55d7fee43d07285"
+ }
+]

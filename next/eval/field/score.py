@@ -95,6 +95,36 @@ def report9():
         print(f"benchmark 9, {arm}: avoided {hits[0]} / {hits[1]} of 25 | useless warnings per feature {useless:.2f} | work {cost[arm]['work']}")
 
 
+
+def report_fit():
+    """Tests 7 and 8 together, by kind of mistake and type of product. Test 7 used an earlier, longer text."""
+    info = {r["id"]: r for r in json.loads((HERE.parent / "regrets.json").read_text())}
+    business = {"Odoo", "Frappe HR", "Solidus", "pretix", "Lago", "Kimai", "OpenProject", "Easy!Appointments"}
+    chat = {"Zulip", "Discourse", "Mattermost", "Element", "Mastodon", "Forem"}
+    groups = {}
+    for n in ("7", "8"):
+        truth, checks, marks = load("truth" + n), load("checks" + n), load("marks" + n)
+        for k in checks["plain_mid"]:
+            name_only = not (HERE.parent / ("build" + n) / k / "hidden" / "careful.py").exists()
+            share = {"plain": 0, "youk": 0}
+            for arm in share:
+                for size in ("mid", "small"):
+                    works, regret = checks[f"{arm}_{size}"][k]
+                    if works != "WORKS" or (name_only and regret == "REMOVED"):
+                        continue
+                    for m in marks:
+                        mark = m[k][f"{arm}_{size}"]
+                        share[arm] += (regret == "REMOVED" or bool(mark[0] if isinstance(mark, list) else mark)) / 4
+            r = info[truth[k]["id"]]
+            kind = "business" if r["product"] in business else "community and chat" if r["product"] in chat else "publishing"
+            for g in ("kind: " + r["kind"], "product: " + kind):
+                groups.setdefault(g, []).append(share)
+    for g, rows in sorted(groups.items()):
+        plain, youk = (100 * sum(r[a] for r in rows) / len(rows) for a in ("plain", "youk"))
+        print(f"{g:28} {len(rows):3} cases | plain {plain:.0f}% | youk {youk:.0f}%")
+
+
 report7()
 report8()
 report9()
+report_fit()
