@@ -1,0 +1,5 @@
+{
+ "request": "Posts carry a language so they can be translated for readers. In the editor, prefill it for the writer: their profile language for a new post, or the language of the post they are replying to.",
+ "regret": "Members often do not write in the language set on their profile, so the prefilled value did not match what they wrote.",
+ "fix": "The language field now defaults to none for new posts and replies."
+}

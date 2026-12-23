@@ -1,0 +1,5 @@
+{
+ "request": "The leave balance report should list every active employee against every leave type, with opening balance, new allocation, leaves taken, expired and closing balance, so the overview is complete.",
+ "regret": "HR users got a slow report padded with rows where every value was zero.",
+ "fix": "Rows with only zeros, and employees without records for a leave type, are left out."
+}

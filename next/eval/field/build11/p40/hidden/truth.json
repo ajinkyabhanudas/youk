@@ -1,0 +1,5 @@
+{
+ "request": "In the fields where people add recipients or group members, shake the field when what they have entered does not match anyone, so they know to correct it.",
+ "regret": "People who pasted a partial name were treated as if they had made a mistake, though they could still finish it from the suggestions.",
+ "fix": "Stopped the shake on paste in fields with suggestions, keeping it for Enter or comma."
+}

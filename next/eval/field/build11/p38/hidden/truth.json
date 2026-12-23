@@ -1,0 +1,5 @@
+{
+ "request": "Email all admins of an organization when a webhook still fails after its retries, at most once an hour, so they learn quickly that their endpoint has a problem.",
+ "regret": "Many customers have test endpoints that are expected to fail, so admins got emails they did not need and could not tell which organization or endpoint was meant.",
+ "fix": "The email was disabled right away and the feature was then removed completely."
+}

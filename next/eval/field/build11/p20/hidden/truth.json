@@ -1,0 +1,5 @@
+{
+ "request": "When someone zooms in on a channel in the sidebar to see its full list of topics, show a \"TOPICS\" heading at the top of the list so the section is labelled.",
+ "regret": "The first thing under the heading is a channel rather than a topic, which could confuse new users, and experienced users did not need it.",
+ "fix": "Removed the heading from the zoomed-in list."
+}

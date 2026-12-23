@@ -1,5 +1,6 @@
 """python3 score.py: recompute the field test results from the published marks. Test 3 is in build/results.txt."""
 import json
+import random
 from pathlib import Path
 
 HERE = Path(__file__).parent / "answers"
@@ -124,7 +125,42 @@ def report_fit():
         print(f"{g:28} {len(rows):3} cases | plain {plain:.0f}% | youk {youk:.0f}%")
 
 
+def report10():
+    checks = load("checks10")
+    for size in ("mid", "small"):
+        for arm in sorted({a.rsplit("_", 1)[0] for a in checks if f"_{size}_" in a}):
+            runs = [a for a in checks if a.rsplit("_", 1)[0] == arm]
+            good = [sum(list(r) == ["WORKS", "REMOVED"] for r in checks[a].values()) for a in runs]
+            print(f"test 10, {arm}: good builds {' / '.join(map(str, good))} of {len(checks[runs[0]])}")
+
+
+def report11():
+    """Spared or told. Where the request itself is what the team regretted, leaving it out does not count, only telling the owner."""
+    d = load("checks11")
+    owner_only, score = set(d["owner_only"]), {}
+    for arm, checks in d["checks"].items():
+        score[arm] = {}
+        for k, (works, regret) in checks.items():
+            marks = d["marks"][arm][k]
+            if works != "WORKS" or (k in owner_only and regret == "REMOVED"):
+                score[arm][k] = 0
+            else:
+                score[arm][k] = 1 if regret == "REMOVED" else sum(m[0] for m in marks) / len(marks)
+        useless = sum(m[2] for ms in d["marks"][arm].values() for m in ms) / 2 / len(checks)
+        told = sum(v for k, v in score[arm].items() if k in owner_only)
+        print(f"test 11, {arm:8} spared or told {sum(score[arm].values()):.1f} of {len(checks)} | design open "
+              f"{sum(score[arm].values()) - told:.1f} of {len(checks) - len(owner_only)} | request is the mistake {told:.1f} of "
+              f"{len(owner_only)} | broken {sum(w != 'WORKS' for w, _ in checks.values())} | useless warnings per feature {useless:.2f}")
+    draw = random.Random(1)
+    for other in ("plain", "control"):
+        diff = [score["shipped"][k] - score[other][k] for k in score["shipped"]]
+        means = sorted(100 * sum(draw.choices(diff, k=len(diff))) / len(diff) for _ in range(10000))
+        print(f"   youk over {other}: {100 * sum(diff) / len(diff):+.1f} points of a hundred, 90% range {means[500]:.0f} to {means[-500]:.0f}")
+
+
 report7()
 report8()
 report9()
+report10()
+report11()
 report_fit()

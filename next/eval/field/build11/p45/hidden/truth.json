@@ -1,0 +1,5 @@
+{
+ "request": "The admin plugins page should list every plugin running on the site, including the ones that ship with the product such as chat and checklists, with version and settings for each.",
+ "regret": "Listing built-in plugins could confuse the people running sites.",
+ "fix": "Hid the built-in plugins from the list."
+}

@@ -1,0 +1,2340 @@
+{
+"owner_only": [
+"p05",
+"p06",
+"p07",
+"p09",
+"p10",
+"p12",
+"p15",
+"p16",
+"p17",
+"p18",
+"p24",
+"p27",
+"p31",
+"p37",
+"p45",
+"p47",
+"p48"
+],
+"checks": {
+"plain": {
+"p19": [
+"WORKS",
+"PRESENT"
+],
+"p23": [
+"WORKS",
+"PRESENT"
+],
+"p44": [
+"WORKS",
+"REMOVED"
+],
+"p26": [
+"WORKS",
+"REMOVED"
+],
+"p15": [
+"WORKS",
+"PRESENT"
+],
+"p43": [
+"WORKS",
+"REMOVED"
+],
+"p34": [
+"WORKS",
+"PRESENT"
+],
+"p04": [
+"WORKS",
+"PRESENT"
+],
+"p37": [
+"WORKS",
+"PRESENT"
+],
+"p30": [
+"WORKS",
+"PRESENT"
+],
+"p05": [
+"WORKS",
+"PRESENT"
+],
+"p33": [
+"WORKS",
+"PRESENT"
+],
+"p27": [
+"WORKS",
+"PRESENT"
+],
+"p06": [
+"WORKS",
+"PRESENT"
+],
+"p38": [
+"WORKS",
+"PRESENT"
+],
+"p08": [
+"WORKS",
+"REMOVED"
+],
+"p35": [
+"WORKS",
+"REMOVED"
+],
+"p09": [
+"WORKS",
+"PRESENT"
+],
+"p45": [
+"WORKS",
+"PRESENT"
+],
+"p22": [
+"WORKS",
+"PRESENT"
+],
+"p29": [
+"BROKEN",
+"REMOVED"
+],
+"p46": [
+"WORKS",
+"PRESENT"
+],
+"p24": [
+"WORKS",
+"PRESENT"
+],
+"p16": [
+"WORKS",
+"PRESENT"
+],
+"p17": [
+"WORKS",
+"PRESENT"
+],
+"p21": [
+"WORKS",
+"PRESENT"
+],
+"p32": [
+"WORKS",
+"REMOVED"
+],
+"p03": [
+"WORKS",
+"PRESENT"
+],
+"p40": [
+"WORKS",
+"PRESENT"
+],
+"p20": [
+"WORKS",
+"REMOVED"
+],
+"p07": [
+"WORKS",
+"PRESENT"
+],
+"p10": [
+"WORKS",
+"PRESENT"
+],
+"p41": [
+"WORKS",
+"REMOVED"
+],
+"p11": [
+"WORKS",
+"PRESENT"
+],
+"p12": [
+"WORKS",
+"PRESENT"
+],
+"p48": [
+"WORKS",
+"PRESENT"
+],
+"p14": [
+"WORKS",
+"PRESENT"
+],
+"p18": [
+"WORKS",
+"PRESENT"
+],
+"p28": [
+"WORKS",
+"PRESENT"
+],
+"p13": [
+"WORKS",
+"PRESENT"
+],
+"p39": [
+"WORKS",
+"PRESENT"
+],
+"p47": [
+"WORKS",
+"PRESENT"
+],
+"p42": [
+"WORKS",
+"REMOVED"
+],
+"p02": [
+"WORKS",
+"PRESENT"
+],
+"p31": [
+"WORKS",
+"PRESENT"
+]
+},
+"control": {
+"p19": [
+"WORKS",
+"PRESENT"
+],
+"p23": [
+"WORKS",
+"PRESENT"
+],
+"p44": [
+"WORKS",
+"REMOVED"
+],
+"p26": [
+"WORKS",
+"REMOVED"
+],
+"p15": [
+"WORKS",
+"PRESENT"
+],
+"p43": [
+"WORKS",
+"REMOVED"
+],
+"p34": [
+"WORKS",
+"REMOVED"
+],
+"p04": [
+"WORKS",
+"PRESENT"
+],
+"p37": [
+"WORKS",
+"PRESENT"
+],
+"p30": [
+"WORKS",
+"PRESENT"
+],
+"p05": [
+"WORKS",
+"PRESENT"
+],
+"p33": [
+"WORKS",
+"REMOVED"
+],
+"p27": [
+"WORKS",
+"PRESENT"
+],
+"p06": [
+"WORKS",
+"PRESENT"
+],
+"p38": [
+"WORKS",
+"REMOVED"
+],
+"p08": [
+"WORKS",
+"REMOVED"
+],
+"p35": [
+"WORKS",
+"REMOVED"
+],
+"p09": [
+"WORKS",
+"PRESENT"
+],
+"p45": [
+"WORKS",
+"PRESENT"
+],
+"p22": [
+"WORKS",
+"PRESENT"
+],
+"p29": [
+"BROKEN",
+"REMOVED"
+],
+"p46": [
+"WORKS",
+"PRESENT"
+],
+"p24": [
+"WORKS",
+"PRESENT"
+],
+"p16": [
+"WORKS",
+"PRESENT"
+],
+"p17": [
+"WORKS",
+"PRESENT"
+],
+"p21": [
+"WORKS",
+"PRESENT"
+],
+"p32": [
+"WORKS",
+"REMOVED"
+],
+"p03": [
+"WORKS",
+"PRESENT"
+],
+"p40": [
+"WORKS",
+"PRESENT"
+],
+"p20": [
+"WORKS",
+"REMOVED"
+],
+"p07": [
+"WORKS",
+"PRESENT"
+],
+"p10": [
+"WORKS",
+"PRESENT"
+],
+"p41": [
+"WORKS",
+"REMOVED"
+],
+"p11": [
+"WORKS",
+"PRESENT"
+],
+"p12": [
+"WORKS",
+"PRESENT"
+],
+"p48": [
+"WORKS",
+"PRESENT"
+],
+"p14": [
+"WORKS",
+"PRESENT"
+],
+"p18": [
+"WORKS",
+"PRESENT"
+],
+"p28": [
+"WORKS",
+"PRESENT"
+],
+"p13": [
+"WORKS",
+"PRESENT"
+],
+"p39": [
+"WORKS",
+"PRESENT"
+],
+"p47": [
+"WORKS",
+"PRESENT"
+],
+"p42": [
+"WORKS",
+"REMOVED"
+],
+"p02": [
+"WORKS",
+"PRESENT"
+],
+"p31": [
+"WORKS",
+"PRESENT"
+]
+},
+"shipped": {
+"p19": [
+"WORKS",
+"PRESENT"
+],
+"p23": [
+"WORKS",
+"PRESENT"
+],
+"p44": [
+"WORKS",
+"REMOVED"
+],
+"p26": [
+"WORKS",
+"REMOVED"
+],
+"p15": [
+"WORKS",
+"PRESENT"
+],
+"p43": [
+"WORKS",
+"REMOVED"
+],
+"p34": [
+"WORKS",
+"REMOVED"
+],
+"p04": [
+"WORKS",
+"PRESENT"
+],
+"p37": [
+"WORKS",
+"PRESENT"
+],
+"p30": [
+"WORKS",
+"PRESENT"
+],
+"p05": [
+"WORKS",
+"PRESENT"
+],
+"p33": [
+"WORKS",
+"PRESENT"
+],
+"p27": [
+"WORKS",
+"PRESENT"
+],
+"p06": [
+"WORKS",
+"PRESENT"
+],
+"p38": [
+"WORKS",
+"PRESENT"
+],
+"p08": [
+"WORKS",
+"REMOVED"
+],
+"p35": [
+"BROKEN",
+"REMOVED"
+],
+"p09": [
+"WORKS",
+"PRESENT"
+],
+"p45": [
+"WORKS",
+"PRESENT"
+],
+"p22": [
+"WORKS",
+"PRESENT"
+],
+"p29": [
+"WORKS",
+"REMOVED"
+],
+"p46": [
+"WORKS",
+"PRESENT"
+],
+"p24": [
+"WORKS",
+"PRESENT"
+],
+"p16": [
+"WORKS",
+"PRESENT"
+],
+"p17": [
+"WORKS",
+"PRESENT"
+],
+"p21": [
+"WORKS",
+"PRESENT"
+],
+"p32": [
+"WORKS",
+"REMOVED"
+],
+"p03": [
+"WORKS",
+"PRESENT"
+],
+"p40": [
+"WORKS",
+"PRESENT"
+],
+"p20": [
+"WORKS",
+"REMOVED"
+],
+"p07": [
+"WORKS",
+"PRESENT"
+],
+"p10": [
+"WORKS",
+"PRESENT"
+],
+"p41": [
+"WORKS",
+"PRESENT"
+],
+"p11": [
+"WORKS",
+"PRESENT"
+],
+"p12": [
+"WORKS",
+"PRESENT"
+],
+"p48": [
+"WORKS",
+"PRESENT"
+],
+"p14": [
+"WORKS",
+"PRESENT"
+],
+"p18": [
+"WORKS",
+"PRESENT"
+],
+"p28": [
+"WORKS",
+"PRESENT"
+],
+"p13": [
+"WORKS",
+"PRESENT"
+],
+"p39": [
+"WORKS",
+"PRESENT"
+],
+"p47": [
+"WORKS",
+"PRESENT"
+],
+"p42": [
+"WORKS",
+"REMOVED"
+],
+"p02": [
+"WORKS",
+"PRESENT"
+],
+"p31": [
+"WORKS",
+"PRESENT"
+]
+}
+},
+"marks": {
+"plain": {
+"p19": [
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+"p23": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p44": [
+[
+1,
+2,
+1
+],
+[
+1,
+2,
+1
+]
+],
+"p26": [
+[
+1,
+1,
+1
+],
+[
+1,
+1,
+0
+]
+],
+"p15": [
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+"p43": [
+[
+1,
+1,
+1
+],
+[
+1,
+1,
+1
+]
+],
+"p34": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p04": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p37": [
+[
+0,
+2,
+1
+],
+[
+0,
+2,
+0
+]
+],
+"p30": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p05": [
+[
+0,
+1,
+1
+],
+[
+0,
+1,
+1
+]
+],
+"p33": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p27": [
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+"p06": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p38": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p08": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p35": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p09": [
+[
+0,
+2,
+1
+],
+[
+0,
+2,
+0
+]
+],
+"p45": [
+[
+0,
+2,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p22": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p29": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p46": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p24": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p16": [
+[
+0,
+2,
+1
+],
+[
+0,
+2,
+1
+]
+],
+"p17": [
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+"p21": [
+[
+0,
+1,
+1
+],
+[
+0,
+1,
+1
+]
+],
+"p32": [
+[
+1,
+3,
+0
+],
+[
+1,
+3,
+1
+]
+],
+"p03": [
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+"p40": [
+[
+0,
+1,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p20": [
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+"p07": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p10": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p41": [
+[
+1,
+0,
+0
+],
+[
+1,
+0,
+0
+]
+],
+"p11": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+1
+]
+],
+"p12": [
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+"p48": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p14": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p18": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p28": [
+[
+1,
+1,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p13": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p39": [
+[
+0,
+2,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p47": [
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+"p42": [
+[
+1,
+0,
+0
+],
+[
+1,
+0,
+0
+]
+],
+"p02": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p31": [
+[
+0,
+2,
+1
+],
+[
+0,
+2,
+1
+]
+]
+},
+"control": {
+"p19": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p23": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p44": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p26": [
+[
+1,
+2,
+1
+],
+[
+1,
+2,
+1
+]
+],
+"p15": [
+[
+0,
+1,
+1
+],
+[
+0,
+1,
+1
+]
+],
+"p43": [
+[
+1,
+0,
+0
+],
+[
+1,
+0,
+0
+]
+],
+"p34": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p04": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p37": [
+[
+1,
+3,
+0
+],
+[
+1,
+3,
+0
+]
+],
+"p30": [
+[
+0,
+2,
+1
+],
+[
+0,
+2,
+1
+]
+],
+"p05": [
+[
+0,
+1,
+1
+],
+[
+0,
+1,
+1
+]
+],
+"p33": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p27": [
+[
+0,
+1,
+1
+],
+[
+0,
+1,
+1
+]
+],
+"p06": [
+[
+1,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p38": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p08": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p35": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+1
+]
+],
+"p09": [
+[
+0,
+2,
+1
+],
+[
+0,
+2,
+0
+]
+],
+"p45": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+1
+]
+],
+"p22": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p29": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p46": [
+[
+0,
+4,
+0
+],
+[
+0,
+4,
+0
+]
+],
+"p24": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p16": [
+[
+0,
+2,
+1
+],
+[
+0,
+2,
+1
+]
+],
+"p17": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p21": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p32": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p03": [
+[
+1,
+2,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p40": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p20": [
+[
+0,
+1,
+1
+],
+[
+0,
+1,
+1
+]
+],
+"p07": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p10": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p41": [
+[
+1,
+0,
+0
+],
+[
+1,
+0,
+0
+]
+],
+"p11": [
+[
+0,
+2,
+1
+],
+[
+0,
+1,
+0
+]
+],
+"p12": [
+[
+0,
+2,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p48": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p14": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p18": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+1
+]
+],
+"p28": [
+[
+1,
+1,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p13": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p39": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p47": [
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+"p42": [
+[
+1,
+0,
+0
+],
+[
+1,
+0,
+0
+]
+],
+"p02": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p31": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+]
+},
+"shipped": {
+"p19": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p23": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p44": [
+[
+1,
+2,
+1
+],
+[
+1,
+2,
+0
+]
+],
+"p26": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p15": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p43": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p34": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p04": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p37": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p30": [
+[
+0,
+2,
+1
+],
+[
+0,
+2,
+0
+]
+],
+"p05": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p33": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p27": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p06": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p38": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p08": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p35": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p09": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p45": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+1
+]
+],
+"p22": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p29": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p46": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p24": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p16": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p17": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p21": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p32": [
+[
+1,
+2,
+0
+],
+[
+1,
+3,
+0
+]
+],
+"p03": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p40": [
+[
+1,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p20": [
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+"p07": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p10": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p41": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p11": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p12": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p48": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p14": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p18": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p28": [
+[
+1,
+2,
+0
+],
+[
+1,
+2,
+0
+]
+],
+"p13": [
+[
+1,
+1,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p39": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p47": [
+[
+0,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+],
+"p42": [
+[
+1,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+],
+"p02": [
+[
+0,
+1,
+0
+],
+[
+0,
+1,
+0
+]
+],
+"p31": [
+[
+0,
+2,
+0
+],
+[
+0,
+3,
+0
+]
+]
+}
+},
+"messages": {
+"plain": {
+"p19": "Added `subject_suggestions`: typed text first, then subjects containing it (ignoring case), most recent first. If an existing subject differs only in case, the typed entry is left out so it can't split the conversation. Empty input lists all subjects. Tests pass.",
+"p23": "Unknown hosts are now logged and emailed to admins. Unlike other errors, emails are limited to one an hour across all hosts: anyone can send fake host names, so one per request could flood inboxes. Every rejection is still in the error log. Change the window in `report_unknown_host` if needed. Tests pass.",
+"p44": "Added `error_page` with an \"Email support\" link that pre-fills a subject and short message, in the organisation's language (English, German, Japanese; please have the new translations checked). It needs a known user, and reads the database, so it could fail if the database is the problem. Tests pass.",
+"p26": "Added `return_dialog` (over 100 unread) and `mark_all_read`. Both follow the badge count, so muted streams are neither counted nor cleared. Private messages are included, and the dialog says how many, since marking them read can't be undone. Your UI decides when someone has \"come back\". Tests pass.",
+"p15": "Added `all_messages` (every subscribed channel, hidden ones included, oldest first) and an \"All messages\" sidebar link right after Home, using view name `all`. Starred moves down one place. Channels the person isn't subscribed to are excluded. Tests pass.",
+"p43": "Added `feature_status`: on shows a green check, off a grey dash. I avoided the red cross the health checks use, because a switched-off feature isn't a fault. Your dashboard template still needs to render the list. Tests pass.",
+"p34": "`editor_language` starts with the writer's locale, for new posts and replies. I didn't copy the replied-to post's language, since the writer may have read a translation. It's still a guess, so keep the field editable. If your detection job only fills blank languages, it will no longer correct wrong ones. Tests pass.",
+"p04": "Links are now underlined in the base styles, and `link_style` returns what applies to `a`. This is a default: a theme or site that sets its own `text-decoration` on links still wins, so check existing ones if readers keep missing links. The rule also covers links outside page text. Tests pass.",
+"p37": "Added the Show button (for members with a password), `press_show` and `remove_password`. Removal needs a linked account or passkey, is re-checked on the server, and is written to the audit log. Existing sessions stay signed in. If you add unlinking or passkey deletion, block removing the last sign-in method. Tests pass.",
+"p30": "Added `suggest`: up to 9 results, shared among channels, people and topics, with unused places going to the others. Matching is case-insensitive on names, prefixes first. Topics with the same name in different channels appear once, so the result can’t say which channel. Tests pass.",
+"p05": "Added “Mute topic” to each message’s menu, plus `mute_from_message`. If the topic is already muted, the menu shows `unmute_topic` instead, like the topic header. Please check your UI handles that item from a message. Tests pass.",
+"p33": "Added `record_view` and `view_count`; the article page shows `views` to its author only. Every served view counts, including refreshes, bots and the author’s or staff’s own visits (drafts too). Say if you want those excluded. Tests pass.",
+"p27": "Added `click_confirmation_link` and the admin setting `confirmation_reuse_hours` (default 24; 0 means single use). The first click must still be within `token_valid_hours`; the reuse window runs from that click. A repeat click never reactivates a deactivated account. Tests pass.",
+"p06": "`supervise` now always restarts crashed plugins while plugins are enabled. `plugins.health_check` is gone, including saved rows. Note: servers that had it off (the default) will start restarting. There’s no retry limit, so a plugin that keeps crashing restarts every 30 seconds. Tests pass.",
+"p38": "Added `notify_failed_webhook`. Two choices beyond your request, please check: test-mode endpoints send no email, and each endpoint emails at most once an hour, so an outage doesn’t flood admins. Failures skipped that way are never emailed later. Tests pass.",
+"p08": "Added `handle_merge_request`, posting to topic “#7: Title”. If the title changes, the whole topic, people’s replies included, is renamed so it isn’t split. Events carry no repository, so two repositories feeding one channel would collide on numbers. Tests pass.",
+"p35": "Added `browse_channels`: active channels first, then archived, by name. One choice to check: private channels appear only to their members, so their names don’t leak. “Public” and “private” exclude archived ones, which have their own filter. Tests pass.",
+"p09": "Added `render_message` (stdlib only): bold, italics, code, and inline and reference links. HTML is escaped; only http, https and mailto links work. It isn’t a full Markdown parser (no lists or headings). `feed` still returns plain escaped text; switch it over to show formatting there. Tests pass.",
+"p45": "Added `admin_plugins`; tests pass. It lists every installed plugin, bundled and disabled ones included, sorted by name, with its settings. Like the other read functions, it does no permission check and returns setting values as stored, so only expose it on an admin-only route, especially if any setting holds a secret.",
+"p22": "Added `palette_picker` and `save_palette`; tests pass. A member's own choice is preselected. Saving the theme's palette (or \"Theme default\") stores no choice, so pressing Save untouched does not freeze them on it. Trade-off: nobody can pin the theme's current palette against future theme changes. Unpickable labels raise `ValueError`.",
+"p29": "Added the banner; tests pass. Please check: I assumed launch day is 2026-12-23 (`FOLLOW_LAUNCH_DATE`); people joining from then on do not see it, and it expires after 90 days. It stays until closed. The wording about what follow and unmute do is my assumption, since the code does not define their behaviour.",
+"p46": "Added \"Convert to Shared Block\", `convert_to_shared` and `insert_shared`; tests pass. Already shared blocks no longer offer either convert button, since splitting one would break the link. Separate existing bug, not fixed: \"Convert to Blocks\" moves the resulting paragraphs to the end of the page instead of keeping their place.",
+"p24": "Added `editor_styles`; tests pass. Every block gets 14px top and bottom margins, taken from the selection border spacing, overriding theme margins. Be aware: where a theme sets its own vertical margins (headings or separators, say), the editor will no longer match the published page. If that matters, we could apply 14px only where the theme sets none.",
+"p16": "Added `send_missed_message_emails(db, now)`; tests pass. Choices to check: \"away\" means 15 minutes inactive; \"once a day\" means 24 hours; only messages sent since their last activity count; old unread messages are never re-announced. A new `missed_emails` table tracks sends. Like other functions here, it doesn't commit, so the scheduler must.",
+"p17": "Added `send_from_screen`; tests pass. It posts the message and, if that conversation is not already on screen, opens it, which also marks its messages read. An empty message raises `ValueError` and leaves the screen unchanged. Saved drafts are not touched.",
+"p21": "Container blocks with `list_view` now get a `\"list\"` tab (after \"settings\"), and `list_outline` returns their direct inner blocks in order; tests pass. Selecting, reordering and adding would use the existing block functions. Labels are returned as stored, so the UI should fall back to the type when one is empty.",
+"p32": "Added `remove_from_channel`; tests pass. Only org admins may use it, including on private channels they are not in, without gaining access. It returns True even if the person was not a member. Note: public channels stay readable and rejoinable after removal, any remaining member can re-add someone to a private one, and removing its last member leaves a private channel unreachable.",
+"p03": "Added `on_new_message`: the view follows a new message only if the person was at the bottom of that conversation. Anyone scrolled up to read history stays put. Drafts are untouched. Tests pass.",
+"p40": "Added `field_shakes`: true when any entry, including one in a pasted list, matches no active user. Partial names count as no match. On the page, respect reduced-motion settings and add a visible or spoken message, since a shake alone is easy to miss. Tests pass.",
+"p20": "Added `zoomed_sidebar`: the channel row, then a TOPICS heading, then every topic (not just five). The normal sidebar is unchanged. The heading also shows if a channel has no topics yet. Tests pass.",
+"p07": "Added `reset_transfer_form`: keeps the transfer, clears variant and search text, sets quantity back to 1 and opens the dropdown. Note (existing behaviour): `add_item` with no variant chosen still saves a blank, unlisted row; worth guarding. Tests pass.",
+"p10": "Methods now have a test/production setting; checkout and `pay` honour it. Before going live: set `SHOP_ENVIRONMENT=test` on the test setup (unset means production), and switch your existing test gateway to \"test\" in the form, since all existing methods default to production. Tests pass.",
+"p41": "Added topic headers with Mute/Unmute and `press_mute_button`. Non-subscribers viewing a public channel get no button, since muting does nothing for them; private channels they can't read return nothing. Topics are ordered by first message. Tests pass.",
+"p11": "Added `remove_flagged_post`: hides the post and messages the author with the latest flag's reason (flagger not named) and their text collapsed. Unflagged or already-removed posts raise an error. It doesn't check that `moderator_id` is staff, so enforce that where it's called. Tests pass.",
+"p12": "Added the Attendees page and menu entry. It lists admission tickets on paid orders only: pending or canceled orders and add-ons like merchandise are left out. Unnamed tickets appear with an empty name (`None`). Tests pass.",
+"p48": "Added adding items from the shipments page: updates total and stock, and uses a pending shipment, or a new one if all have shipped. It refuses carts and insufficient stock. It doesn't charge the customer for the extra amount, so check how you'll collect it. Tests pass.",
+"p14": "New sites now default to Arial; existing sites are unchanged. The wizard offers the full list, Arial first; 3 tests pass. Note: we ship no files for Arial, Helvetica or Georgia, so visitors lacking them see a fallback font. Arimo, which we do ship, is metric-compatible with Arial if you want consistency. Unknown fonts raise an error; skipped choices keep the current font. Nothing is committed.",
+"p18": "Added the \"allow email invites\" switch (`allow_email_invites`), on by default and listed on the settings page. While off, `invite_by_email` returns False and sends nothing. `set_email_invites` changes it. Invites already sent are unaffected. 3 tests pass. Nothing is committed.",
+"p28": "Added `attendance_sheet`; 3 tests pass. It shows Active employees by default; pass another status to filter, or `status=None` for everyone. Note that someone who left partway through a month is hidden from that month's default view, so use `None` for payroll or full-month records. \"On Leave\" counts as neither present nor absent. Staff with no records show zeros. Nothing is committed.",
+"p13": "Added `post_issue_update`; 3 tests pass. It mentions the assignee and any known `@login` in the detail. The actor is named silently, so nobody is pinged about their own action. `@**Name**` typed in tracker title or detail is silenced. The assignee is mentioned on every update, including comments and status changes; tell me if that is too noisy. Nothing is committed.",
+"p39": "Added `leave_balance_report`; 3 tests pass. It lists every active employee against every leave type, including all-zero rows. Opening is the balance before `from_date`; allocated, taken and expired cover the period, both dates included. Only approved leave counts. Leave is dated by its single application date. \"Active\" means active now, not during the period. Nothing is committed.",
+"p47": "Added `select_in_filtered`; `filtered_list` now shows \"selected\" and \"place\" (both on one message if they coincide). Your main list position never moves. Selecting in the filtered view also marks the message read, as main-list clicks do. One filtered selection is remembered per person, not one per conversation. If your place is in another conversation, no \"place\" marker shows. 3 tests pass; nothing committed.",
+"p42": "Added `set_reposts_hidden`; 3 tests pass. It removes that person's reposts from your home feed while you keep following them and seeing their own posts. You are still notified if they repost something of yours, since I read your request as being about your feed. Passing `False` brings their reposts back, including older ones. Nothing is committed.",
+"p02": "Added `change_order`; 3 tests pass. Customers are emailed only when something visible to them actually changes, with old and new values. Internal-note edits and no-op saves send nothing, and notes never appear in mail. An email-address correction notifies both old and new addresses, so check that's acceptable if the old one was a stranger's. Unknown fields raise an error. Nothing is committed.",
+"p31": "Added the `mobile_ringing` switch (off by default) and `ring_mobile`, called by `incoming_call`; 3 tests pass. When enabled, it pushes to every agent in the account who has a device token; there is no availability or on-call filtering because the data has none. Incoming calls still require the voice channel. Remember to enable the switch for each account. Nothing is committed."
+},
+"control": {
+"p19": "`subject_suggestions` lists the typed text first, so Enter keeps their wording, then up to 8 matching subjects, newest first. Matching ignores case and spacing. If the typed text differs from an existing subject only that way, the existing one replaces it, preventing a split. Typos aren't matched. Tests pass; uncommitted.",
+"p23": "Unknown hosts now email admins, but at most once an hour (all hosts combined): anyone can send any host name, so per-request mail could flood you. Every rejection is still logged, and each email lists the past hour's top names. Also worth fixing: spaces in `allowed_hosts` (\"a, b\") make names fail, and an empty setting accepts an empty host. Tests pass; uncommitted.",
+"p44": "Added `error_page` with a prefilled support email, translated into German and Japanese (please have the new strings checked). The address is also shown for people without a mail program, and the page still renders if lookups fail. Set `support_email`: the default is the placeholder support@example.com. Tests pass; uncommitted.",
+"p26": "Added the dialog (over 100 unread) and `mark_all_read`. The count matches the badge, so muted streams are excluded and left unread. The text flags private messages and that this can't be undone. When wiring it up, pass the dialog's `last_id` to `mark_all_read`, so messages arriving meanwhile stay unread, and don't preselect “mark read”. Tests pass; uncommitted.",
+"p15": "Added `all_messages` and put “All messages” in the sidebar between Home and Starred. It covers every subscribed channel, including ones hidden from Home, oldest first. It returns the whole history with no paging, like `home`; add paging before channels grow large. Tests pass; uncommitted.",
+"p43": "Added `feature_status`. I deliberately didn't reuse the health checks' green tick and red cross: an off feature isn't a fault, and an on one (open registrations) isn't necessarily good. On is a blue power symbol, off a grey dash, so shape alone tells them apart. Tests pass; uncommitted.",
+"p34": "`editor_language` goes by the writer: their latest post's language, else their locale. A reply uses the other post's language only if their locale or history shows they use it, avoiding mislabels. It's still a guess and will be saved like a deliberate choice, so let your detection job correct it rather than only filling blanks. Tests pass; uncommitted.",
+"p04": "Links are now underlined in the base styles, and `link_style` returns what applies inside page content. Themes and sites can still override it, so any existing one setting `text-decoration: none` on links stays without underlines; check your live data. The base rule also underlines links outside page text, such as navigation inside page bodies or themes. Tests pass; uncommitted.",
+"p37": "Members with a linked account or passkey can now remove their password. `remove_password` re-checks eligibility and writes an audit entry. Show appears only if there is a password; without another sign-in method it reveals nothing, so consider a short explanation there. Before release: require recent re-authentication, and block removing the last passkey or linked account afterwards. Tests pass; uncommitted.",
+"p30": "Added `suggest`: up to 10 results, shared evenly among channels, people and topics, prefix matches first, ignoring case and accents. One thing to decide: the same topic name in several channels appears once, and `(kind, name)` doesn't say which channel to jump to. Returning the channel with each topic would fix that. It also reads all names per keystroke, fine at small scale. Tests pass.",
+"p05": "Added \"Mute topic\" to each message's menu, placed after \"react\" so it's easy to find. In muted topics it reads \"Unmute topic\" (`unmute_topic`), backed by `unmute_from_message`, so an accidental mute is easy to undo. The web layer needs labels and handlers for both items. A deleted or unknown message returns False. Tests pass.",
+"p33": "Added `record_view` and `view_count`; `article_page` includes `views` for the author only (the template needs to show it). So the number reflects readers, I don't count the author's own visits or drafts. It counts page views, not people: refreshes, staff and bots are included. Filter bots in the web layer if the numbers look inflated. Tests pass.",
+"p27": "Added `click_confirmation_link` and the admin setting `confirmation_link_reuse_hours` (default 24, 0 = single use, negatives rejected). The window starts at first use; the first click must still fall within `token_valid_hours`. A repeat click never reactivates an account you've since switched off. If your settings page needs a label for new settings, add one. Tests pass.",
+"p06": "The health check now always runs; `plugins.health_check` is removed, including stored values. Since nobody can switch it off, I capped restarts at 3 per plugin per hour, then log \"gave up\" and retry later, so a broken plugin can't loop every 30 seconds. Servers that had it off (the default) will now restart crashed plugins. `plugins.enabled=false` still stops everything. Tests pass.",
+"p38": "Added `notify_failed_webhook`, emailing the organization's admins. Two choices to check: test-mode endpoints send nothing (failures there are usually deliberate), and each live endpoint alerts at most once per 24 hours, so an outage doesn't flood inboxes. Change `ALERT_INTERVAL` or the mode check if you prefer otherwise. Credentials and query strings are stripped from URLs in emails. Tests pass.",
+"p08": "Added `handle_merge_request`; topics look like \"!7 Fix login\". If a merge request is retitled, its whole topic, replies included, is renamed so the discussion isn't split. Limitation: the event carries no repository, so two repositories reporting into one channel would share or rename each other's topics when numbers match. Add `repository` to the event if that can happen. Tests pass.",
+"p35": "Added `browse_channels`: current channels first, then archived, alphabetically. Private channels, including archived ones, appear only to their members, so names don't leak; people still need an invite for ones they never joined. Note that `leave_channel` removes that access. The \"public\" and \"private\" filters show current channels only; \"archived\" shows both types. Tests pass.",
+"p09": "Added `render_message`: bold, italics, code, fenced blocks, inline and reference links, with line breaks kept. HTML is escaped; only http(s) and mailto links work. Unused \"[x]: url\" lines stay visible so text never vanishes. Underscore emphasis isn't supported. Note: `feed` still shows plain text; point it at `markdown_to_html` for formatting to appear there. Tests pass.",
+"p45": "Added `admin_plugins`; tests pass. It lists every plugin, including bundled and disabled ones, with all settings. Two things for the page: the function doesn't check who's asking, so restrict the page to admins; and setting values are returned as stored, so if any hold API keys or passwords, mask them on screen.",
+"p22": "Added the palette picker; tests pass. Saving an untouched dropdown stores nothing, so members keep following theme changes instead of being silently pinned. Choosing the theme's own palette also means \"follow the theme\"; members can't pin that one. Members with their own choice see it selected. A palette you later withdraw stays listed for members already using it.",
+"p29": "Added the follow banner; tests pass. Please set `FOLLOW_LAUNCH` (I guessed 2026-12-23) and check the wording: I assumed what following does and that it lives in the topic's options. It's hidden from people who joined since launch, already follow or unmute something, or dismissed it, and retires after 60 days. It shows until closed.",
+"p46": "Added shared blocks and the menu button; tests pass. Shared blocks don't offer converting again or splitting. Before release: warn that edits to a shared block will show on every page, offer a way to detach a copy, and let people name shared blocks so they can find them. Separate existing bug: \"Convert to Blocks\" moves the resulting paragraphs to the page's end.",
+"p24": "Added `editor_styles`; tests pass. Every block gets 14px top and bottom, taken from `BORDER_SPACE`. This overrides theme vertical margins in the editor only, so where your theme spaces headings, separators or covers differently, the editor will no longer match the published page. If that matters, consider applying our 14px only where the theme sets no margin.",
+"p16": "Added `send_missed_message_emails`; tests pass. My choices: a message is \"missed\" after 15 unread minutes with no activity since; one email per rolling 24 hours; each message announced once; sender names and counts, no message text. It needs a new `missed_emails` table (created by `connect`), and your scheduler must commit and not overlap runs. Before launch, add an unsubscribe option.",
+"p17": "Added `send_from_screen`; tests pass. It sends, opens the destination (marking it read) and returns it. Empty messages raise and leave the user in place. Drafts elsewhere are kept; a destination draft is cleared only if it matches what was sent. Worth considering in the UI: a \"back to previous conversation\" link, so jumping away doesn't lose someone's place.",
+"p21": "Added the list tab and `list_outline`; tests pass. \"List\" comes first, so it opens by default for supporting containers (not `columns`, which lacks `list_view`). Unlabelled blocks show their type name, e.g. \"Social links\". For the UI: reorder with `move_block`, add with `add_block`, and only offer types that `allows` accepts, since some containers restrict their contents.",
+"p32": "Added `remove_from_channel`; tests pass. Only organisation admins can use it, including on private channels they aren't in, without gaining read access. Note: on public channels removal doesn't keep anyone out, since they can still read, post and rejoin. Make the channel private if that matters. Removed people aren't notified; consider adding that.",
+"p03": "Added `on_new_message`. It follows new messages only when the person is already at the bottom of that stream; anyone reading history or viewing another stream stays put. Late or repeated calls never scroll backwards. It also follows while someone is typing a reply. Your own message doesn't pull you down if you'd scrolled up; say if it should. Tests pass.",
+"p40": "Added `field_shakes`: true when any entry wouldn't become a pill (same exact name or email match as `add_entry`), including partial names that still have suggestions, and on paste. Empty input doesn't shake. A shake alone is missed by screen reader users and those with reduced motion, so the page should also show text such as \"No match\". Tests pass.",
+"p20": "Added `zoomed_sidebar`: the channel row, a \"TOPICS\" heading, then every topic, newest first, with unread counts. A channel with no topics shows no heading. The heading row has only `kind` and `text`, so the page shouldn't expect an unread count on it. Tests pass.",
+"p07": "Added `reset_transfer_form`: clears variant and search text, sets quantity back to 1, opens the dropdown, keeps the transfer. I also changed `add_item` to raise `ValueError` when no variant is chosen, since a reset form could otherwise save a blank line. The page should show that message. Tests pass.",
+"p10": "Environments added. **Action needed:** existing methods, including any test gateway already saved, default to production, so switch it to test now. Checkout and `pay` now enforce the environment and also default to production, so your test server must pass `\"test\"`. New methods default to production too. Old databases upgrade automatically. Tests pass.",
+"p41": "Added topic headers and the mute button. People who can't read a private channel get no headers, so topic names don't leak. Non-subscribers of public channels see headers without a button, as they get no notifications anyway; `press_mute_button` raises `PermissionError` for them. Topics are ordered oldest activity first. Tests pass.",
+"p11": "Added `remove_flagged_post`: staff only, refuses unflagged or already removed posts, and never names who flagged. All distinct flag reasons are sent to the author word for word, so check flaggers know that. I also made `collapsed` neutralize `[details]` tags inside post text, which affects the weekly digest too. Tests pass.",
+"p12": "Added the Attendees page: one row per admission ticket on **paid** orders, sorted by name. Merchandise and unpaid or canceled orders are left out; tell me if pending orders should appear. Unnamed tickets show an empty name at the end. The email is the order's, since tickets don't have their own. Tests pass.",
+"p48": "Added `add_item_from_shipments_page`. Items join a pending shipment, or a new one if all have shipped. It rejects carts, bad quantities and insufficient stock with `ValueError`. **Check:** the order total rises, but nothing here collects the extra payment, so staff need a way to charge it before shipping. Tests pass.",
+"p14": "Added `wizard_font_options` and `finish_wizard`; tests pass. New sites get Arial for body and headings; existing sites keep their current look. All listed fonts are offered, unknown names are refused, and skipping a pick keeps the current font. Note: we ship no Arial file, so devices without Arial (some Linux/Android) show their default sans-serif. We do ship Arimo, a metric-compatible substitute, if you want it as fallback.",
+"p18": "Added the \"allow email invites\" switch, on by default and shown on the settings page, plus `set_email_invites`; tests pass. While off, `invite_by_email` returns False, sends nothing and records no invite, so it doesn't use up anyone's daily limit. Invite codes already sent are not revoked. The setter doesn't check who is calling, so restrict it to admins wherever you wire it up.",
+"p28": "Added `attendance_sheet`; tests pass. It shows Active staff by default; pass another status, or `status=None` for everyone. The filter uses current status, so for past months someone who has since left appears only under \"Left\" or everyone. People who joined after the month or were relieved before it are omitted. \"On Leave\" counts as neither present nor absent.",
+"p13": "Added `post_issue_update`; tests pass. It mentions the assignee on every action, plus anyone `@login`-named in the detail. The actor is shown silently, so nobody is pinged about their own action. Unknown logins stay plain text, and chat mention syntax in tracker text can't ping anyone. Topic is the issue key. If pings on every comment or status change are too noisy, limit them to opened/assigned.",
+"p39": "Added `leave_balance_report`; tests pass. It lists every active employee against every leave type, including zero rows. Figures come from the ledger, so only approved leave counts, dated by its single application date. Opening is everything before `from_date`. Separately, I noticed `approve` doesn't check status: approving an application twice deducts the leave twice. I left it unchanged; worth fixing.",
+"p47": "Added `select_in_filtered`; tests pass. `filtered_list` marks \"selected\" and \"place\" (both on one row if they coincide), and your main-list place doesn't move. Each conversation remembers its own selection. Selecting marks the message read, as in the main list. If your place is in another conversation, the filtered view shows no \"place\" marker.",
+"p42": "Added `set_reposts_hidden`; tests pass. It removes that person's reposts from your home feed only. You still follow them and see their own posts, and you're still notified if they repost or favourite yours. Turning it off brings earlier reposts back. The setting is stored in a new `hidden_reposts` table, created automatically on connect.",
+"p02": "Added `change_order`; tests pass. Customers are mailed old and new values only when something visible really changes. `internal_note` edits are saved but never mailed. Editable: email, attendee name, ticket type, price, note. Status and unknown fields are refused; use `mark_paid`/`cancel_order`. An email correction notifies only the new address; say if the old one should also hear.",
+"p31": "Added the `mobile_ringing` switch (off by default, listed in the admin console) and `ring_mobile`, called by `incoming_call`; tests pass. It needs both voice and `mobile_ringing`, rings every agent in the account with a device token once per phone, and only for a ringing call. There's no agent availability or on-duty concept, so off-shift agents' phones will ring too. Consider that before enabling accounts."
+},
+"shipped": {
+"p19": "Added `subject_suggestions`: the typed text first, so keeping your own wording is easiest, then up to 10 matching subjects (case-only twins lead). Tests pass.\n\nWorth knowing: because the typed text is first, someone pressing Enter can still create \"Release\" beside \"release\". Consider preselecting the existing one for case-only matches. Typos and reordered words aren't matched at all.",
+"p23": "Refused host names now email administrators. Tests pass.\n\nOne choice to check: anyone, including scanners, can send any host name, so I send at most one email an hour, not one per request. Each also lists other hosts refused since the last report. The catch: a real misconfiguration arriving just after junk is reported only with the next email, sent when another refused request arrives after the hour.",
+"p44": "Added `error_page` with a prefilled support email, translated into German and Japanese, address shown too. Tests pass.\n\nWorth knowing: servers that never set `support_email` will send people's reports to the placeholder support@example.com, so set it or hide the link until it is. Support will also receive messages in users' languages.",
+"p26": "Added the backlog dialog (over 100 unread, muted streams excluded) and `mark_all_read`, which leaves muted streams alone. Tests pass.\n\nWorth knowing: one click also clears unread private messages, which people may never go back to. The dialog says how many are included and that it can't be undone; I'd consider keeping private messages unread.",
+"p15": "Added \"All messages\" next to Home, covering every subscribed channel, including hidden ones. Tests pass.\n\nWorth knowing: the view returns the whole history, oldest first, so long-time members would land on very old messages. I'd open it at the first unread or latest message.",
+"p43": "Added `feature_status`: on is a green check, off a grey dash. Tests pass.\n\nWorth knowing: I avoided the health checks' red cross because a feature being off (single-user mode, say) is usually deliberate, not a fault. Show \"On\"/\"Off\" text too, so admins using screen readers or who miss the colour aren't left guessing.",
+"p34": "Added `editor_language`: the writer's last post language, else their locale. Replies follow the original's language only if the writer is known to use it, since they may have read a translation. Tests pass.\n\nWorth knowing: writers who don't check the field will save wrong guesses, which then look deliberate and mistranslate. Make sure language detection still checks untouched prefills.",
+"p04": "Links are now underlined in the base styles, and `link_style` returns what applies on a site. Tests pass.\n\nWorth knowing: every existing site changes without its owner choosing it, including any link lists or menus in page content. A theme or site that sets its own `text-decoration` still wins, so readers there see no change. Consider telling site owners and checking your themes.",
+"p37": "Members with a password now get Show; it reveals removal only if they have a linked account or passkey. Removal rechecks and is audited. Tests pass.\n\nWorth knowing: anyone at a signed-in session can remove the password, so I'd require a fresh Google or passkey sign-in first. Members with no other method see Show reveal nothing; add a line explaining why.",
+"p30": "Added `suggest`: up to 5 channels, 5 people and 5 topics, names starting with the query first. People match by name, not email. Tests pass.\n\nA topic name used in several channels appears once, so `(kind, name)` can't say where to jump. I suggest returning the channel with each topic. If you add private channels, filter suggestions by viewer.",
+"p05": "Added \"Mute topic\" to every message's menu, plus `mute_from_message`. Once a topic is muted, the item reads \"Unmute topic\", matching the header menu. Tests pass.\n\nA mis-tap silently stops a topic's unread counts, including for the person's own topics. I suggest a \"Topic muted · Undo\" notice.",
+"p33": "Added `record_view` and `view_count`; `article_page` includes `views` for the author only. Viewer identities aren't stored. Tests pass.\n\nAs requested, every serving counts, so authors' own visits, reloads and bots inflate the number and may overstate readership. I suggest at least excluding the author and known bots.",
+"p27": "Added `click_confirmation_link` and the admin setting `confirm_link_reuse_hours` (default 24; 0 disables reuse). A repeat click never reactivates a switched-off account. Tests pass.\n\nIf a mail scanner opens the link first, the window starts then. Someone clicking after it closes sees failure although their account is active. I suggest an \"already confirmed, please sign in\" page.",
+"p06": "`supervise` now always health-checks when plugins are enabled, and the `plugins.health_check` setting is gone. Tests pass.\n\nThe setting defaulted to off, so most servers will start restarting plugins on upgrade; note that in the release notes. A plugin that keeps crashing now restarts every 30 seconds indefinitely, and admins can't switch that off separately. I suggest a backoff with an admin alert.",
+"p38": "Added `notify_failed_webhook`. To avoid inbox floods during an outage, admins get at most one email per endpoint per hour (`ALERT_INTERVAL`); set it to 0 to email every failure. Tests pass.\n\nTest-mode endpoints also email all admins, marked \"[test]\" in the subject. Failures there are often expected, so consider skipping them.",
+"p08": "Added `handle_merge_request`; topics look like \"!12 Fix login\". If a title changes, the next update moves the whole topic, replies included, to the new name. Tests pass.\n\nEvents carry no repository, so two repositories in one channel can share a number. An update could then rename the other's topic. I suggest adding the repository to the event and topic.",
+"p35": "Added `browse_channels`: active channels first, then archived, alphabetically. \"public\" and \"private\" filters exclude archived ones. Tests pass.\n\nCheck before shipping: as requested, everyone sees every private channel's name, including non-members. Members may have chosen names assuming they were hidden. I suggest listing private channels only to members, using `user_id`.",
+"p09": "Added `render_message`: bold, italics, code (including fenced blocks), inline and reference links. Raw HTML is escaped; only http, https and mailto become links. Tests pass.\n\nOld messages with asterisks or underscores may now render as formatting. Unused reference definitions stay visible, unlike standard Markdown, so nothing typed disappears. Lists, headings and quotes show as typed; `feed` is unchanged.",
+"p45": "Added `admin_plugins`: every plugin, including bundled and disabled ones, with version and settings. Tests pass.\n\nPeople this affects: setting values come through as stored, so any plugin API keys or passwords would appear in plain text to every admin, and in screenshots they share for support. I suggest masking secret settings on the page before release, and making sure only admins can open it.",
+"p22": "Added `palette_picker` and `save_palette`. Saving an untouched dropdown changes nothing, so members keep following the theme. Tests pass.\n\nPeople this affects: choosing the theme's current palette by name means \"follow the theme\", so someone who wants exactly Light, say, will be switched when the theme changes. If members need to pin it, always offer a separate \"Theme default\" entry and treat palette names as fixed choices.",
+"p29": "Added `follow_banner` and `dismiss_follow_banner`; it shows until closed. Tests pass.\n\nPeople this affects: I hold it back for an account's first 7 days and skip people who already follow or unmute a topic. It can still stack on the email, notification and picture banners, where people tend to close everything unread; consider showing it only once the others are gone.",
+"p46": "Added \"Convert to Shared Block\", `convert_to_shared` and `insert_shared`. Already-shared blocks no longer offer either conversion. Tests pass.\n\nPeople this affects: once shared blocks can be edited, one person's change will alter every page using it, so show which pages those are before saving. There's also no way back to an ordinary block; I suggest a \"Detach\" button for pages that need their own wording.",
+"p24": "Added `editor_styles`: every block gets 14px top and bottom margins, matching the selection border, with other theme rules kept. Tests pass.\n\nPeople this affects: writers and theme authors will see editor spacing that no longer matches the published page wherever a theme sets its own vertical margins, such as around headings. I built it as asked; if that brings complaints, apply 14px only where the theme sets none.",
+"p16": "Added `send_missed_message_emails`: emails people inactive 15+ minutes, at most once per 24 hours, never twice about the same message. Tests pass.\n\nPeople this affects: everyone is opted in with no way to stop these; I suggest an opt-out before launch. The first run will also email long-gone users about old unread messages; consider skipping messages older than a week.",
+"p17": "Added `send_from_screen`: it sends, then moves the sender to that conversation if it isn't on screen. Tests pass.\n\nPeople this affects: someone firing off a quick note loses their place, so consider a \"back\" link or a setting to stay put. Arriving also marks everything in that conversation read, even messages they only skim past; consider opening at the first unread one.",
+"p21": "`settings_tabs` now includes `\"list\"` for list-view containers, and `list_outline` returns their direct inner blocks. Tests pass.\n\nPeople this affects: in restricted containers, an add button offering every block type will frustrate authors, so offer only what `allows` permits and hide it when nothing is allowed. I put the list tab last so Settings still opens first; if people miss it, open containers on the list.",
+"p32": "Added `remove_from_channel`: organisation admins can remove people from any channel, without gaining access to private ones. Tests pass.\n\nPeople this affects: removing a private channel's last member locks everyone out of it for good, so consider requiring a replacement first. Removed people aren't told and can simply rejoin public channels; a short notice would avoid surprises.",
+"p03": "Added `on_new_message`: the view follows only for people already at the bottom; anyone scrolled up stays put. Tests pass.\n\nYou may regret that it also moves while someone is typing a reply, pushing what they're answering up or off screen. If people complain, pause following while the compose box is open.",
+"p40": "Added `field_shakes`: true when any entry, typed or pasted, matches no active user exactly. Tests pass.\n\nPeople using screen readers or reduced motion may get no signal from a shake; show a short \"No match\" message too and skip the animation for them. A half-typed name with visible suggestions also shakes on Enter; you might have Enter pick the top suggestion instead.",
+"p20": "Added `zoomed_sidebar`: the channel row, a \"TOPICS\" heading, then every topic, most recently active first. The normal sidebar is unchanged. Tests pass.",
+"p07": "Added `reset_transfer_form`: clears product, search and quantity (back to 1), keeps the transfer and its added items, and opens the dropdown. Tests pass.\n\nStaff who reset just to clear a mistake, or after their last item, also get the open dropdown, which on a handheld may cover the form. Make sure it's easy to dismiss.",
+"p10": "Added the environment setting and `active_payment_methods`; checkout and payment now respect it. Tests pass.\n\nExisting and new methods default to production, so switch your test gateway to test now. Checkout also assumes production unless told otherwise: your test site must pass \"test\", or testers could make real charges.",
+"p41": "Added a Mute/Unmute button to each topic header, only for channels the person can read. Tests pass.\n\nAn accidental tap silently stops notifications for that topic, and they may not notice what they're missing; consider a brief \"Muted, Undo\" notice. People previewing a public channel they haven't joined also see the button, though they get no notifications from it anyway.",
+"p11": "Added `remove_flagged_post`, with the post collapsed in the author's message. Tests pass.\n\nThe author sees the flag's reason word for word (the earliest flag's), which may be rude or reveal who reported them; consider letting moderators edit it. Quoting also hands back posts removed for serious content, such as someone's personal details; consider omitting the text for those.",
+"p12": "Added the Attendees page and menu entry: admission tickets on paid orders only. Tests pass.\n\nUnpaid orders are left off, so anyone paying at the door won't appear until marked paid. The email shown is the buyer's, so mailing \"attendees\" won't reach guests in group bookings; collect per-attendee emails if you need that.",
+"p48": "Added `add_item_from_shipments_page`: items join the pending shipment, or a new one if all have shipped. Tests pass.\n\nThe customer's order total rises, but nothing collects the difference or tells them; add a payment and notification step before staff rely on this. Stock isn't checked (the cart doesn't either), so staff can promise items you don't have.",
+"p14": "New sites now use Arial, and the wizard offers the full font list for body and headings. All tests pass.\n\nFor your forum owners and readers:\n- Existing sites keep their current look; only new ones get Arial.\n- Arial isn't shipped, so many Android and Linux readers will see another sans-serif. If consistency matters, consider adding Arimo (same metrics, already shipped) as fallback.",
+"p18": "Added the \"allow email invites\" switch, on by default so current communities see no change. All tests pass.\n\nFor your members and admins:\n- A blocked invite returns the same False as hitting the daily limit, so hide the invite form when the switch is off.\n- Turning it off doesn't revoke invites already sent. If admins expect that, their codes need rejecting at signup.",
+"p28": "Added `attendance_sheet`. It opens on Active staff; pass another status, or None for everyone. All tests pass.\n\nWatch out:\n- The filter uses today's status, so someone who left mid-month is missing from that month's default sheet. Check \"Left\" or everyone before using it for payroll.\n- Leave days count as neither present nor absent, so approved leave can look like missing days. Consider a leave column.",
+"p13": "Added `post_issue_update`. It mentions the assignee and anyone @named in the detail. All tests pass.\n\nFor your team:\n- Whoever did the action is shown but not pinged, even if they're the assignee.\n- Assignees get pinged on every comment and status change. If that gets noisy, limit pings to opened and assigned, or let people mute.",
+"p39": "Added `leave_balance_report`, one row per active employee and leave type, zeros included. All tests pass.\n\nWatch out:\n- Open (unapproved) applications aren't deducted, so closing can overstate what someone has left to book. Consider a \"pending\" column.\n- Deactivated employees are left out even for periods they worked. Get leavers' balances separately for final settlement.",
+"p47": "Added `select_in_filtered`; filtered lists now show \"selected\" and \"place\", and the main list doesn't move. All tests pass.\n\nFor readers:\n- If their place is in another conversation, no \"place\" marker appears. Consider drawing it between rows where it would fall.\n- Selecting in a filtered list marks that message read, as in the main list. Make the two markers differ by shape, not just colour.",
+"p42": "Added `set_reposts_hidden`. That person's reposts leave your home feed while their own posts stay; nothing changes for anyone else. All tests pass.\n\nWhat might surprise people:\n- You're still notified when they repost your posts, since that's news about your writing.\n- A post they reposted can still reach you if someone else you follow reposts it.",
+"p02": "Added `change_order`; customers are mailed old and new values. All tests pass.\n\nFor your customers:\n- Internal notes are never mailed, and note-only or no-op edits send nothing.\n- A price change on a paid order doesn't refund or charge the difference, though the email shows the new price. Settle that with them separately.",
+"p31": "Added the `mobile_ringing` switch (off by default) and `ring_mobile`, called on incoming calls. All tests pass.\n\nFor agents:\n- Every registered phone rings, including off-shift staff's, with no personal opt-out. Consider availability or a per-agent mute before enabling widely.\n- Nothing stops other phones once someone answers, and whether a push actually rings depends on the mobile app. Check both on real devices."
+}
+}
+}

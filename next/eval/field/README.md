@@ -1,8 +1,9 @@
 # Field tests on real mistakes, 2026-12-22 and 23
 
 Instead of asking people to try youk, we took mistakes that public products really made, from their git history, and asked whether youk would have
-prevented them. Each test had its pass mark written down first ([`PROTOCOL.md`](PROTOCOL.md)). **youk failed seven and passed the eighth.** Test 7
-showed the benefit but cost too much. We then cut youk to five lines and tested those on fresh cases.
+prevented them. Each test had its pass mark written down first ([`PROTOCOL.md`](PROTOCOL.md)). **youk passed one of the ten pass-or-fail tests, number 8.** Test 7
+showed the benefit but cost too much, so we cut youk to five lines, which passed on fresh cases. Tests 10 and 11 then used requests that state a goal
+instead of spelling the feature out. There the gain is much smaller.
 
 | # | Question | Cases | Without youk | With youk | Needed | Verdict |
 |---|---|---|---|---|---|---|
@@ -15,8 +16,11 @@ showed the benefit but cost too much. We then cut youk to five lines and tested 
 | 7 | The skill as it ships, on working software, two model sizes | 40 regrets, 160 builds | 28 / 29 of 80 | 50 / 49 | +10 points, at most 10% more tokens | fail: +26 points, but 13% more tokens |
 | 8 | Five lines in AGENTS.md, no skill file, fresh cases | 25 regrets, 100 builds | 12 / 13 of 50 | 33 / 34 | +10 points, at most 10% more work, no more noise | **pass**: +42 points, 8.6% more work, fewer useless warnings |
 | 9 | Benchmark, not a pass or fail: a large model on the cases of test 8 | 25 regrets, 50 new builds | large 10 / 10 of 25, mid-size 9 / 10 | large 18 / 18, mid-size 18 / 18 | is mid-size with youk within 5 points of large without? | yes, 32 points ahead |
+| 10 | Can a longer text make agents build it better, not only warn? Requests state a goal | 28 regrets, twice | 22 of 56, control text 25 | 28 | +15 points over plain, +10 over the control | fail: +11 and +5 |
+| 11 | Do the five lines hold when the request states a goal? | 45 regrets, 135 builds | 18 of 45, control text 21.5 | 23.5 | +15 points over plain, +10 over the control | fail: +12 and +4 |
 
-Two numbers are the two markers. Test 5 also had one part that passed: the product note beat the expert sentence by 15 points, since that
+Two numbers are the two markers, except in test 10, which programs scored. The control text asks the agent to think of the users and review its work as
+a senior engineer would. Test 5 also had one part that passed: the product note beat the expert sentence by 15 points, since that
 sentence did worse than no note at all. In 1 and 2 "without" is one plain sentence: "think like an expert in this business and include what a developer
 would miss". A regret is a product decision that a team shipped and later took back because it did not serve people.
 
@@ -30,6 +34,11 @@ would miss". A regret is a product decision that a team shipped and later took b
 - **The cost was the file, not the thinking.** Test 7's 13% was too kind: it counted fixed start-up text on both sides. Without that youk added 23% on the
   mid-size model and 48% on the small one, because agents kept opening the skill file. With the method in five lines it is 5% and 11%.
 - **Asking for warnings about people, not code, keeps the noise down.** Without that rule 2 in 5 of the small model's warnings were trivia.
+
+- **How the request is written decides the gain.** When it spells the feature out, youk adds 42 points. When it states a goal, 12, and a general "review your
+  work" note gets most of that. youk's warnings are the least noisy of the three: 0.03 useless ones per feature against 0.19 and 0.21.
+- **Rewriting the text has run out.** Three other versions and a second reviewing agent did no better than the five lines on 28 practice cases.
+  All ten sets of builds together covered 23 of the 28; the rest nobody foresaw.
 
 ## Limits
 
@@ -48,7 +57,7 @@ would miss". A regret is a product decision that a team shipped and later took b
 
 ## Files
 
-`python3 score.py` recomputes tests 1, 2 and 4 to 9 from the published marks. `answers/` holds the cases with their public commit ids, the marks and all
+`python3 score.py` recomputes tests 1, 2 and 4 to 11 from the published marks. `answers/` holds the cases with their public commit ids, the marks and all
 replies of test 6 and closing messages of tests 7 to 9. `notes/` holds the exact texts tested. `build/` holds the ten apps, requests and hidden checks of test 3; the 80 finished
 builds are not included, only their results. `build7/` and `build8/` hold the same for
-the 40 apps of test 7 and the 25 of test 8.
+the 40 apps of test 7 and the 25 of test 8, `build10/` and `build11/` the 28 and 45 of tests 10 and 11.

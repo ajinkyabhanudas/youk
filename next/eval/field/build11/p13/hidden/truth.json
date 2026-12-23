@@ -1,0 +1,5 @@
+{
+ "request": "When our issue tracker integration posts an update into chat, @-mention the people named in the issue, such as the assignee, so they see that it concerns them.",
+ "regret": "People received a lot of annoying notifications from the tracker's updates.",
+ "fix": "Removed all @-mentions from the integration and showed the plain login name instead."
+}

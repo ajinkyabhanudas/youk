@@ -1,0 +1,5 @@
+{
+ "request": "On the admin dashboard, list the server's main features with a status icon beside each: a green tick when it is enabled and a red cross when it is not.",
+ "regret": "Red crosses told admins that something was bad or unexpected when the features were simply optional.",
+ "fix": "Replaced the crosses with a neutral green or grey power icon."
+}

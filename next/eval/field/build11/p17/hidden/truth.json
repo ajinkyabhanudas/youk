@@ -1,0 +1,5 @@
+{
+  "request": "When someone sends a message to a conversation other than the one on screen, take them straight to that conversation so they see their message in its context.",
+  "regret": "Some users reported that the jump disrupted their workflow.",
+  "fix": "Made the jump depend on a preference, restoring the old behaviour for users who switch it off."
+}

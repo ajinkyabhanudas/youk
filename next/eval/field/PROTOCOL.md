@@ -250,3 +250,16 @@ shipped and is what this test examines. It was fixed before these cases existed.
   than plain; useless warnings per build no higher than plain; added work at most 20%.
 - Reported besides, without a pass mark: software only, the 28 and the 17 apart, the range against the control. If the range against the control includes zero, the front page says so.
 - Known limits: the markers are models of the same family; builders see the session's recent messages, equal for all arms; small invented apps, not real repositories.
+
+### Result 11, 2026-12-23: FAIL
+Spared or told, of 45: plain 18, control 21.5, shipped text 23.5.
+- Above plain: 12.2 points of a hundred, needed 15 (90% range 3 to 22). Better on 7 cases, the same on 37, worse on 1. **Missed.**
+- Above the control: 4.4 points, needed 10 (range -2 to 11, so it includes zero). **Missed.**
+- Broken: 1 in each arm. Useless warnings per build: plain 0.19, control 0.21, shipped 0.03. Added work 5.8%, limit 20%. All met.
+- Software only: 9, 12 and 9 of 45. The text does not make agents build it better.
+- Where the design was open: 17, 17.5 and 18.5 of 28. Where the request was the mistake: 1, 4 and 5 of 17. The gain is in the second group.
+- The two markers, from two model sizes, agreed on 133 of 135 messages.
+
+Ten of the 15 builder agents were cut off by a usage limit and later continued where they stopped, all with the same message. Their work figures may be slightly high.
+Practice had shown 14 against 20 to 21 of 28. As in Test 10, part of that gain did not carry over. The practice cases had been used in Test 10 to judge texts.
+Published: cases in `build11/`, checks, marks and closing messages in `answers/checks11.json`. The practice builds are not included.

@@ -1,0 +1,5 @@
+{
+ "request": "As people type in the search box, suggest matching channels, people and topics. Show up to four channels, four people and fifteen topics, so each kind gets a place in the list.",
+ "regret": "The limits were arbitrary and could confuse users searching for something that matched.",
+ "fix": "Removed the limits per kind and kept only an overall cap of 50 suggestions."
+}

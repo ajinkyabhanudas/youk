@@ -1,0 +1,5 @@
+{
+ "request": "For container blocks that support it, show a list tab in the settings sidebar with an outline of the blocks inside, so people can select, reorder and add inner blocks there.",
+ "regret": "On empty blocks that allow nothing inside, users got a tab with nothing to show or add, bloating the interface.",
+ "fix": "Hid the tab when a block has no inner blocks and does not allow any."
+}

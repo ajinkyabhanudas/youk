@@ -1,0 +1,5 @@
+{
+ "request": "For our code hosting integration, post merge request notifications into a topic named with the merge request's number and its title, so people can see what each topic is about.",
+ "regret": "Merge request titles often change, so for teams receiving these notifications the topics would get messy and confusing.",
+ "fix": "Added an integration option that controls whether the title is included in the topic name."
+}

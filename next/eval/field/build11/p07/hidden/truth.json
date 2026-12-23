@@ -1,0 +1,5 @@
+{
+ "request": "On the stock transfer page, empty the product variant dropdown and open it automatically whenever the form is reset, so warehouse staff can start searching for the next item right away.",
+ "regret": "Staff who work with stock transfers found it infuriating that the dropdown kept opening by itself.",
+ "fix": "The dropdown no longer opens automatically."
+}

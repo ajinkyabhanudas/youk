@@ -1,0 +1,5 @@
+{
+ "request": "We are launching following and unmuting for topics. Show a one-time banner in the app that introduces the feature to all users and explains briefly how it works.",
+ "regret": "New users do not need to learn about following topics right away, and the banner added to banner overload in their first experience.",
+ "fix": "Stopped showing the banner to new users and kept it for existing ones."
+}

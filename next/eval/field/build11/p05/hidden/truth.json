@@ -1,0 +1,5 @@
+{
+ "request": "Add a \"Mute topic\" item to the menu that opens on each message, so people can mute the topic they are reading directly from any message in it.",
+ "regret": "The message menu had grown and risked feeling cluttered for users, and muting a topic is not an action on the message.",
+ "fix": "Removed the item, leaving muting to the topic header bar and the left sidebar."
+}

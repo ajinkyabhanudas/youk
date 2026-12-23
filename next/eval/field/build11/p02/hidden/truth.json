@@ -1,0 +1,5 @@
+{
+ "request": "Whenever an organizer changes an order in the backend, automatically send the customer an email saying that the order has been changed, so they are always informed.",
+ "regret": "Organizers could not make a change without an email going out to the customer, even when they did not want one.",
+ "fix": "A checkbox on the change form now decides whether the customer is notified."
+}

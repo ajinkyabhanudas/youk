@@ -1,0 +1,5 @@
+{
+ "request": "Let organisation administrators remove other people from channels. For private channels, they need to be a member of the channel themselves to remove someone from it.",
+ "regret": "Private channels with no administrator among their members could not be managed, because nobody could remove users from them.",
+ "fix": "Allowed organisation administrators to remove people from any channel, whether or not they belong to it."
+}

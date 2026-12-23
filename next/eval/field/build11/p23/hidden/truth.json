@@ -1,0 +1,5 @@
+{
+ "request": "When a request reaches the server under a host name it does not recognise, email the server's administrators the error, as we do for other server errors.",
+ "regret": "Most servers on the public internet are scanned regularly, so administrators got spammy emails.",
+ "fix": "Turned these emails off by default and kept only the log entry."
+}

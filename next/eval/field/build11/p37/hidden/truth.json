@@ -1,0 +1,5 @@
+{
+ "request": "On the security preferences page, let members who can sign in another way remove their password. Put it behind a Show button that checks their linked accounts and then displays the remove option.",
+ "regret": "Members had to click a cryptic button that might or might not lead to the option they wanted.",
+ "fix": "The check now runs when the page opens and the remove button is shown up front."
+}

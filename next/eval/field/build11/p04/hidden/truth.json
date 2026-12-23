@@ -1,0 +1,5 @@
+{
+ "request": "Underline links in page content by default on all sites. Put the underline in the base styles that every theme starts from, so links look like links out of the box.",
+ "regret": "The built-in underline got in the way of themes defining their own link styling preferences.",
+ "fix": "Removed the underline from the default styles and left link styling to themes."
+}

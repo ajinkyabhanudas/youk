@@ -1,0 +1,5 @@
+{
+ "request": "Ring agents' mobile phones when a customer calls in. Make it a separate feature switch in the admin console, which we enable per account alongside the voice channel.",
+ "regret": "For admins turning on voice, the separate switch was one more thing to find, and it did nothing on its own.",
+ "fix": "Phone ringing is now on by default and hidden from the feature list, so enabling voice is the only step."
+}

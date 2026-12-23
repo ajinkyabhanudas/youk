@@ -1,0 +1,5 @@
+{
+ "request": "In the colour palette preference, preselect the palette that the current theme uses, by name. Show a \"Theme default\" entry when the theme's own palette is not one that members can select.",
+ "regret": "Members were confused by an option that came and went, and later changes to the theme's palette were not reflected in their selection.",
+ "fix": "\"Theme default\" is now always offered and follows whatever the theme uses."
+}

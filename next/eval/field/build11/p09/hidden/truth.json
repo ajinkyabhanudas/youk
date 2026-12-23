@@ -1,0 +1,5 @@
+{
+  "request": "Support the standard text formatting syntax in messages, including reference links, where the link text goes in the sentence and its address is listed on a separate line below.",
+  "regret": "Reference links are not very useful in short chat messages and would confuse users, especially as they were undocumented.",
+  "fix": "Disabled the reference link syntax in messages."
+}

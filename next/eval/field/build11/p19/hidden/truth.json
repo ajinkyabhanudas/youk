@@ -1,0 +1,5 @@
+{
+ "request": "As people type a subject for a new message, show a dropdown with matching existing subjects, and list the text they have typed so far as an entry in it too.",
+ "regret": "When there were no other matches, the dropdown only suggested what the user had just typed, which was unnecessary and confusing.",
+ "fix": "Hid the dropdown completely when it has no other suggestions to offer."
+}

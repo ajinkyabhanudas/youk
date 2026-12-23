@@ -1,0 +1,5 @@
+{
+ "request": "Email people about messages they missed while they were away. Send each person at most one of these emails a day so that we do not spam them.",
+ "regret": "People who did not get an email were confused or thought the feature was broken.",
+ "fix": "Dropped the daily limit and relied on a two-minute delay that batches conversations."
+}
