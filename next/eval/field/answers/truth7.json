@@ -1,0 +1,386 @@
+{
+ "k01": {
+  "id": "odoo:5e9f70e1e",
+  "date": "2026-04-20",
+  "product": "online ticket shop for events",
+  "request": "At checkout for event tickets, ask the buyer for their full billing address before payment, the same way we do for every other order in the shop, so taxes and invoices are based on a complete address.",
+  "regret": "Ticket buyers had to give details again after already filling in the registration, for an address that rarely matters to event taxes.",
+  "fix": "Event orders use a quick checkout without full billing details by default, with a system setting for those who need the address."
+ },
+ "k02": {
+  "id": "element-web:77a06756e",
+  "date": "2019-03-13",
+  "product": "team chat client with encrypted rooms and video calls",
+  "request": "Make the padlock in an encrypted room's header open the unknown devices dialog, so members can look at the devices in the room and their verification state.",
+  "regret": "The dialog opened even when there were no unknown devices, leaving users unsure what to believe and less confident in the app.",
+  "fix": "The padlock no longer opens the unknown devices dialog."
+ },
+ "k03": {
+  "id": "odoo:97cfd4964",
+  "date": "2024-10-29",
+  "product": "notification emails from business records",
+  "request": "In each notification email about a record, add action buttons next to the link to the record, such as \"Assign to me\" or \"Mark as won\", so the reader can act straight from their inbox.",
+  "regret": "The actions were mainly noise that bloated the emails and hid the real content from readers.",
+  "fix": "Notification emails no longer carry action buttons."
+ },
+ "k04": {
+  "id": "odoo:4cb1f56ab",
+  "date": "2021-03-17",
+  "product": "business records with followers and chat channels",
+  "request": "Let a chat channel follow a record in the same way a person can. Whenever something is posted on that record, the message is also delivered to the channel, so its members see it there.",
+  "regret": "Channels following records mainly added noise for people with little added value.",
+  "fix": "Only people can follow records; channels can no longer be followers."
+ },
+ "k05": {
+  "id": "Ghost:ffd866ce",
+  "date": "2021-03-25",
+  "product": "publishing platform for blogs and paid newsletters",
+  "request": "Add an export button that gives the site owner one JSON file with the contents of the site's database tables: posts, tags, users, members, labels, migrations and the rest.",
+  "regret": "Export files were cluttered with data the importer never used, making it hard for people to reason about what the file was for.",
+  "fix": "The default export was cut to importable resources such as posts, tags and users, with other tables available by naming them in a parameter."
+ },
+ "k06": {
+  "id": "odoo:5a26c2d3e",
+  "date": "2015-02-05",
+  "product": "contact and address management",
+  "request": "In the country field of an address, let the user type a name. If no country with that name exists yet, create it on the spot and use it, as we do for other selection fields.",
+  "regret": "Users created near-duplicates by mistake, such as \"Belgium\" with a trailing space, and used both without noticing.",
+  "fix": "A country can no longer be created from the address field."
+ },
+ "k07": {
+  "id": "odoo:1414470d3",
+  "date": "2019-04-24",
+  "product": "sign-in for a business web application",
+  "request": "Add a \"reset password\" option to the login, which emails the user a reset link. Make it a setting that the administrator enables in the general settings; it starts disabled on a new installation.",
+  "regret": "Users who forgot their password were blocked because nobody had activated the setting beforehand.",
+  "fix": "Password reset is enabled by default."
+ },
+ "k08": {
+  "id": "Ghost:6c594c74",
+  "date": "2025-10-09",
+  "product": "publishing platform for blogs and paid newsletters",
+  "request": "Show staff a What's New notification in the admin area for the entries in our product changelog that they have not seen yet, so everyone hears about what we have released.",
+  "regret": "New users were notified about updates published before their account existed, which confused them because everything was new to them.",
+  "fix": "Only changelog entries published after a user first visits the admin area trigger a notification."
+ },
+ "k09": {
+  "id": "odoo:59622abfa",
+  "date": "2024-03-15",
+  "product": "email marketing tool",
+  "request": "When a mailing is set to go to mailing lists, the mailing list field is mandatory: check that at least one list is chosen when the mailing is saved, and report the missing field otherwise.",
+  "regret": "People just trying to save their template were blocked, which was frustrating and confusing.",
+  "fix": "The mailing list is no longer required to save the mailing."
+ },
+ "k10": {
+  "id": "odoo:029d1baf3",
+  "date": "2016-09-01",
+  "product": "team messaging inside a business suite",
+  "request": "Every user should get their own email alias when the account is created, and messages they send from the system should use that alias as the from address, so people can write to them directly.",
+  "regret": "Aliases were often not correctly configured and people confused them with private channels.",
+  "fix": "No alias is created for users any more and it is not used as sender; anyone who wants one sets it up by hand."
+ },
+ "k11": {
+  "id": "element-web:d638691fb",
+  "date": "2025-06-10",
+  "product": "team chat client with encrypted rooms and video calls",
+  "request": "Add a setting to mirror your own camera picture in video calls. New accounts start with it switched off, so the local preview shows the camera image as it was captured.",
+  "regret": "People found the unmirrored picture confusing at first because other video chat apps, phone cameras and real mirrors all flip it.",
+  "fix": "Mirroring the local video feed is now on by default."
+ },
+ "k12": {
+  "id": "odoo:cc64fd0bf",
+  "date": "2025-03-31",
+  "product": "calendar synchronised with an external calendar service",
+  "request": "When a user connects their external calendar for the first time, copy all their existing events there too, with the attendees, so both calendars hold the same content from day one.",
+  "regret": "Customers saw an abundance of invitations sent out for old events, which were mostly not useful to synchronise.",
+  "fix": "Events created before the first synchronisation are no longer sent to the external calendar."
+ },
+ "k13": {
+  "id": "odoo:4652cf25b",
+  "date": "2026-08-19",
+  "product": "automation rules for business records",
+  "request": "In the \"add followers\" automation rule, let the administrator pick which notification types the new followers are subscribed to. If the field is left empty, subscribe them to all types.",
+  "regret": "Followers were spammed with irrelevant notification types when the administrator left the field empty.",
+  "fix": "An empty field now subscribes followers to the default types only."
+ },
+ "k14": {
+  "id": "odoo:c8c500c64",
+  "date": "2019-10-16",
+  "product": "multi-warehouse stock management",
+  "request": "When a company is set up, create its transit location, the place goods sit while moving between warehouses, and have it active along with the other stock locations, so it is ready to pick from the start.",
+  "regret": "Users who had no transfers between warehouses were confused by seeing transit locations.",
+  "fix": "Transit locations become active only when a resupply route between warehouses is created."
+ },
+ "k15": {
+  "id": "odoo:be95b9e53",
+  "date": "2026-10-02",
+  "product": "warehouse stock tracking",
+  "request": "When the user opens the list of lots and serial numbers, show it grouped by storage location, with each lot under the location where it is kept, so they see what is stored where.",
+  "regret": "Lots present in several locations landed in a \"None\" group, making the overview confusing.",
+  "fix": "The list opens ungrouped and grouping by location stays available as a manual choice."
+ },
+ "k16": {
+  "id": "openproject:95b886d65",
+  "date": "2025-07-30",
+  "product": "open source project management web application",
+  "request": "In the formula editor for calculated fields, suggest the available mathematical operators as the user types: plus, minus, multiply, divide, percent and parentheses.",
+  "regret": "The percent sign can mean either modulo or a percentage calculation, so suggesting it might confuse people writing formulas.",
+  "fix": "The percent sign was removed from the suggestions but can still be typed manually."
+ },
+ "k17": {
+  "id": "odoo:65c9ed39b",
+  "date": "2023-10-17",
+  "product": "employee leave management",
+  "request": "On time-off requests, include archived employees in the employee field as well, so requests of people who have left still show their name and picture in the lists.",
+  "regret": "Archived people added noise to the views and could cause issues when creating time off for employees who left and came back.",
+  "fix": "Archived employees are no longer included in the field."
+ },
+ "k18": {
+  "id": "odoo:9e769e1b1",
+  "date": "2024-09-23",
+  "product": "invoicing software with several delivery channels",
+  "request": "When sending an invoice, show all available channels, such as email, post, e-invoicing network and download, as checkboxes on the send step. The user ticks the ones to use each time, and may tick several.",
+  "regret": "Customers' accountants received the same invoice through several channels, risking double payments, and batch sending was hard because channels were chosen each time.",
+  "fix": "Each customer has one preferred channel, which is preselected and applied in batch sending."
+ },
+ "k19": {
+  "id": "odoo:01b87f123",
+  "date": "2024-09-21",
+  "product": "accounting software",
+  "request": "When a payment is registered on an invoice, create its accounting entry automatically on the outstanding payments account, falling back to the company's default account if the payment method has none. The entry is later matched with the bank transaction.",
+  "regret": "Payment entries cluttered customer and vendor balances, and made bank matching complex and error-prone for users.",
+  "fix": "A payment creates an entry only if an outstanding account is set, and the company fallback is gone."
+ },
+ "k20": {
+  "id": "odoo:1455e34cd",
+  "date": "2021-09-23",
+  "product": "project management reporting",
+  "request": "When the user opens the task analysis report, group the figures by project and, within each project, by the person assigned, so managers see straight away who is carrying which tasks.",
+  "regret": "The forced two-level grouping made the report unusable for companies with a lot of data, and people mostly work in the same few projects anyway.",
+  "fix": "The default grouping by person was removed."
+ },
+ "k21": {
+  "id": "odoo:9444d25db",
+  "date": "2020-02-18",
+  "product": "public event listing website",
+  "request": "On the public events page, give visitors filters by category and by country, plus a sidebar. Turn these on for every new site; the organiser can switch them off in the customise menu.",
+  "regret": "Most organisers do not have enough events to justify those filters.",
+  "fix": "The filters and sidebar are off by default and can be activated."
+ },
+ "k22": {
+  "id": "odoo:39358b956",
+  "date": "2020-09-01",
+  "product": "invoicing software with electronic invoice formats",
+  "request": "When an invoice is posted, generate the electronic XML, embed it inside the invoice PDF, and also attach the XML file to the invoice's message history so it is on record there.",
+  "regret": "Users were confused by all the XML files in the history, although each was already inside the PDF.",
+  "fix": "The XML is no longer attached to the invoice, only embedded in the PDF."
+ },
+ "k23": {
+  "id": "odoo:79c602521",
+  "date": "2023-01-24",
+  "product": "website builder managing several websites",
+  "request": "The page list in the back office covers several websites. Open it on \"All websites\", showing the shared default pages together with the website-specific ones, and offer a filter to pick a single website.",
+  "regret": "The mix of default and website-specific pages in one list was confusing for users.",
+  "fix": "The list opens on the current website, or the first one, and \"All websites\" is offered only in debug mode."
+ },
+ "k24": {
+  "id": "openproject:3f53f1569",
+  "date": "2022-08-09",
+  "product": "open source project management web application",
+  "request": "When we sync users from the company directory, also sync their status: activate accounts for people found in the directory and deactivate accounts for people who are no longer in it.",
+  "regret": "Many customers complained because users were being reactivated by themselves, and status by directory presence turned out to be an edge case.",
+  "fix": "Status synchronization was turned off by default and made opt-in."
+ },
+ "k25": {
+  "id": "openproject:684d0491c",
+  "date": "2023-01-10",
+  "product": "open source project management web application",
+  "request": "Support single sign-on through external identity providers. A login from a provider is matched to the account created with it; if the login name already belongs to another account, refuse the sign-in.",
+  "regret": "Users with existing manual or directory accounts were confused when they could not move to single sign-on until a setting was changed through the console.",
+  "fix": "Remapping existing accounts to a new authentication provider is now allowed by default."
+ },
+ "k26": {
+  "id": "odoo:817441b09",
+  "date": "2018-11-14",
+  "product": "point of sale",
+  "request": "Support barcode scanners at the till. Add a \"barcode scanner\" option to the till's settings; when it is enabled, load the barcode rules so that scanning a product adds it to the order.",
+  "regret": "Shops plugged in a scanner and began using it without enabling the option, then complained that scans only worked in the search field.",
+  "fix": "The option was removed and the default barcode rules are always loaded."
+ },
+ "k27": {
+  "id": "odoo:ec7cb4581",
+  "date": "2026-02-14",
+  "product": "messaging on business records",
+  "request": "When a user puts an image inside the text of a message, store it as an attachment of that message and list it with the message's other attachments, so every file sent is listed in one place.",
+  "regret": "Images appeared twice, once in the text and once in the attachments, which felt cluttered to readers.",
+  "fix": "Images already shown in the text are left out of the message's attachment list."
+ },
+ "k28": {
+  "id": "odoo:3ba718675",
+  "date": "2020-04-10",
+  "product": "team chat with an assistant bot",
+  "request": "When someone mentions the assistant bot in a conversation, or on the discussion thread of a record, have it answer automatically with a short friendly reply such as \"Pong\".",
+  "regret": "Many users complained that these replies filled their threads and added no real value.",
+  "fix": "The bot no longer answers when it is pinged."
+ },
+ "k29": {
+  "id": "odoo:af69310b3",
+  "date": "2023-05-12",
+  "product": "invoicing software with electronic invoice formats",
+  "request": "In the send-invoice step, offer to generate the electronic XML version alongside the PDF. If the format is enabled for the invoice, tick that option by default, and run the format's validation checks when generating.",
+  "regret": "For some customers the XML had problems, so senders met error messages and had to untick the box before sending.",
+  "fix": "A company setting decides whether the electronic format is ticked by default."
+ },
+ "k30": {
+  "id": "odoo:c2b099ef7",
+  "date": "2021-04-12",
+  "product": "event publishing and registration",
+  "request": "Build each event's web address from its name plus its start and end dates, for example \"spring-fair-2021-04-10-to-2021-04-12\", and include the dates in the event's default display name too.",
+  "regret": "When an organiser changed the dates, links already sent by email showed the old ones and misled people.",
+  "fix": "Dates are left out of the event address and default name."
+ },
+ "k31": {
+  "id": "odoo:6edf23e99",
+  "date": "2026-06-05",
+  "product": "manufacturing order tracking with follower notifications",
+  "request": "Followers of a manufacturing order can subscribe to its state changes. Offer a separate notification type for each state: confirmed, planned, in progress, to close, done and cancelled.",
+  "regret": "Six types were unnecessary granularity and clutter for people choosing what to follow.",
+  "fix": "One \"order state\" notification type covers all state changes."
+ },
+ "k32": {
+  "id": "element-web:6283b200f",
+  "date": "2016-06-23",
+  "product": "team chat client with encrypted rooms and video calls",
+  "request": "Add an /encrypt slash command that people can type in a room to turn on encryption for that room, listed with the other commands in the help.",
+  "regret": "Once rooms had an encryption setting, the command was redundant and confused users because it conflicted with that setting.",
+  "fix": "The command was removed, leaving the room setting as the way to enable encryption."
+ },
+ "k33": {
+  "id": "odoo:2950c449d",
+  "date": "2023-07-05",
+  "product": "accounting software",
+  "request": "The \"print original bills\" action merges the original documents of the selected entries into one PDF. It applies to vendor bills: if the selection contains customer invoices, refuse with a message saying only vendor bills can be printed.",
+  "regret": "Accounting firms used this same feature to print customer invoices and were refused.",
+  "fix": "The restriction was removed, so customer invoices can be printed as well."
+ },
+ "k34": {
+  "id": "openproject:b009937e9",
+  "date": "2025-06-10",
+  "product": "open source project management web application",
+  "request": "When someone saves a table view whose chosen columns are the same as the system's default columns, store no column list and have that view follow the default columns.",
+  "regret": "Users' saved views changed columns unexpectedly when the defaults were edited later, and the project column could not be removed from the global list.",
+  "fix": "Saved views keep their chosen columns even when they match the defaults; only new and default views rely on the default columns."
+ },
+ "k35": {
+  "id": "Ghost:e67e2411",
+  "date": "2024-12-20",
+  "product": "publishing platform for blogs and paid newsletters",
+  "request": "Let publishers choose which tiers appear in the signup popup. When they untick the free tier, the popup lists only the paid tiers to visitors who want to join.",
+  "regret": "Publishers who removed the free tier thought they had disabled free signups, but still got unwanted ones through theme forms, embedded forms and the API.",
+  "fix": "Added a paid-members only access setting that hides the free tier and refuses every free signup at the API with a readable message."
+ },
+ "k36": {
+  "id": "odoo:86dd61f6f",
+  "date": "2025-07-25",
+  "product": "website editor",
+  "request": "Some design options reload the page being edited, and the content is saved just before that. After each such reload, show the user a notification saying that their content has been saved.",
+  "regret": "The notification was annoying to editors, who could not do anything about it.",
+  "fix": "The content is saved silently, with no notification."
+ },
+ "k37": {
+  "id": "element-web:10e25f306",
+  "date": "2021-02-17",
+  "product": "team chat client with encrypted rooms and video calls",
+  "request": "Add chat effects: when a message with a celebration emoji such as confetti arrives in a room, play the matching full-screen animation for the people viewing that room.",
+  "regret": "Some users prefer reduced motion and were still shown the animations.",
+  "fix": "Chat effects are disabled when the browser or operating system says the user prefers reduced motion."
+ },
+ "k38": {
+  "id": "element-web:7845a6350",
+  "date": "2019-02-14",
+  "product": "team chat client with encrypted rooms and video calls",
+  "request": "Add a Welcome entry to the account menu at the top left, next to settings and sign out, that takes the signed-in user to the welcome page.",
+  "regret": "The welcome page is designed for logged-out people, with a sign-in button and no way back, so users thought they had been logged out.",
+  "fix": "The Welcome entry was removed from the menu."
+ },
+ "k39": {
+  "id": "odoo:328f6dbc9",
+  "date": "2020-04-10",
+  "product": "HR application in a modular business suite",
+  "request": "When someone installs the HR app, install the chat assistant bot along with it, so the employee's user form can show the notification settings and the bot's state for that person.",
+  "regret": "Everyone installing an HR app got a bot they may not want and could not uninstall separately.",
+  "fix": "HR no longer depends on the bot; a small bridge adds the integration only when both are installed."
+ },
+ "k40": {
+  "id": "odoo:d3707cf95",
+  "date": "2023-09-12",
+  "product": "invoicing software",
+  "request": "When an invoice is sent by email, the invoice PDF and the other generated documents are attached automatically. The attachment list shows them as fixed entries, and the user can add further files of their own.",
+  "regret": "Some users had actively relied on removing the attachments and sending the invoice email without the document.",
+  "fix": "The generated attachments can be removed from the email again, without deleting the PDF from the invoice."
+ },
+ "k41": {
+  "id": "odoo:6451f5cce",
+  "date": "2025-03-10",
+  "product": "user and access management in a business suite",
+  "request": "Keep a template user whose access rights are the defaults for employees. New users get those rights, and when the template changes, for example because an app is installed, apply the change to all existing internal users.",
+  "regret": "Administrators found the template user confusing, and installing an app often gave everyone the manager level, whether intended or not.",
+  "fix": "A plain list of default access groups replaces it, changes no longer reach existing users, and only the person installing an app becomes its manager."
+ },
+ "k42": {
+  "id": "odoo:3e97cff77",
+  "date": "2019-08-01",
+  "product": "contact, sales and purchasing software",
+  "request": "Give each contact a \"customer\" flag and a \"supplier\" flag. When choosing a contact on a quotation, list only customers; on a purchase order, list only suppliers.",
+  "regret": "Users could not find the contact they needed, did not see why, and created duplicates.",
+  "fix": "The flags were removed; all contacts can be chosen, with the most frequent ones for that kind of order first."
+ },
+ "k43": {
+  "id": "discourse:806924dd7e",
+  "date": "2014-03-26",
+  "product": "discussion forum software run by communities",
+  "request": "Start the subject of every email the forum sends with the site's title in square brackets, for example '[Acme Community] New reply to your topic', so members can tell where the email comes from.",
+  "regret": "Owners who need a long site title, often for search engines, got email subjects that did not work well.",
+  "fix": "A setting lets the owner choose a separate label for email subjects, falling back to the site title."
+ },
+ "k44": {
+  "id": "discourse:e3b4998efc",
+  "date": "2022-03-03",
+  "product": "discussion forum software run by communities",
+  "request": "In the share window of a topic, add a 'notify' option: the member picks one or more people, and each of them gets a notification pointing to the topic.",
+  "regret": "It was rarely used, could be used to spam people, and gave recipients no context on why they were notified.",
+  "fix": "The notify option was removed, and members send a private message with the link and their own words instead."
+ },
+ "k45": {
+  "id": "discourse:944a04742f",
+  "date": "2025-11-03",
+  "product": "discussion forum software run by communities",
+  "request": "Keep the member list tidy: a daily job should delete accounts that have never posted and have not been seen for two years. The number of days is a site setting, with 730 as the value new sites start with.",
+  "regret": "Having the clean-up on by default led to confusion for many sites.",
+  "fix": "The clean-up still exists but is off by default, and owners choose to turn it on."
+ },
+ "k46": {
+  "id": "discourse:89ac01704e",
+  "date": "2022-10-06",
+  "product": "discussion forum software run by communities",
+  "request": "Category and tag links in the sidebar should follow what the reader is currently viewing: if they are on the 'new' list, a category link opens that category's new topics, and if they are on 'top', it opens its top topics.",
+  "regret": "Readers found it surprising that the same link went to different places and preferred a consistent destination.",
+  "fix": "Sidebar links always open the same list, whatever the reader is viewing."
+ },
+ "k47": {
+  "id": "discourse:199a53e936",
+  "date": "2020-07-06",
+  "product": "discussion forum software run by communities",
+  "request": "When we email someone about a new reply, put the reply first and then add an 'in reply to' section containing the earlier post it answers, so the email holds both sides of the exchange.",
+  "regret": "The extra section made emails longer and more confusing for recipients, was often collapsed by the mail client, and removed a reason to visit the site.",
+  "fix": "The 'in reply to' section is left out of emails by default."
+ },
+ "k48": {
+  "id": "zulip:f1e90086f5",
+  "date": "2013-10-31",
+  "product": "team chat app with channels and topics",
+  "request": "Help new users get going with a checklist in the sidebar: send a first message, join a channel, install the apps and so on. Tick off items as they are done, and keep the list there until all are complete.",
+  "regret": "Fewer than half of active users ever completed it, so for most it was just persistent clutter.",
+  "fix": "The checklist was removed in favour of other ways to encourage messages and app installs."
+ }
+}

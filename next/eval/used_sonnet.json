@@ -1,0 +1,118 @@
+{
+ "1": {
+  "lessons": [
+   "when a platform takes a cut and the same two people meet again and again, the money leaks at the second booking, not the first contact",
+   "parents read messages late in the evening, so daytime reminders are ignored"
+  ],
+  "plan": [
+   "Key one `conversation` to (parent, tutor, child), with `messages` hanging off it and an optional `booking_id`, so the same thread carries on through every later booking and is not thrown away once the first is made. Costly to change later.",
+   "Keep the second booking on the platform, because that is where the 15% leaks: put one-tap rebook and recurring lessons inside the thread, and give reschedule, cover and payment protection only to lessons booked here. Consider a lower fee on repeat lessons with the same tutor (guess; store `fee_rate` on each booking, not as a constant).",
+   "Child safety: the account holder is the adult, the child has no inbox, messages are kept and cannot be deleted by either side, and there are `report` and `block` actions with an admin review queue.",
+   "Before a first paid booking, detect phone numbers, emails and payment handles and warn or mask them. Store a `flag` on the message so you can measure how often it happens. Do not hard-block; false positives on times and addresses are likely (guess).",
+   "Parents will read and answer late in the evening: send notifications and nudges then, in the parent's local time, not in daytime; do not show tutors a promise of instant replies. Store `notify_after` and let tutors set quiet hours.",
+   "Cap new conversations per parent per day and track the tutor's first-reply time; show it on the profile (the cap number is a guess).",
+   "Measure `messaged_then_booked` against booked without messaging, and first-to-second booking rate per parent–tutor pair, which shows leakage.",
+   "Leave out for now: attachments, calls, group chats and read receipts. Tutors asking to send worksheets would bring attachments back."
+  ],
+  "from_lesson": [
+   "Keep the second booking on the platform, because that is where the 15% leaks: put one-tap rebook and recurring lessons inside the thread, and give reschedule, cover and payment protection only to lessons booked here. Consider a lower fee on repeat lessons with the same tutor (guess; store `fee_rate` on each booking, not as a constant).",
+   "Parents will read and answer late in the evening: send notifications and nudges then, in the parent's local time, not in daytime; do not show tutors a promise of instant replies. Store `notify_after` and let tutors set quiet hours."
+  ]
+ },
+ "2": {
+  "lessons": [
+   "when a machine starts acting on a number people correct by hand, they stop correcting it",
+   "when a reviewer approves many items a day, approval becomes a reflex"
+  ],
+  "plan": [
+   "Stock must be trustworthy before it can drive spending: add `counted_at` and `counted_by` to each quantity and keep a `stock_movement` history (count, delivery, waste, correction) instead of overwriting one number. Do not reorder from a stale count; ask for a recount.",
+   "Once the system orders from the typed number, people will stop fixing it. Make the order screen show each line's current quantity and count age, ask for a recount before drafting, and record every change to the quantity or the draft as a named correction you can track over time.",
+   "Add `supplier` and `supplier_item`: pack size, unit conversion (kg in stock, cases on order), price, minimum order value, delivery days, order cutoff and lead time. Round orders to packs.",
+   "Order life cycle `draft → approved → sent → partly_received → received → cancelled`. Open orders count towards stock so the same item is not ordered twice. Receiving records short and substituted items and adds to stock.",
+   "Per ingredient, set `par_level` and `reorder_point` by hand to start. Perishables are capped by shelf life. Forecasting from sales is not possible with this data (guess: there is no POS link).",
+   "Start with drafts that a person sends, not automatic sending. Do not make approval one button: highlight only lines that are unusual (quantity far from the last order, price rise, stale count) and require a look at those.",
+   "Measure stock-outs, waste logged and how many draft lines were edited before sending.",
+   "Leave out for now: fully automatic sending, demand forecasting and supplier APIs (send by email or printout). Several weeks of drafts sent unedited would bring automatic sending back, per supplier. Question: do suppliers take orders by email, or by phone?"
+  ],
+  "from_lesson": [
+   "Once the system orders from the typed number, people will stop fixing it. Make the order screen show each line's current quantity and count age, ask for a recount before drafting, and record every change to the quantity or the draft as a named correction you can track over time.",
+   "Start with drafts that a person sends, not automatic sending. Do not make approval one button: highlight only lines that are unusual (quantity far from the last order, price rise, stale count) and require a look at those."
+  ]
+ },
+ "3": {
+  "lessons": [
+   "when the person affected can open the record before anyone has told them, the screen breaks the news"
+  ],
+  "plan": [
+   "Replace the one salary field with `salary_history` (employee, amount, currency, pay basis monthly or annual, `effective_from`, reason, created_by, approved_by). Payroll reads the value in force for the period. Costliest to undo if skipped.",
+   "Each payslip stores a frozen copy of the amounts it was calculated from, so a later raise never changes an issued payslip.",
+   "Mid-month start: prorate by a per-country rule (`proration_method`: calendar days or working days). Which rule applies where must be checked, not assumed.",
+   "Backdated raises: a closed payslip is not edited; the difference is paid as an `arrears` line in the next run. Some countries tax arrears differently (needs checking per country).",
+   "A scheduled raise is visible to the employee only after the employer releases it: add `visible_to_employee_at`, and keep it off the profile, the draft payslip and notifications until then, so the screen does not announce it before the manager does.",
+   "Lock the run: a change after payroll cutoff goes to the next period, and the form says which payslip will first include it.",
+   "Separate roles for who may see and change pay, with an audit log; a person cannot approve their own raise. Check new pay against the country's minimum wage for the contract (values change yearly; store them with dates).",
+   "Leave out for now: bulk raises, pay bands, review cycles and raise letters. Employers asking to raise many people at once would bring bulk raises back."
+  ],
+  "from_lesson": [
+   "A scheduled raise is visible to the employee only after the employer releases it: add `visible_to_employee_at`, and keep it off the profile, the draft payslip and notifications until then, so the screen does not announce it before the manager does."
+  ]
+ },
+ "4": {
+  "lessons": [
+   "when the person affected can open the record before anyone has told them, the screen breaks the news",
+   "when a reviewer approves many items a day, approval becomes a reflex"
+  ],
+  "plan": [
+   "The draft is never the record: store `visit_summary` separately from the doctor's note with states `draft → signed → released`, plus `signed_by`, `signed_at` and versions. The patient sees only released text; a later correction makes a new version.",
+   "Release is a separate act after signing: `release_at` is set by the doctor, and results or new diagnoses stay hidden until the doctor marks them as discussed, so the screen does not break the news. Some places require prompt patient access to records; check the law (guess).",
+   "Doctors signing many a day will click through: show each drug, dose, diagnosis and follow-up as a separate item linked to the source sentence in the note, require confirmation of those, and track edit rate and time-to-sign.",
+   "The model may only restate the note: no new advice or diagnoses. Block release if a drug, dose or number in the summary is not in the note. Leave abbreviations unexpanded when ambiguous and flag them.",
+   "Patient data goes to the model only under a signed data-processing agreement with no training on it and an agreed region; log `model`, `prompt_version` and the input note version for each draft.",
+   "Write in plain language with fixed headings: what we found, what to do, medicines, when to come back, when to seek urgent help. Urgent-help text comes from the doctor or an approved template, not the model.",
+   "Private parts of the note (third-party information, differential thoughts) can be marked so they are never sent to the summary (guess that notes contain these).",
+   "Leave out for now: translation, audio transcription and a patient chat over the summary. Patients who cannot read the clinic's language would bring translation back, with its own review step."
+  ],
+  "from_lesson": [
+   "Release is a separate act after signing: `release_at` is set by the doctor, and results or new diagnoses stay hidden until the doctor marks them as discussed, so the screen does not break the news. Some places require prompt patient access to records; check the law (guess).",
+   "Doctors signing many a day will click through: show each drug, dose, diagnosis and follow-up as a separate item linked to the source sentence in the note, require confirmation of those, and track edit rate and time-to-sign."
+  ]
+ },
+ "5": {
+  "lessons": [
+   "when each use costs money, the customer's own staff start avoiding the product before the bill shows it",
+   "API keys get pasted into chat by new staff"
+  ],
+  "plan": [
+   "Record an append-only `usage_event` (event_id, company, api_key, endpoint, units, status, occurred_at) with a unique event_id so retries are not billed twice. Invoices are computed from it and can be replayed. Data not captured now cannot be billed later.",
+   "Define the billable unit in writing: whether failed calls, retries, test traffic and your own UI's calls count (suggest: none of 5xx, test or UI calls; guess).",
+   "Keep the flat price and add `included_units` plus overage, with versioned `price_plan` rows and `effective_from`. Existing contracts stay on their old plan until renewal.",
+   "Cost makes the customer's own people stop using the product: never meter dashboard use, show usage by key and person with a forecast, let the admin set alerts and a `spend_cap`, and watch weekly active users per company for a drop after launch.",
+   "Keys will be pasted into chats, and now that costs money: per-person keys with a recognisable prefix, shown once, stored hashed, revocable, each with its own limit, plus a spike alert. Agree who pays for leaked-key traffic.",
+   "Run a shadow period of at least one billing cycle: show what the invoice would have been, then switch.",
+   "Close each period with a `cutoff` for late events; corrections are credit lines, never edits to an issued invoice.",
+   "Leave out for now: prepaid credits, volume tiers and per-endpoint prices. Large customers asking for committed spend would bring credits back."
+  ],
+  "from_lesson": [
+   "Cost makes the customer's own people stop using the product: never meter dashboard use, show usage by key and person with a forecast, let the admin set alerts and a `spend_cap`, and watch weekly active users per company for a drop after launch.",
+   "Keys will be pasted into chats, and now that costs money: per-person keys with a recognisable prefix, shown once, stored hashed, revocable, each with its own limit, plus a spike alert. Agree who pays for leaked-key traffic."
+  ]
+ },
+ "6": {
+  "lessons": [
+   "when two suppliers share one handover, each blames the other unless every handover is timed"
+  ],
+  "plan": [
+   "Split the order into one parent `order` (customer, payment, address) and a `suborder` per restaurant, each with its own status, items, prep time, cancellation and refund. Move restaurant_id off the order. Costliest to undo.",
+   "Time every handover per suborder: `accepted_at`, `ready_at`, `courier_arrived_at`, `picked_up_at`, `delivered_at`, so a late or cold meal can be assigned to a restaurant or the courier and not argued about.",
+   "One courier, two pickups: allow only pairs within a set distance of each other, and tell the second kitchen when to start so the first food does not sit (distance and timing rules are guesses). Keep `delivery` separate from `order` so two couriers stay possible.",
+   "Partial failure: if one restaurant rejects or is closed, ask the customer whether to continue with the other before anyone cooks; hold payment and capture after both accept.",
+   "Money: commission, discounts, tax, payouts and refunds are computed per suborder; the delivery fee and tip are on the parent, with a stated rule for who bears a refund.",
+   "Courier pay covers a second stop (`pickup_fee`), and the offer shows both pickups before acceptance.",
+   "Show one honest arrival time based on the slower kitchen, and measure lateness and complaints against single-restaurant orders.",
+   "Leave out for now: three or more restaurants, separate couriers and shared group carts. Demand for pairs that are too far apart would bring a second courier back."
+  ],
+  "from_lesson": [
+   "Time every handover per suborder: `accepted_at`, `ready_at`, `courier_arrived_at`, `picked_up_at`, `delivered_at`, so a late or cold meal can be assigned to a restaurant or the courier and not argued about."
+  ]
+ }
+}

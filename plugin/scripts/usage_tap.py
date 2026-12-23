@@ -44,6 +44,8 @@ _RUNNERS = (
 _COMMIT = re.compile(r"\bgit\s+(?:-[Cc]\s+\S+\s+)*commit\b")
 _DRY_RUN = re.compile(r"--dry-run")
 _EXIT_CODE = re.compile(r"Exit code (\d+)")
+_QUOTED = re.compile(r"'[^']*'|\"(?:\\\\.|[^\"\\\\])*\"", re.S)
+_EXIT_MASKED = re.compile(r"\||;|\n|(?<!&)&(?!&)")
 _MAX_RUNNERS = 3
 _HOOK_SAMPLE_EVERY = 10
 
@@ -78,6 +80,20 @@ def _exit_code(payload: dict, failed: bool) -> int | None:
     return None
 
 
+def _host_says_ok(payload: dict, command: str) -> bool:
+    """Claude Code sends no exit code: PostToolUse means the command succeeded, a non-zero exit goes
+    to PostToolUseFailure. Its Bash response is an object with stdout, stderr and interrupted, which
+    tells it from Codex. Not a success we can vouch for: an interrupted or background command, or one
+    whose exit code is not the runner's own (a pipe, `;`, `||`, `&`)."""
+    response = payload.get("tool_response")
+    if not isinstance(response, dict) or not {"stdout", "stderr", "interrupted"} <= set(response):
+        return False
+    tool_input = payload.get("tool_input") or {}
+    if response["interrupted"] or response.get("backgroundTaskId") or tool_input.get("run_in_background"):
+        return False
+    return not _EXIT_MASKED.search(re.sub(r"\d?>&\d|&>", "", _QUOTED.sub("", command)).strip())
+
+
 def _skill_name(tool_input: dict) -> str:
     for key in ("skill", "skill_name", "name"):
         value = tool_input.get(key)
@@ -94,7 +110,7 @@ def _sampled(tool_use_id: str) -> bool:
 def _tool_events(payload: dict, failed: bool) -> list[dict]:
     tool = str(payload.get("tool_name", ""))
     tool_input = payload.get("tool_input") if isinstance(payload.get("tool_input"), dict) else {}
-    duration = payload.get("duration")
+    duration = payload.get("duration_ms", payload.get("duration"))
     ms = duration if isinstance(duration, int) and duration >= 0 else None
     status = "fail" if failed else "ok"
     out = [{"kind": "tool", "name": tool[:64], "status": status, "ms": ms}]
@@ -112,7 +128,7 @@ def _tool_events(payload: dict, failed: bool) -> list[dict]:
         # tool_response only as "tool-specific", so a failing test run must not count as green.
         if failed or code not in (None, 0):
             cmd_status = "fail"
-        elif code == 0:
+        elif code == 0 or _host_says_ok(payload, command):
             cmd_status = "ok"
         else:
             cmd_status = "unknown"

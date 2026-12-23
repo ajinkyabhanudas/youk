@@ -70,8 +70,8 @@ def ranked_global_lessons(root: Path, room: int) -> list[str] | None:
 
 
 def project_contracts(root: Path, slug: str, include_demoted: bool = False) -> list[str]:
-    """This project's contract lines, minus those the S21 consolidation pass demoted (unconfirmed
-    for N sessions; kept in the file and restorable, see memory_verification.py)."""
+    """This project's contract lines, minus those the owner demoted (S21: kept in the
+    file and restorable, see memory_verification.py)."""
     lines = _lines(Path(root) / "knowledge" / "projects" / slug / "contracts.md")
     if include_demoted or not lines:
         return lines

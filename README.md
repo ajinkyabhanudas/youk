@@ -50,7 +50,7 @@ You don't change how you work. You just install it.
 | Can't tell you if it's helping | Shows you a score and a direction |
 | Remembers your context | Remembers, and builds skills on top of it |
 
-> **Status:** v1.2.1. Compounding starts on day one; the gains get obvious around session 10–20 as youk tunes to your patterns and the audit log fills.
+> **Status:** v1.2.1. Benefit over a plain agent has not been shown: the one comparison was too small to tell and cost 1.2 times as much. New work is in [`next/`](next/README.md), a much smaller youk that looks at a feature as the product owner before building it. It failed seven field tests and passed the eighth: with five lines in `AGENTS.md`, agents avoided or warned about 67% of real product regrets instead of 25%. All results are published there.
 
 ---
 

@@ -182,7 +182,8 @@ def main() -> None:
     if len(user_prompt) >= MIN_PROMPT_LEN:
         _emit_correction_events(root, slug, data, user_prompt)
     if len(user_prompt) >= MIN_PROMPT_LEN and _is_correction(user_prompt):
-        session_id = _load_session_id(root)
+        # The host's id: it names the transcript file and matches the ledger's hashed session.
+        session_id = str(data.get("session_id") or "") or _load_session_id(root)
         capture_correction(root, user_prompt, transcript_path, session_id)
 
     # ── A/B exposure reaction capture ──────────────────────────────────────────

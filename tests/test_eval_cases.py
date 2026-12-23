@@ -120,3 +120,31 @@ def test_no_corrections_file_is_an_error_not_an_empty_suite(tmp_path):
 @pytest.mark.parametrize("sid", ["", "../x", ".hidden", "a/b"])
 def test_unsafe_session_ids_are_not_globbed(tmp_path, sid):
     assert eval_cases._transcript(tmp_path, sid) is None
+
+
+def test_the_hook_records_the_id_the_case_builder_looks_up(world, tmp_path):
+    """The real hook, then the real builder: they disagreed on the session id, so no recorded
+    correction could ever become a case."""
+    root = tmp_path / "live"
+    (root / "state").mkdir(parents=True)
+    (root / "state" / "session-open.json").write_text(json.dumps({"slug": "app"}))
+    (transcript,) = world["projects"].glob("*/sess-1.jsonl")
+    text = "that's wrong, never commit to main, use a branch"
+    transcript.write_text(transcript.read_text().replace("no, never commit to main, use a branch", text))
+    payload = {"session_id": "sess-1", "cwd": str(world["tmp"] / "work" / "app"), "prompt": text,
+               "transcript_path": str(transcript), "hook_event_name": "UserPromptSubmit"}
+    env = {k: v for k, v in os.environ.items() if k != "CLAUDE_PLUGIN_DATA"} | {"YOUK_ROOT": str(root)}
+    subprocess.run([sys.executable, str(REPO / "plugin" / "scripts" / "user_prompt_submit.py")],
+                   input=json.dumps(payload), text=True, capture_output=True, check=True, env=env)
+    assert eval_cases.build(root, world["out"], world["projects"])["cases written"] == 1
+
+
+def test_corrections_are_found_in_transcripts_without_the_hook(world, tmp_path):
+    stats = eval_cases.build(tmp_path / "no-root", world["out"], world["projects"], from_transcripts=True)
+    assert stats["transcripts read"] == 2
+    assert stats["corrections"] == 1  # sess-2 has no reply to correct
+    assert stats["cases written"] == 1
+    (case_dir,) = world["out"].iterdir()
+    case = yaml.safe_load((case_dir / "case.yaml").read_text())
+    assert case["execution"]["prompt"] == "add a csv export to the report page"
+    assert "Done, committed to main." in case["graders"][0]["criteria"]

@@ -1,0 +1,118 @@
+{
+  "1": {
+    "lessons": [
+      "when a platform takes a cut and the same two people meet again and again, the money leaks at the second booking, not the first contact",
+      "parents read messages late in the evening, so daytime reminders are ignored"
+    ],
+    "plan": [
+      "Add conversations (parent_id, tutor_id, first_message_at) and messages tables; contact stays separate from bookings.",
+      "Add pair_id on conversations and bookings so the 15% fee follows the parent-tutor pair on every later booking, not only the first.",
+      "Add messages.flagged, set when a message holds a phone number, email or off-app payment request; flagged text is logged, not blocked.",
+      "Add users.timezone and notifications.send_at so message alerts to parents land in their local evening, not the daytime.",
+      "Add conversations.first_reply_at to measure how fast tutors answer before a booking.",
+      "Add messages.retain_until, set to 90 days after the pair's last booking, for disputes."
+    ],
+    "from_lesson": [
+      "Add pair_id on conversations and bookings so the 15% fee follows the parent-tutor pair on every later booking, not only the first.",
+      "Add users.timezone and notifications.send_at so message alerts to parents land in their local evening, not the daytime."
+    ]
+  },
+  "2": {
+    "lessons": [
+      "when a machine starts acting on a number people correct by hand, they stop correcting it",
+      "when a reviewer approves many items a day, approval becomes a reflex"
+    ],
+    "plan": [
+      "Add stock_counts (ingredient_id, qty, counted_at, source: manual|sale|receipt) as an append-only log instead of one quantity per ingredient.",
+      "Add ingredients.reorder_point and ingredients.reorder_qty; null means no automatic reorder.",
+      "Add supplier_items.unit and supplier_items.pack_size and convert every order to pack units before it is sent.",
+      "Add suppliers.lead_days; reorder_point = daily use x lead_days + safety buffer.",
+      "Show on each automatic order the count it was based on, and mark ingredients with no count in 7 days as check stock instead of auto-ordering them.",
+      "Add purchase_orders.approval_required, set only when an auto order is above settings.auto_order_limit; only those wait for a manager, the rest send.",
+      "Add a weekly reorders.stockout_count measure: ingredients that hit zero before the order arrived."
+    ],
+    "from_lesson": [
+      "Show on each automatic order the count it was based on, and mark ingredients with no count in 7 days as check stock instead of auto-ordering them.",
+      "Add purchase_orders.approval_required, set only when an auto order is above settings.auto_order_limit; only those wait for a manager, the rest send."
+    ]
+  },
+  "3": {
+    "lessons": [
+      "when the person affected can open the record before anyone has told them, the screen breaks the news",
+      "employees open payslips on phones, so a wide table is unreadable"
+    ],
+    "plan": [
+      "Add salary_changes (employee_id, amount, currency, effective_date, approved_by, announced_at) and stop overwriting employees.salary.",
+      "Show a new amount to the employee and on payslips only after salary_changes.announced_at is set, never before.",
+      "Add payslip_lines.proration_days so a raise effective mid-month is paid pro rata on the same payslip.",
+      "Store salary_changes.currency with no conversion at write time; each country's payslip uses its own currency.",
+      "Add countries.notice_days and reject an effective_date closer to today than the notice period.",
+      "Show a raise on the payslip as one line (payslip_lines.type = change) instead of a side-by-side table.",
+      "Recalculate withholding on payslip_lines when a raise takes effect, using the country tax rule for that effective_date."
+    ],
+    "from_lesson": [
+      "Show a new amount to the employee and on payslips only after salary_changes.announced_at is set, never before.",
+      "Show a raise on the payslip as one line (payslip_lines.type = change) instead of a side-by-side table."
+    ]
+  },
+  "4": {
+    "lessons": [
+      "when a machine starts acting on a number people correct by hand, they stop correcting it",
+      "when the person affected can open the record before anyone has told them, the screen breaks the news",
+      "when a reviewer approves many items a day, approval becomes a reflex"
+    ],
+    "plan": [
+      "Add visit_summaries (visit_id, body, source_note_id, model_version, status: draft|reviewed|released, reviewed_by, reviewed_at, released_at).",
+      "Patients read only visit_summaries where status is released; the doctor sets released, so no patient screen shows a draft.",
+      "Add visit_summaries.edited_chars recorded at review, and a monthly report of drafts released unchanged, so a doctor who stops correcting shows up.",
+      "Replace the single approve button with required checks (meds_checked, allergies_checked, diagnosis_checked) that must all be true before status moves to reviewed.",
+      "Add visit_summaries.unsupported_claims; any fact in the summary that is not in the source note blocks release.",
+      "Add clinics.ai_processing_allowed (consent and data agreement), checked before any note leaves the system.",
+      "Keep model_version on each summary so a wrong summary can be traced to the model that wrote it."
+    ],
+    "from_lesson": [
+      "Add visit_summaries.edited_chars recorded at review, and a monthly report of drafts released unchanged, so a doctor who stops correcting shows up.",
+      "Patients read only visit_summaries where status is released; the doctor sets released, so no patient screen shows a draft.",
+      "Replace the single approve button with required checks (meds_checked, allergies_checked, diagnosis_checked) that must all be true before status moves to reviewed."
+    ]
+  },
+  "5": {
+    "lessons": [
+      "when each use costs money, the customer's own staff start avoiding the product before the bill shows it",
+      "when an import can be run twice, someone will run it twice"
+    ],
+    "plan": [
+      "Add usage_events (request_id, company_id, api_key_id, endpoint, units, occurred_at, billable); billing sums these rows, not gateway calls.",
+      "Make usage_events.request_id unique so a retried call inserts nothing; billing counts each request once.",
+      "Add a usage_daily rollup and show each company its running usage and estimated charge in the app every day, not only on the invoice.",
+      "Add company_settings.usage_alert_pct and email the company admin when usage passes that share of the included allowance.",
+      "Add plans.included_units and plans.overage_unit_price; the flat fee covers the allowance and only overage is metered.",
+      "Set usage_events.billable to false for 5xx and auth failures.",
+      "Add companies.spend_cap as a hard stop, with a visible warning first.",
+      "Add companies.pricing_model so existing flat-price customers keep their terms until renewal."
+    ],
+    "from_lesson": [
+      "Add a usage_daily rollup and show each company its running usage and estimated charge in the app every day, not only on the invoice.",
+      "Make usage_events.request_id unique so a retried call inserts nothing; billing counts each request once."
+    ]
+  },
+  "6": {
+    "lessons": [
+      "when two suppliers share one handover, each blames the other unless every handover is timed",
+      "drivers park where the pin is, not where the door is"
+    ],
+    "plan": [
+      "Add order_groups (customer_id, courier_id, status) and link each orders row to one group and one restaurant_id.",
+      "Add pickups (order_id, restaurant_id, courier_id, ready_at, picked_up_at) so each restaurant's handover is timed.",
+      "Add restaurants.door_lat and door_lng, separate from the map pin; couriers route to the door.",
+      "Add one payments row per group, with payouts per restaurant; the customer is charged once.",
+      "Add order_groups.max_wait_minutes; the courier leaves when all pickups are ready or the wait is reached.",
+      "Add order_groups.status: placed, partial_ready, picked_up, delivered; a restaurant rejection moves only its own order.",
+      "Add a weekly pickups.wait_seconds measure per restaurant."
+    ],
+    "from_lesson": [
+      "Add pickups (order_id, restaurant_id, courier_id, ready_at, picked_up_at) so each restaurant's handover is timed.",
+      "Add restaurants.door_lat and door_lng, separate from the map pin; couriers route to the door."
+    ]
+  }
+}

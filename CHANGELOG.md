@@ -18,8 +18,8 @@ Upgrade path: `git pull --rebase && make update`. Breaking changes are marked **
   passes the design check.
 - Verified memory (`scripts/consolidate_memory.py`, run by hand, report only unless `--apply`): each
   project contract and global pattern carries `verified_by` and `last_confirmed`. A later correction
-  in the same project that restates an entry flags it for the owner; an entry unconfirmed for 20
-  sessions is demoted from the always-on set, kept in its file, and comes back with `--restore`.
+  in the same project that restates an entry flags it for the owner; an entry nothing has
+  confirmed for 20 sessions is listed for review. Only the owner's `--demote` stops one loading.
   Uses the event ledger and corrections log only. `/learn` now says what memory is for and records
   how each note was verified, instead of a fixed rule about what to write.
 - Ablation tooling for `claude plugin eval` (`scripts/eval_arms.py`, `eval_cases.py`,

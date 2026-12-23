@@ -35,6 +35,7 @@ jobs:
           npm install -g --no-fund --no-audit @anthropic-ai/claude-code@2.1.353
           claude plugin validate --strict plugin
           claude plugin validate --strict .
+          claude plugin validate --strict next
 
       - name: Plugin installs from a clean clone and keeps state in its data dir
         run: bash scripts/plugin_install_check.sh

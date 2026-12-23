@@ -1,0 +1,476 @@
+{
+ "g01": {
+  "id": "discourse:3df3a908ac",
+  "date": "2014-07-17",
+  "product": "community discussion forum software",
+  "request": "Let people start topics by email. Admins enter one incoming address for the site and the ID number of the category where emailed topics should be created.",
+  "regret": "Admins were confused by having to give the category as a number, and per-category addresses already covered the need.",
+  "fix": "Removed both site settings in favour of an incoming address on each category.",
+  "kind": "regret"
+ },
+ "g02": {
+  "id": "mastodon:33a71e8f7",
+  "date": "2018-10-30",
+  "product": "social network of independently run servers",
+  "request": "When someone hides reposts from a person they follow, treat that as one preference for that person's reposts: keep them out of the home feed and out of notifications.",
+  "regret": "Members who hid someone's reposts in their feed also stopped hearing when that person reposted their own content, which was counter-intuitive and unwanted.",
+  "fix": "Repost notifications now arrive even when that person's reposts are hidden from the feed.",
+  "kind": "regret"
+ },
+ "g03": {
+  "id": "mastodon:e11796432",
+  "date": "2019-03-26",
+  "product": "social network of independently run servers",
+  "request": "On the admin dashboard, list the server's main features with a status icon beside each: a green tick when it is enabled and a red cross when it is not.",
+  "regret": "Red crosses told admins that something was bad or unexpected when the features were simply optional.",
+  "fix": "Replaced the crosses with a neutral green or grey power icon.",
+  "kind": "regret"
+ },
+ "g04": {
+  "id": "discourse:6242826eaf",
+  "date": "2026-02-12",
+  "product": "community discussion forum software",
+  "request": "Members can invite people by email. Add an \"allow email invites\" switch to the site settings page, on by default, so admins can decide whether their community uses it.",
+  "regret": "Turning it off is a power-user need, so for most admins it was a setting best not shown.",
+  "fix": "Hid the setting from the admin settings page while keeping email invites on.",
+  "kind": "regret"
+ },
+ "g05": {
+  "id": "discourse:eb2db23b40",
+  "date": "2016-12-19",
+  "product": "community discussion forum software",
+  "request": "Links in our confirmation emails should keep working for a while after first use, in case people click twice. Add a site setting for the number of hours so admins can choose.",
+  "regret": "The setting just caused confusion and was not something admins should be using.",
+  "fix": "Removed the setting; links simply stop working once confirmed.",
+  "kind": "regret"
+ },
+ "g06": {
+  "id": "discourse:6cc063b845",
+  "date": "2025-11-21",
+  "product": "community discussion forum software",
+  "request": "Show posts translated into each reader's chosen interface language when we have a translation in that language. For all other readers, show the post in the language it was written in.",
+  "regret": "Readers whose language the site does not support were left with posts in assorted foreign languages.",
+  "fix": "They now get the version in the site's default language, through a setting that is on by default.",
+  "kind": "regret"
+ },
+ "g07": {
+  "id": "pretix:1e276b9d0",
+  "date": "2016-10-12",
+  "product": "online ticket shop software for event organizers",
+  "request": "Add an Attendees page to the event menu that lists everybody who has a ticket, so organizers have a separate place to look at their attendees besides the orders.",
+  "regret": "For organizers the page was an extra menu entry that could not even be filtered and did less than the order list.",
+  "fix": "The attendee page and its menu entry were removed in favour of the order list.",
+  "kind": "regret"
+ },
+ "g08": {
+  "id": "discourse:b0f06b8ed0",
+  "date": "2021-07-16",
+  "product": "community discussion forum software",
+  "request": "Some people take part only by email and have a placeholder account. Let staff set which categories and tags those accounts watch, so they get updates on the subjects relevant to them.",
+  "regret": "These people could receive many emails they never asked for and mark them as spam, hurting the site's email deliverability.",
+  "fix": "Staff can no longer set this by default; a site setting enables it where needed.",
+  "kind": "regret"
+ },
+ "g09": {
+  "id": "solidus:75e5ae4a7",
+  "date": "2017-08-01",
+  "product": "e-commerce platform for online stores with an admin backend",
+  "request": "Give store admins pages in the settings where they can add, edit and delete countries and states themselves, so they can keep the address data right without a developer.",
+  "regret": "Ordinary store admins could make a small edit with dramatic consequences for the whole store.",
+  "fix": "Editing countries and states was removed from the admin and left to developers.",
+  "kind": "regret"
+ },
+ "g10": {
+  "id": "hrms:a97c521c8",
+  "date": "2026-08-14",
+  "product": "HR and payroll software for companies",
+  "request": "Add an employee status filter to the monthly attendance sheet and preset it to Active, so everyone who opens the report starts with the active staff.",
+  "regret": "HR users opening the report silently missed employees with another status unless they noticed and cleared the preset filter.",
+  "fix": "The status filter now starts blank and shows all employees until the user picks a status.",
+  "kind": "regret"
+ },
+ "g11": {
+  "id": "kimai:d481f682",
+  "date": "2023-02-07",
+  "product": "time tracking and invoicing for freelancers and teams",
+  "request": "Let new people sign up for an account themselves from the login page, and give admins a switch for this self-registration in the system settings screen.",
+  "regret": "The maintainers concluded that hardly any installation needed public sign-up, so it was an unnecessary option for admins.",
+  "fix": "Self-registration was switched off and its setting taken off the screen, with reactivation only through a config file.",
+  "kind": "regret"
+ },
+ "g12": {
+  "id": "solidus:2f24b2fce",
+  "date": "2019-04-06",
+  "product": "e-commerce platform for online stores with an admin backend",
+  "request": "Let store admins set the exact time, not only the date, at which a promotion starts and expires when they create or edit it.",
+  "kind": "control"
+ },
+ "g13": {
+  "id": "lago-api:5659eca09",
+  "date": "2026-05-26",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "When a client updates a plan through the API, require the full list of charges in the request, so every update describes the complete pricing of the plan.",
+  "regret": "Integrators had to resend the whole list of charges even to change something unrelated such as the plan name.",
+  "fix": "The charges became optional on update and stay untouched when left out.",
+  "kind": "regret"
+ },
+ "g14": {
+  "id": "hrms:72b7073d3",
+  "date": "2026-10-08",
+  "product": "HR and payroll software for companies",
+  "request": "The leave balance report should list every active employee against every leave type, with opening balance, new allocation, leaves taken, expired and closing balance, so the overview is complete.",
+  "regret": "HR users got a slow report padded with rows where every value was zero.",
+  "fix": "Rows with only zeros, and employees without records for a leave type, are left out.",
+  "kind": "regret"
+ },
+ "g15": {
+  "id": "pretix:d6aeefdf0",
+  "date": "2021-03-16",
+  "product": "online ticket shop software for event organizers",
+  "request": "When an organizer reactivates a canceled order, offer a checkbox to do it even if the ticket quota is already used up.",
+  "kind": "control"
+ },
+ "g16": {
+  "id": "discourse:f95464ba81",
+  "date": "2025-02-11",
+  "product": "community discussion forum software",
+  "request": "The admin area now has its own sidebar, so hide the category list on the settings page and open it on all settings with the search box focused. Admins come here to find one exact setting.",
+  "regret": "Admin feedback went against it: about 250 settings were not represented in the main sidebar and the full list lacked matching visual grouping.",
+  "fix": "Restored the settings category sidebar until grouping and coverage are in place.",
+  "kind": "regret"
+ },
+ "g17": {
+  "id": "solidus:20856128a",
+  "date": "2019-08-30",
+  "product": "e-commerce platform for online stores with an admin backend",
+  "request": "Let store staff add products to an order directly on the shipments page in the admin, so they do not have to go back to the cart page.",
+  "regret": "Changing the order from the shipments screen confused store staff and led to many errors.",
+  "fix": "Adding products was removed from the shipments page and is only possible on the cart page.",
+  "kind": "regret"
+ },
+ "g18": {
+  "id": "discourse:97a812f022",
+  "date": "2023-08-31",
+  "product": "community discussion forum software",
+  "request": "The admin plugins page should list every plugin running on the site, including the ones that ship with the product such as chat and checklists, with version and settings for each.",
+  "regret": "Listing built-in plugins could confuse the people running sites.",
+  "fix": "Hid the built-in plugins from the list.",
+  "kind": "regret"
+ },
+ "g19": {
+  "id": "solidus:084e37763",
+  "date": "2015-08-17",
+  "product": "e-commerce platform for online stores with an admin backend",
+  "request": "Give every payment method an environment setting, such as test or production, that the admin chooses in the form, so a method is only active in the matching environment.",
+  "regret": "Store admins did not understand what the setting did, and it made the payment method form harder to use.",
+  "fix": "The environment setting was removed from payment methods.",
+  "kind": "regret"
+ },
+ "g20": {
+  "id": "invoiceninja:b62134a5f",
+  "date": "2021-09-20",
+  "product": "invoicing software with a client portal for small businesses",
+  "request": "When a quote asks for a deposit, show the partial amount due in the totals table of the quote PDF, so the client sees what to pay first.",
+  "kind": "control"
+ },
+ "g21": {
+  "id": "discourse:78a857931c",
+  "date": "2025-01-27",
+  "product": "community discussion forum software",
+  "request": "Use Arial as the default font on new sites, and let owners pick a body font and a heading font from our full font list in the setup wizard.",
+  "regret": "Arial depends on what is installed on each visitor's system, so it could not be provided to everyone.",
+  "fix": "Made a bundled modern font the default for new sites and cut the wizard to one shorter font choice.",
+  "kind": "regret"
+ },
+ "g22": {
+  "id": "hrms:0205dcfda",
+  "date": "2019-12-31",
+  "product": "HR and payroll software for companies",
+  "request": "Show the applicant's email address in the job offer and use it as the recipient when HR sends the offer by email from there.",
+  "kind": "control"
+ },
+ "g23": {
+  "id": "discourse:91ee3fb6e3",
+  "date": "2021-05-26",
+  "product": "community discussion forum software",
+  "request": "In the moderation queue, give flags a priority based on their score. Set the low priority threshold to 1 on new sites, and have the queue open on low priority and above.",
+  "regret": "Moderators were confused because flags with low scores were hidden unless they chose the \"any\" filter.",
+  "fix": "Changed the default threshold to 0 and left each site to raise it.",
+  "kind": "regret"
+ },
+ "g24": {
+  "id": "discourse:4a604f0a7c",
+  "date": "2025-08-07",
+  "product": "community discussion forum software",
+  "request": "In the colour palette preference, preselect the palette that the current theme uses, by name. Show a \"Theme default\" entry when the theme's own palette is not one that members can select.",
+  "regret": "Members were confused by an option that came and went, and later changes to the theme's palette were not reflected in their selection.",
+  "fix": "\"Theme default\" is now always offered and follows whatever the theme uses.",
+  "kind": "regret"
+ },
+ "g25": {
+  "id": "chatwoot:cacfdfdd5",
+  "date": "2026-10-15",
+  "product": "customer support inbox for teams",
+  "request": "Ring agents' mobile phones when a customer calls in. Make it a separate feature switch in the admin console, which we enable per account alongside the voice channel.",
+  "regret": "For admins turning on voice, the separate switch was one more thing to find, and it did nothing on its own.",
+  "fix": "Phone ringing is now on by default and hidden from the feature list, so enabling voice is the only step.",
+  "kind": "regret"
+ },
+ "g26": {
+  "id": "discourse:ebb1a49ea3",
+  "date": "2025-10-02",
+  "product": "community discussion forum software",
+  "request": "On the security preferences page, let members who can sign in another way remove their password. Put it behind a Show button that checks their linked accounts and then displays the remove option.",
+  "regret": "Members had to click a cryptic button that might or might not lead to the option they wanted.",
+  "fix": "The check now runs when the page opens and the remove button is shown up front.",
+  "kind": "regret"
+ },
+ "g27": {
+  "id": "pretix:d35ad345d",
+  "date": "2019-02-20",
+  "product": "online ticket shop software for event organizers",
+  "request": "Let organizers use the custom properties of an event as placeholders in their email templates, so each email shows the right values for that event.",
+  "kind": "control"
+ },
+ "g28": {
+  "id": "solidus:3363a846e",
+  "date": "2016-03-11",
+  "product": "e-commerce platform for online stores with an admin backend",
+  "request": "When an admin edits a payment amount in the order's payment table, save the new amount automatically as soon as they leave the field, without pressing a save button.",
+  "regret": "Store staff could change a payment by accident, even while trying to cancel, because nothing told them that leaving the field saves it.",
+  "fix": "Leaving the field no longer saves the payment.",
+  "kind": "regret"
+ },
+ "g29": {
+  "id": "kimai:04fc9547",
+  "date": "2021-12-16",
+  "product": "time tracking and invoicing for freelancers and teams",
+  "request": "Let admins set how many recent activities are prefilled as rows when a user opens a week without entries in the weekly form, with five as the default.",
+  "kind": "control"
+ },
+ "g30": {
+  "id": "kimai:fa1c79e1",
+  "date": "2019-11-08",
+  "product": "time tracking and invoicing for freelancers and teams",
+  "request": "Let users export their own time entries in several formats, such as spreadsheet, CSV, PDF and a printable page, directly from their time sheet.",
+  "kind": "control"
+ },
+ "g31": {
+  "id": "discourse:4bc030f76f",
+  "date": "2024-11-08",
+  "product": "community discussion forum software",
+  "request": "Let's simplify the invite window. When an invite is restricted to a specific email address, creating it sends the invitation to that address, so we can drop the separate choice about emailing.",
+  "regret": "People creating invites were confused about whether an email would be sent or not.",
+  "fix": "Brought back the option to create an address-restricted invite without emailing it.",
+  "kind": "regret"
+ },
+ "g32": {
+  "id": "lago-api:7453168f4",
+  "date": "2025-06-12",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "Email all admins of an organization when a webhook still fails after its retries, at most once an hour, so they learn quickly that their endpoint has a problem.",
+  "regret": "Many customers have test endpoints that are expected to fail, so admins got emails they did not need and could not tell which organization or endpoint was meant.",
+  "fix": "The email was disabled right away and the feature was then removed completely.",
+  "kind": "regret"
+ },
+ "g33": {
+  "id": "discourse:db7723b686",
+  "date": "2026-07-06",
+  "product": "community discussion forum software",
+  "request": "Admins have a page listing upcoming changes to the product, with a status filter. Include all the statuses in the dropdown: experimental, beta, stable and permanent.",
+  "regret": "Permanent changes appear on a different page, so offering that filter here was confusing to admins.",
+  "fix": "Removed the permanent choice from the dropdown.",
+  "kind": "regret"
+ },
+ "g34": {
+  "id": "discourse:39ba3f8291",
+  "date": "2021-01-29",
+  "product": "community discussion forum software",
+  "request": "When a flagged post is removed, send its author a message explaining the removal, with the text of the post included in a collapsed section they can expand to read.",
+  "regret": "Authors had trouble working out how to expand the section, so they could not tell which of their posts was removed.",
+  "fix": "Removed the collapsed area so the post's text is shown directly.",
+  "kind": "regret"
+ },
+ "g35": {
+  "id": "easyappointments:bb7a604a",
+  "date": "2025-10-30",
+  "product": "self-hosted online appointment booking for small service businesses",
+  "request": "When an admin creates a provider, secretary or another admin, make the phone number a required field next to name and email, so we have full contact details for every staff account.",
+  "regret": "Businesses were forced to enter a phone number for every staff account even when they had none to give or no need for it.",
+  "fix": "The phone number became optional for all staff accounts.",
+  "kind": "regret"
+ },
+ "g36": {
+  "id": "hrms:c4786c57f",
+  "date": "2019-09-20",
+  "product": "HR and payroll software for companies",
+  "request": "Let the payroll officer choose the company bank account in the payroll entry, and fill in the matching ledger account from it automatically.",
+  "kind": "control"
+ },
+ "g37": {
+  "id": "easyappointments:d5804639",
+  "date": "2022-01-24",
+  "product": "self-hosted online appointment booking for small service businesses",
+  "request": "Add a reset button next to the company color in the settings, so an admin can go back to the original color with one click.",
+  "kind": "control"
+ },
+ "g38": {
+  "id": "discourse:91282252cd",
+  "date": "2026-05-18",
+  "product": "community discussion forum software",
+  "request": "On support topics, add a \"me too\" button with a count of people experiencing the same issue. The person who opened the topic counts as the first, so it starts at 1.",
+  "regret": "Community feedback was that the topic's author should not be included in the count of others sharing the issue.",
+  "fix": "Excluded the author, so the counter starts at 0.",
+  "kind": "regret"
+ },
+ "g39": {
+  "id": "hrms:64f83e6ca",
+  "date": "2026-10-27",
+  "product": "HR and payroll software for companies",
+  "request": "Open the organizational chart to all employees, so anybody in the company can look up the teams and see who reports to whom.",
+  "regret": "Companies that did not want the whole reporting structure visible to every employee could not restrict it.",
+  "fix": "An HR setting was added that limits the chart to HR and others who can read all employees.",
+  "kind": "regret"
+ },
+ "g40": {
+  "id": "kimai:286b63e2",
+  "date": "2021-06-02",
+  "product": "time tracking and invoicing for freelancers and teams",
+  "request": "Let admins choose the time zone used for the lockdown period, after which past time entries can no longer be changed, so the cut-off is the same moment for all users.",
+  "kind": "control"
+ },
+ "g41": {
+  "id": "discourse:09ad3ed41d",
+  "date": "2021-08-06",
+  "product": "community discussion forum software",
+  "request": "To cut down on spam, brand new members should not be able to put web addresses in topic titles. They can do so once they have earned the first trust level.",
+  "regret": "The rule was not needed: it added complexity for no good reason and duplicated the job of dedicated anti-spam tools.",
+  "fix": "Allowed new members to put web addresses in titles again.",
+  "kind": "regret"
+ },
+ "g42": {
+  "id": "invoiceninja:d03887704",
+  "date": "2022-02-25",
+  "product": "invoicing software with a client portal for small businesses",
+  "request": "Add an unsubscribe page that clients reach through their invoice or quote invitation, so they can stop receiving these emails without contacting the sender.",
+  "kind": "control"
+ },
+ "g43": {
+  "id": "solidus:b1eeb1963",
+  "date": "2017-09-08",
+  "product": "e-commerce platform for online stores with an admin backend",
+  "request": "On the stock transfer page, empty the product variant dropdown and open it automatically whenever the form is reset, so warehouse staff can start searching for the next item right away.",
+  "regret": "Staff who work with stock transfers found it infuriating that the dropdown kept opening by itself.",
+  "fix": "The dropdown no longer opens automatically.",
+  "kind": "regret"
+ },
+ "g44": {
+  "id": "firefly-iii:c398aa2b6",
+  "date": "2020-04-19",
+  "product": "self-hosted personal finance and budgeting manager",
+  "request": "Offer British English as a language, and let each user choose a locale separately from the language, so dates and amounts are formatted the way they expect.",
+  "kind": "control"
+ },
+ "g45": {
+  "id": "discourse:d81faa1226",
+  "date": "2025-06-23",
+  "product": "community discussion forum software",
+  "request": "Posts carry a language so they can be translated for readers. In the editor, prefill it for the writer: their profile language for a new post, or the language of the post they are replying to.",
+  "regret": "Members often do not write in the language set on their profile, so the prefilled value did not match what they wrote.",
+  "fix": "The language field now defaults to none for new posts and replies.",
+  "kind": "regret"
+ },
+ "g46": {
+  "id": "discourse:624b1b3820",
+  "date": "2022-12-16",
+  "product": "community discussion forum software",
+  "request": "When saving a bookmark, members can choose when it gets deleted automatically. Remember the choice they made last and use it as the starting value for their next bookmark.",
+  "regret": "Members wanting it for a single bookmark were confused, because they had to remember to change it back on the next one.",
+  "fix": "Stopped remembering the last choice and added an explicit default in personal preferences.",
+  "kind": "regret"
+ },
+ "g47": {
+  "id": "pretix:94900cd38",
+  "date": "2022-07-25",
+  "product": "online ticket shop software for event organizers",
+  "request": "When a customer requests a cancellation that the organizer has to approve, show the cancellation fee on the request page, so the customer knows the amount before sending it.",
+  "regret": "Organizers who decide on the fee only while reviewing a request were made to show customers an amount up front.",
+  "fix": "An option was added not to show the fee when a cancellation is requested.",
+  "kind": "regret"
+ },
+ "g48": {
+  "id": "pretix:429f30fca",
+  "date": "2017-10-30",
+  "product": "online ticket shop software for event organizers",
+  "request": "Whenever an organizer changes an order in the backend, automatically send the customer an email saying that the order has been changed, so they are always informed.",
+  "regret": "Organizers could not make a change without an email going out to the customer, even when they did not want one.",
+  "fix": "A checkbox on the change form now decides whether the customer is notified.",
+  "kind": "regret"
+ },
+ "g49": {
+  "id": "discourse:bdb4e1e9e6",
+  "date": "2026-12-17",
+  "product": "community discussion forum software",
+  "request": "In threaded topics, show a minimap alongside the replies that also holds sorting, tracking and the other topic controls, as a side rail on desktop and a drawer on mobile.",
+  "regret": "Sites that preferred not to show the minimap lost the controls along with it when they hid it through custom styling.",
+  "fix": "Added a site setting to turn the minimap off, which moves its controls elsewhere on the page.",
+  "kind": "regret"
+ },
+ "g50": {
+  "id": "lago-api:1416dcbcc",
+  "date": "2022-12-13",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "Let billing teams decide for each coupon whether it is reusable, meaning whether the same customer can have it applied more than once.",
+  "kind": "control"
+ },
+ "g51": {
+  "id": "pretix:771f4f5d1",
+  "date": "2026-04-27",
+  "product": "online ticket shop software for event organizers",
+  "request": "Add emails to the individual attendees of an order as well as the buyer, with an option per email type. For new events they start switched off and the organizer enables them.",
+  "regret": "Most organizers were better served with attendee emails on, but got events where attendees heard nothing unless each option was found and enabled.",
+  "fix": "Attendee emails are switched on by default for new events.",
+  "kind": "regret"
+ },
+ "g52": {
+  "id": "discourse:b4406861ae",
+  "date": "2024-11-27",
+  "product": "community discussion forum software",
+  "request": "When a member clicks a desktop notification and has several of our tabs open, take them to the tab already showing that kind of content, for example the chat tab for a chat mention.",
+  "regret": "Members were confused when the notification opened in a background tab while they had an active tab in front of them.",
+  "fix": "Dropped the tab-matching logic and simplified how desktop notifications open.",
+  "kind": "regret"
+ },
+ "g53": {
+  "id": "discourse:d2d79d290e",
+  "date": "2026-07-22",
+  "product": "community discussion forum software",
+  "request": "Let admins choose the site's homepage through the top menu setting: whichever item they place first in the menu is the page visitors land on.",
+  "regret": "Admins did not find it intuitive to change the homepage by editing the menu.",
+  "fix": "Added an explicit default homepage setting, with the first menu item as the fallback.",
+  "kind": "regret"
+ },
+ "g54": {
+  "id": "pretix:2f15d410f",
+  "date": "2017-09-04",
+  "product": "online ticket shop software for event organizers",
+  "request": "Log backend users out after a period without activity, and offer a 'Keep me logged in' checkbox at login for people who want a longer session on their own device.",
+  "kind": "control"
+ },
+ "g55": {
+  "id": "firefly-iii:210f84b6e",
+  "date": "2015-03-29",
+  "product": "self-hosted personal finance and budgeting manager",
+  "request": "Add an edit option to the page of a single budget, and let the user mark a budget as active or inactive in the edit form.",
+  "kind": "control"
+ },
+ "g56": {
+  "id": "discourse:30450f0449",
+  "date": "2025-07-02",
+  "product": "community discussion forum software",
+  "request": "Give private messages their own section in the main sidebar, next to categories and tags, so members can reach their inbox and message folders from any page.",
+  "regret": "The extra section cluttered the sidebar for members.",
+  "fix": "Removed the section and put a single My Messages link in the top section.",
+  "kind": "regret"
+ }
+}

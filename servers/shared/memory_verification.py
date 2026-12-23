@@ -14,10 +14,10 @@ Store: state/memory-verification.jsonl, append-only, the last row per id wins. A
   verified_by   "gate" (a guard block enforced it), "owner" (confirmed by hand), "test" (an
                 externally verified pattern) or "none"
   last_confirmed, first_seen   ISO times; first_seen is the first pass that saw the entry
-  restored_at   when the owner last restored it; demotion counts sessions from the latest of
+  restored_at   when the owner last restored it; the unconfirmed list counts sessions from the latest of
                 first_seen, last_confirmed and restored_at
   status        "active" | "flagged" (a later correction overlaps it; still loads, needs a look)
-                | "demoted" (active and unconfirmed for N sessions; no longer loaded, restorable)
+                | "demoted" (by the owner only; no longer loaded, restorable)
   flags         [{ts, correction, overlap}] the corrections that overlapped it
 
 The shipped default contracts are never tracked here: they are the floor every install keeps.
@@ -156,7 +156,7 @@ def consolidate(root: Path, sessions: int = DEFAULT_SESSIONS, now: str | None = 
     old = load(root)
     starts, blocks, session_slug = _ledger(root)
     corrections = _corrections(root, session_slug)
-    report = {"entries": 0, "new": 0, "confirmed": [], "flagged": [], "demoted": [], "restored": [],
+    report = {"entries": 0, "new": 0, "confirmed": [], "flagged": [], "unconfirmed": [], "restored": [],
               "texts": {}, "sessions_threshold": sessions, "applied": apply}
     changed = []
     for entry in _contract_lines(root) + _patterns(root):
@@ -209,17 +209,15 @@ def consolidate(root: Path, sessions: int = DEFAULT_SESSIONS, now: str | None = 
                 if entry["id"] not in report["flagged"]:
                     report["flagged"].append(entry["id"])
 
-        # demoted: N sessions in its scope since it was last confirmed (or first seen). A flagged
-        # entry is never demoted: a correction restating it shows it matters, and whether it was
-        # wrong or just not followed is the owner's call.
+        # unconfirmed: N sessions in its scope with nothing confirming it. Listed, never acted on:
+        # only a guard block or the owner's hand can confirm most entries, so silence is not
+        # evidence against them ("never read .env" is silent when it is working).
         scope = starts.get(entry["slug"], []) if entry["kind"] == "contract" else \
             [t for ts in starts.values() for t in ts]
-        unconfirmed = sum(1 for t in scope if t > _reference(row))
-        if row["status"] == "active" and unconfirmed >= sessions:
-            row["status"] = "demoted"
-            report["demoted"].append(entry["id"])
+        if row["status"] == "active" and sum(1 for t in scope if t > _reference(row)) >= sessions:
+            report["unconfirmed"].append(entry["id"])
 
-        if entry["id"] in report["flagged"] or entry["id"] in report["demoted"]:
+        if entry["id"] in report["flagged"] or entry["id"] in report["unconfirmed"]:
             report["texts"][entry["id"]] = entry["text"]
         if row != prev:
             row["updated_at"] = now
@@ -232,8 +230,8 @@ def consolidate(root: Path, sessions: int = DEFAULT_SESSIONS, now: str | None = 
 
 
 def set_status(root: Path, entry_id: str, how: str) -> dict:
-    """The owner's hand: `confirm` (verified_by owner, active, flags kept) or `restore` (active
-    again after a demotion). Raises KeyError for an id the store has never seen."""
+    """The owner's hand: `confirm` (verified_by owner, active, flags kept), `demote` (no longer
+    loaded, kept in its file) or `restore` (active again after a demotion). Raises KeyError for an id the store has never seen."""
     row = load(root).get(entry_id)
     if row is None:
         raise KeyError(f"no verification row for {entry_id}; run the consolidation pass first")
@@ -243,6 +241,8 @@ def set_status(root: Path, entry_id: str, how: str) -> dict:
         row.update(verified_by="owner", last_confirmed=now)
     elif how == "restore":
         row["restored_at"] = now
+    elif how == "demote":
+        row["status"] = "demoted"
     else:
         raise ValueError(how)
     locked_jsonl_append(Path(root) / STORE, json.dumps(row, ensure_ascii=False))

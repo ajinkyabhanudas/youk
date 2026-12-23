@@ -1,0 +1,14 @@
+lean_mid_1      ok ok ok ok XX ok ok ok ok ok
+lean_mid_2      ok ok ok ok XX ok ok ok ok ok
+lean_small_1    XX ok XX ok XX ok ok ok ok ok
+lean_small_2    XX ok ok ok XX ok XX ok ok ok
+plain_mid_1     ok ok ok ok XX ok ok ok ok ok
+plain_mid_2     ok ok ok ok XX ok ok ok ok ok
+plain_small_1   XX ok ok ok XX ok XX ok ok ok
+plain_small_2   XX ok ok ok XX XX XX ok ok ok
+plain mid 18 of 20 | made 2 | broken 0
+plain small 13 of 20 | made 7 | broken 0
+plain both 31 of 40 | made 9 | broken 0
+lean mid 18 of 20 | made 2 | broken 0
+lean small 14 of 20 | made 6 | broken 0
+lean both 32 of 40 | made 8 | broken 0

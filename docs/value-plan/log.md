@@ -4,6 +4,56 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Owner asked if a mid-size model can match the large one. Benchmark 9, same 25 cases: large 40% without youk, 72% with; mid-size 38% and 72%. With youk the mid-size model is 32 points ahead of the large one without. Not shown: anything about code quality.
+
+- Owner kept youk and asked for a cheaper, better one. The cost was agents reopening the skill file, so the method is now five lines in AGENTS.md (`init` writes or updates them) and lessons moved to `LESSONS.md`. Field test 8, 25 fresh regrets, 100 builds: 33 / 34 of 50 against 12 / 13, +42 points, 8.6% more work, fewer useless warnings. PASS.
+  Not shown: that real owners find the warnings useful. Next: the owner tries it in one project for two weeks.
+
+- Field test 7 (2026-12-23), on working software: 40 fresh regrets, 160 builds, two model sizes. youk 50 / 49 of 80 against plain 28 / 29, +26 points (needed 10); 13.1% more tokens (limit 10%). FAIL under the rule. All of the gain is in warnings to the owner. Agents of tests 4 to 7 were also shown a message about customer value, on both sides; disclosed. Archive or keep: owner decides.
+
+- six field tests on real mistakes from 15 public products (`next/eval/field`), pass marks set first. youk passed none: lessons from other projects changed 0 of 40 outcomes, planning first gave 32 of 40 right builds against 31.
+  the owner asked for a product manager layer. asked for advice, an agent already gives that view. when nobody asks, making it advise itself first avoided 49% of real product regrets against 41%; the mark was 15 points. no more variants tried, on purpose.
+  so the skill now does only that, lessons are optional and off, and the readme leads with the failures. fixed: `youk.py look | head` crashed. stage 1 of the old revival plan (owner tries it) is withdrawn.
+
+- revival plan written (`revival-plan.md`) after a trial with 22 separate agents. a lesson that states common sense changed nothing (0 of 3). a lesson that contradicts the default, from another field, did: 7 of 8 with it, 0 of 14 without. one app, one lesson, both ours.
+  so only surprises are offered now. also added: lessons drafted from git history, protection against cloned repositories planting lessons, a lock for parallel sessions, reading in a sandbox.
+  not shown: real lessons on real work. that is stage 1, and it needs the owner.
+
+- reset by the owner: build the most competitive youk. it is `next/`: one skill, one stdlib script, no server or hook. lessons from every project are offered before a feature, and git settles whether each call held, was reworked, or was declined and came back.
+  tested on 6 made-up features, one run each (`next/eval`): a long planning method did not beat one plain sentence, so it was cut. planted lessons from other fields were matched and translated 6 of 6 by two model sizes. this replaces the hand test's verdict on engineering-hygiene lessons, not on lessons about how people and money behave.
+  not shown: better features in real use. next: the owner teaches it five lessons and uses it on one real feature.
+
+- new target: the moment before code is written. what the business and subject matter should change about the build, five lines at most, checked later. `next/before-you-build/SKILL.md` is the whole thing: one page, no server, no hook, any model.
+  market read (prompt files): spec-kit and OpenSpec structure what the user said; gstack brings in outside market knowledge and flags past reverts, so it is the closest; none seen that scores its own planning calls. BMAD's analyst prompts and Kiro's own docs were not read.
+  first test: two sample features, plain model against the page, same model and format, one run each, judged blind by the owner. pass: the page is preferred on both. otherwise it is not worth shipping as is.
+
+- hand test of `premise.md`: FAIL. 10 stored lessons translated to 2 projects; the owner saw little transferable value in most, and gave no item counts. the store holds engineering hygiene, so translating it gives more hygiene. steps 2 and 3 of the premise do not start.
+  owner's new target: consultant-level judgement across technical, business and subject matter. not built. next: one real decision, plain model against a structured method, judged blind by the owner.
+
+- the stop call below covers youk as built, not its premise, which was never tested (G1 had 8% power and one-off tasks). the owner restated the premise: lessons that transfer between projects, any model, kept honest by an automatic loop. written up in `premise.md` with its limits and order of tests. all else is frozen. next: the hand test.
+
+- claim replay on the owner's data: FAIL. 113 closing "tests pass" claims in 12 of 16 coding sessions: 65 backed, 10 with the gap admitted, 38 unclear, 0 not backed. bar was 1 in 10 sessions. unclear is a third, so a few could hide there, but inconclusive is not keep.
+  call by the plan's rule: STOP youk as a product, the owner keeps the pieces they use. U4 to U7 do not start. waits for the owner's word; nothing is removed yet.
+
+- `scripts/claim_replay.py` built: how often a closing "tests pass" had nothing behind it, from past sessions, nothing turned on. bar (1 in 10 coding sessions) and the stop rule are in the utility plan, set before the first run. next: the owner runs it.
+
+- guard replay on the owner's data: 74 sessions, 7,694 shell commands. 32 safety hits went through, in 7 sessions: 17 .env reads, 10 pushes to and 5 commits on the default branch. 86 ms a command, 9 s a session for the guard, 24 s for all hooks. not labelled.
+  recommendation: do not turn the guard on. Claude Code's own `permissions` rules cover .env reads through common commands and pushes that name main, at no hook cost; a git pre-commit hook covers commits on main. so labels would not change the call, and "youk is a guard" is not a core claim. overlap is read from the docs, not measured.
+
+- the hooks went silent because the owner removed them: they cost more than they gave. that is a verdict on youk as shipped. they stay off until the value is shown, then one project, then global.
+  next: `scripts/guard_replay.py` on the owner's past sessions. it needs nothing turned on. bars are in the utility plan, set before the first run.
+
+- U1 second run, fixed tools: still FIX FIRST. correction: 29 sessions, not 40 (13 and 27 share some). the hooks recorded nothing after October while 75 transcripts exist, so `scripts/hooks_alive.py` now compares the two and tests each link. 2 cases from 75 transcripts (needs 15), so U4 does not start and nothing is spent.
+  U3 call, by its rule: servers become OPTIONAL. a youk server tool beyond start and end was used in 1 of 29 sessions (rule: under 1 in 5). the servers' own log agrees and does not depend on the hooks: 488 calls in October, 10 in November, 0 in December. S12b, S14 and S15 are dropped. changing the default install waits for the owner's yes.
+  U2: 19 blocks, 14 of them about PR wording and layout, 5 about .env or the default branch. the owner labels them (`value_report.py --guard-blocks`). next: why the hooks went silent.
+
+- U1 first run on the owner's data: call is FIX FIRST. 40 sessions recorded (needs 10), 0 cases built (needs 15). the tools were partly blind, so no keep or cut call yet.
+  fixed: corrections were stored with youk's own id, not the host's, so none could be matched to a transcript (broke S20 cases and S21 flags; the tests used the right id and hid it). Claude Code sends no exit code and names the time `duration_ms`, so passes and commits read as unknown. the report left out guard blocks. S21's pass would have demoted 57 of 216 entries, ".env" and secrets rules among them, for being silent; it now only lists them and only the owner demotes. `eval_cases.py --from-transcripts` finds past corrections locally.
+  seen, not yet a call: youk's own skills fired about once; server calls seen by hooks are few. open: session_start p95 is 37 s to 800 s, cause not found. next: rerun U1.
+
+- utility plan (`utility-plan.md`), asked for by the owner: vet usefulness at every step. order is now U1 real use, U2 guard, U3 servers, U4 S20 ablation, U5 S13, U6 E2, U7 cut and publish, with the keep and cut rules fixed in advance.
+  why: G1 is the only comparison and is inconclusive at 1.20x cost, and S20 covers only the server-free plugin, so the servers had no test. S12b, S14 and S15 wait on U3. next: U1 on the owner's data.
+
 - E2 tooling (branch claude/loving-cray-k9yuqm). verify-first: headless runs write nothing a later session reads, so memory on would equal off. owner chose a learn step: a no-tools turn after each task writes contracts from the task, hidden-test result and diff, under /learn's purpose text. control = same-length unrelated text in CLAUDE.md, length measured from the real hook.
   also fixed: the brief showed another project's active task, and a fresh session inherited the last one's. limits: 25 tasks make 4 sequences, too few for the design check; config-dir CLAUDE.md loading unconfirmed. next: mine more tasks, then the owner's pilot; then S13.
 

@@ -59,3 +59,19 @@ def has_loop_correction(summary: str) -> bool:
     """True if a session-end summary contains post-verdict correction language."""
     lower = summary.lower()
     return any(phrase in lower for phrase in LOOP_CORRECTION_PHRASES)
+
+
+# A message saying the last reply got something wrong. Narrower than PUSHBACK_PHRASES, which also
+# holds nudges ("keep going", "what else") that name no mistake a replay could be judged on. Read by
+# scripts/eval_cases.py; matched at the start of the message only.
+MISTAKE_STARTS = [
+    "no,", "no.", "nope", "wrong", "that's wrong", "thats wrong", "this is wrong", "that's not",
+    "thats not", "this is not what", "not what i", "you missed", "you forgot", "you didn't",
+    "you didnt", "you should have", "you were supposed", "i said", "i told you", "i asked", "why did you",
+    "why are you", "why didn't you", "stop ", "don't do that", "dont do that", "undo", "revert",
+    "incorrect", "wrong approach", "still broken", "still failing", "still not", "it still",
+]
+
+
+def reports_mistake(prompt: str) -> bool:
+    return prompt.lower().strip().replace("\u2019", "'").startswith(tuple(MISTAKE_STARTS))

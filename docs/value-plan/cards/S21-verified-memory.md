@@ -52,3 +52,4 @@ ledger can tie a later correction to the contract it should have prevented.
   covers depends on the owner confirming it (`--confirm`), which nothing prompts yet.
 - Handoff: run `python3 scripts/consolidate_memory.py` (report only) on `~/.claude/youk`, then `--apply`.
   Not run here: this container has no owner data.
+- 2026-12-22, after the first real run: automatic demotion removed. Silence is not evidence against an entry; unconfirmed ones are listed and only `--demote ID` stops one loading.

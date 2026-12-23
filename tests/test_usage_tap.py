@@ -13,6 +13,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 import events
 
 REPO = Path(__file__).parent.parent
@@ -276,6 +278,34 @@ class TestHooksJson:
                 for hook in group["hooks"]:
                     script = hook["command"].split("scripts/")[1].rstrip('"')
                     assert (REPO / "plugin" / "scripts" / script).exists(), script
+
+
+class TestClaudeCodePayloads:
+    """Claude Code sends no exit code: PostToolUse means success, and the time is duration_ms."""
+
+    @staticmethod
+    def _bash(tmp_path, command, **response):
+        body = {"stdout": "ok", "stderr": "", "interrupted": False, "isImage": False, **response}
+        payload = {**_post("Bash", {"command": command}, body), "duration_ms": 412}
+        payload.pop("duration", None)
+        _run(TAP, payload, tmp_path)
+        return _ledger(tmp_path)
+
+    def test_success_is_a_pass_a_commit_counts_and_latency_is_read(self, tmp_path):
+        got = self._bash(tmp_path, "ruff check . 2>&1 && pytest -q && git commit -m 'a; b | c'")
+        assert {e["kind"]: e["status"] for e in got if e["kind"] in ("test", "commit")} == {
+            "test": "ok", "commit": "ok"}
+        assert next(e for e in got if e["kind"] == "tool")["ms"] == 412
+
+    @pytest.mark.parametrize("command", ["pytest | tail -3", "pytest; echo done", "pytest || true",
+                                         "pytest &", "pytest\necho done"])
+    def test_a_masked_exit_code_is_unknown(self, tmp_path, command):
+        assert [e["status"] for e in self._bash(tmp_path, command) if e["kind"] == "test"] == ["unknown"]
+
+    def test_an_interrupted_or_background_run_is_unknown(self, tmp_path):
+        self._bash(tmp_path, "pytest", interrupted=True)
+        got = self._bash(tmp_path, "pytest -q", backgroundTaskId="b1")
+        assert {e["status"] for e in got if e["kind"] == "test"} == {"unknown"}
 
 
 class TestCodexPayloads:

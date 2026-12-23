@@ -1,0 +1,650 @@
+{
+ "h01": {
+  "id": "pretix:c501066cf",
+  "date": "2025-09-08",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "Show in the event calendar whether each date is available, sold out, or offers a waiting list.",
+  "mistake": "Calendar entries offered a waiting list even when the sold-out products did not allow one.",
+  "fix": "The waiting list label now depends on whether the date's products permit it.",
+  "lesson": "when a feature is enabled globally but restricted per item, summary views advertise it where customers cannot actually use it"
+ },
+ "h02": {
+  "id": "solidus:bb4fa2b37",
+  "date": "2026-12-02",
+  "product": "open-source e-commerce store platform with checkout, payments, inventory and admin",
+  "request": "Let shoppers update their cart, changing quantities and adding products.",
+  "mistake": "Shoppers could change the variant on an existing line item, keeping a cheaper price while receiving a more expensive product.",
+  "fix": "The variant ID is stripped from updates to existing line items.",
+  "lesson": "when clients may edit cart lines, letting them swap the product on a priced line gets expensive goods at the cheap price"
+ },
+ "h03": {
+  "id": "kimai:5023fa61",
+  "date": "2021-08-25",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Let people register and log in using either their username or their email address.",
+  "mistake": "One user's username could equal another user's email address, making identifiers ambiguous.",
+  "fix": "Validate uniqueness across both fields.",
+  "lesson": "when login accepts username or email, uniqueness per field is not enough: one person's username can equal another's email"
+ },
+ "h04": {
+  "id": "lago-api:b6ada73c7",
+  "date": "2024-11-12",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "Refund customers through the direct debit provider when a credit note is issued with a refund.",
+  "mistake": "A refund the provider rejected raised an unhandled error instead of being recorded as failed.",
+  "fix": "The refund is marked failed and a webhook carries the provider's message to the account owner.",
+  "lesson": "when a payment provider refuses a refund for business reasons, it must become a visible failed state the merchant can act on"
+ },
+ "h05": {
+  "id": "solidus:a9d3ad911",
+  "date": "2014-08-13",
+  "product": "open-source e-commerce store platform with checkout, payments, inventory and admin",
+  "request": "Check that items in an order are still in stock before the order is saved or completed.",
+  "mistake": "Stock already reserved for an order was not counted, so its saved items became invalid once remaining stock ran out.",
+  "fix": "The availability check accounts for units already reserved by the line item.",
+  "lesson": "when stock is reserved for an order, rechecking availability without counting its own reservation rejects the order once stock hits zero"
+ },
+ "h06": {
+  "id": "invoiceninja:a31698217",
+  "date": "2021-08-07",
+  "product": "invoicing and billing web app for small businesses",
+  "request": "Let users delete an invoice and have the client's ledger and balance updated to match automatically.",
+  "mistake": "Deleting an invoice reduced the ledger by the payment total rather than by the invoice's outstanding balance.",
+  "fix": "The ledger is now reduced by the outstanding balance.",
+  "lesson": "when deleting a partly paid bill, reversing by the wrong figure instead of what is still owed leaves the customer ledger wrong"
+ },
+ "h07": {
+  "id": "pretix:2aadfa2ce",
+  "date": "2026-09-09",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "Let organizers create recurring event dates, such as on a chosen weekday position within each month.",
+  "mistake": "Only first, second, third and last weekday of the month were offered, although the fourth is not always the last.",
+  "fix": "A fourth option was added.",
+  "lesson": "when offering monthly recurrence by weekday, a weekday can occur five times, so fourth and last are different choices"
+ },
+ "h08": {
+  "id": "lago-api:4290573e9",
+  "date": "2026-08-20",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "Let organizations create subscriptions with a start date in the past, including reusing an external ID from a terminated one.",
+  "mistake": "Terminating and recreating a subscription with the same external ID and date billed the same period twice.",
+  "fix": "The new subscription starts billing from the previous one's termination time when dates match.",
+  "lesson": "when users emulate plan changes by cancelling and recreating with a backdated start, the same period gets billed twice"
+ },
+ "h09": {
+  "id": "hrms:af8b19cdb",
+  "date": "2024-03-12",
+  "product": "HR and payroll management software for companies",
+  "request": "Show approved leave on a team calendar, indicating half days.",
+  "mistake": "A multi-day leave with one half day was shown as half day for its whole duration.",
+  "fix": "Leave events are all shown as full-day without the half-day label.",
+  "lesson": "when a flag applies to one day of a multi-day booking, showing it on the whole booking misstates every other day"
+ },
+ "h10": {
+  "id": "kimai:286b63e2",
+  "date": "2021-06-02",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Let administrators lock past periods, after a grace date, so employees can no longer change their time entries.",
+  "mistake": "The lock period had no timezone of its own, so it was evaluated in each user's timezone.",
+  "fix": "Added a configurable timezone for the lockdown period.",
+  "lesson": "when an organisation-wide deadline is evaluated in each user's timezone, the cut-off happens at different moments for different people"
+ },
+ "h11": {
+  "id": "invoiceninja:1a5c40d02",
+  "date": "2021-07-05",
+  "product": "invoicing and billing web app for small businesses",
+  "request": "Let clients review their quotes in a self-service portal and approve one or several of them online.",
+  "mistake": "Approval accepted any of the client's quotes, whatever state each was in.",
+  "fix": "Only quotes in the sent state can be approved.",
+  "lesson": "when customers can act on a document online, the action gets applied to drafts or already handled items unless the current state is checked"
+ },
+ "h12": {
+  "id": "solidus:c147417a7",
+  "date": "2017-08-24",
+  "product": "open-source e-commerce store platform with checkout, payments, inventory and admin",
+  "request": "Automatically apply a customer's store credit balance to their order during checkout.",
+  "mistake": "Credit in one currency was applied to an order in another at face value ($5 as 5 yen), and payment capture then failed.",
+  "fix": "Store credit application now respects the currency of the order.",
+  "lesson": "when stored balances are spent in a multi-currency system, ignoring the currency applies them at face value or breaks payment later"
+ },
+ "h13": {
+  "id": "hrms:8b69b25d2",
+  "date": "2026-11-26",
+  "product": "HR and payroll management software for companies",
+  "request": "Email each employee their salary slip as a PDF, holding the message until the slip's posting date when that date is in the future.",
+  "mistake": "Cancelling or deleting a slip left its scheduled email queued, so employees received the outdated slip as well as the corrected one.",
+  "fix": "Unsent queued emails for the slip are removed on cancel and delete.",
+  "lesson": "when a message is scheduled from a record that can later be cancelled or corrected, the queued copy still goes out unless it is withdrawn too"
+ },
+ "h14": {
+  "id": "easyappointments:8704413c",
+  "date": "2020-06-05",
+  "product": "self-hosted online appointment booking and provider scheduling web app",
+  "request": "Let staff add appointments from the back-office calendar, with the start and end time prefilled so entry is quick.",
+  "mistake": "The customer-facing minimum notice delay was also added to the default times in the staff's new appointment dialog.",
+  "fix": "The dialog now defaults to the current time without the delay.",
+  "lesson": "when a restriction is meant for self-service customers, applying it to staff-entered records gets in the way of front-desk work"
+ },
+ "h15": {
+  "id": "kimai:95ab9bda",
+  "date": "2022-07-26",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Set users' roles from their identity provider's groups every time they sign in through single sign-on.",
+  "mistake": "Roles assigned inside the application were wiped at each single sign-on login.",
+  "fix": "Added a setting to keep existing roles.",
+  "lesson": "when an external directory syncs permissions at login, it overwrites grants made locally, which some organisations expect to keep"
+ },
+ "h16": {
+  "id": "easyappointments:39cc1b5a",
+  "date": "2021-07-19",
+  "product": "self-hosted online appointment booking and provider scheduling web app",
+  "request": "Let customers choose their own timezone when booking and see the available hours for the chosen date converted to it.",
+  "mistake": "Converted times that fell on a different calendar date were still listed under the selected day.",
+  "fix": "Slots whose converted date differs from the selected date are hidden.",
+  "lesson": "when showing slots in the viewer's timezone, some times cross midnight and belong to another date than the one selected"
+ },
+ "h17": {
+  "id": "hrms:3a28f6959",
+  "date": "2026-06-20",
+  "product": "HR and payroll management software for companies",
+  "request": "Show the employee's outstanding advances on an expense claim so their amounts can be deducted from the total payable.",
+  "mistake": "Advance amounts in another currency were placed in the claim unconverted and read as claim-currency values, giving wrong totals.",
+  "fix": "Amounts are converted to the claim currency when fetched.",
+  "lesson": "when amounts are copied between documents that can have different currencies, the number is reread in the new currency and totals come out wrong"
+ },
+ "h18": {
+  "id": "kimai:93ca983e",
+  "date": "2024-06-03",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Build invoice line items from time entries, showing each entry's description so customers understand what was billed.",
+  "mistake": "Empty descriptions were automatically replaced with the internal activity name on invoices.",
+  "fix": "Removed the fallback and offered a separate opt-in placeholder with it.",
+  "lesson": "when customer-facing documents silently substitute internal labels for empty fields, issuers send text they never chose to show"
+ },
+ "h19": {
+  "id": "solidus:d9c756d31",
+  "date": "2026-11-18",
+  "product": "open-source e-commerce store platform with checkout, payments, inventory and admin",
+  "request": "Let staff refund payments and capture or adjust payment amounts, including capturing only part of a payment.",
+  "mistake": "A pending payment could be refunded and later captured for less than the refunded sum, leaving negative credit and order payment totals.",
+  "fix": "Validation forbids an amount below existing refunds, and such captures are refused before calling the gateway.",
+  "lesson": "when payments can be both refunded and partially captured or edited, later changes can push the amount below what was already refunded"
+ },
+ "h20": {
+  "id": "invoiceninja:ad06de25f",
+  "date": "2020-01-04",
+  "product": "invoicing and billing web app for small businesses",
+  "request": "Record customer payments against invoices and update each invoice's status automatically as money comes in.",
+  "mistake": "An invoice was marked paid even when only part of its amount had been paid.",
+  "fix": "The paid status is set only when the full amount is covered.",
+  "lesson": "when customers pay less than the full amount, marking the bill settled on any payment hides money still owed"
+ },
+ "h21": {
+  "id": "pretix:4f3d90fc5",
+  "date": "2026-01-16",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "Offer bank transfer payment, showing buyers the reference to write on their transfer, optionally including the invoice number.",
+  "mistake": "The reference was shown during checkout before the invoice existed, so buyers saw a reference without the invoice number it would later include.",
+  "fix": "The reference is withheld until the invoice number is available and buyers are told it comes in the next step.",
+  "lesson": "when a payment reference includes a number generated later, showing it early leads payers to transfer money with an incomplete reference"
+ },
+ "h22": {
+  "id": "lago-api:ae13f187b",
+  "date": "2026-03-30",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "Let members with permission invite users to the organization and choose or edit their role.",
+  "mistake": "Non-admins with invite permission could invite admins or change a pending invite to admin.",
+  "fix": "Only admins can grant the admin role through invites.",
+  "lesson": "when people who may invite others can pick any role, they can grant more power than they hold themselves"
+ },
+ "h23": {
+  "id": "pretix:f97c97e66",
+  "date": "2021-01-08",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "A phone number field with a dropdown for the country calling code, prefilled from existing or default data.",
+  "mistake": "Numbers with a calling code shared by several countries preselected the alphabetically first country, so US numbers displayed as American Samoa.",
+  "fix": "A neutral entry showing only the code is selected when several countries share it.",
+  "lesson": "when a selector is keyed on phone calling codes, shared codes make the wrong country appear selected, since codes do not identify countries"
+ },
+ "h24": {
+  "id": "kimai:4fcd97b1",
+  "date": "2021-05-04",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Generate invoices from all not-yet-billed billable time entries for a customer within a chosen date range.",
+  "mistake": "Timers still running could be included in invoices.",
+  "fix": "Made stopped-only a default of every invoice query.",
+  "lesson": "when billing from live records, unfinished ones such as running timers get picked up unless every billing path excludes them"
+ },
+ "h25": {
+  "id": "easyappointments:b8ebe2b1",
+  "date": "2020-03-29",
+  "product": "self-hosted online appointment booking and provider scheduling web app",
+  "request": "Add timezone support, giving users a sensible default timezone until they choose their own.",
+  "mistake": "The default timezone was taken from the server's configured timezone.",
+  "fix": "The default is now fixed to UTC.",
+  "lesson": "when defaulting a user's timezone, the hosting server's setting says nothing about the user and varies between installations"
+ },
+ "h26": {
+  "id": "firefly-iii:3f386b900",
+  "date": "2025-11-19",
+  "product": "self-hosted personal finance manager for accounts, budgets and transactions",
+  "request": "Show each account's current balance on the account list and account page, for whatever period the user is viewing.",
+  "mistake": "Balances were calculated to the end of the viewed period, so they reached past today.",
+  "fix": "When today falls inside the period, the balance is now calculated up to the present moment.",
+  "lesson": "when showing a current balance within a period that has not ended, future-dated entries get included and the figure misstates what exists now"
+ },
+ "h27": {
+  "id": "lago-api:e30d50458",
+  "date": "2026-01-08",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "Let users issue credit notes that refund money to customers against an invoice, within a limit set by that invoice.",
+  "mistake": "Refunds were limited by the invoice total, so money could be refunded on unpaid or partly paid invoices.",
+  "fix": "The refundable amount is now capped by what has actually been paid.",
+  "lesson": "when refunds are capped by the billed amount instead of the amount collected, money that was never received can be paid out"
+ },
+ "h28": {
+  "id": "kimai:86add9b9",
+  "date": "2020-08-04",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Let users select many time entries and change shared fields on all of them in one batch edit.",
+  "mistake": "Batch updates reset the exported state of entries even when the user did not intend to change it.",
+  "fix": "Made the field optional with a no-change default.",
+  "lesson": "when a bulk edit form has a yes/no field with no unchanged option, saving silently overwrites that value on every selected record"
+ },
+ "h29": {
+  "id": "kimai:ecf80456",
+  "date": "2026-08-02",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Optionally block new or edited time entries that would push a project, activity or customer over its budget.",
+  "mistake": "Once a budget was overbooked, even entries that consumed no money or time budget were rejected.",
+  "fix": "Only enforce each budget if the record itself has a positive rate or duration.",
+  "lesson": "when a limit is already exceeded, a naive over-limit check also blocks entries that consume nothing, such as free or non-billable work"
+ },
+ "h30": {
+  "id": "solidus:5af79c86d",
+  "date": "2013-09-10",
+  "product": "open-source e-commerce store platform with checkout, payments, inventory and admin",
+  "request": "Support tax rates that are included in product prices, such as VAT, alongside taxes added at checkout.",
+  "mistake": "Customers outside the default tax zone did not get the included VAT refunded.",
+  "fix": "Rate matching treats included-in-price rates separately and refunds them for addresses outside the default zone.",
+  "lesson": "when prices include VAT and the buyer is outside that tax area, the included tax must be removed or they overpay"
+ },
+ "h31": {
+  "id": "pretix:e90356546",
+  "date": "2019-07-29",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "Let staff edit the information on a customer's order from the backend, with an option to notify the customer.",
+  "mistake": "The option to email the customer was enabled by default when staff modified order information.",
+  "fix": "The notification is now off by default.",
+  "lesson": "when staff make small corrections to customer records, a notify option that is on by default sends customers unwanted emails"
+ },
+ "h32": {
+  "id": "invoiceninja:e925cee56",
+  "date": "2026-02-26",
+  "product": "invoicing and billing web app for small businesses",
+  "request": "Let staff delete a payment and have invoices, credits and client balances return to what they were before.",
+  "mistake": "Credits that had since been deleted were skipped when a payment was reversed, so their amounts were never restored.",
+  "fix": "All applied credits are reversed, and the client's credit balance is adjusted only for those not deleted.",
+  "lesson": "when reversing a payment, linked records deleted in the meantime still need their amounts restored, or balances stay wrong"
+ },
+ "h33": {
+  "id": "invoiceninja:4d1555b46",
+  "date": "2022-11-30",
+  "product": "invoicing and billing web app for small businesses",
+  "request": "Match imported bank transactions to invoices to record payments, and allow a match to be undone.",
+  "mistake": "The client balance was reduced by the full transaction amount rather than the amount actually applied to the invoice.",
+  "fix": "The balance adjustment now uses the applied amount.",
+  "lesson": "when a bank payment differs from what is owed, using the received amount instead of the applied amount corrupts customer balances"
+ },
+ "h34": {
+  "id": "solidus:6e2699be2",
+  "date": "2026-09-22",
+  "product": "open-source e-commerce store platform with checkout, payments, inventory and admin",
+  "request": "Provide a checkout API so custom storefronts can update an order and move it through the checkout steps.",
+  "mistake": "Clients could set any future checkout state and complete an order without an address or shipping method.",
+  "fix": "Unreached states are rejected with an error, with a setting to restore the old behavior.",
+  "lesson": "when a client can name the next workflow state, it can skip required steps and their checks"
+ },
+ "h35": {
+  "id": "solidus:43340a73a",
+  "date": "2022-09-08",
+  "product": "open-source e-commerce store platform with checkout, payments, inventory and admin",
+  "request": "Let administrators assign roles to users, limited to the roles they themselves may grant.",
+  "mistake": "Saving a user removed roles that the editing administrator had no access to.",
+  "fix": "Roles outside the editor's permissions are now left untouched.",
+  "lesson": "when an editor sees only part of a list they may manage, saving their selection deletes the entries hidden from them"
+ },
+ "h36": {
+  "id": "pretix:a643abe29",
+  "date": "2018-08-31",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "A forgotten-password form where users enter their email address and receive a reset link.",
+  "mistake": "The form's success and failure messages revealed whether an email address had an account.",
+  "fix": "The same informational message is shown either way, and attempts for unknown users are logged.",
+  "lesson": "when account forms answer differently for known and unknown addresses, anyone can discover who has an account"
+ },
+ "h37": {
+  "id": "pretix:dd42037f2",
+  "date": "2018-01-14",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "Let organizers manage event series, adding and deleting individual dates.",
+  "mistake": "Organizers could delete the last remaining date of a series.",
+  "fix": "Deleting the last date is now refused.",
+  "lesson": "when a container is meaningless without children, allowing the last one to be deleted leaves it in a broken state"
+ },
+ "h38": {
+  "id": "pretix:5896ca019",
+  "date": "2024-11-19",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "An event creation wizard where organizers set basics such as currency and, optionally, the sales tax rate.",
+  "mistake": "Leaving the optional tax field blank silently created events that charged no tax.",
+  "fix": "A tax rate is now required unless the organizer explicitly ticks that they do not want to specify taxes.",
+  "lesson": "when tax setup is an optional blank field, sellers skip it by accident and sell without tax being calculated"
+ },
+ "h39": {
+  "id": "pretix:c491c8232",
+  "date": "2025-12-05",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "Import bank statements and automatically match incoming transfers to orders using the reference text each payer typed.",
+  "mistake": "Transfers whose payer omitted the dashes in the event identifier were not matched to their orders.",
+  "fix": "Matching accepts the identifier with or without dashes.",
+  "lesson": "when people retype payment references by hand or through banking forms, punctuation gets dropped and exact matching misses their payments"
+ },
+ "h40": {
+  "id": "hrms:9344a0d17",
+  "date": "2026-09-16",
+  "product": "HR and payroll management software for companies",
+  "request": "Let holiday lists be assigned to employees and companies over time, and use the applicable one in salary slips, payroll runs and attendance reports.",
+  "mistake": "Bulk lookups ended an assignment at its list's end date and fell back to the company list, while single-date lookups kept it in force, so reports and payslips disagreed.",
+  "fix": "The bulk lookup now follows the single-date rule.",
+  "lesson": "when the same dated setting is resolved by separate code for one day and for ranges, the two treat expiry differently and payroll and reports disagree"
+ },
+ "h41": {
+  "id": "pretix:5932558ca",
+  "date": "2017-07-06",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "A language switcher so visitors can pick the language of the shop.",
+  "mistake": "Languages were represented by country flags.",
+  "fix": "Flags were replaced by each language's name written in that language.",
+  "lesson": "when flags stand for languages, they mislead because languages and countries do not map one to one"
+ },
+ "h42": {
+  "id": "firefly-iii:531161db0",
+  "date": "2019-07-16",
+  "product": "self-hosted personal finance manager for accounts, budgets and transactions",
+  "request": "Let users upload attachments to their transactions and view them directly in the browser.",
+  "mistake": "Viewed attachments were served without restrictions, so a malicious file could run script in the application's origin.",
+  "fix": "The view response now carries a content security policy that blocks scripts and other resources.",
+  "lesson": "when user-uploaded files are displayed inline from your own domain, the browser can execute their content as part of your site"
+ },
+ "h43": {
+  "id": "easyappointments:489dde9c",
+  "date": "2026-09-14",
+  "product": "self-hosted online appointment booking and provider scheduling web app",
+  "request": "Let signed-in users change their password from their account settings page.",
+  "mistake": "A new password could be set without the current one, so a stolen session could lock out the owner.",
+  "fix": "The current password is now required and verified on the server.",
+  "lesson": "when account credentials can be changed from a live session alone, a hijacked session becomes a permanent takeover"
+ },
+ "h44": {
+  "id": "easyappointments:1027bbc8",
+  "date": "2016-01-31",
+  "product": "self-hosted online appointment booking and provider scheduling web app",
+  "request": "Let the business require a minimum notice period before a booking, and let customers reschedule their existing appointments online.",
+  "mistake": "The minimum notice period was not applied when a customer was rescheduling, so near-immediate times were offered.",
+  "fix": "The notice period is now applied to available hours in both new bookings and reschedules.",
+  "lesson": "when a booking limit applies to new reservations, leaving it off the reschedule path lets customers move into times the business disallows"
+ },
+ "h45": {
+  "id": "easyappointments:e4774ee9",
+  "date": "2021-12-20",
+  "product": "self-hosted online appointment booking and provider scheduling web app",
+  "request": "Email the customer whenever an appointment is created or changed, including appointments entered by staff.",
+  "mistake": "The system tried to email customers even when no email address was recorded.",
+  "fix": "Customer emails are sent only when an address is present.",
+  "lesson": "when staff can record customers on someone's behalf, contact details such as email are often absent and notifications must allow that"
+ },
+ "h46": {
+  "id": "lago-api:c2f159c12",
+  "date": "2026-06-29",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "Let users terminate subscriptions, including ones that have a scheduled plan change waiting.",
+  "mistake": "Terminating silently cancelled a next subscription that was still awaiting payment to activate.",
+  "fix": "Termination is refused while the next subscription is incomplete, except during an upgrade.",
+  "lesson": "when a plan change is waiting for payment, cancelling the current plan can silently discard the change the customer is buying"
+ },
+ "h47": {
+  "id": "solidus:305053790",
+  "date": "2012-07-12",
+  "product": "open-source e-commerce store platform with checkout, payments, inventory and admin",
+  "request": "Determine which tax and shipping zone applies to a customer's address, where zones may be configured in the admin.",
+  "mistake": "When several zones matched an address, the oldest won instead of the most specific one.",
+  "fix": "The zone with the fewest members is chosen, with creation date as tie-breaker.",
+  "lesson": "when geographic rules overlap, picking by creation order instead of specificity applies the broad rule over the narrow one"
+ },
+ "h48": {
+  "id": "hrms:5669fab71",
+  "date": "2024-09-04",
+  "product": "HR and payroll management software for companies",
+  "request": "Automatically deduct an employee's due loan instalment and interest from their salary slip.",
+  "mistake": "Amounts due were computed as of the slip's posting date, so backdated slips could deduct more than the period's earnings.",
+  "fix": "Loan amounts are computed as of the payroll period's end date.",
+  "lesson": "when a payroll or billing document is created late, computing dues as of its creation date pulls in charges from later periods"
+ },
+ "h49": {
+  "id": "hrms:2fb6f7af4",
+  "date": "2021-11-29",
+  "product": "HR and payroll management software for companies",
+  "request": "Show how much of an employee advance has been paid, based on the payment entries made against it.",
+  "mistake": "Cancelling a payment did not reduce the advance's recorded paid amount.",
+  "fix": "The paid amount is recalculated on payment cancellation, excluding cancelled ledger entries.",
+  "lesson": "when a stored paid total is updated on payment but payments can be reversed, the record keeps showing money that was taken back"
+ },
+ "h50": {
+  "id": "hrms:5350ccbc5",
+  "date": "2026-09-16",
+  "product": "HR and payroll management software for companies",
+  "request": "Book employer payroll contributions as a journal entry, splitting the expense across cost centres by percentage against a single liability credit.",
+  "mistake": "Each split and the credit were rounded independently, so an amount like 0.01 split in half produced an unbalanced entry that failed to submit.",
+  "fix": "The last cost centre takes the rounding remainder.",
+  "lesson": "when an amount is split by percentages and each part rounded separately, the parts stop summing to the total and accounting entries fail to balance"
+ },
+ "h51": {
+  "id": "kimai:bb8572a3",
+  "date": "2019-06-20",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Let users log in with their company LDAP directory and fill in their profile from directory attributes.",
+  "mistake": "A directory entry with several email values produced a list where a single address was expected.",
+  "fix": "Use the first email value.",
+  "lesson": "when reading attributes from a corporate directory, fields like email can hold several values, not just one"
+ },
+ "h52": {
+  "id": "hrms:222c2d26b",
+  "date": "2019-08-05",
+  "product": "HR and payroll management software for companies",
+  "request": "Track how much of each employee advance has been used up by expense claims linked to it.",
+  "mistake": "The claimed amount counted claims that were not approved, and was not updated when a claim was rejected or cancelled.",
+  "fix": "Only approved submitted claims are counted, and the advance is recalculated on rejection and cancellation.",
+  "lesson": "when a balance is consumed by requests that need approval, rejected or cancelled requests keep consuming it unless the balance is recalculated"
+ },
+ "h53": {
+  "id": "invoiceninja:258e73e80",
+  "date": "2026-11-17",
+  "product": "invoicing and billing web app for small businesses",
+  "request": "Require users who sign in with a social account to re-authenticate before performing sensitive actions.",
+  "mistake": "Re-authentication accepted a valid token from any account at that provider, and users who also had a password could never pass.",
+  "fix": "The token must now belong to the signed-in user, and the password check arguments were corrected.",
+  "lesson": "when re-checking identity with a third-party token, verifying only that it is valid lets another person's account pass"
+ },
+ "h54": {
+  "id": "easyappointments:74c2c68a",
+  "date": "2026-10-12",
+  "product": "self-hosted online appointment booking and provider scheduling web app",
+  "request": "Add an image CAPTCHA to login, password recovery and booking forms to keep automated abuse out.",
+  "mistake": "A solved phrase stayed valid in the session, so one solution allowed unlimited attempts.",
+  "fix": "The phrase is removed as soon as it is checked.",
+  "lesson": "when a human-verification challenge is not consumed on use, attackers solve it once and replay it indefinitely"
+ },
+ "h55": {
+  "id": "lago-api:47179fda9",
+  "date": "2026-08-12",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "Notify organizations when a subscription's usage crosses alert thresholds, carrying alerts across plan upgrades.",
+  "mistake": "Queued checks for an upgraded-away subscription ran against its replacement, sending stale alerts and suppressing later real ones.",
+  "fix": "Evaluation stops and the queued item is dropped if the subscription is no longer active.",
+  "lesson": "when work is queued for a record that a plan change can replace under the same external ID, stale jobs corrupt the successor's state"
+ },
+ "h56": {
+  "id": "lago-api:59a6e3c4c",
+  "date": "2026-08-05",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "Export invoice line items to CSV with the date range each fee covers, in the customer's timezone.",
+  "mistake": "One-off add-on fees had an empty date range because only subscription-linked fees were handled.",
+  "fix": "Add-on rows use their own stored period, converted to the customer's timezone.",
+  "lesson": "when exports assume every line belongs to a subscription, one-off charges lose service dates that accountants need"
+ },
+ "h57": {
+  "id": "hrms:52987e49a",
+  "date": "2023-01-30",
+  "product": "HR and payroll management software for companies",
+  "request": "When a leave policy is assigned partway through a period, grant employees the monthly earned leave they are due for the months elapsed.",
+  "mistake": "The current month was counted only if the assignment was made exactly on the allocation day, so assignments made later that month missed it.",
+  "fix": "The current month counts when the assignment date is on or after the allocation day.",
+  "lesson": "when a scheduled accrual happens on a set day and setup is done after that day, the current period's entitlement is silently missed"
+ },
+ "h58": {
+  "id": "solidus:ea7cbe031",
+  "date": "2020-11-06",
+  "product": "open-source e-commerce store platform with checkout, payments, inventory and admin",
+  "request": "Let staff issue refunds against a payment through the payment gateway and keep a record of each refund.",
+  "mistake": "A refund rejected by the gateway was still saved, so it counted as done and blocked any further refund attempt.",
+  "fix": "Refunds are no longer saved when processing at the gateway fails.",
+  "lesson": "when recording money movements done by an external processor, saving the record despite a failed call makes the system believe money moved"
+ },
+ "h59": {
+  "id": "pretix:bf33cc149",
+  "date": "2019-03-18",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "Generate PDF invoices in the customer's language, with styled uppercase column and field labels.",
+  "mistake": "Labels on Greek invoices were automatically uppercased.",
+  "fix": "Uppercasing is skipped for Greek.",
+  "lesson": "when text is uppercased by code for styling, some languages such as Greek come out wrong under naive case conversion"
+ },
+ "h60": {
+  "id": "lago-api:6fdbbb534",
+  "date": "2023-05-02",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "Let users define percentage-based usage pricing with a rate and optional fixed amounts.",
+  "mistake": "A zero percent rate was rejected, though it is a legitimate price.",
+  "fix": "Zero is now accepted as a rate.",
+  "lesson": "when validating prices as strictly positive, legitimate zero rates used for free or fixed-fee-only deals are blocked"
+ },
+ "h61": {
+  "id": "kimai:9a2fd9ba",
+  "date": "2021-03-14",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Offer an automatic invoice number based on the invoice date, so users never have to number invoices by hand.",
+  "mistake": "The date-based number allowed no distinct numbers for several invoices on the same day.",
+  "fix": "The generator now consults existing invoices and increments the number.",
+  "lesson": "when document numbers are derived only from the date, a second document the same day collides with the first"
+ },
+ "h62": {
+  "id": "pretix:05a1df244",
+  "date": "2019-10-08",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "Give every order and voucher a short random code that customers can quote and type.",
+  "mistake": "Randomly generated codes could spell offensive or unwanted words.",
+  "fix": "Codes matching a banned-word list are now rejected, for orders and vouchers.",
+  "lesson": "when random letter codes are shown to customers, some will eventually spell offensive words"
+ },
+ "h63": {
+  "id": "solidus:591c23b3b",
+  "date": "2015-03-24",
+  "product": "open-source e-commerce store platform with checkout, payments, inventory and admin",
+  "request": "When a signed-in customer returns, restore their unfinished cart so they can continue shopping.",
+  "mistake": "After completing an order, old abandoned carts from before it were revived as the current cart.",
+  "fix": "Carts older than the last completed order are ignored and a new cart is created.",
+  "lesson": "when restoring a user's unfinished draft, reviving ones older than their last completed transaction brings back stale, unwanted items"
+ },
+ "h64": {
+  "id": "kimai:9eb25c41",
+  "date": "2021-02-06",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Let administrators forbid overlapping time entries, and let users duplicate an existing entry with one click.",
+  "mistake": "One-click duplicate still created an overlapping copy when overlaps were forbidden.",
+  "fix": "Disallow duplication when overlapping records are disabled.",
+  "lesson": "when a rule forbids overlapping records, shortcut actions like copy or duplicate bypass or violate it unless covered too"
+ },
+ "h65": {
+  "id": "kimai:f916e0ce",
+  "date": "2020-11-10",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Import timesheet records from a file that lists each entry's date, start time, end time and duration.",
+  "mistake": "Entries running past midnight got an end time before their start because both were placed on the same date.",
+  "fix": "When end precedes start, derive end from the duration or add a day.",
+  "lesson": "when a record gives one date with start and end clock times, work crossing midnight yields an end before the start"
+ },
+ "h66": {
+  "id": "easyappointments:6d795a6e",
+  "date": "2026-08-31",
+  "product": "self-hosted online appointment booking and provider scheduling web app",
+  "request": "Sync providers' external calendars so that events in them block the corresponding times from being booked through our booking page.",
+  "mistake": "Events marked as free, including all-day events and birthdays that default to free, were imported as blocking time and made the provider unbookable for the whole day.",
+  "fix": "Transparent events are skipped on import, and a synced block is removed when its event is switched to free.",
+  "lesson": "when importing external calendar events as busy time, events marked free, such as birthdays and all-day reminders, wrongly block availability"
+ },
+ "h67": {
+  "id": "solidus:898cdd493",
+  "date": "2013-04-26",
+  "product": "open-source e-commerce store platform with checkout, payments, inventory and admin",
+  "request": "Send order totals to the card payment gateway so customers can pay in the store's chosen currency.",
+  "mistake": "Amounts were always multiplied by 100, so currencies without two decimals were charged wrongly, e.g. 200 yen sent as 20000.",
+  "fix": "The gateway now receives the minor-unit amount from the money object, which knows each currency's subunit.",
+  "lesson": "when sending money to a payment provider, assuming every currency has two decimal places makes charges wrong by orders of magnitude"
+ },
+ "h68": {
+  "id": "kimai:ceeec7b8",
+  "date": "2019-08-24",
+  "product": "self-hosted time-tracking web app with invoicing, budgets and team management",
+  "request": "Create invoices from tracked time, where some work is billed hourly and some at a fixed price, with totals shown.",
+  "mistake": "Time of fixed-price entries was counted into the invoice's billed duration along with hourly work, and restarted entries could not copy rates.",
+  "fix": "Excluded fixed-rate entries from the duration total and allowed copying rates.",
+  "lesson": "when flat-fee and hourly items share an invoice, adding the flat-fee items' hours into billable time totals misstates what was charged by the hour"
+ },
+ "h69": {
+  "id": "hrms:51ec04fbb",
+  "date": "2024-01-04",
+  "product": "HR and payroll management software for companies",
+  "request": "Let employees who work on holidays request compensatory time off, added to their leave balance for the current leave period.",
+  "mistake": "The leave period was looked up from the dates worked, but the credit starts the following day, so requests failed at period boundaries.",
+  "fix": "The period and allocation are looked up from the day after the work ends.",
+  "lesson": "when a credit takes effect after the event that earns it, choosing the accounting period by event date fails at period boundaries"
+ },
+ "h70": {
+  "id": "pretix:96dbfc304",
+  "date": "2016-08-30",
+  "product": "online event ticketing and registration shop for organizers",
+  "request": "Let customers update the invoice address on their existing order from the order page.",
+  "mistake": "Customers were not told that the already issued invoice would not be regenerated after changing the address.",
+  "fix": "Messages before and after the update explain that the invoice stays unchanged and support must be contacted.",
+  "lesson": "when customers edit billing details after an invoice is issued, they assume the invoice updates too unless told otherwise"
+ },
+ "h71": {
+  "id": "invoiceninja:9fd016e6e",
+  "date": "2023-05-08",
+  "product": "invoicing and billing web app for small businesses",
+  "request": "Let customers save a bank debit method with the payment gateway and reuse it for automatic billing.",
+  "mistake": "Each token-billed charge stored the same payment method again, piling up duplicate saved methods.",
+  "fix": "Before storing a gateway token the app checks whether that customer already has it and reuses it.",
+  "lesson": "when a payment gateway reports a saved method on every charge or callback, storing it each time creates duplicates unless matched first"
+ },
+ "h72": {
+  "id": "lago-api:c2203866a",
+  "date": "2026-06-30",
+  "product": "usage-based billing and invoicing platform for software companies",
+  "request": "Let users add prepaid credits to a wallet, converted to money at the wallet's own rate, as paid or free credits.",
+  "mistake": "Tiny amounts that converted to zero money were accepted, leaving unusable credits or a zero-value charge.",
+  "fix": "Positive credit amounts that convert to zero in that currency are now refused.",
+  "lesson": "when units convert to money at a custom rate, small amounts round to zero in some currencies and create unspendable or unchargeable records"
+ }
+}
