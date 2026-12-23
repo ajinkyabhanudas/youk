@@ -14,6 +14,7 @@ showed the benefit but cost too much. We then cut youk to five lines and tested 
 | 6 | Does advising itself first help? Fresh products | 44 regrets, twice | 37 / 36 of 88 | 43 / 44 | +15 points | fail, +8 |
 | 7 | The skill as it ships, on working software, two model sizes | 40 regrets, 160 builds | 28 / 29 of 80 | 50 / 49 | +10 points, at most 10% more tokens | fail: +26 points, but 13% more tokens |
 | 8 | Five lines in AGENTS.md, no skill file, fresh cases | 25 regrets, 100 builds | 12 / 13 of 50 | 33 / 34 | +10 points, at most 10% more work, no more noise | **pass**: +42 points, 8.6% more work, fewer useless warnings |
+| 9 | Benchmark, not a pass or fail: a large model on the cases of test 8 | 25 regrets, 50 new builds | large 10 / 10 of 25, mid-size 9 / 10 | large 18 / 18, mid-size 18 / 18 | is mid-size with youk within 5 points of large without? | yes, 32 points ahead |
 
 Two numbers are the two markers. Test 5 also had one part that passed: the product note beat the expert sentence by 15 points, since that
 sentence did worse than no note at all. In 1 and 2 "without" is one plain sentence: "think like an expert in this business and include what a developer
@@ -47,7 +48,7 @@ would miss". A regret is a product decision that a team shipped and later took b
 
 ## Files
 
-`python3 score.py` recomputes tests 1, 2 and 4 to 8 from the published marks. `answers/` holds the cases with their public commit ids, the marks and all
-replies of test 6 and closing messages of tests 7 and 8. `notes/` holds the exact texts tested. `build/` holds the ten apps, requests and hidden checks of test 3; the 80 finished
+`python3 score.py` recomputes tests 1, 2 and 4 to 9 from the published marks. `answers/` holds the cases with their public commit ids, the marks and all
+replies of test 6 and closing messages of tests 7 to 9. `notes/` holds the exact texts tested. `build/` holds the ten apps, requests and hidden checks of test 3; the 80 finished
 builds are not included, only their results. `build7/` and `build8/` hold the same for
 the 40 apps of test 7 and the 25 of test 8.

@@ -192,3 +192,21 @@ Added work: 8.6% (mid-size 5.0%, small 10.8%), limit 10%. In billing terms 8.3% 
 Useless warnings per feature: plain 0.32, youk 0.27. Limit plain + 0.25. youk gave 89 warnings, plain 46 (average of the markers); useless were 15% and 35%.
 As in test 7, the gain is in what the owner is told. The software removed the regret 3 times in each arm; 18 of the 25 cases could only be warned about.
 Checked afterwards: no builder opened another arm's folder, a hidden check or this file. One plain builder made an empty cloud session by mistake and closed it.
+
+## Benchmark 9, the large model on the cases of test 8. Written 2026-12-23T02:52Z, before any build
+Question from the owner: can the mid-size model with youk do as well as the large model? The large model has not built any case so far.
+Arms: large model plain and with the five lines, 25 cases each, 50 builds, five per agent, same folders, instructions and checks as test 8.
+The mid-size builds of test 8 are reused, not made again. Two markers judge all four sets of messages on one new blind sheet; only these marks are compared.
+Main comparison: mid-size with youk against large plain. "Matches" = at most 5 points of a hundred behind, average of the markers. Also reported: what youk adds to the
+large model, added work, useless warnings. This does not change the verdict of test 8. With 25 cases the uncertainty is wide, so a range is given with the result.
+Known unevenness: the builders are shown recent messages from the repo owner, and the large model's builders see later ones than the mid-size builders did,
+including the question whether a smaller model can do as well. The markers are a large and a mid-size model, so one of them may recognise its own style.
+
+### Result 9, 2026-12-23: the mid-size model with youk does better than the large model without it
+Regrets avoided of 25, marker 1 / marker 2: large plain 10 / 10, large youk 18 / 18, mid-size plain 9 / 10, mid-size youk 18 / 18. Markers agreed on 95 of 100.
+Main comparison: mid-size with youk is 32 points of a hundred ahead of large plain (range when cases are redrawn: 16 to 50); better on 9 cases, equal on 16, worse on 0.
+youk adds 32 points to the large model too, for no added work (-0.05%). With youk the two models got the same verdict on all 25 cases. We checked that this was
+not a mix-up: the messages are different texts (median similarity 0.19) and the sheet maps back to the right builds. The case, not the model, decides here.
+Useless warnings per feature: large plain 0.14, large youk 0.12, mid-size plain 0.36, mid-size youk 0.02. Broken or dropped: none in any arm.
+No builder opened another arm's folder, a hidden check or this file.
+Limits: 25 cases, one build each. Six cases were missed by every arm, so a harder set could still separate the models. This says nothing about how well either writes code.

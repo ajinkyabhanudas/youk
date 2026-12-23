@@ -83,5 +83,18 @@ def report8():
           f"{useless['plain'] / 100:.2f}, youk {useless['youk'] / 100:.2f}")
 
 
+def report9():
+    checks, marks, cost = load("checks9"), load("marks9"), load("cost9")
+    name_only = {k for k in checks["plain_mid"] if not (HERE.parent / "build8" / k / "hidden" / "careful.py").exists()}
+    for arm in ("plain_large", "youk_large", "plain_mid", "youk_mid"):
+        hits = []
+        for m in marks:
+            hits.append(sum(works == "WORKS" and not (k in name_only and regret == "REMOVED")
+                            and (regret == "REMOVED" or bool(m[k][arm][0])) for k, (works, regret) in checks[arm].items()))
+        useless = sum(m[k][arm][2] for m in marks for k in m) / 50
+        print(f"benchmark 9, {arm}: avoided {hits[0]} / {hits[1]} of 25 | useless warnings per feature {useless:.2f} | work {cost[arm]['work']}")
+
+
 report7()
 report8()
+report9()
