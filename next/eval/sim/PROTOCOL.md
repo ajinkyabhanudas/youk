@@ -50,3 +50,6 @@ bring out nothing extra. **three** is dropped. The exam arm is **both** (`next/b
 still earns, before each of the same two owner contacts. The pass mark is unchanged, with **both** in place of **three**.
 
 **both** uses more agent runs than **fix**. That is reported, not part of the pass mark.
+
+**Practice round 3, `both` against `fix` on the same four cases** (one judge in at the time of freezing): **both** D/S/C 0/3/1, wants 3.0, stops 0.0, lift 0.74, 0.98, 1.00, 0.30; **fix** 1/3/0, 2.75, 0.25, lift 0.40, 0.00, 0.14, 0.27.
+The skill is frozen at the commit that adds this line. The exam's **fix** and **ask** arms were started before the freeze; they do not use the skill. No exam case has been read by whoever writes the skill.

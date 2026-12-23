@@ -17,6 +17,7 @@ there and to the owner, invent nothing, and make the build record what was done 
 
 From the request alone, for each person who touches it: where are they, what is in their hands, how long have they got; what do they use today (a notebook page, a sheet on the wall, a statement); what do they do with their hands right after looking. **Build that thing**, with its own name and its first screen ready for that moment.
 Not a dashboard, a to-do list or a system.
+The first screen fits one glance on a phone, about seven things at most, in the order this person would work; everything else is folded away under a plain name.
 
 Put what earns **inside** it, where they already look: the few rows worth acting on this week carry the action, one line of why in their words, and one tap for "did it" and what came of it. They come first within the thing, never instead of it. Rows where acting adds nothing say so quietly. No percentages, scores or estimates on screen.
 
