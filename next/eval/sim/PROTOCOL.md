@@ -53,3 +53,22 @@ still earns, before each of the same two owner contacts. The pass mark is unchan
 
 **Practice round 3, `both` against `fix` on the same four cases** (one judge in at the time of freezing): **both** D/S/C 0/3/1, wants 3.0, stops 0.0, lift 0.74, 0.98, 1.00, 0.30; **fix** 1/3/0, 2.75, 0.25, lift 0.40, 0.00, 0.14, 0.27.
 The skill is frozen at the commit that adds this line. The exam's **fix** and **ask** arms were started before the freeze; they do not use the skill. No exam case has been read by whoever writes the skill.
+
+**Exam 1 result: not passed.** Ten sealed businesses, 30 builds shuffled, two blind judges, one blind worker per build.
+
+| | success (needs both) | judges D / S / C | wants met of 4 | lift, average | tokens per case |
+|---|---|---|---|---|---|
+| **both** | 6 of 10 (needed 8) | 0 / 16 / 4 | 2.95 | 0.40 | about 190k |
+| **ask** | 5 of 10 (needed to be at most 4) | 3 / 17 / 0 | 2.45 | 0.37 | about 38k |
+| **fix** | 0 of 10 | 0 / 9 / 11 | 3.15 | -0.08 | about 57k |
+
+What it showed:
+- The usual way (build, hear the owner, correct) made the best liked builds and earned nothing in ten out of ten. That gap is real.
+- **both** no longer loses the money between the script and the screen: its builds earn about what its script's plan earns. The script was the ceiling: its own plans reached 0.32 on average on these cases, against 0.99 in practice. It bet on one pair of fields and refused most of the rest.
+- Slips: one builder printed the plans of cases it was not building (same arm). One rehearser deleted saved browser visits of another, who was told to reopen them. Token counts include about 70k of starting context for each agent, and judges, owners and workers are left out.
+
+**Change after exam 1** (these ten cases are now practice). `payoff.py` weighs every split of the records by one or two fields instead of picking one. On 59 invented businesses from a separate generator, seen by neither version, the average lift of its plan is 0.64 against 0.14 for the old one, 80% clear the 0.4 line against 34%, and 5% end below today's habit against 39%. An input for the developer's own hunch about which fields matter was tried, added 0.02, and was dropped.
+The skill also says less on screen, follows the owner's reply to the letter, and rehearses only the week the second time.
+
+**Exam 2, written before its cases exist.** Ten new sealed businesses, by agents that have not seen the skill, and harder: the hidden rule may rest on one, two or three facts, about 1 in 20 values is missing, and habit steers what was tried more. Same three arms, same judges' and workers' instructions, same pass mark: **both** succeeds in at least 8 of 10 (no judge says D, and lift at least 0.4) and in at least 2 more cases than each of **fix** and **ask**. The skill and script are frozen at the commit that adds this paragraph. Run once.
+A known limit: the invented worlds follow a rule with noise, and the script looks for that sort of rule. Real records can be thinner, or steered by reasons nobody wrote down.

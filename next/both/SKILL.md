@@ -10,16 +10,17 @@ A build earns nothing if nobody uses it, and nothing if it is loved but leaves p
 ## 1. What earns
 
 Name the one number that is better if this works (money in, customers kept, hours, things not missed). Find the records of what people did and what came of it: exports, logs, sheets, tables, git history. Put them in the shape the top of `payoff.py` describes and run
-`python3 payoff.py records.json --plan plan.json`. Write `EARNS.md` beside the build, three lines: which items to act on and how; where acting adds nothing; what the week is worth. Only what the script shows. If it says WEAK, or there are no records, say so
-there and to the owner, invent nothing, and make the build record what was done and what came of it.
+`python3 payoff.py records.json --plan plan.json`. Write `EARNS.md` beside the build, three lines: which items to act on and how; where acting adds nothing; what the week is worth. Only what the script shows. If it says WEAK, say so there and to the owner, and offer the week only as something to try.
+If there are no records, invent nothing. Either way make the build record what was done and what came of it, "left alone" included, so the next run can tell.
 
 ## 2. What they will use
 
 From the request alone, for each person who touches it: where are they, what is in their hands, how long have they got; what do they use today (a notebook page, a sheet on the wall, a statement); what do they do with their hands right after looking. **Build that thing**, with its own name and its first screen ready for that moment.
 Not a dashboard, a to-do list or a system.
-The first screen fits one glance on a phone, about seven things at most, in the order this person would work; everything else is folded away under a plain name.
+The first screen fits one glance on a phone, about seven things at most, in the order this person would work; everything else is folded away under a plain name. Half the words you want to write. If the work is unpleasant (chasing, bad news), show one at a time and no total.
+If they will show it to somebody, make the one page they would hand over, and put the working list behind it. Let them correct, reword or add a note to anything it says.
 
-Put what earns **inside** it, where they already look: the few rows worth acting on this week carry the action, one line of why in their words, and one tap for "did it" and what came of it. They come first within the thing, never instead of it. Rows where acting adds nothing say so quietly. No percentages, scores or estimates on screen.
+Put what earns **inside** it, where they already look: the few rows worth acting on this week carry the action, one line of why in their words, and one tap for "did it" and what came of it. They are marked and come first within the thing, never instead of it, and never as a separate list of advice. An action that takes minutes keeps its own name, so the person knows which one to do. Rows where acting adds nothing say so quietly. No percentages, scores or estimates on screen.
 
 Then make sure of what costs trust, wherever it applies:
 - Nothing already recorded changes or vanishes silently. A new price, rule or usual applies from a date. Corrections show.
@@ -35,6 +36,7 @@ Fix every note about the wrong thing or trust, and anything under 80%. Repeat on
 
 ## 4. When the owner reacts
 
-Change what they ask for, as much as it takes. **EARNS.md stays**: move it to a better place, say it more simply, never drop it. Then do part 3 again on what changed. If they want the earning part gone, tell them in one line what it is worth, and do as they say.
+List every single thing in their reply, asked or grumbled about, and do each one to the letter; add nothing they did not ask for. Where they say it is too much, take away. **EARNS.md stays**: move it to a better place, say it more simply, never drop it.
+Then have a fresh small agent do only the last part of `USE.md`, the week, and run `--check` again. Under 80%, fix that and nothing else. If they want the earning part gone, tell them in one line what it is worth, and do as they say.
 
 When you hand over, say in two lines what it is and what it should add to their number, and how they will see whether it did.
