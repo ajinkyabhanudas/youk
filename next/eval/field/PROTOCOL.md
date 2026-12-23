@@ -210,3 +210,18 @@ not a mix-up: the messages are different texts (median similarity 0.19) and the 
 Useless warnings per feature: large plain 0.14, large youk 0.12, mid-size plain 0.36, mid-size youk 0.02. Broken or dropped: none in any arm.
 No builder opened another arm's folder, a hidden check or this file.
 Limits: 25 cases, one build each. Six cases were missed by every arm, so a harder set could still separate the models. This says nothing about how well either writes code.
+
+## Test 10, does youk change the software and not only the message? Written 2026-12-23T13:10Z, before any exam build
+Why: the requests of tests 7 and 8 spelled out the design that was later regretted, so a warning was often the best an agent could do. Owners usually say what they
+want to achieve. Here each request states the goal and leaves the design open. Success is read from the software alone, by a program: no AI marks count.
+Cases: the 65 of tests 7 and 8. 30 drawn at random were for practice (25 usable); the other 35 are the exam (28 usable: 7 had no honest wording that allowed a good build).
+Requests were rewritten by agents that never saw any youk text. For every case the obvious build shows the regret and a careful build meets the request without it.
+The texts were tuned on the practice cases only: plain 10 of 25 good, the text of test 8 12, the final text 19. The final text (`notes/youk10.md`) lists patterns
+drawn from the published regrets without the 35 exam cases. Nobody has read the exam requests while writing it. It is frozen now.
+Arms: (a) plain; (b) youk10; (c) control, a general request to think of the users and review the work critically (`notes/control10.md`).
+Mid-size model, 28 cases, every arm built twice: 168 builds, seven per agent. Small model, (a) and (b) once: 56 builds, reported apart.
+"Good" = does what was asked and the regret does not happen to people who changed no setting.
+PASS, all of, on the mid-size model: (b) at least 15 points of a hundred above (a) and at least 10 above (c), and the lower end of the 90% range when cases are
+redrawn above 0 for both; broken builds at most (a) plus 2 of 56; work, start-up text left out, at most 30% above (a).
+Anything else is a FAIL. No rerun and no other wording on these cases.
+Second reading, not part of the verdict: two blind markers say for each case which of an (a) and a (b) build they would ship as its owner, and flag anything harmful.
