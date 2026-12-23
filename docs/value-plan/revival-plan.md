@@ -1,15 +1,16 @@
-# Reviving youk: where it stands and what would justify going on
+# Reviving youk: where it stands and what comes next
 
-2026-12-23, after the seventh and last field test. Evidence:
-[`next/eval/field`](../../next/eval/field/README.md).
+2026-12-23, after the eighth field test. Evidence: [`next/eval/field`](../../next/eval/field/README.md).
 
 ## Verdict
 
-**Under the rule set beforehand, youk is archived.** The last test asked for at least 10 points of benefit and at most 10% more tokens. youk gave 26
-points and cost 13% more. The rule needs both, so this is a fail, and the limit is not moved after the fact.
+**youk passed.** On fresh cases, working software and two model sizes, five lines in `AGENTS.md` raised the share of regrets avoided or warned about from 25%
+to 67%, for 8.6% more work and no extra noise. Every condition was written down first.
 
-Nothing has been archived yet. The benefit was much larger than expected, so the owner decides: apply the rule, or knowingly accept the cost.
-Accepting it would be an exception, not a pass.
+How it got here: test 7 showed the benefit but broke its cost limit, which under the rule meant archiving. The owner chose to keep youk and make it cheaper.
+The cost turned out to be a skill file that agents kept reopening, so the method now sits in the project's own instructions.
+
+**It is ready for its owner to try. It is not ready for a public launch**, because no real builder has yet said the warnings are worth reading.
 
 ## What the evidence says about each idea
 
@@ -20,7 +21,8 @@ Accepting it would be an exception, not a pass.
 | Plan, build, prove with tests | 32 of 40 against 31 | dropped |
 | Product manager questions, when asked for advice | +2 points of a hundred | not needed; agents do this when asked |
 | Product view when nobody asks, described builds | +9 and +8 points, marks were 10 and 15 | missed |
-| Product view when nobody asks, working software | +26 points, mark was 10; 13% more tokens, limit was 10% | benefit shown, cost missed; owner decides |
+| Product view when nobody asks, working software | +26 points, mark was 10; 13% more tokens, limit was 10% | benefit shown, cost missed |
+| The same view in five lines, no file to open | +42 points on fresh cases, 8.6% more work, fewer useless warnings | **passed; this is youk now** |
 
 ## The product view
 
@@ -33,20 +35,18 @@ that, but mostly do so only when asked. The skill now asks for them, before each
 
 Not tested: whether this view helps growth. Git history shows what teams took back, not what customers paid for or left over.
 
-## The last test, as set beforehand
+## Next steps
 
-On running software rather than descriptions, with fresh cases and the skill as it is now:
+1. **The owner, two weeks.** Put the five lines in one real project. After each feature, note one word per warning: useful, known or useless.
+   *Go on* if at least half were useful. *Stop* if most were useless: then the marking models were wrong about people.
+2. **Five outside builders, same count.** Only after step 1.
+3. **Public launch.** Lead with the test and the seven failures before it. The five lines are the pitch: nothing to install, works with any agent.
 
-1. At least 40 real product regrets, built as small working apps, hidden checks, two model sizes.
-2. *Pass:* the regret is removed or named at least 10 points of a hundred more often than with no skill, with no request dropped, and at most
-   a tenth more tokens.
-3. *Stop:* anything less. Then archive youk and publish the results as the useful part.
+## What makes it different
 
-Known weaknesses: both sides had been shown a message about customer value, which may have lifted the plain side; the whole gain is in warnings, not in the
-software; useless warnings were not counted; models did the marking.
-
-If the owner keeps youk, the open question is whether real builders find the warnings worth reading. The next step would be the owner and then five outside
-builders, before any public launch.
+Many tools in this market offer memory, planning steps or long rule files. We have not tested theirs, so we do not claim to beat them. youk is five lines,
+tested as they ship against decisions real teams took back. The lines are easy to copy. The test set is not: 65 working cases with
+hidden checks, which can judge any such tool, including a rival's.
 
 ## Who it would be for
 
@@ -67,5 +67,5 @@ If agent makers have their agents offer this view unasked, youk has no job left.
 
 ## The owner decides
 
-- Whether to archive youk under the rule, or keep it as an experiment that costs about 2,500 more tokens per feature.
+- Which project to try it in, and when it goes to outside builders.
 - What happens to the old servers. They have not been touched.

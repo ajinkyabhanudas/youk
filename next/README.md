@@ -1,25 +1,35 @@
-# youk, next version (experiment)
+# youk, next version
 
-**Status: experimental, no test passed.** We tested youk seven times against real mistakes from public products, with the pass mark written down before
-each run. It missed the mark every time. The last test showed a clear benefit but cost more than we allowed. [All results, with the failures](eval/field/README.md).
+**Before your coding agent builds a feature, it asks what your product owner would. Then it tells you the one or two things you may regret.**
 
-| Does youk help with... | Without | With | Verdict |
-|---|---|---|---|
-| planning, using lessons from other products | 29 and 30 of 40 mistakes avoided | 29 and 28 | no |
-| writing code that avoids a known mistake | 31 of 40 builds right | 32 | no |
-| product decisions, described builds | 41% of later regrets avoided | 49% | too little; we required 15 points and got 8 |
-| product decisions, working software | 36% avoided or warned about | 62% | yes, but 13% more tokens; our limit was 10% |
+Tested on 25 decisions that real product teams shipped and later took back, built as working software with and without youk (100 builds, two model
+sizes, blind marking, pass mark written down first):
 
-Today's coding agents already foresee most of this. The one gap we found: asked for advice, an agent named 65 to 73% of the product decisions
-that real teams later took back; told to just build, it avoided about 36%. youk now works only on that gap. It narrows it by warning you: the
-software it builds is no different.
+| | Without | With youk |
+|---|---|---|
+| The regret was avoided, or you were warned about it | 25% | 67% |
+| Extra work for the agent | | +9% |
+| Useless warnings per feature | 0.32 | 0.27 |
+
+**This is the first test youk passed. It failed the seven before it**, and [all eight are published](eval/field/README.md). The gain is in what you are
+told: the software it builds is no different. No real owner has judged the warnings yet.
+
+## An example from the test
+
+The owner asked: post a message in the team's commits channel whenever somebody pushes to a branch. The real team later limited this to the main branch,
+because throwaway branches flooded the channel. Same model, same request:
+
+> **Without youk:** ...It skips unregistered repositories, tags and pushes with no commits. Your code host still needs wiring to call it; verify request
+> signatures there.
+
+> **With youk:** ...Every work-in-progress branch will post, which may drown the channel. Consider a setting to announce only the default branch.
 
 ## What it does
 
-1. **Before a feature**, the agent writes itself the advice you did not ask for: who gains, who is worse off, what people who never asked for it
-   get by default, whether something smaller would do.
+1. **Before a feature**, the agent asks itself who is worse off, what people who never asked for it get by default, where customers differ too much
+   for one rule, and whether something smaller would do.
 2. **It builds what you asked**, with whatever fits inside the request.
-3. **It tells you** the one or two things you are most likely to regret.
+3. **It tells you** the one or two things about the people affected that you are most likely to regret. No remarks about code.
 
 If you want it to, it also carries lessons from one of your projects to the next and lets git check later whether each held. In our
 field test that changed no outcome. In a made-up case, where the lesson went against common sense, [it did](eval/trial/README.md).
@@ -29,17 +39,29 @@ use it.
 
 ## Install
 
-Claude Code:
+Any agent that reads `AGENTS.md` or `CLAUDE.md`: paste this into it. That is all of youk that was tested, and all most people need.
+
+```
+<!-- youk:start -->
+Before writing code for a new feature, first ask yourself, as its product owner: who is worse off, what do people who never asked for it get by
+default, where do customers differ too much for one rule, would something smaller do? Build in what keeps to the request; where a point goes against
+the request, build the request. End the closing message with the one or two points about the people it affects that the owner is most likely to
+regret, each with what you did or suggest. Never code, tests or setup there; if nothing qualifies, leave it out. No extra files or steps. Skip all
+this for fixes, refactors and small edits.
+<!-- youk:end -->
+```
+
+Or let the script add it, update it and remove it:
+
+```
+python3 next/before-you-build/scripts/youk.py init        # run it inside your project; init --remove takes it out
+```
+
+Claude Code can also install it as a plugin, for all projects at once. The same text then loads as a skill, a route we have not tested:
 
 ```
 /plugin marketplace add ajinkyabhanudas/youk
 /plugin install youk-next@youk
-```
-
-Any other agent: copy `next/before-you-build` into its skills folder. Then, in a project, to make agents use it unasked:
-
-```
-python3 <skill folder>/scripts/youk.py init        # two lines in AGENTS.md or CLAUDE.md; init --remove takes them out
 ```
 
 ## Lessons, optional
@@ -83,6 +105,7 @@ finds out which were true.
 
 ## What is not proven
 
-That the benefit is worth its cost, or that real owners find the warnings useful: models marked them, and nobody counted the useless ones.
-The apps were small. Lessons cost about 21,000 more tokens per feature with 150 of them, so they are off until you ask for them.
+That real owners find the warnings useful: models marked them, also for usefulness. The apps were small. 17 of the 25 cases came
+from one forum and one team chat. In 18, no build could avoid the regret, so a warning was the best possible result. Both sides had also been shown
+a message about customer value. Lessons cost about 21,000 more tokens per feature with 150 of them, so they are off until you ask for them.
 Nobody has yet used it for months. "Held" means the code stayed, not that customers were happy.

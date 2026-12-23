@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Owner kept youk and asked for a cheaper, better one. The cost was agents reopening the skill file, so the method is now five lines in AGENTS.md (`init` writes or updates them) and lessons moved to `LESSONS.md`. Field test 8, 25 fresh regrets, 100 builds: 33 / 34 of 50 against 12 / 13, +42 points, 8.6% more work, fewer useless warnings. PASS.
+  Not shown: that real owners find the warnings useful. Next: the owner tries it in one project for two weeks.
+
 - Field test 7 (2026-12-23), on working software: 40 fresh regrets, 160 builds, two model sizes. youk 50 / 49 of 80 against plain 28 / 29, +26 points (needed 10); 13.1% more tokens (limit 10%). FAIL under the rule. All of the gain is in warnings to the owner. Agents of tests 4 to 7 were also shown a message about customer value, on both sides; disclosed. Archive or keep: owner decides.
 
 - six field tests on real mistakes from 15 public products (`next/eval/field`), pass marks set first. youk passed none: lessons from other projects changed 0 of 40 outcomes, planning first gave 32 of 40 right builds against 31.
