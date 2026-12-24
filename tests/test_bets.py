@@ -214,9 +214,47 @@ def test_what_was_not_built_has_no_answer(world):
 
 def test_brief_asks_for_the_check_and_refuses_without_one(world, capsys):
     advised(world)
+    with pytest.raises(SystemExit, match="Nobody answers"):
+        world.run("brief", "2026Q2-000")
+    world.run("own", "2026Q2-000", "--who", "Head of Growth", "--sure", "60")
     capsys.readouterr()
     world.run("brief", "2026Q2-000", "--base", "0.1", "--lift", "0.02")
     out = capsys.readouterr().out
     assert "Share of projects with an alert on" in out and "in each group" in out and "behind a switch" in out
     with pytest.raises(SystemExit, match="no check yet"):
         world.run("brief", "2026Q1-000")
+
+
+def test_how_sure_is_said_before_the_answer(world):
+    advised(world)
+    for wrong in ("0", "100"):
+        with pytest.raises(SystemExit, match="1 to 99"):
+            world.run("own", "2026Q2-000", "--who", "Head of Growth", "--sure", wrong)
+    world.run("answer", "2026Q2-000", "it went up")
+    with pytest.raises(SystemExit, match="has to be said before"):
+        world.run("own", "2026Q2-000", "--who", "Head of Growth", "--sure", "90")
+
+
+def test_who_answers_stays_off_the_model_and_survives_another_read(world):
+    advised(world)
+    world.run("own", "2026Q2-000", "--who", "Zebedee", "--sure", "60")
+    again = ("read", "--pages", str(world.repo), "--glob", GLOB, "--quarter", "2026Q2", "--on", "2026-04-15")
+    world.run(*again)
+    world.run("advise", "--quarter", "2026Q2")
+    assert not any("Zebedee" in p for p in world.seen)
+    assert next(b for b in world.bets() if b["id"] == "2026Q2-000")["own"]["sure"] == 60
+    world.say["read"] = []
+    with pytest.raises(SystemExit, match="Nothing was saved"):
+        world.run(*again)
+    assert world.bets()[-1]["own"]["who"] == "Zebedee"
+
+
+def test_account_sets_how_sure_against_what_came_of_it(world, capsys):
+    advised(world)
+    world.run("own", "2026Q2-000", "--who", "Zebedee", "--sure", "70")
+    world.run("answer", "2026Q2-000", "no change", "--worked", "no")
+    capsys.readouterr()
+    world.run("account")
+    out = capsys.readouterr().out
+    assert "1 of 3 have all three" in out and "60-79% sure: 0 of 1 worked, 70% expected" in out
+    assert "Under 20" in out and "Zebedee" not in out
