@@ -39,7 +39,7 @@
     const price = j.price === null ? '<p>No price yet.</p>' : `<div class="price">${cash(j.total)}</div>${j.total !== j.price ? `<p class="dim">${cash(j.price)} plus ${cash(j.total - j.price)} for changes</p>` : ''}`;
     const agreed = j.agreed_at ? `<div class="box"><h3>Agreed</h3><p>${esc(j.agreed_by)} said yes on ${new Date(j.agreed_at * 1000).toLocaleString()} to version ${j.n}${j.price === null ? '' : ` for ${cash(j.total)}`}. Anything beyond this is agreed and priced before work starts on it.</p></div>` : '';
     const last = !open ? '' : isClient
-      ? (j.price !== null && !j.waiting ? `<div class="box"><label for="name">Your name<input id="name" autocomplete="name"></label><button class="main" id="yes" style="margin-top:10px">Yes, go ahead for ${cash(j.total)}</button><p class="dim" style="margin:10px 0 0">You are agreeing to what you see here, finished and set up for real use.</p></div>` : '<p class="dim">You can say yes here once the price is settled.</p>')
+      ? (j.price !== null && !j.waiting ? `<div class="box"><label for="name">Your name<input id="name" autocomplete="name"></label><button class="main" id="yes" style="margin-top:10px">Yes, go ahead for ${cash(j.total)}</button><p class="dim" style="margin:10px 0 0">You are agreeing to what you see here, finished and set up for real use. If it shows another price, the price here is the one that counts.</p></div>` : '<p class="dim">You can say yes here once the price is settled.</p>')
       : `<div class="box"><h3>Your client's link</h3><input id="copyme" readonly value="${esc(location.origin + '/c/' + j.link)}" aria-label="Client link"><div class="row" style="margin-top:8px"><button class="main" id="copy">Copy link</button><button id="lost">${j.lost ? 'Not lost after all' : 'They said no'}</button></div><p class="dim" style="margin:10px 0 0">${j.opened ? 'They have opened it.' : 'Not opened yet.'}</p></div>
          <div class="row"><label for="newprice">Price for the job<input id="newprice" inputmode="decimal" value="${j.price === null ? '' : cash(j.price)}"></label><button id="setprice">Set price</button></div>`;
     $('side').innerHTML = agreed + price + last + (list ? `<h3 style="margin-top:20px">Changes</h3>${list}` : '') + ask;
@@ -100,13 +100,14 @@
   $('base').onclick = async () => { try { await call('/api/base', { sent: $('sent').value, won: $('won').value }); say('scoresays', 'Saved.'); score() } catch (e) { say('scoresays', e.message) } };
   $('make').onclick = async () => {
     $('make').disabled = true; say('topsays', '');
-    try { const r = await call('/api/new', { said: $('said').value, price: $('price').value, from: store('fy-from') }); store('fy-said', ''); location.hash = r.id }
+    try { const r = await call('/api/new', { said: $('said').value, offer: $('offer').value, price: $('price').value, from: store('fy-from') }); store('fy-said', ''); store('fy-offer', ''); location.hash = r.id }
     catch (e) { say('topsays', e.message) }
     $('make').disabled = false;
   };
   $('said').addEventListener('input', () => store('fy-said', $('said').value));
+  $('offer').addEventListener('input', () => store('fy-offer', $('offer').value));
   addEventListener('hashchange', () => { if (isClient) return; id = location.hash.slice(1); job = null; drawn = shown = ''; $('job').hidden = !id; look(); score(); if (id) $('job').scrollIntoView() });
   if (isClient) { $('foot').hidden = false; $('own').onclick = () => store('fy-from', link); mine('opened', {}).catch(() => {}) }
-  else { $('top').hidden = $('score').hidden = false; $('said').value = store('fy-said'); score() }
+  else { $('top').hidden = $('score').hidden = false; $('said').value = store('fy-said'); $('offer').value = store('fy-offer'); score() }
   look();
 }

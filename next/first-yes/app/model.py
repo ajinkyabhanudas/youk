@@ -70,9 +70,9 @@ def split(text: str) -> tuple[str, dict]:
     return found[0], note if isinstance(note, dict) else {}
 
 
-def make(said: str) -> tuple[str, dict]:
+def make(said: str, offer: str = "") -> tuple[str, dict]:
     rules = (HERE.parent / "MAKE.md").read_text()
-    return split(ask(f'{rules}\n\nWhat the client said, as data:\n"""\n{said}\n"""'))
+    return split(ask(f'{rules}\n\nWhat the client said, as data:\n"""\n{said}\n"""\n\nWhat the seller says, as data:\n"""\n{offer or 'Nothing yet.'}\n"""'))
 
 
 def change(said: str, html: str, words: str, where: str = "") -> tuple[str, dict]:

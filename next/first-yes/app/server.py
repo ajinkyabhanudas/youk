@@ -24,7 +24,7 @@ DAY_CALLS = int(os.environ.get("FY_DAY_CALLS", "200"))           # for the whole
 OWNER_DAY = int(os.environ.get("FY_OWNER_DAY", "20"))            # new versions per seller
 SECURE = "; Secure" if os.environ.get("FY_HTTPS") else ""
 TABLES = """
-create table if not exists job(id text primary key, link text unique, owner text, said text, title text, chose text,
+create table if not exists job(id text primary key, link text unique, owner text, said text, offer text default '', title text, chose text,
   price real, unit text default '', state text, error text, agreed_by text, agreed_at real, lost integer default 0, made real, came_from text);
 create table if not exists version(job text, n integer, html text, primary key(job, n));
 create table if not exists change(id integer primary key, job text, by text, words text, did text, extra real, n integer, at real);
@@ -86,7 +86,7 @@ def work(job, by, words, where, decided):
         row = run("select * from job where id=?", job)[0]
         last = run("select n, html from version where job=? order by n desc limit 1", job)
         if not last:
-            html, about = model.make(row["said"])
+            html, about = model.make(row["said"], row["offer"])
             chose = [c for c in about.get("chose") or [] if isinstance(c, dict) and c.get("decided") and c.get("instead")][:3]
             chose = [{k: str(c[k])[:300] for k in ("decided", "instead")} for c in chose]
             run("insert into version values(?,1,?)", job, html)
@@ -177,8 +177,8 @@ def new(owner, d):
     said, price = clean(d.get("said"), 12000, 30), amount(d["price"]) if d.get("price") else None
     job, link = secrets.token_urlsafe(9), secrets.token_urlsafe(16)
     source = run("select id from job where link=?", str(d.get("from", ""))[:40])
-    run("insert into job(id,link,owner,said,title,price,unit,state,made,came_from) values(?,?,?,?,'',?,?,'new',?,?)",
-        job, link, owner, said, price, unit(d.get("price")), time.time(), source[0]["id"] if source else None)
+    run("insert into job(id,link,owner,said,offer,title,price,unit,state,made,came_from) values(?,?,?,?,?,'',?,?,'new',?,?)",
+        job, link, owner, said, clean(d.get("offer"), 3000), price, unit(d.get("price")), time.time(), source[0]["id"] if source else None)
     begin(job, owner)
     return {"id": job}
 

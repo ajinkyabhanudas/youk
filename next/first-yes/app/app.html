@@ -21,7 +21,8 @@ iframe{display:block;width:100%;height:min(760px,80vh);border:1px solid var(--li
 </style></head><body>
 <header id="top" hidden><h1>First yes</h1><p>Type what your client said. In about a minute you have a first version they can touch. Send them the link, they change it, you price it, they say yes.</p>
 <label for="said">What the client said</label><textarea id="said" rows="6"></textarea>
-<div class="row" style="margin-top:12px"><label for="price">Your price, if you know it<input id="price" placeholder="£1,800"></label><button class="main" id="make">Make the first version</button></div><p class="says" id="topsays" role="status"></p></header>
+<label for="offer" style="margin-top:12px">What you can offer: price, what is in and out, dates, running costs (the client may see this)</label><textarea id="offer" rows="3"></textarea>
+<div class="row" style="margin-top:12px"><label for="price">The price, if you know it<input id="price" placeholder="£1,800"></label><button class="main" id="make">Make the first version</button></div><p class="says" id="topsays" role="status"></p></header>
 <section id="job" hidden><p id="who" class="dim"></p><h2 id="title"></h2><p id="wait" role="status"></p>
 <div class="desk" id="desk"><div id="stage"><iframe id="view" title="First version" sandbox="allow-scripts"></iframe>
 <div id="react"><div class="row" style="margin-top:12px"><button id="use" aria-pressed="true">Use it</button><button id="point" aria-pressed="false">Point at what is wrong</button></div>

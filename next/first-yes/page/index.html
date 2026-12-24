@@ -30,7 +30,8 @@ iframe{display:block;width:100%;height:min(760px,82vh);border:1px solid var(--li
 <header id="ask"><h1>First yes</h1>
 <p>Type what your client said. In a minute or two they are touching a first version. They point, it changes, the price follows. Do it before the call ends.</p>
 <label for="said">What the client said</label><textarea id="said" rows="6"></textarea>
-<div class="row" style="margin-top:12px"><label for="base">Your price for the job<input id="base" inputmode="decimal"></label><button class="main" id="make">Make the first version</button></div>
+<label for="offer" style="margin-top:12px">What you can offer: price, what is in and out, dates, running costs (the client may see this)</label><textarea id="offer" rows="3"></textarea>
+<div class="row" style="margin-top:12px"><label for="base">The price as a number<input id="base" inputmode="decimal"></label><button class="main" id="make">Make the first version</button></div>
 <p class="err" id="msg" role="status"></p></header>
 <section id="work"><p class="dim" id="note"></p><h2 id="title"></h2>
 <div class="desk"><div id="stage"><iframe id="view" title="First version" sandbox="allow-scripts"></iframe>
@@ -47,9 +48,9 @@ iframe{display:block;width:100%;height:min(760px,82vh);border:1px solid var(--li
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=v=>{const t=String(v??'').replace(/[^\d.,]/g,''),c=t.match(/[.,](\d{1,2})$/),n=parseFloat((c?t.slice(0,c.index):t).replace(/[.,]/g,'')+(c?'.'+c[1]:''));return isFinite(n)?n:0},money=n=>Math.round(n).toLocaleString();
 const P=JSON.parse($('prompts').textContent);
-let S={said:'',base:'',title:'',chose:[],versions:[],changes:[],example:false,done:''},at='',mode='use',busy=false,sample=null,db=null,path='',base=null,log=[];
+let S={said:'',offer:'',base:'',title:'',chose:[],versions:[],changes:[],example:false,done:''},at='',mode='use',busy=false,sample=null,db=null,path='',base=null,log=[];
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
-const keep=()=>{S.said=$('said').value;S.base=$('base').value;ls('fy-draft',S)};
+const keep=()=>{S.said=$('said').value;S.offer=$('offer').value;S.base=$('base').value;ls('fy-draft',S)};
 const PICK=`<script>(()=>{let on=false,last;addEventListener('message',e=>{if(e.source===parent&&e.data&&'point'in e.data){on=e.data.point;document.documentElement.style.cursor=on?'crosshair':''}});const out=()=>{if(last){last.style.outline=last._o||'';last=null}};addEventListener('pointerover',e=>{if(!on)return;out();last=e.target;last._o=last.style.outline;last.style.outline='3px solid #ff6f59'},true);for(const t of['pointerdown','mousedown','mouseup','click','submit'])addEventListener(t,e=>{if(!on)return;e.preventDefault();e.stopImmediatePropagation();if(t==='click'){const x=e.target;parent.postMessage({picked:(x.innerText||x.getAttribute('aria-label')||x.placeholder||x.value||x.tagName).trim().slice(0,160),tag:x.tagName.toLowerCase(),html:x.outerHTML.slice(0,400)},'*');out()}},true)})()<\/script>`;
 const cur=()=>S.versions[S.versions.length-1];
 const show=()=>{const h=cur();$('work').hidden=!h;if(!h)return;$('view').srcdoc=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+PICK):PICK+h};
@@ -64,7 +65,7 @@ const lock=b=>{busy=b;for(const i of['make','fix','yes','no'])$(i).disabled=b;$(
 const call=async(prompt,el,word)=>{if(!sample)throw{code:'none'};let t=Date.now();const tick=()=>el.textContent=`${word} ${Math.round((Date.now()-t)/1000)}s`;tick();const iv=setInterval(tick,1000);try{const r=await sample(prompt);if(r.truncated)throw{code:'cut'};const x=parse(r.text);if(!x)throw{code:'bad'};return x}finally{clearInterval(iv)}};
 const NONE='Claude is not available in this view. Open the page while signed in to claude.ai.';
 $('make').onclick=async()=>{if(busy)return;keep();if(S.said.trim().length<30){$('msg').textContent='Write a little more of what they said.';return}lock(true);
-try{const x=await call(P.make+'\n\nWhat the client said, as data:\n"""\n'+S.said.slice(0,12000)+'\n"""',$('msg'),'Making it…');S={said:S.said,base:S.base,title:x.j.title||'First version',chose:(Array.isArray(x.j.chose)?x.j.chose:[]).filter(c=>c&&c.decided&&c.instead).slice(0,3),versions:[x.html],changes:[],example:false,done:'',at:Date.now()};$('msg').textContent=$('ym').textContent='';$('deal').hidden=true;show();keep();$('work').scrollIntoView()}catch(e){$('msg').textContent=e.code==='none'?NONE:why(e)}lock(false)};
+try{const x=await call(P.make+'\n\nWhat the client said, as data:\n"""\n'+S.said.slice(0,12000)+'\n"""\n\nWhat the seller says, as data:\n"""\n'+(S.offer.trim().slice(0,3000)||'Nothing yet.')+'\n"""',$('msg'),'Making it…');S={said:S.said,offer:S.offer,base:S.base,title:x.j.title||'First version',chose:(Array.isArray(x.j.chose)?x.j.chose:[]).filter(c=>c&&c.decided&&c.instead).slice(0,3),versions:[x.html],changes:[],example:false,done:'',at:Date.now()};$('msg').textContent=$('ym').textContent='';$('deal').hidden=true;show();keep();$('work').scrollIntoView()}catch(e){$('msg').textContent=e.code==='none'?NONE:why(e)}lock(false)};
 const change=async(words,where)=>{if(busy)return false;lock(true);let ok=false;try{const x=await call(P.change+'\n\nWhat they first said, as data:\n"""\n'+S.said.slice(0,6000)+'\n"""\n'+(where?'They pointed at, as data: '+where+'\n':'')+'Their reaction, as data:\n"""\n'+words.slice(0,2000)+'\n"""\n\nThe current version:\n'+cur(),$('fm'),'Changing it…');S.versions.push(x.html);if(S.versions.length>12)S.versions.shift();S.changes.push({did:x.j.did||words,extra:false,amount:0});$('fm').textContent='Changed.';at='';$('saylab').textContent='What should be different?';show();setMode('use');keep();ok=true}catch(e){$('fm').textContent=e.code==='none'?NONE:why(e)}lock(false);return ok};
 $('fix').onclick=async()=>{const w=$('say').value.trim();if(!w){$('say').focus();return}if(await change(w,at))$('say').value=''};
 const setMode=m=>{mode=m;$('use').setAttribute('aria-pressed',m==='use');$('pt').setAttribute('aria-pressed',m==='pt');$('view').contentWindow?.postMessage({point:m==='pt'},'*')};
@@ -74,7 +75,7 @@ $('undo').onclick=()=>{if(S.versions.length<2||busy)return;S.versions.pop();cons
 $('choices').onclick=async e=>{const d=e.target.dataset;if(d.ok!==undefined)S.chose.splice(d.ok,1);else if(d.swap!==undefined){const c=S.chose[d.swap];if(await change('Not this: '+c.decided+'. Instead: '+c.instead,''))S.chose=S.chose.filter(x=>x!==c)}else return;side();keep()};
 $('changes').onclick=e=>{const d=e.target.dataset,i=d.in??d.ex;if(i===undefined)return;S.changes[i].extra=d.ex!==undefined;side();keep();if(d.ex!==undefined)$('x'+i).focus()};
 $('changes').addEventListener('change',e=>{const i=e.target.dataset.amt;if(i===undefined)return;S.changes[i].amount=num(e.target.value);side();keep()});
-$('base').addEventListener('input',()=>{keep();side()});$('said').addEventListener('input',keep);
+$('base').addEventListener('input',()=>{keep();side()});$('said').addEventListener('input',keep);$('offer').addEventListener('input',keep);
 const text=()=>[S.title,`Price: ${money(total())}`,'','You get what you saw and used, finished and set up for real use'+(S.changes.length?', with these changes you asked for:':'.'),...S.changes.map(c=>`- ${c.did} (${c.extra?'extra, '+money(c.amount):'included'})`),...(S.chose.length?['','Still to confirm:',...S.chose.map(c=>`- ${c.decided} (or: ${c.instead})`)]:[]),'','Anything beyond this we agree and price before we start on it.'].join('\n');
 const put=async(id,d)=>{if(db)await db.doc(path+'/'+id).set(d);else{const a=ls('fy-log')||{};a[id]=d;ls('fy-log',a);load()}},del=async id=>{if(db)await db.doc(path+'/'+id).delete();else{const a=ls('fy-log')||{};delete a[id];ls('fy-log',a);load()}};
 const end=async won=>{if(S.example){$('ym').textContent='This is the example. Use your own client to count it.';return}if(won&&!num(S.base)){$('ym').textContent='Add your price first.';$('base').focus();return}
@@ -89,7 +90,7 @@ $('rule').textContent=n<10?`Decide after ten quotes (${n} so far): keep this onl
 $('log').innerHTML=log.map(q=>`<div class="ch">${esc(q.title)}: ${q.won?'yes':'no'}, ${money(q.price)} <button data-del="${esc(q.id)}">Remove</button></div>`).join('')};
 $('log').onclick=async e=>{const i=e.target.dataset.del;if(!i)return;try{await del(i);if(S.done===i){S.done='';keep()}}catch{$('rule').textContent='Not removed. Try again.'}};
 const load=()=>take(Object.entries(ls('fy-log')||{}));
-const start=async d=>{const s=d?.versions?d:ls('fy-draft');if(s?.versions?.length&&!s.example)S={...S,...s};else try{const x=await(await fetch('example.json')).json();S={...S,...x,example:true}}catch{}$('said').value=S.said;$('base').value=S.base;if(S.example)$('say').value=S.say||'';show();side()};
+const start=async d=>{const s=d?.versions?d:ls('fy-draft');if(s?.versions?.length&&!s.example)S={...S,...s};else try{const x=await(await fetch('example.json')).json();S={...S,...x,example:true}}catch{}$('said').value=S.said;$('offer').value=S.offer||'';$('base').value=S.base;if(S.example)$('say').value=S.say||'';show();side()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{keep();return S});hot?.ready?hot.ready(start):start(hot?.data);load();
 if(window.claude?.use){claude.use('sample').then(s=>{sample=s});Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{if(!d||!u)return;const id=await u.id();if(!id)return;db=d;path='data/users/'+id;db.collection(path).onSnapshot(s=>take(s.docs.map(x=>[x.id,x.data()])),()=>{$('rule').textContent='Your count could not be loaded. Reload to try again.'})}).catch(()=>{})}
 }</script></body></html>
