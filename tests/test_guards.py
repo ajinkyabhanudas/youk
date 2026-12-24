@@ -81,7 +81,7 @@ def test_old_code_that_only_moves_is_not_held_against_a_change(world):
 
 @pytest.mark.parametrize("body, says", [
     ("    return []", "does not find the mistake"),
-    ("    return [2]", "does not find the mistake"),
+    ("    return [2]", "as much after the fix"),
     ("    return [1 / 0]", "ZeroDivisionError"),
     ("    while True: pass", "two seconds"),
 ])
