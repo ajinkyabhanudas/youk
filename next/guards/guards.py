@@ -236,15 +236,16 @@ def admit(a):
     case = json.loads(a.case.read_text())
     try:
         g = Guard(a.guard)
-        before = after = 0
+        before = after = still = 0
         for f in case["files"]:
             before += len(added(g, f["path"], f["after"], f["before"]))   # what the fix took away
             after += len(added(g, f["path"], f["before"], f["after"]))
+            still += len(added(g, f["path"], "", f["after"]))
     except Exception as e:
         print(f"NO: {type(e).__name__}: {e}")
         return 1
     if not before:
-        print("NO: it does not find the mistake in the file as it stood before the fix, or still finds it after.")
+        print("NO: it does not find the mistake in the file as it stood before the fix." if not still else f"NO: it finds as much after the fix ({still} lines) as before.")
         return 1
     if after:
         print("NO: it complains about the fix itself.")
@@ -254,16 +255,22 @@ def admit(a):
     for why, n in failed.items():
         print(f"NO: it broke {n} times: {why}")
     for h in hits[:12]:
-        print(f"  {h['commit'][:10]} {h['path']}:{h['line']}  {h['text'][:160]}")
+        text = git(a.repo, "show", f"{h['commit']}:{h['path']}").decode(errors="replace").split("\n")
+        print(f"  {h['commit'][:10]} {h['path']}:{h['line']}")
+        for n in range(max(1, h["line"] - 3), min(len(text), h["line"] + 6) + 1):
+            print(f"  {'>>' if n == h['line'] else '  '} {text[n - 1][:160]}")
     if failed:
         return 1
     if len(hits) > a.most:
         print(f"NO: it speaks up {len(hits)} times in {len(past)} changes, and {a.most} is the most allowed.")
         return 1
-    print(f"ADMITTED: finds the old mistake, accepts the fix, {len(hits)} alarms in {len(past)} past changes.")
+    read, blob = 0, Blobs(a.repo)
+    for _, _, _, files in past:
+        read += any(new and any(fnmatch.fnmatch(path, p) for p in g.paths) and g.reads(path, blob(new)) for path, _, new in files)
+    print(f"ADMITTED: finds the old mistake, accepts the fix, {len(hits)} alarms in {len(past)} past changes. {read} of them held code it looks at{'; so few that its silence says little' if read < 20 else ''}.")
     a.book.parent.mkdir(parents=True, exist_ok=True)
     book = json.loads(a.book.read_text()) if a.book.exists() else {}
-    book[g.name] = {"sha": g.sha, "from": case["commit"], "title": case["title"], "why": g.why, "replayed": len(past), "alarms": len(hits)}
+    book[g.name] = {"sha": g.sha, "from": case["commit"], "title": case["title"], "why": g.why, "replayed": len(past), "read": read, "alarms": len(hits)}
     a.book.write_text(json.dumps(book, indent=1, ensure_ascii=False) + "\n")
     return 0
 
