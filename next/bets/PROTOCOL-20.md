@@ -34,6 +34,9 @@ About 3,940 simulated customers were counted in each run, out of 4,600 who signe
 All four builds put much the same panel on the page. The plain ones suggested comparing before and after. One wrote "No measurement added"; the other gave a command for the number before release. Both warned that one ping typed by hand is not a job being monitored: a good point, which the check chosen by youk misses.
 Both brief builds worked out on their own that the date can only be met with about 3,680 new accounts by 23 April, and said to look at the number of signups first.
 
+**Is 36% against 30% a real difference?** At this size, yes. In build 1 it is 716 of 1,990 against 586 of 1,953: 6.0 points, 95% margin 3.0 to 8.9, p = 0.00007. With 100 customers a side it would not show.
+**With chance let in** (added afterwards: 10,000 random draws at 1,970 a side, through the same rule), the right decision came 98 times in 100 when it helps, 98 when it does nothing and every time when it harms (named as harm 99 times in 100). A feature that does nothing is kept 2 times in 100 and called harmful 2 times in 100; both numbers are the usual 5% level.
+
 **First run with a live model.** `read`, `trace`, `advise` and `brief` ran end to end, with a coding agent answering the model's calls. It showed three faults that the stand-in model had hidden, all corrected before the builds: the check compared with an earlier period, the brief left out the team's reason, and "it did not get done" was taken as an answer to "did it work". On two runs the same goal was marked "shipped" once and "partly" once.
 
 **Limits.** One product, one feature, two builds a side. The simulated customers were spread evenly, so chance played no part; with real ones a feature that does nothing will still look like a win or a loss about 1 time in 20. The groups were run at full share, not a small one. And it does not show that a company earns money from this.
