@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Built `next/bets/`: rebuilds what a software company bet on, what became of it and whether anybody said it worked, then reads next quarter's goals against that. Run on PostHog's public goals and code for 2026.
+  517 goals: 89% of those that can be judged shipped; 158 named a result, at most 14 were ever answered in public. Changes per person rose from 13 to 47 a month. So the gap is not shipping, it is knowing whether it mattered.
+  Test 18, the forecast of what will not ship: FAIL, 42% against 34% for a plain model, needed 10 points. Not shown: that following the advice pays; it needs one company for one quarter. Details in `next/bets/PROTOCOL.md`.
+
 - Owner: too small; youk is for whole software companies. First yes is dropped (last version in commit 0986f37; its tests stay in `next/eval/first-yes/`). New aim: the loop a software company runs on, from what it bet on to whether that paid.
   Checked first: Amplitude's agent and PostHog's self-driving already go from product data to pull request, on small fixes. Open, as far as a short search shows: judging a quarter's larger bets, whoever or whatever built them.
 
