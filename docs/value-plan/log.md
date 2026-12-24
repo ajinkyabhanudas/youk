@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 22 FAILED. Eight features on Healthchecks, each built once honestly and once to only look finished. A merge gate made only of code stopped 1 of 8 bad builds, and that one for the wrong reason; 6 in 10 was needed.
+  A low-cost reviewer, separate from the builder and holding the numbered spec, stopped 7 of 8 and no good build. Code that proves "the tests notice the code" cannot see what both forgot.
+  Missed by all: a flaw outside the change, which the honest builder had mentioned in a closing note no judge saw. Not tested: the same reviewer without the numbered spec. Details: `next/gate/PROTOCOL.md`.
+
 - Test 21 FAILED on one of four marks. 34 checks learned from 120 of PostHog's past fixes, run once over 17,501 later changes: 72 alarms (4.1 per 1,000), 37 true (51%, needed 60%).
   Worse than the number: only four true cases are clearly fresh mistakes in new code, and flagged lines were taken out later no more often than the lines beside them (29% each). 18 checks never spoke.
   So checks learned from one team's past are cheap and quiet, but do not carry the product alone. Tried after the fact, unproven: retire a check once it is wrong (61-63%). Details: `next/guards/PROTOCOL.md`.
