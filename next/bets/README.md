@@ -6,9 +6,11 @@ Coding agents have made it cheap to ship. The record of whether it was worth shi
 |---|---|---|
 | `read` | lists the goals each team page set, as the page stood on a date | the quote is on that page |
 | `trace` | says what became of each, from the merged changes and the team's next page | the commits exist; "shipped" with no commit becomes "cannot tell"; an answer is quoted from the page |
-| `advise` | before the quarter starts: what your own past says about each new goal, the one result that would settle it, when it is due, what would mean stop | past goals exist; a second reader must agree with each claim; "do not start" needs a past goal |
+| `advise` | before the quarter starts: what your own past says about each new goal, the one result that would settle it, when it is due, what would mean stop. It does not say whether the bet will work, because [that cannot be told beforehand](PROTOCOL-19.md) | past goals exist; a second reader must agree with each claim |
+| `brief` | what to hand to any coding agent: the smallest version that answers the question, behind a switch, with both groups recorded, and how many customers the check needs | refuses a bet without a check |
+| `measure` | reads the counts and says keep it, take it out, or keep running | the arithmetic is code, no model; an early lead does not count; a broken split is refused |
 | `due` | fails when a check is due and nobody has answered it, so it can sit in CI | |
-| `answer` | records how a bet went | |
+| `answer` | records how a bet went, for checks that are not a split of customers | |
 | `page` | one page for the head of product | |
 
 Run `python3 next/bets/bets.py --help`. Python standard library only. It works with any model: set `YOUK_URL`, `YOUK_MODEL`, `YOUK_KEY`, and `YOUK_API=anthropic` for that format. The pages, goals and change titles go to the model you set. Names tagged on the pages are taken out first; other names are not.
