@@ -135,6 +135,26 @@ def added(guard, path, old, new, trees=None):
     return out
 
 
+def not_moved(hits, files, blob):
+    """Drop what only moved here from another file of the same change. files: [(path, old blob, new blob)]; a hit has path and text."""
+    if not hits:
+        return hits
+    want, left = {h["text"] for h in hits}, collections.Counter()
+    for path, old, new in files:
+        if old:
+            was = collections.Counter(line.strip() for line in blob(old).split("\n") if line.strip() in want)
+            if was:
+                now = collections.Counter(line.strip() for line in blob(new).split("\n") if line.strip() in was)
+                left += was - now   # lines this change took out of that file
+    out = []
+    for h in hits:
+        if left[h["text"]] > 0:
+            left[h["text"]] -= 1
+        else:
+            out.append(h)
+    return out
+
+
 # ---- history
 
 def changes(repo, since, until, last=None):
@@ -177,6 +197,7 @@ def _some(job):
     repo, paths, commits = job
     guards, blob, out, failed = [Guard(p) for p in paths], Blobs(repo), [], collections.Counter()
     for sha, day, title, files in commits:
+        here = collections.defaultdict(list)
         for path, old, new in files:
             near = [g for g in guards if any(fnmatch.fnmatch(path, p) for p in g.paths)]
             if not near or not new:
@@ -191,7 +212,9 @@ def _some(job):
                 except Exception as e:   # a guard that breaks is reported, never skipped in silence
                     failed[f"{g.name}: {type(e).__name__}: {e}"[:160]] += 1
                     continue
-                out += [{"guard": g.name, "commit": sha, "day": day, "title": title, "path": path, "line": n, "text": t} for n, t in hits]
+                here[g.name] += [{"guard": g.name, "commit": sha, "day": day, "title": title, "path": path, "line": n, "text": t} for n, t in hits]
+        for hits in here.values():   # each guard apart: two guards may speak about one line
+            out += not_moved(hits, files, blob)
     blob.p.stdin.close()
     return out, failed
 
@@ -301,20 +324,25 @@ def replay(a):
 
 def check(a):
     """The guards and the book come from this folder, so run it from the version before the change: nobody should be able to approve themselves."""
-    guards, blob, said, skipped = [Guard(p) for p in admitted(a.book)], Blobs(a.repo), 0, []
-    raw = git(a.repo, "diff", "--no-renames", "--raw", "--no-abbrev", "--diff-filter=AM", a.base, a.head).decode(errors="replace")
+    guards, blob, skipped = [Guard(p) for p in admitted(a.book)], Blobs(a.repo), []
+    files, here = [], collections.defaultdict(list)
+    raw = git(a.repo, "diff", "--no-renames", "--raw", "--no-abbrev", "--diff-filter=AMD", a.base, a.head).decode(errors="replace")
     for row in raw.splitlines():
         meta, path = row.split("\t", 1)
         _, _, old, new, kind = meta.split(" ")
         if not path.endswith(SOURCE) or TEST.search(path):
             continue
-        b, a_, trees = blob(new), blob(old if kind[0] == "M" else None), {}
-        if path.endswith(".py") and parsed(path, b) is None:
+        files.append((path, None if kind[0] == "A" else old, None if kind[0] == "D" else new))
+    for path, old, new in files:
+        b, a_, trees = blob(new), blob(old), {}
+        if new and path.endswith(".py") and parsed(path, b) is None:
             skipped.append(path)
         for g in guards:
-            for n, t in added(g, path, a_, b, trees):
-                said += 1
-                print(f"{path}:{n}: {t[:160]}\n    {g.why}\n    ({g.name})")
+            here[g.name] += [{"path": path, "line": n, "text": t, "guard": g} for n, t in added(g, path, a_, b, trees)]
+    hits = [h for some in here.values() for h in not_moved(some, files, blob)]
+    for h in sorted(hits, key=lambda h: (h["path"], h["line"])):
+        print(f"{h['path']}:{h['line']}: {h['text'][:160]}\n    {h['guard'].why}\n    ({h['guard'].name})")
+    said = len(hits)
     for path in skipped:
         print(f"{path}: not checked by syntax, it does not parse in this Python")
     print(f"{said} to look at." if said else f"{len(guards)} guards have nothing to say.")
