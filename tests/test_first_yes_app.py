@@ -136,6 +136,15 @@ def test_prices_from_any_country(site, typed, means):
     assert site[1].amount(typed) == means
 
 
+def test_the_offer_reaches_the_model_and_never_the_client(site):
+    base, _ = site
+    seller = Person(base)
+    _, d = seller.go("/api/new", {"said": SAID, "offer": "Three weeks, my floor is 900"})
+    j = seller.settled(f"/api/job/{d['id']}")
+    assert "my floor is 900" in Model.seen[-1][2]["messages"][0]["content"]
+    assert "900" not in json.dumps(Person(base, "").go(f"/api/c/{j['link']}")[1])
+
+
 def test_client_becomes_a_seller(site):
     base, _ = site
     seller, _, j = made(base)
