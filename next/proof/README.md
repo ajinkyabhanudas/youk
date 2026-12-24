@@ -23,8 +23,8 @@ python3 proof.py report --page proof.html --at-least 50
 | Did a remark name the bug? | A judge who sees the bug, the fix and the remark, never whose remark it is. |
 | How noisy is it? | Code: remarks on changes in files no later fix touched. |
 
-**It won't flatter you.** A change nobody answered for is an error, not a pass. A check that crashes records nothing. Shares come with the range they may truly lie in. `--at-least` fails a build when a new model or setting catches less than you agreed. Earlier runs are kept in `runs/past`.
+**It won't flatter you.** A change nobody answered for is an error, not a pass. A check that crashes records nothing. Shares come with the range they may truly lie in. `--at-least` fails a build when a new model or setting catches less than you agreed. Run a check again under the same name and the report says which bugs it lost and gained since last time, and whether that could be chance.
 
 **A check prints** `path:line: text`, or JSON with `path`, `line` and `say`. Use `--said file.json` for one that ran elsewhere.
 
-**Know its limits.** It learns only from bugs somebody fixed. "Fix" in a title often means a new wish: on PostHog the judges accepted about 1 in 4 traced cases. Your present checks already let these bugs in, so expect low shares. In public code a model may remember the fix: use recent months.
+**Know its limits.** It learns only from bugs somebody fixed. "Fix" in a title often means a new wish: on PostHog the judges accepted about 1 in 4 traced cases. Your present checks already let these bugs in, so expect low shares: in [our own test](PROTOCOL.md) a cheap AI reviewer caught 6 to 9 of 21. In public code a model may remember the fix: use recent months.

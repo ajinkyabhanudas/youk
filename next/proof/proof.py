@@ -464,8 +464,29 @@ def tally(box):
     return out
 
 
+def drift(box):
+    """Each check against its own run before this one: which bugs it lost, which it gained, and could that be chance?"""
+    _, cases = real_cases(box)
+    matched, out = box.get("matched", {}), {}
+    for name, new in runs(box).items():
+        past = [f for f in (box.dir / "runs/past").glob("*.json") if re.fullmatch(re.escape(name) + r"-\d{4}-\d\d-\d\d-[0-9a-f]{6}", f.stem)]
+        if not past:
+            continue
+        old = json.loads(max(past, key=lambda f: f.stat().st_mtime_ns).read_text())
+        both = [c["id"] for c in cases if c["kind"] == "bug" and c["id"] in old["said"] and c["id"] in new["said"]]
+        if any(tag(i, r) not in matched for i in both for r in old["said"][i]):
+            out[name] = {"day": old["day"], "unjudged": True}
+            continue
+        had, has = ({i for i in both if any(matched[tag(i, r)]["yes"] for r in run["said"][i])} for run in (old, new))
+        lost, won = sorted(had - has), sorted(has - had)
+        n, k = len(lost) + len(won), min(len(lost), len(won))
+        out[name] = {"day": old["day"], "of": len(both), "had": len(had), "has": len(has), "lost": lost, "won": won, "chance": min(1, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)}
+    return out
+
+
 def report(a, box):
     t = tally(box)
+    t["drift"] = drift(box)
     print(f"{t['bugs']} bugs that got into the main code, {t['quiet']} changes nobody had to repair.\n")
     print(f"{'check':24} {'caught':>9} {'share':>6} {'may be':>10}   remarks per quiet change")
     for name, c in sorted(t["checks"].items(), key=lambda x: -len(x[1]["caught"])):
@@ -474,6 +495,13 @@ def report(a, box):
     print("\nBest set of each size:")
     for s in t["sets"]:
         print(f"  {s['caught']} of {t['bugs']}: {' + '.join(s['checks'])}")
+    for name, d in t["drift"].items():
+        if d.get("unjudged"):
+            print(f"\n{name}: its run of {d['day']} was never judged, so there is nothing to compare with.")
+            continue
+        print(f"\n{name} since {d['day']}: {d['had']} caught then, {d['has']} now, of {d['of']}. Lost {', '.join(d['lost']) or 'none'}; gained {', '.join(d['won']) or 'none'}.")
+        if d["lost"] or d["won"]:
+            print("  More than chance." if d["chance"] < 0.05 else "  This could be chance: the same model asked twice also differs.")
     print(f"\nPast every check: {len(t['missed'])}")
     for m in t["missed"]:
         print(f"  {m['id']} {m['bug'][:150]}")
@@ -490,7 +518,7 @@ def report(a, box):
 def page(t):
     rows = "".join(f"<tr><th>{html.escape(n)}</th><td class=n>{len(c['caught'])} of {c['of']}</td><td class=bar><i style='left:{c['range'][0]:.1%};width:{c['range'][1] - c['range'][0]:.1%}'></i><b style='left:{len(c['caught']) / max(1, c['of']):.1%}'></b></td><td class=n>{c['quiet'] / max(1, c['quiet_of']):.1f}</td></tr>"
                    for n, c in sorted(t["checks"].items(), key=lambda x: -len(x[1]["caught"])))
-    miss = "".join(f"<li>{html.escape(m['bug'])} <small>{html.escape(m['title'])}, found after {m['days']} days</small></li>" for m in t["missed"])
+    miss = "".join(f"<li>{html.escape(m['bug'])} <small>{html.escape(m['title'])}, found {'the same day' if m['days'] == 0 else 'after 1 day' if m['days'] == 1 else f"after {m['days']} days"}</small></li>" for m in t["missed"])
     got = t["bugs"] - len(t["missed"])
     return (HERE / "page.html").read_text().replace("{{GOT}}", str(got)).replace("{{BUGS}}", str(t["bugs"])).replace("{{QUIET}}", str(t["quiet"])).replace("{{ROWS}}", rows).replace("{{MISSED}}", miss or "<li>None.</li>").replace("{{N}}", str(len(t["missed"])))
 

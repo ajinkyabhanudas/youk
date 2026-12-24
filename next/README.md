@@ -28,6 +28,10 @@ A mid-size model is enough for this. We had a large model build the same 25 case
 
 The small model was marked in the test before, on the same cases. This is about noticing product regrets, not about who writes better code. When a new model comes out, rerun the test: it may need other words, or no youk.
 
+## The other half: do your checks catch what hurts you?
+
+[`proof/`](proof/README.md) takes the bugs your own history shows, replays the changes that let them in through your linter, scanner or AI reviewer, and counts what each one catches. On 21 real bugs from two open products a cheap AI reviewer caught 6 to 9, a rule-based linter none, and 12 got past everything. It shows the gap. [It does not close it yet](proof/PROTOCOL.md).
+
 ## An example from the test
 
 The owner asked: post a message in the team's commits channel whenever somebody pushes to a branch. The real team later limited this to the main branch,
