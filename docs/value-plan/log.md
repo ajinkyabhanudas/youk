@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Owner: the point is not "did it matter" but how much of the uncertainty somebody answers for is on record. Counted at PostHog, 517 goals: at most 226 name a person, 158 a result, 9 speak of doubt and none gives a chance; 5 have a person, a result and a later answer.
+  youk did not record it either. Added `own` (who, and how sure, before the build; `brief` refuses without it) and `account` (how sure people were against what came of it, never by person). Not shown: that people give honest chances.
+
 - Test 20, does the loop close: PASS. In Healthchecks, a real product, two of two builds from a youk brief recorded both groups exactly and got the right verdict in all three hidden worlds (helps, nothing, harms). Two builds from the bare goal shipped the same panel to everybody, with no way to tell.
   First run of the tool with a live model; it showed three faults, now corrected. Customers were simulated, so this shows that the company would know, not that it earns. Next: real customers.
 
