@@ -30,3 +30,24 @@ The agent may try three times. It sees the replay of rule 2, all of it from befo
 **What this cannot show.** That a true case would have hurt anybody, unless somebody later fixed it. That it holds in another repository. That agents make fewer mistakes once the guard talks back to them; that comes after, if this passes.
 
 **Added before the readings came in.** Two readers judge every item apart from each other. An alarm is a true case only if both say so. "Harmless" and "cannot tell" count against the guard.
+
+## Result: FAIL
+
+34 guards were admitted from 120 past fixes, then run once, unchanged, over 17,501 later changes.
+
+| Mark | Needed | Got | |
+|---|---|---|---|
+| Guards admitted | 10 | 34 | pass |
+| True cases, and guards they came from | 10 from 4 | 37 from 10 | pass |
+| Alarms per 1,000 changes | at most 10 | 4.1 | pass |
+| Alarms that are true cases | 60% | **51%** (37 of 72) | **fail** |
+
+- **Decoys:** the two readers agreed on 130 of 143 items. Both called 7 of 71 decoys (10%) true, so the alarms are far from random, but the readers are not a perfect measure. Both were the same model.
+- **Taken out later:** 21 of 72 flagged lines (29%), 2 of them by a fix. Random lines beside them: 101 of 352 (29%). No difference. Nothing here shows that the team would have acted on an alarm.
+- **Silent guards:** 18 of 34 never spoke in ten weeks.
+
+**What the true cases are.** Mostly old code being moved or rewritten, not new mistakes. 13 of the 37 had only moved from another file in the same change. Of the other 24, 11 are one house idiom (`admin_include_all == "true"`) carried through refactors. Four are clearly fresh mistakes in new code: two team events sent without their group, a streamed export parsed without catching a cut-off line, and an error log that itself fails when the reply is not JSON. Four in ten weeks, from 120 fixes studied, is thin.
+
+**Tried after seeing the result, so it proves nothing until tested on new data:**
+- Ignoring code that only moved within a change (now in `guards.py`): 24 of 55 (44%). Fewer alarms, not better ones.
+- Retiring a guard after its first wrong alarm: 17 of 27 (63%). After the second: 27 of 44 (61%).

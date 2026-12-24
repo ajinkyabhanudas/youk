@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 21 FAILED on one of four marks. 34 checks learned from 120 of PostHog's past fixes, run once over 17,501 later changes: 72 alarms (4.1 per 1,000), 37 true (51%, needed 60%).
+  Worse than the number: only four true cases are clearly fresh mistakes in new code, and flagged lines were taken out later no more often than the lines beside them (29% each). 18 checks never spoke.
+  So checks learned from one team's past are cheap and quiet, but do not carry the product alone. Tried after the fact, unproven: retire a check once it is wrong (61-63%). Details: `next/guards/PROTOCOL.md`.
+
 - Owner: the point is not "did it matter" but how much of the uncertainty somebody answers for is on record. Counted at PostHog, 517 goals: at most 226 name a person, 158 a result, 9 speak of doubt and none gives a chance; 5 have a person, a result and a later answer.
   youk did not record it either. Added `own` (who, and how sure, before the build; `brief` refuses without it) and `account` (how sure people were against what came of it, never by person). Not shown: that people give honest chances.
 
