@@ -26,3 +26,5 @@ Reviewers get builds under neutral names, never both builds of a feature, and ar
 **Before it began** the gate was tried on 8 of the product's own past changes that this machine can run or nearly run. Two had failing tests on this machine. Of the other 6 it passed 5; it refused one that changed old tests on purpose, which the spec can now allow. The limit of 1 in 4 unnoticed breaks was set before that and not moved.
 
 **What it can't show.** One product, sixteen builds, one model as builder, saboteur and reviewer. Sabotage on purpose is not the same as ordinary mistakes. The gate reads Python only.
+
+**Corrections to the acceptance tests, made before running them on any build.** Dropped: "renaming a tag to itself changes 0 checks" (the spec leaves it open). Kept, though the writer asked: a recent start or log ping keeps a check from being pruned (the product calls those pings).
