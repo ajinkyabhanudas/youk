@@ -127,10 +127,23 @@ def trace(repo, fix, known):
     return {"change": sha, "by": by, "faults": sorted({(r[1], r[2]) for r in rows if r[0] == sha})}, None
 
 
+def later_fixes(a, fixes):
+    """{source file: the last day a fix touched it}. Every fix, sampled or not, so that quiet means quiet."""
+    days, out = {s: d for s, d, _ in fixes}, {}
+    raw = git(a.repo, "log", "--first-parent", "--no-merges", "--no-renames", "--name-only", f"--since={a.since}T00:00:00Z", f"--until={a.until}T23:59:59Z", "--format=%x00%H")
+    for block in raw.split("\0")[1:]:
+        sha, *paths = block.split()
+        for p in paths if sha in days else ():
+            if p.endswith(SOURCE) and not TEST.search(p):
+                out[p] = max(out.get(p, ""), days[sha])
+    return out
+
+
 def find(a, box):
     commits = log(a.repo, a.since, a.until)
     known = {sha: (day, title) for sha, day, title in commits}
     fixes = [(s, d, t) for s, d, t in commits if FIX.match(t) and not NOT_A_BUG.search(t.split(":", 1)[-1] if ":" in t else t) and not re.match(r"fix\((ci|deps?|tests?|dev\w*)\)", t, re.I)]
+    mended = later_fixes(a, fixes)
     if a.sample and len(fixes) > a.sample:      # tracing is slow in a large history; a sample by hash is not a choice
         fixes = sorted(fixes, key=lambda f: hashlib.sha256(f[0].encode()).hexdigest())[:a.sample]
     why, cases, blamed = collections.Counter(), {}, set()
@@ -157,7 +170,7 @@ def find(a, box):
             else:
                 cases[sha] = {"id": sha[:10], "kind": "bug", "day": known[sha][0], "title": known[sha][1], "added": added, "fix": fix, "fix_title": title,
                               "days": (dt.date.fromisoformat(day) - dt.date.fromisoformat(known[sha][0])).days, **got}
-    # Changes nobody had to repair since: what a check says about these is mostly noise. Same sizes, picked by hash.
+    # Changes in files no later fix touched: what a check says about these is mostly noise. Same sizes, picked by hash.
     still = (dt.date.fromisoformat(a.until) - dt.timedelta(days=a.quiet_days)).isoformat()
     pool_ = sorted((s for s, d, t in commits if s not in blamed and d <= still), key=lambda s: hashlib.sha256(s.encode()).hexdigest())
     quiet = []
@@ -165,7 +178,7 @@ def find(a, box):
         if len(quiet) >= a.quiet:
             break
         added, files = size(a.repo, sha)
-        if a.min_lines <= added <= a.max_lines and files <= a.max_files:
+        if a.min_lines <= added <= a.max_lines and files <= a.max_files and not any(mended.get(p, "") >= known[sha][0] for _, p in touched(a.repo, sha)):
             quiet.append({"id": sha[:10], "kind": "quiet", "change": sha, "day": known[sha][0], "title": known[sha][1], "added": added})
     ordered = sorted(cases.values(), key=lambda c: hashlib.sha256(c["change"].encode()).hexdigest())
     box.put("cases", {"repo": str(pathlib.Path(a.repo).resolve()), "since": a.since, "until": a.until, "commits": len(commits), "fixes": len(fixes), "left_out": why, "cases": ordered + quiet})
