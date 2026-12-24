@@ -6,10 +6,12 @@ they point, it changes, the price follows, and the agreement writes itself.
 **Why this and not the quote page.** In three 2026 surveys of agency owners, finding or winning clients was the top problem (30%, 53% and 74% of those asked, worded differently each time); scope creep was named by 16% in a fourth.
 Many tools write proposals and many make prototypes. A short search found none that joins the client's words, something to touch, the price and the yes.
 **What it takes from youk.** Build for the moment of use, not the request. Name the choices the client may regret before they are built. In test 14, "show it, let them react, correct exactly that" was never rejected (0 of 60 marks), on invented clients.
+**What the tests say.** Judges playing twelve invented clients compared it with a plain "build a prototype" and a written proposal (`test/PROTOCOL.md`). Our own prompt failed twice, the second time by one mark, so `MAKE.md` is now the plain sentence with a fixed reply format and no made-up prices.
+Once every seller gave a real price and date, a plain prototype only tied with a good written proposal. So the seller's facts go in at the start, and web and software sellers come first: that is where showing did best, in a very small sample.
 **What is not known.** Whether it wins more work. No real client has used it. The page counts quotes sent and won, and says to stop after ten if yes does not come at least half as often again. Ten quotes can still move by luck.
 
 - `MAKE.md` makes the first version, `CHANGE.md` corrects it. `page/index.html` carries a copy of both; `tests/test_first_yes.py` keeps them the same.
-- `page/example.json` is one real output of `MAKE.md`, from an invented dog groomer's message, written by a mid-size model in one go.
+- `page/example.json` is one real output of an earlier `MAKE.md`, from an invented dog groomer's message, written by a mid-size model in one go.
 
 ## The web app
 

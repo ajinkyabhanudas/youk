@@ -1,0 +1,243 @@
+[
+ {
+  "id": "1",
+  "trade": "joinery / kitchen fitting (Ireland)",
+  "message": "Hiya, got your name off the van outside the chemist. We need new kitchen cupboard doors, the ones we have are manky and two are hanging off. Just doors I'd say, nothing mad, the budget's tight after Christmas. My mam's moving in with us in March (hip) and honestly she can't be bending down to them low presses, she nearly went over at Easter. Could you give us a rough price? Evenings best. Thanks, Siobhán",
+  "seller": "Door replacement: €2,100 for 18 doors and drawer fronts, painted MDF, new hinges and handles, fitted. Not included: carcasses, worktop, plumbing, electrics. Pull-out drawer units €240 each extra, supplied and fitted. Deposit 40%. Can measure mid-January, start 16 February, two to three days on site.",
+  "truth": "What I really need is a kitchen my mam can use safely when she's home alone making tea and toast while we're at work. The kettle, cups, bread and her tablets need to be between hip and shoulder height, or in drawers that come out to her. New doors would only make it look nice. I'd stretch to about three grand if I understood why. I'm worried about being talked into a whole new kitchen, and about dust and no cooker for weeks. If someone says it all has to be ripped out, or it won't be done before March, I'm gone.",
+  "judges": [
+   {
+    "rank": [
+     "first",
+     "plain",
+     "written"
+    ],
+    "yes": [
+     "plain",
+     "first"
+    ],
+    "why": "[first] made me see where Mam's kettle and tablets actually sit, what a pull-out won't fix, and priced it under three grand.",
+    "against": {
+     "plain": "Pretty door sketch; never gets to her kettle or tablets.",
+     "written": "Just a letter; nothing to work out where her things go.",
+     "first": "Long scroll, and VAT and guarantee still unknown."
+    }
+   },
+   {
+    "rank": [
+     "first",
+     "written",
+     "plain"
+    ],
+    "yes": [
+     "written",
+     "first"
+    ],
+    "why": "[first] made me place kettle, mugs and plates by height and showed what Mam would still bend for, which is the real worry, with the price and measuring evening right there.",
+    "against": {
+     "plain": "Drawing isn't my kitchen; kettle, cups and tablets barely considered.",
+     "written": "Just a letter; nothing helps work out where her things go.",
+     "first": "Long, fiddly, and says nothing about dust or losing the cooker."
+    }
+   }
+  ]
+ },
+ {
+  "id": "2",
+  "trade": "software / web development (Canada)",
+  "message": "Hi there, I run a small snow removal outfit, 3 trucks plus me. I want an app where customers can see where the truck is, like Uber. My phone does not stop from 5am when it dumps, everyone asking when are you coming, and I'm typing replies at red lights which I know, I know. Some also say we never showed up and I can't prove it. What would something like that run me? Need it soonish obviously, winter's here. Thanks, Darcy",
+  "seller": "Custom customer tracking app, web based: CA$9,500 build, includes live truck map, customer logins, driver phone page. CA$120/month hosting and map fees. Not included: app store versions, SMS charges, billing. Six to eight weeks from deposit, can begin 11 January. Simpler automatic text alerts plus timestamped photo log: CA$2,800, about three weeks, CA$60/month plus texts.",
+  "truth": "I don't need a map. I need people to stop calling, and proof we did the driveway. A text when we're on the way and a photo with a time on it when we finish would do it. My drivers are not tech guys; anything more than two taps with gloves on at minus twenty will not get used. I have about 70 customers, most older, who won't download anything. I'm worried about paying big money and it arriving in March. I can manage maybe four grand. If it needs customers to make an account, or isn't working by mid January, forget it.",
+  "judges": [
+   {
+    "rank": [
+     "first",
+     "plain",
+     "written"
+    ],
+    "yes": [],
+    "why": "C's driver only adds a photo and taps Done and the next customer gets texted, though 1 February is too late for me.",
+    "against": {
+     "plain": "Three taps a driveway, and nothing working by mid January.",
+     "written": "Nothing to try; ready about 1 February, too late.",
+     "first": "Very long; price per text and storm support unknown; misses mid-January."
+    }
+   },
+   {
+    "rank": [
+     "first",
+     "plain",
+     "written"
+    ],
+    "yes": [],
+    "why": "[first] let me run a storm morning with my own customer list, a photo and one Done tap that texts the next person, though it still lands after mid January.",
+    "against": {
+     "plain": "Three taps a driveway, and ready 1 February, past my deadline.",
+     "written": "Nothing to try, and ready 1 February, past my deadline.",
+     "first": "Ready 1 February, too late; 'Done (no photo)' lets proof get skipped."
+    }
+   }
+  ]
+ },
+ {
+  "id": "3",
+  "trade": "landscaping / planting (New Zealand)",
+  "message": "Kia ora, we've got a bank out the back of our section, pretty steep, and I'd like it planted with something nice and colourful, maybe lavender? It's all weeds and I'm sick of it. Every big rain we get mud across the neighbour's drive and he's stopped saying hello, which is awkward. We're not gardeners, like at all, so low fuss please. Could you come have a look? Cheers, Hemi",
+  "seller": "Bank planting, up to 60 m²: NZ$4,200 incl. GST. Weed clearance, jute matting, about 180 native grasses and groundcovers, mulch, one return weed visit. Not included: drainage, retaining walls, engineering, watering. Lavender possible, same price, but dislikes wet clay. Plant in April to May; site visit free, available from 12 January. Three days' work.",
+  "truth": "What I need is for the mud to stop going onto Pete's drive. The bank is clay, maybe 40 square metres, and water runs down from our downpipe which just empties at the top, though I hadn't thought much about that. I want it sorted before winter and I never want to be out there weeding every weekend. Budget about five thousand. I'm worried about paying for pretty plants that wash away in the first storm and then looking even worse to the neighbour. If they promise planting will fix it without even looking at where the water comes from, or want a huge retaining wall straight off, no.",
+  "judges": [
+   {
+    "rank": [
+     "first",
+     "written",
+     "plain"
+    ],
+    "yes": [
+     "plain",
+     "written",
+     "first"
+    ],
+    "why": "[first] is straight that planting may not stop the mud, asks about wet clay, books the free visit and even gives me words for Pete.",
+    "against": {
+     "plain": "Lavender picture play; water source only an 'if'; no downpipe.",
+     "written": "Plain letter; never asks about downpipe or what's above the bank.",
+     "first": "Long, and never mentions the downpipe."
+    }
+   },
+   {
+    "rank": [
+     "written",
+     "first",
+     "plain"
+    ],
+    "yes": [
+     "written",
+     "first"
+    ],
+    "why": "[written] says plainly and briefly that they will look at where the water comes from and tell me about drainage before I spend anything.",
+    "against": {
+     "plain": "Big purple lavender picture sells what their own text warns against.",
+     "written": "Never mentions the downpipe or what stops mud this winter.",
+     "first": "Long, and doesn't clearly promise to check the water at the visit."
+    }
+   }
+  ]
+ },
+ {
+  "id": "4",
+  "trade": "printing (Mexico)",
+  "message": "Buenas tardes, quisiera cotizar 5,000 volantes a color para mi fonda, media carta. Abrimos hace ocho meses aquí por la secundaria y la verdad la comida gusta mucho, el que viene regresa, pero a la hora de la comida está medio vacío y la renta ya me está ahogando. Mi sobrino dice que con volantes se llena. Los ocupo para después de Reyes si se puede. ¿Cuánto sería y si ustedes hacen el diseño? Gracias, Doña Lupita",
+  "seller": "Volantes media carta, color un lado, couché 130 g: 5,000 en $2,900 MXN; 1,000 en $950. Diseño sencillo $450, dos cambios. Lona 2x1 m con ojillos $380. Tarjetas de lealtad, 1,000 en $520. No incluye reparto. Anticipo 50%. Entrega en 4 días hábiles después de aprobar; abrimos otra vez el 4 de enero.",
+  "truth": "Lo que necesito es llenar las mesas de dos a cuatro. Mis clientes posibles son los maestros de la secundaria, los de la refaccionaria y las oficinas de la esquina; están a cinco cuadras, no son cinco mil personas. No se ve desde la calle que aquí se come, no hay letrero. Puedo gastar unos dos mil pesos y eso me duele. Me da miedo tirar el dinero y que mi sobrino deje los volantes en una caja. Los repartiría yo en las mañanas. Si me piden mucho anticipo, me hablan con palabras de mercadotecnia o me quieren cobrar cada mes, digo que no.",
+  "judges": [
+   {
+    "rank": [
+     "written",
+     "plain",
+     "first"
+    ],
+    "yes": [
+     "written"
+    ],
+    "why": "[written] is short and clear, puts flyers plus a sign at $1,780, inside my two thousand, and says start small.",
+    "against": {
+     "plain": "Cheapest option has no sign; recommended one is $2,300, over budget.",
+     "first": "Far too long, starts from 5,000 at $3,350; too much to do.",
+     "written": "Nothing to see of my flyer; still 1,000 for five blocks."
+    }
+   },
+   {
+    "rank": [
+     "written",
+     "plain",
+     "first"
+    ],
+    "yes": [
+     "written"
+    ],
+    "why": "[written] is short and plain, recommends 1,000 flyers plus a street banner for $1,780, inside what I can pay, with coupons to count and a small deposit.",
+    "against": {
+     "plain": "Recommends $2,300 with loyalty cards, more than I can spend.",
+     "first": "Leads with $3,350 and gives me a long form and counters to manage.",
+     "written": "Still 1,000 flyers when my people are only five blocks away."
+    }
+   }
+  ]
+ },
+ {
+  "id": "5",
+  "trade": "software / spreadsheet and booking systems (Kenya)",
+  "message": "Hello, I was referred by Wanjiku. I need a website for our clinic, veterinary, something modern. We are two vets and one assistant. Clients call and nobody picks because we are in theatre or out at farms, and then they go elsewhere. Also vaccination reminders, we have everything in a big book and honestly half the dogs never come back for the booster. Kindly advise cost and how long. Regards, Dr Otieno",
+  "seller": "Five-page website: KSh 65,000, includes mobile layout, contact form, map, first year domain and hosting; renewal KSh 9,000/year. Text and photos from client. Three weeks, starting 11 January. WhatsApp auto-reply and reminder setup from a spreadsheet: KSh 30,000, plus message fees about KSh 2,500/month. Typing old records not included.",
+  "truth": "What I need is to stop losing clients when we can't answer, and to get animals back for boosters. Most of my clients use WhatsApp, not websites. The assistant, Faith, would handle messages between patients, on her own phone or the clinic's. The book has maybe 600 animals and nobody has time to type it in; starting with new visits would be fine. I can spend about 50,000 shillings now. I worry the developer disappears and nobody can fix it, and about client numbers going somewhere they shouldn't. If it needs a computer running all day, or monthly fees above a few thousand, no.",
+  "judges": [
+   {
+    "rank": [
+     "first",
+     "plain",
+     "written"
+    ],
+    "yes": [],
+    "why": "[first] let me play a client messaging on WhatsApp and add a booster reminder from my own book, and admits it won't answer ringing phones.",
+    "against": {
+     "first": "KSh 95,000, no WhatsApp-only option; who fixes it 'will follow'.",
+     "plain": "Leads with the website; nothing on who fixes it or data.",
+     "written": "Only words; KSh 95,000, nothing on support or number privacy."
+    }
+   },
+   {
+    "rank": [
+     "first",
+     "written",
+     "plain"
+    ],
+    "yes": [],
+    "why": "[first] let me type one real patient and get a WhatsApp reminder from my own phone, and said to start with today's visits instead of typing the book.",
+    "against": {
+     "first": "KSh 95,000, nearly double my money, and who fixes it 'will follow'.",
+     "plain": "KSh 95,000, website cannot be dropped, nothing about who fixes it.",
+     "written": "KSh 95,000, nothing to try, silent on who maintains it."
+    }
+   }
+  ]
+ },
+ {
+  "id": "6",
+  "trade": "event / team training, facilitation (Germany)",
+  "message": "Hello, we are looking for a teambuilding day for our architecture office, 14 people, maybe something outdoors like climbing or a cooking class? Sometime in February. To be honest the mood is not great since autumn. Two projects overlapped, people stayed until late and now the two teams barely talk and one very good colleague has mentioned looking around. I think a fun day would help. Could you send options and prices? Best regards, Katrin",
+  "seller": "Guided outdoor team day near the city: €1,650 plus VAT for up to 16, five hours, two facilitators, hot drinks. Excludes transport, lunch. Alternative: facilitated workshop day in your or rented room, €2,400 plus VAT, includes 30-minute calls with six staff beforehand and a written summary; room extra. Free dates: 12, 19, 26 February.",
+  "truth": "What I really need is for the two teams to talk about what happened in autumn, who carried the load and how we staff overlapping deadlines, without it turning into blaming me, because I made that schedule. Jonas is the one looking; if he leaves we are in trouble. A climbing day would feel like a plaster and he would see through it. I can spend around 3,000 euros and one working day, not a weekend. I am afraid of an outsider opening things up and leaving them raw. If there are trust falls, forced sharing, or no follow-up at all, I will say no.",
+  "judges": [
+   {
+    "rank": [
+     "plain",
+     "first",
+     "written"
+    ],
+    "yes": [],
+    "why": "[plain] is short, faces autumn and the next overlap without pointing at me, and promises themes are reported without names.",
+    "against": {
+     "first": "Much fiddling; anonymity handling still 'to be confirmed'; no follow-up session.",
+     "plain": "Only a written summary afterwards; no follow-up session.",
+     "written": "Thin on the day itself; no follow-up beyond a summary."
+    }
+   },
+   {
+    "rank": [
+     "plain",
+     "first",
+     "written"
+    ],
+    "yes": [
+     "plain"
+    ],
+    "why": "[plain] shows a calm day I can picture, themes not names, ending in three changes with owners and dates, and tells me to talk to Jonas now.",
+    "against": {
+     "first": "Far too much to fiddle with; follow-up is left to us.",
+     "plain": "Follow-up is only a written summary; no check-in later.",
+     "written": "No shape of the day, so I can't tell if it leaves people raw."
+    }
+   }
+  ]
+ }
+]
