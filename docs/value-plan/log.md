@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- The pick changed: winning the job matters more to these owners than unpaid extras, so the product is now `next/first-yes/`: client's words in, a first version they touch and correct, price, agreement.
+  Built and used end to end with stand-in replies; not yet used by a real client. It counts quotes sent and won, and says stop after ten if it has not moved. The quote page stays as it is, not developed further.
+
 - Test 15: can the changes a client later pays for be named before the quote? youk's prompt FAILED: 39% of 44 real changes in 17 public contracts, plain question 43%, generic checklist 16%. The prompt is dropped.
   Lead, not proof: asking about this job before the quote beats a checklist by 27 points, and those changes carried 59% of the extra money. One warning in five came true.
   Built on the plain question: `next/eval/quote/page/`. It records unpaid extra work as a share of price; keep it only if that halves over five finished jobs. Details in `next/eval/quote/PROTOCOL.md`.
