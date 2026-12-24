@@ -15,6 +15,8 @@ Coding agents have made it cheap to ship. The record of whether it was worth shi
 
 Run `python3 next/bets/bets.py --help`. Python standard library only. It works with any model: set `YOUK_URL`, `YOUK_MODEL`, `YOUK_KEY`, and `YOUK_API=anthropic` for that format. The pages, goals and change titles go to the model you set. Names tagged on the pages are taken out first; other names are not.
 
-**Tried on one real company,** PostHog, which keeps its goals and code public. [The rules, results and limits.](PROTOCOL.md) That run used the same prompts through coding agents; the steps as wired in `bets.py` have so far run only with a stand-in model.
+**The whole loop, on a real product with simulated customers:** [it closes.](PROTOCOL-20.md)
+
+**Tried on one real company,** PostHog, which keeps its goals and code public. [The rules, results and limits.](PROTOCOL.md) That run used nearly the same prompts through coding agents. `bets.py` itself has since run end to end with a live model, on two goals.
 
 **What is not shown.** That following the advice pays. That takes one company, one quarter, and somebody who answers the checks.

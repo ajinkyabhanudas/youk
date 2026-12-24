@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 20, does the loop close: PASS. In Healthchecks, a real product, two of two builds from a youk brief recorded both groups exactly and got the right verdict in all three hidden worlds (helps, nothing, harms). Two builds from the bare goal shipped the same panel to everybody, with no way to tell.
+  First run of the tool with a live model; it showed three faults, now corrected. Customers were simulated, so this shows that the company would know, not that it earns. Next: real customers.
+
 - Test 19, on GitLab's public experiments with real outcomes (72 settled: 53 kept, 19 taken out): FAIL. Knowing the company's past, a model picks winners no better than a coin toss (AUC 0.56; 0.55 without the past).
   So `next/bets` no longer says go or no beforehand. It writes the brief for the coding agent (`brief`) and judges the real counts (`measure`). Checked on a public retail test with 42,600 customers.
   Estimate at PostHog's size, with an assumed $200,000 a person: about $40,000 a bet, some $1.8 million a quarter on bets customers would turn down. Not a saving anybody has made.
