@@ -79,6 +79,18 @@ def test_old_code_that_only_moves_is_not_held_against_a_change(world):
     assert world.m.main(["check", "--repo", str(world.repo), "--book", str(world.book), "HEAD~1"]) == 0
 
 
+def test_code_that_moves_to_another_file_is_not_new(world, capsys):
+    world.admit(GOOD)
+    commit(world.repo, "2026-07-01", "old debt", {"debt.py": "t = clock.now()\n"})
+    commit(world.repo, "2026-07-02", "chore: move it", {"debt.py": "", "views/debt.py": "t = clock.now()\n"})
+    run = ["check", "--repo", str(world.repo), "--book", str(world.book)]
+    assert world.m.main([*run, "HEAD~1"]) == 0
+    commit(world.repo, "2026-07-03", "feat: twice as much", {"views/debt.py": "", "views/new.py": "t = clock.now()\n", "views/other.py": "t = clock.now()\n"})
+    capsys.readouterr()
+    assert world.m.main([*run, "HEAD~1"]) == 1
+    assert "1 to look at" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("body, says", [
     ("    return []", "does not find the mistake"),
     ("    return [2]", "as much after the fix"),
