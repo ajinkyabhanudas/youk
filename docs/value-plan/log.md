@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 15: can the changes a client later pays for be named before the quote? youk's prompt FAILED: 39% of 44 real changes in 17 public contracts, plain question 43%, generic checklist 16%. The prompt is dropped.
+  Lead, not proof: asking about this job before the quote beats a checklist by 27 points, and those changes carried 59% of the extra money. One warning in five came true.
+  Built on the plain question: `next/eval/quote/page/`. It records unpaid extra work as a share of price; keep it only if that halves over five finished jobs. Details in `next/eval/quote/PROTOCOL.md`.
+
 - Test 14: does a build that is liked also move a computed business number? FAIL in three sealed exams: skill `next/both/` 6, 5 and 1 of 10 (needed 8). In the last one plain "build, let him react, correct it" did better, 3 of 10.
   Practice looked like 8 of 10 before the last exam and did not carry over, so invented businesses cannot settle this; it needs one real one. `both` stays out of the plugin.
   Held in all three: build, react, correct was never rejected (0 of 60 marks); asking questions first was (14 of 40). Details in `next/eval/sim/PROTOCOL.md`.

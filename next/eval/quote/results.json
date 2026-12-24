@@ -1,0 +1,2763 @@
+[
+ {
+  "id": "a01",
+  "kind": "school renovation after flood damage",
+  "place": "Monmouth County, New Jersey (Sandy Hook)",
+  "scope": "General construction contract for repairs and alterations to the buildings of the Marine Academy of Science and Technology (MAST), a county vocational high school at Sandy Hook, after flood damage. The work covers several school buildings, including classrooms and support rooms, and starts with removing ceiling tiles and grids in most buildings. Separate contractors handle electrical panels and wiring, HVAC units and plumbing. The aim is to have the buildings ready for students and staff to return for the September school opening. Contract: $3,576,000.",
+  "contract": 3576000,
+  "source": [
+   "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/4799/mcvsd/4535312/Agenda_9-17-13.pdf",
+   "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/4799/mcvsd/4535299/Supt_Rpt_4-16-13.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Install, wire and set up 29 TVs and 19 projectors furnished by the Owner",
+    "why": "Base contract included only mounting brackets; devices were to be furnished and installed by the Owner",
+    "amount": 29436,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Additional electrical work and repairs, including power poles, wiring computer tables and replacing window shade and lighting controls",
+    "why": "Owner requested it during the project",
+    "amount": 18307,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Extra landscaping: bed cleanup, dead shrub removal, new plantings and edging repair",
+    "why": "Beyond base contract, as directed by the Owner",
+    "amount": 15477,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "New carpet in Building 305",
+    "why": "To match new carpet in the other buildings; the existing carpet was old and worn though not flooded",
+    "amount": 15296,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      4,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Flood-damaged materials and mold found beyond ceilings once walls and floors are opened.",
+     "because": "Flood damage, and work starts by removing ceiling tiles and grids.",
+     "ask": "Has anyone surveyed for moisture and mold behind walls and under floors?",
+     "line": "Removal and replacement of concealed wet or moldy material is excluded and billed at $___ per square foot."
+    },
+    {
+     "change": "Asbestos or other hazardous material turns up and must be abated before work continues.",
+     "because": "Ceiling, grid and repair demolition in existing school buildings; no survey is mentioned.",
+     "ask": "Can you give us a current hazardous materials survey for every affected building?",
+     "line": "Testing and abatement are excluded; resulting standby time is charged at $___ per day."
+    },
+    {
+     "change": "Overtime and phased turnover demanded to hit the September opening after others slip.",
+     "because": "Fixed school opening, with separate electrical, HVAC and plumbing contractors on the same buildings.",
+     "ask": "Who coordinates the other trades, and what dates must they clear each area?",
+     "line": "Price assumes single-shift work and listed access dates; acceleration is billed at $___ per crew-day."
+    },
+    {
+     "change": "Ceilings reopened and patched again after other contractors' above-ceiling work.",
+     "because": "Ceilings come down while separate contractors replace panels, wiring, HVAC and plumbing.",
+     "ask": "When will each other contractor's above-ceiling work be inspected and ready for close-up?",
+     "line": "Each area's ceiling is installed once; reopening or replacing damaged tile is billed at $___ per square foot."
+    },
+    {
+     "change": "Code upgrades required by the inspector once ceilings are open.",
+     "because": "Older school buildings with flood repairs and alterations; above-ceiling conditions become visible and inspectable.",
+     "ask": "Do the drawings include any upgrades to fire stopping, rated walls, sprinklers or accessibility?",
+     "line": "Code-required upgrades not shown on the contract drawings are priced as change orders at $___ plus materials."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Repair hidden water damage and mold found once ceilings and grids are open",
+     "because": "Flood damage usually extends beyond what is visible before demolition.",
+     "ask": "Has anyone tested for moisture and mold above ceilings and inside walls?",
+     "line": "Concealed water damage, mold remediation and drying are excluded and will be priced by change order once exposed."
+    },
+    {
+     "change": "Replace flooring, wallboard and insulation beyond the listed quantities",
+     "because": "Wicking and delayed failure widen the damaged area after work begins.",
+     "ask": "How high did water reach in each building, and what has been surveyed?",
+     "line": "Quantities are as shown in the bid documents; additional areas are billed at agreed unit prices."
+    },
+    {
+     "change": "Add acceleration, overtime or phasing to hold the September opening",
+     "because": "The school date is fixed, while discoveries and other contractors can slip.",
+     "ask": "If work slips, which buildings must open first, and is overtime funded?",
+     "line": "Price assumes standard working hours and the stated sequence; acceleration or resequencing is extra."
+    },
+    {
+     "change": "Patch, open and close work for the electrical, HVAC and plumbing contractors",
+     "because": "Separate prime contracts leave gaps over cutting, patching and ceiling reinstallation.",
+     "ask": "Who coordinates the other trades, and who pays for cutting and patching?",
+     "line": "Cutting, patching and rework caused by separate contractors is excluded unless specifically listed."
+    },
+    {
+     "change": "Add flood-resistant materials or code and accessibility upgrades to repaired areas",
+     "because": "Officials, insurers or FEMA may require more than like-for-like replacement.",
+     "ask": "Are insurance, FEMA or code officials requiring mitigation upgrades beyond replacement in kind?",
+     "line": "Repairs are priced as replacement in kind; code-required or mitigation upgrades are additional."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Hidden damage behind walls or floors gets added for replacement",
+     "because": "Flood water wicks farther than first inspections show",
+     "ask": "Who decides the removal limit after walls are opened, and how is it priced?",
+     "line": "Damage concealed at the time of pricing is excluded and will be billed at agreed unit rates."
+    },
+    {
+     "change": "Additional mold testing and remediation beyond the original areas",
+     "because": "Growth often appears after demolition or in humid weeks",
+     "ask": "Who is hiring the hygienist, and what clearance standard applies?",
+     "line": "Mold testing and remediation outside the listed areas are added by written change order."
+    },
+    {
+     "change": "Code upgrades required once the permit office reviews repairs",
+     "because": "Substantial damage can trigger accessibility, electrical or floodproofing requirements",
+     "ask": "Has the building official said whether the damage counts as substantial?",
+     "line": "Code-required upgrades not shown in the documents are excluded from this price."
+    },
+    {
+     "change": "Better finishes or layouts substituted for like-for-like replacement",
+     "because": "Staff see rebuilding as the chance to improve",
+     "ask": "Is this restoring what existed, or are improvements wanted and funded separately?",
+     "line": "The price covers like-for-like replacement; improvements are priced separately before work proceeds."
+    },
+    {
+     "change": "Schedule compressed or phased around students returning",
+     "because": "School calendars drive dates more than construction logic",
+     "ask": "Which dates are fixed, and which areas must be occupied during work?",
+     "line": "Overtime, temporary classrooms or resequencing to meet revised dates are extra."
+    }
+   ]
+  }
+ },
+ {
+  "id": "a02",
+  "kind": "park-and-ride parking lot",
+  "place": "Placerville, California",
+  "scope": "Construction of Phase II of the Placerville Station park-and-ride, next to the existing 55-stall Park and Bus lot at Mosquito Road and Clay Street. The project includes at least 50 new parking spaces, bicycle and pedestrian facilities, and improvements to Mosquito Road, Locust Avenue and Clay Street. It serves transit riders, cyclists and pedestrians and is delivered by the City with federal transit funding passed through the regional transit district. Construction contract: $1,371,854.",
+  "contract": 1371854,
+  "source": [
+   "https://evogov.s3.us-west-2.amazonaws.com/17/media/425817.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Grade and design adjustments to ADA ramps, a regraded road alignment and crosswalk changes",
+    "why": "City directed them for better drainage and because of cross slope concerns with the original design",
+    "amount": 19721.25,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      4,
+      4
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Remove non-standard drainage inlet and replace it with a 48-inch corrugated metal pipe inlet",
+    "why": "The inlet specified to be protected was actually a saddle inlet over a box culvert, so the planned connection could not be made",
+    "amount": 19522.85,
+    "hidden": true,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "New irrigation mainline, pressure reducing valve, controller and valves",
+    "why": "Irrigation stubs shown on as-builts could not be located",
+    "amount": 16292.24,
+    "hidden": true,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Dimmer switches on the eleven new parking lot lights",
+    "why": "Concerns were raised about brightness after installation",
+    "amount": 13523,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Unsuitable subgrade or buried debris needs over-excavation and replacement under new lot.",
+     "because": "New lot and street improvements; brief mentions no soils investigation.",
+     "ask": "Do you have a geotechnical report covering the new lot and street widening areas?",
+     "line": "Over-excavation of unsuitable or contaminated material is excluded and billed at ___ per cubic yard."
+    },
+    {
+     "change": "Utility poles, boxes or pipes in the street widening must be moved or protected.",
+     "because": "Improvements to three existing streets: Mosquito Road, Locust Avenue and Clay Street.",
+     "ask": "Have utility owners confirmed what moves, who pays, and by what date?",
+     "line": "Relocating or potholing utilities not shown on plans, and resulting delay, is extra at ___ per day."
+    },
+    {
+     "change": "Lot wired for EV chargers, more lighting, cameras or shelter added.",
+     "because": "Transit park-and-ride for riders and cyclists; only spaces and bike/pedestrian facilities are named.",
+     "ask": "Will transit or the City want chargers, cameras, shelters or bike lockers before paving?",
+     "line": "Only electrical work and amenities shown on the bid plans are included; added conduit or equipment is priced at ___."
+    },
+    {
+     "change": "Federal funding paperwork, material certifications or Buy America substitutions cost more than expected.",
+     "because": "Federal transit money passed through the regional transit district.",
+     "ask": "Which federal clauses, Buy America and wage reporting requirements flow down, and who audits them?",
+     "line": "Price includes federal requirements listed in the bid documents only; later-imposed requirements add ___."
+    },
+    {
+     "change": "Existing 55-stall lot must stay open, forcing extra phasing and temporary access.",
+     "because": "New phase sits next to an operating Park and Bus lot used by riders.",
+     "ask": "How many existing stalls and which access points must stay open during construction?",
+     "line": "One construction phasing with up to ___ existing stalls closed is included; further staging is ___ per phase."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Handle unexpected soil, rock or buried debris under the lot and streets",
+     "because": "Foothill excavation next to a rail station often uncovers rock, fill or contamination.",
+     "ask": "What geotechnical and contamination information do you have for this site?",
+     "line": "Rock excavation, unsuitable soil and contaminated material are excluded and priced by unit rate."
+    },
+    {
+     "change": "Relocate or adjust utilities found in conflict with the new work",
+     "because": "Street improvements on three roads commonly meet unmapped or late-relocated utilities.",
+     "ask": "Which utility relocations are confirmed complete, and who owns any that are not?",
+     "line": "Utility relocation and delays from undiscovered or unrelocated utilities are not included."
+    },
+    {
+     "change": "Add EV charging stalls, conduit or solar-ready infrastructure",
+     "because": "Transit parking owners often add charging after award as codes and grants change.",
+     "ask": "Do you expect any EV charging or solar, even as empty conduit?",
+     "line": "EV charging, solar and associated conduit beyond the drawings are excluded."
+    },
+    {
+     "change": "Revise ADA ramps, sidewalk tie-ins and pavement limits on existing streets",
+     "because": "Existing grades rarely match design where new ramps and sidewalks join old pavement.",
+     "ask": "Has anyone field-checked existing grades at the ramps and street tie-ins?",
+     "line": "Grade conflicts requiring redesign or work beyond plan limits will be priced as changes."
+    },
+    {
+     "change": "Change staging or hours to keep the existing lot and bus stop open",
+     "because": "Commuters and transit operators complain once stalls or access are lost.",
+     "ask": "How many existing stalls and which accesses must stay open each day?",
+     "line": "Pricing assumes the staging shown; added phasing, temporary parking or off-hours work is extra."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Unsuitable subgrade needs undercutting and replacement",
+     "because": "Soft soils show up only after stripping",
+     "ask": "Is there a geotechnical report, and who carries poor soil risk?",
+     "line": "Undercut and replacement of unsuitable soil is paid at unit price per cubic yard."
+    },
+    {
+     "change": "Stormwater detention or treatment enlarged during permitting",
+     "because": "Reviewers often require more capacity than concept plans assume",
+     "ask": "Has the drainage authority reviewed the stormwater concept yet?",
+     "line": "Stormwater facilities beyond those shown on the bid drawings are an added cost."
+    },
+    {
+     "change": "Lighting, cameras or emergency call stations added",
+     "because": "Commuter safety concerns surface late",
+     "ask": "What security equipment do police or the transit operator expect?",
+     "line": "Security devices and their conduit are excluded unless listed in this quote."
+    },
+    {
+     "change": "EV chargers or empty conduit requested",
+     "because": "Grant conditions and public pressure change expectations",
+     "ask": "Do any funding sources require charging spaces now or later?",
+     "line": "Electric vehicle charging equipment, service upgrades and conduit are not included."
+    },
+    {
+     "change": "Bus loop, shelters or turning geometry revised",
+     "because": "The transit operator reviews late and brings bigger vehicles",
+     "ask": "Which bus will use this, and has the operator approved the layout?",
+     "line": "Layout changes after approval for transit vehicles or shelters are priced as changes."
+    }
+   ]
+  }
+ },
+ {
+  "id": "a03",
+  "kind": "fit-out of a wash bay into parts storage",
+  "place": "Gilbert, Arizona",
+  "scope": "Job order contract task order to convert an existing vehicle wash bay, out of use for about ten years, at the Town's South Area Service Center into a storage facility for vehicle service and repair parts. The fleet services staff have been keeping these parts in exterior yards at the service center, and the new indoor space is for their use. The project is in the Town's capital improvement program and paid from the General Fund. Original task order amount: $149,558.54.",
+  "contract": 149558.54,
+  "source": [
+   "https://ompnetwork.s3-us-west-2.amazonaws.com/sites/1726/documents/regular_meeting_950_agenda_packet_11_28_2023_6_30_00_pm.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Additional electrical work ('Misc additions')",
+    "why": "Design phase showed more scope was needed to meet all the project's objectives",
+    "amount": 28905,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      5,
+      5
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Evaporative cooling system in the storage area",
+    "why": "Design phase showed it was needed to meet the project's objectives",
+    "amount": 21000,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      4,
+      4
+     ],
+     "plain": [
+      2,
+      2
+     ],
+     "checklist": [
+      5,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Water supply to the evaporative cooler",
+    "why": "Needed for the added cooler",
+    "amount": 7000,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Internet connection in the storage space",
+    "why": "To allow control of parts inventory",
+    "amount": null,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      5,
+      5
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Fire sprinklers, alarm or rated separation required by the change to storage use.",
+     "because": "A vehicle wash bay is changing to parts storage, possibly holding oils, tires or batteries.",
+     "ask": "What exactly will be stored, including oils, tires and batteries, and how high?",
+     "line": "Price excludes fire sprinklers, fire alarm and rated separations; if required, they are added at $___."
+    },
+    {
+     "change": "Floor trench, sump and slopes must be filled and levelled for shelving.",
+     "because": "It was built as a wash bay, with drainage that storage does not want.",
+     "ask": "Should the drains be capped and the floor levelled flat for racks and carts?",
+     "line": "Floor work includes ___ square feet of infill and levelling; further slab correction or drain line work is extra."
+    },
+    {
+     "change": "Shelving, racking and mezzanine added to the scope.",
+     "because": "A storage facility for parts, with nothing said about who supplies storage fixtures.",
+     "ask": "Who buys, installs and anchors the shelving, and is it in this budget?",
+     "line": "Shelving, racking and mezzanines are excluded; supply and installation can be added for $___."
+    },
+    {
+     "change": "Cooling or ventilation added so stored parts don't corrode or overheat.",
+     "because": "An open wet bay becomes indoor storage; climate needs are not stated.",
+     "ask": "Does the room need to be heated, cooled or dehumidified, and to what temperature?",
+     "line": "Price includes ventilation of ___ only; air conditioning or dehumidification is an added $___."
+    },
+    {
+     "change": "Ten-year idle doors, lighting, electrical and roof need replacing, not reusing.",
+     "because": "The bay has been out of use for about ten years.",
+     "ask": "Has anyone tested the doors, power and lights, and checked for leaks and corrosion?",
+     "line": "Existing doors, electrical service and envelope are assumed reusable; replacement is priced separately at $___."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Upgrade fire protection for parts storage, including sprinklers or separation",
+     "because": "Changing a wash bay to storage changes occupancy and hazard classification.",
+     "ask": "Which parts, tires, oils or batteries will be stored, and how high?",
+     "line": "Sprinkler, fire alarm and fire-separation upgrades required by plan review are not included."
+    },
+    {
+     "change": "Add heating, cooling or ventilation to protect the stored parts",
+     "because": "Wash bays are rarely conditioned, and staff notice once parts move indoors.",
+     "ask": "Do any parts or staff need temperature or humidity control inside?",
+     "line": "No heating, cooling or ventilation work is included beyond what is listed."
+    },
+    {
+     "change": "Supply and install shelving, racking or a mezzanine",
+     "because": "Fleet staff will need organized storage, not just an empty room.",
+     "ask": "Who is buying and installing the racking, and what loads will it carry?",
+     "line": "Racking, shelving, mezzanines and their anchorage or permits are excluded."
+    },
+    {
+     "change": "Fill trench drains, level or repair the sloped floor",
+     "because": "Wash bay floors slope to drains and complicate racking and forklifts.",
+     "ask": "Must the floor be level, and can the drains and sump be abandoned?",
+     "line": "Floor leveling, drain or sump abandonment, and slab repairs are excluded unless itemized."
+    },
+    {
+     "change": "Add power, lighting, data or security and replace corroded electrical items",
+     "because": "Ten idle years and wet service leave equipment corroded and undersized.",
+     "ask": "What lighting, outlets, network and access control will fleet staff need?",
+     "line": "Existing electrical service is assumed reusable; new circuits, data and security devices are extra."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Slab drains and slopes must be filled and leveled",
+     "because": "Wash bay floors pitch to drains, unsuitable for shelving",
+     "ask": "How flat does the floor need to be for your racking?",
+     "line": "Floor leveling beyond the stated thickness and drain removal is extra."
+    },
+    {
+     "change": "Moisture mitigation added under new floor finishes",
+     "because": "Years of washing leave the slab and walls saturated",
+     "ask": "May we moisture test the slab before pricing the finish?",
+     "line": "Moisture mitigation is excluded pending test results."
+    },
+    {
+     "change": "Heavier racking or a mezzanine requires structural work",
+     "because": "Parts volume grows once the space is planned",
+     "ask": "What are the heaviest loads and tallest racks you intend to use?",
+     "line": "Slab thickening, footings or mezzanine support are not included."
+    },
+    {
+     "change": "Sprinkler changes for high-piled storage",
+     "because": "Storage height and commodity can change the fire classification",
+     "ask": "What will be stored, and how high?",
+     "line": "Fire sprinkler upgrades required by storage height or commodity are excluded."
+    },
+    {
+     "change": "Heating, ventilation and lighting upgraded for staffed use",
+     "because": "Wash bays are poorly conditioned and lit for people",
+     "ask": "Will someone work in this room all day?",
+     "line": "Mechanical and lighting work is limited to the items listed here."
+    }
+   ]
+  }
+ },
+ {
+  "id": "a04",
+  "kind": "school parking lot and entrance drive",
+  "place": "Pleasant Valley school district, Iowa",
+  "scope": "Resurfacing the parking lot at Pleasant View Elementary School and modifying the entrance drive that leads to it, to deal with traffic that lines up on Crow Creek Road in the afternoon. The award includes the base bid for the entrance drive and parking lot plus an alternate for an extra stacking lane. Designed by IMEG for the school district, for parents, buses and staff using the school. Low bid: $305,087.80 ($265,317.40 base plus $39,770.40 alternate).",
+  "contract": 305087.8,
+  "source": [
+   "https://campussuite-storage.s3.amazonaws.com/prod/1558581/36935742-09df-11e9-a7fa-120325f15f88/2496661/c880514e-53de-11ed-92e8-0a6a5193f519/file/2022%2010%2024%20Supporting%20Information.pdf",
+   "https://campussuite-storage.s3.amazonaws.com/prod/1558581/36935742-09df-11e9-a7fa-120325f15f88/2381332/3fa17572-98d8-11ec-894f-0af7b8c79183/file/2022%2002%2028%20supporting%20information.pdf",
+   "https://campussuite-storage.s3.amazonaws.com/prod/1558581/36935742-09df-11e9-a7fa-120325f15f88/2366727/fac8b4e0-7d5e-11ec-8b29-022c62e5e85b/file/2022%2001%2024%20supporting%20information.pdf"
+  ],
+  "changes": [
+   {
+    "what": "3-inch asphalt overlay instead of 2-inch in the parking lot",
+    "why": "To extend the life of the pavement",
+    "amount": 22627,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Remove unsuitable subgrade under the entry drive and replace with geogrid and aggregate (three change orders)",
+    "why": "Existing subgrade was unsuitable and would have caused early failure",
+    "amount": 16287.04,
+    "hidden": true,
+    "marks": {
+     "youk": [
+      1,
+      1
+     ],
+     "plain": [
+      2,
+      2
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Additional rip rap on the west slope",
+    "why": "To prevent further erosion",
+    "amount": 5928,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Asphalt sidewalk from the basketball court to the existing sidewalk",
+    "why": "To connect the court to the sidewalk",
+    "amount": 480,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      5,
+      5
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Soft base under the lot needs full-depth removal, not just resurfacing.",
+     "because": "Resurfacing of an existing lot; no cores or base testing mentioned.",
+     "ask": "Have you cored or proof-rolled the lot to confirm the base can take new surfacing?",
+     "line": "Base repair beyond surfacing is excluded and charged at ___ per square yard."
+    },
+    {
+     "change": "Work runs into the school year, needing premium time or temporary access.",
+     "because": "School lot and only entrance drive; parents, buses and staff depend on it.",
+     "ask": "What is the last day we may occupy the lot, and the first day we can start?",
+     "line": "Price assumes uninterrupted access from ___ to ___; temporary access or weekend work is extra at ___."
+    },
+    {
+     "change": "Stacking lane doesn't clear the Crow Creek Road queue; they want it longer or reconfigured.",
+     "because": "Purpose is afternoon backup; lane length is an add alternate, not a proven fix.",
+     "ask": "Who has checked the added stacking length against the actual afternoon queue, including the road authority?",
+     "line": "We build the lane as drawn; its traffic performance and any later extension are excluded."
+    },
+    {
+     "change": "Regraded pavement ponds or needs added drains and curb to meet existing grades.",
+     "because": "Lot resurfacing plus a new lane changes paved area and drainage.",
+     "ask": "Is there a survey of existing grades, and does the extra pavement trigger stormwater requirements?",
+     "line": "Drainage structures and regrading not shown on IMEG's drawings are extra at ___."
+    },
+    {
+     "change": "Accessible stalls, ramps and walks must be brought up to current standards.",
+     "because": "Resurfacing a school lot and altering its entrance usually triggers accessibility upgrades.",
+     "ask": "Do the drawings include all accessible stalls, curb ramps and walk connections the inspector will require?",
+     "line": "Accessibility work beyond that drawn, including sidewalk or ramp replacement, is priced at ___."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Extend or reshape the stacking lane after seeing afternoon traffic",
+     "because": "The goal is clearing Crow Creek Road, and the design may not fully do it.",
+     "ask": "How many cars queue today, and what result would you call success?",
+     "line": "The price covers the lane as drawn and does not guarantee off-road queuing."
+    },
+    {
+     "change": "Dig out and replace soft subgrade found under the old pavement",
+     "because": "Resurfacing often reveals failed base, especially where buses turn.",
+     "ask": "Have cores been taken, and where does the pavement fail now?",
+     "line": "Subgrade undercut and replacement are excluded and billed per cubic yard."
+    },
+    {
+     "change": "Fix drainage and ponding by adjusting grades or adding structures",
+     "because": "New surfacing and a wider entrance change where water goes.",
+     "ask": "Where does water stand on the lot or entrance today?",
+     "line": "Drainage structures and regrading beyond the plans are not included."
+    },
+    {
+     "change": "Compress or resequence work around the school calendar",
+     "because": "Weather or late award can push paving into the start of school.",
+     "ask": "What date must the lot be fully usable by buses and parents?",
+     "line": "Price assumes unrestricted summer access; acceleration, temporary access or return visits are extra."
+    },
+    {
+     "change": "Add sidewalks, crosswalks, signs or striping for walking and pickup flow",
+     "because": "Staff and parents often rethink circulation once they see the layout.",
+     "ask": "Who at the school has approved the pickup, bus and pedestrian layout?",
+     "line": "Signage, striping and walks not shown on the plans will be quoted separately."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Pavement repairs extend farther than marked",
+     "because": "Base failure is worse than the surface suggests",
+     "ask": "Have cores been taken, and how are extra repair areas measured?",
+     "line": "Full-depth repairs beyond marked areas are paid at the stated unit price."
+    },
+    {
+     "change": "Bus and parent drop-off circulation redesigned",
+     "because": "Principals and parents weigh in after drawings are done",
+     "ask": "Have the principal and transportation director signed off on the traffic flow?",
+     "line": "Circulation changes after layout approval are billed as additional work."
+    },
+    {
+     "change": "Sidewalks and ramps added or rebuilt for accessibility",
+     "because": "Altering pavement often triggers accessible route requirements",
+     "ask": "Are existing ramps and routes compliant, and who has checked?",
+     "line": "Accessibility work outside the drawn limits is excluded."
+    },
+    {
+     "change": "Work split into phases to keep the entrance open",
+     "because": "Summer windows slip and school starts",
+     "ask": "When must the drive be fully usable, and is partial closure allowed?",
+     "line": "Additional mobilizations, temporary paving or off-hours work are extra."
+    },
+    {
+     "change": "Drainage structures or pipe replacement added",
+     "because": "Old storm lines are found broken once exposed",
+     "ask": "Has the existing storm pipe been camera inspected?",
+     "line": "Repair of existing underground drainage not shown is not included."
+    }
+   ]
+  }
+ },
+ {
+  "id": "a05",
+  "kind": "park bandstand roof",
+  "place": "Watertown, New York",
+  "scope": "Construction of an approximately 1,550 square foot wood frame roof over the existing bandstand in Thompson Park, a city park. The bandstand is used by the public, and money for the project was raised by a volunteer group, the Thompson Park Bandstand Roof Committee. The City accepted the bid of Capital Construction & Development Corp. as a base bid less one deduct alternate and then signed an agreement for the work. Total contract price: $161,933.",
+  "contract": 161933,
+  "source": [
+   "https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/meetings/42/agendas/13922.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Remove the existing concrete slab floor and install 8 inches of crushed stone and a new 4-inch slab",
+    "why": "Requested by the Bandstand Roof Committee after raising more funds; eases column installation and renews a slab that needed replacing",
+    "amount": 24850,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      1,
+      1
+     ],
+     "plain": [
+      1,
+      1
+     ],
+     "checklist": [
+      3,
+      3
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Bandstand posts, floor or foundation need strengthening to carry the new roof.",
+     "because": "A new 1,550 square foot roof goes over an existing bandstand not designed for it.",
+     "ask": "Has an engineer verified the existing structure and soils can carry this roof?",
+     "line": "Price assumes existing structure and footings are adequate; repairs or new foundations are added at $___."
+    },
+    {
+     "change": "The deducted alternate is added back once more money is raised.",
+     "because": "Award was base bid less a deduct alternate, and volunteers are fundraising.",
+     "ask": "Might the committee want the deducted item restored, and by what date must they decide?",
+     "line": "The deducted alternate can be reinstated for $___ if authorized by ___; later requests are repriced."
+    },
+    {
+     "change": "Lighting, power or sound provisions added for performances.",
+     "because": "A public bandstand gets a new roof, and no electrical work is mentioned.",
+     "ask": "Will the roof need lights, outlets or speakers, even just conduit for later?",
+     "line": "No electrical work is included; lighting, outlets and conduit can be added for $___."
+    },
+    {
+     "change": "Committee asks for different roofing, trim, ceiling or column finishes to match the park.",
+     "because": "A volunteer committee raised the money but the City signed the agreement.",
+     "ask": "Has the committee seen and approved the materials, colours and ceiling finish, and who decides?",
+     "line": "Finishes are as specified and approved by the City before ordering; later changes cost $___ plus materials."
+    },
+    {
+     "change": "Accessible ramp or railing upgrades required when the permit is reviewed.",
+     "because": "Construction on an existing public bandstand; access and guardrails are not mentioned.",
+     "ask": "Has the building official confirmed no ramp, railing or access upgrades are triggered?",
+     "line": "Ramps, railings, stairs and accessibility upgrades are excluded and will be priced separately at $___."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Repair or reinforce the existing bandstand slab and footings for roof loads",
+     "because": "The existing structure was probably never designed to carry a roof.",
+     "ask": "Has an engineer verified the existing foundation, and are soil conditions known?",
+     "line": "Price assumes existing foundations are adequate; reinforcement or new footings are additional."
+    },
+    {
+     "change": "Add lighting and electrical outlets under the new roof",
+     "because": "Once covered, performers and the public will want evening use.",
+     "ask": "Do you want lights, outlets or sound hookups, now or roughed in?",
+     "line": "No electrical work, conduit or fixtures are included."
+    },
+    {
+     "change": "Restore the deducted alternate once more money is raised",
+     "because": "Volunteer committees often keep fundraising to recover cut features.",
+     "ask": "Is the committee still hoping to add the deducted item, and by when?",
+     "line": "The deducted alternate may be reinstated only at a price confirmed at that time."
+    },
+    {
+     "change": "Change roofing material, color, trim or architectural detail",
+     "because": "Donors and committee members often weigh in once framing is visible.",
+     "ask": "Who has final say on appearance, and have samples been approved?",
+     "line": "Changes to approved materials, colors or details after ordering will be priced as change orders."
+    },
+    {
+     "change": "Add gutters, downspouts and drainage around the bandstand",
+     "because": "A new roof concentrates runoff where the public sits and walks.",
+     "ask": "Where should roof water go, and is ponding already a problem there?",
+     "line": "Gutters, downspouts and site drainage are excluded unless shown on the drawings."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Rotted framing or decking replaced once roofing comes off",
+     "because": "Damage is hidden until tear-off",
+     "ask": "How should we price wood we find to be rotten?",
+     "line": "Framing and decking replacement is billed per unit after joint inspection."
+    },
+    {
+     "change": "Historic-appearance materials required instead of the standard product",
+     "because": "Preservation boards or residents object late",
+     "ask": "Does any historic commission need to approve materials or colors?",
+     "line": "Materials beyond those specified, including custom profiles, are an added cost."
+    },
+    {
+     "change": "Columns, railings or floor repairs added",
+     "because": "Scaffolding makes other deterioration obvious",
+     "ask": "Is the scope strictly the roof, or the whole structure?",
+     "line": "Work below the roof framing is excluded from this quote."
+    },
+    {
+     "change": "Ornamental trim, cupola or finial restoration added",
+     "because": "Decorative pieces prove too fragile to reinstall",
+     "ask": "Which ornaments must be saved, and what if one breaks apart?",
+     "line": "Restoring or replicating ornamental elements is priced separately."
+    },
+    {
+     "change": "Completion moved up ahead of a concert or festival",
+     "because": "Event calendars get set without the contractor",
+     "ask": "What events are booked at the bandstand this year?",
+     "line": "Acceleration to meet event dates not stated here is extra."
+    }
+   ]
+  }
+ },
+ {
+  "id": "a06",
+  "kind": "municipal swimming pool and bathhouse",
+  "place": "Watertown, New York",
+  "scope": "General construction contract for a new public swimming pool and bathhouse at Thompson Park, a city park, for use by residents. The City of Watertown accepted Con Tech Building Systems' bid in August 2019 to build the project to its specifications, covering the pool, its mechanical pool systems, the bathhouse building and associated site work. Electrical work is under a separate contract, and the design is by C&S engineers for the City. General contract amount: $2,138,640.",
+  "contract": 2138640,
+  "source": [
+   "https://evocloud-prod3-public.s3.us-east-2.amazonaws.com/meetings/42/agendas/4682.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Changed door schedule: exterior doors on restrooms and Dutch-style doors",
+    "why": "Health Department comments and owner-initiated bathhouse revisions; year-round access to restrooms",
+    "amount": 11110.4,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Added chlorine pump",
+    "why": "Health Department comments and owner-initiated revisions",
+    "amount": 4415,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      4,
+      4
+     ],
+     "plain": [
+      2,
+      2
+     ],
+     "checklist": [
+      2,
+      2
+     ]
+    }
+   },
+   {
+    "what": "Added asphalt walk around the bathhouse",
+    "why": "To accommodate the new exterior restroom doors",
+    "amount": 4250,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Relocate surge tank, with piping and earthwork",
+    "why": "Health Department comments and owner-initiated revisions",
+    "amount": 2640,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      4,
+      4
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Rock, groundwater or bad soil in the pool excavation needs dewatering and replacement.",
+     "because": "Deep new pool excavation in a park; no subsurface information mentioned.",
+     "ask": "Are there borings at the pool location showing water table and rock?",
+     "line": "Rock removal, unsuitable soils and dewatering beyond ___ are extra at unit rates of ___."
+    },
+    {
+     "change": "Gaps between general and electrical contracts: bonding, conduit, controls, pump wiring.",
+     "because": "Electrical is separate; pool mechanical systems sit in the general contract.",
+     "ask": "Who supplies and installs bonding, starters, control wiring and conduit under the pool deck?",
+     "line": "Electrical work, including equipotential bonding and power wiring, is excluded unless listed here: ___."
+    },
+    {
+     "change": "Schedule slips past winter, adding protection, remobilization and missed swim season.",
+     "because": "Accepted August 2019 for outdoor concrete and pool work in Watertown's winters.",
+     "ask": "What date must the pool open, and is winter concrete work expected?",
+     "line": "Winter protection and heating are excluded or capped at ___; acceleration to meet opening is extra."
+    },
+    {
+     "change": "Health department review changes pool equipment, deck, drains or bathhouse fixtures.",
+     "because": "Public pool built to City specifications; no health approval mentioned.",
+     "ask": "Has the health department approved the pool and bathhouse drawings as they stand?",
+     "line": "Changes required by permit or health reviewers after bid are extra at cost plus ___%."
+    },
+    {
+     "change": "Site utilities cost more: water, sewer backwash discharge or service upgrades.",
+     "because": "New pool and bathhouse in a park; site work only loosely described.",
+     "ask": "Are water, sewer and power already at the site with enough capacity for filling and backwash?",
+     "line": "Utility connections are included only to ___ feet from the building; capacity upgrades are excluded."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Over-excavate or dewater for poor soil or groundwater at the pool",
+     "because": "Pool excavations go deep and park sites often hide fill or water.",
+     "ask": "Do borings exist at the pool location, and what is the water table?",
+     "line": "Dewatering, unsuitable soil removal and rock are excluded."
+    },
+    {
+     "change": "Substitute or upgrade filtration, chemical and pump equipment",
+     "because": "Health review and operating staff often revise mechanical pool systems after award.",
+     "ask": "Has the health department approved the pool plans, and who operates it?",
+     "line": "Equipment changes required by regulators or operators after quoting will be priced as changes."
+    },
+    {
+     "change": "Resolve gaps between your work and the separate electrical contract",
+     "because": "Pool bonding, pump controls and conduit often fall between split prime contracts.",
+     "ask": "Who carries bonding, controls wiring and conduit under the deck?",
+     "line": "Electrical work, including bonding and control wiring, is excluded unless listed."
+    },
+    {
+     "change": "Add splash features, shade, deck furnishings or accessibility lifts",
+     "because": "Residents and officials push for amenities as opening approaches.",
+     "ask": "Which amenities were cut to meet budget that may come back?",
+     "line": "Water features, shade structures and furnishings not specified are not included."
+    },
+    {
+     "change": "Extend the schedule and add winter protection to reach opening day",
+     "because": "Fall bid acceptance pushes concrete into winter before a summer opening.",
+     "ask": "When must the pool open, and when can we start excavation?",
+     "line": "Winter heating, protection and acceleration costs are excluded."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Buried piping found leaking and needing replacement",
+     "because": "Pressure tests often happen after the price is set",
+     "ask": "Can we pressure test the piping before the scope is fixed?",
+     "line": "Replacement of piping not identified as failed is excluded."
+    },
+    {
+     "change": "Health department requires new drains, pumps or treatment equipment",
+     "because": "Plan review applies current rules to old pools",
+     "ask": "Has the health department reviewed this scope?",
+     "line": "Equipment or changes required by plan review beyond the drawings are extra."
+    },
+    {
+     "change": "Groundwater or poor soil affects excavation and the shell",
+     "because": "High water tables surprise pool work",
+     "ask": "Is there a recent soil boring with a water level?",
+     "line": "Dewatering and soil correction are not included unless itemized."
+    },
+    {
+     "change": "Splash features, slides or other amenities added",
+     "because": "Public meetings generate wish lists",
+     "ask": "Is the feature list final, and who can add to it?",
+     "line": "Added play features and their utilities are quoted as separate changes."
+    },
+    {
+     "change": "Bathhouse layout changed for family or accessible changing rooms",
+     "because": "User expectations surface during design review",
+     "ask": "What changing room arrangement has the council actually approved?",
+     "line": "Floor plan changes after approval include redesign and construction costs."
+    }
+   ]
+  }
+ },
+ {
+  "id": "a07",
+  "kind": "flooring replacement in a city building",
+  "place": "Dover, Delaware",
+  "scope": "Replace floor tile in the basement and stairwells of Weyandt Hall, a City of Dover building, as part of a budgeted fiscal year 2026 project managed under the Electric Department. Abatement of the old floor tile is handled and priced separately at $15,200. The replacement work was priced by proposal under a Delaware state contract (GSS22108) for city staff and building users. The accepted replacement proposal amount: $39,430.",
+  "contract": 39430,
+  "source": [
+   "https://evogov.s3.us-west-2.amazonaws.com/meetings/27/attachments/71d0848cb1f04f809f552bb57cae7057.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Floor replacement on the second and third floors of the stairwells",
+    "why": "The original proposal did not cover them",
+    "amount": 18620,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      3,
+      3
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Uneven or damaged slab needs grinding, patching and levelling after abatement.",
+     "because": "Old tile is being removed by a separate abatement price, exposing unknown basement concrete.",
+     "ask": "Who leaves the slab ready for new tile, the abatement contractor or us?",
+     "line": "Price includes minor skim only; grinding, mastic removal and levelling are billed at $___ per square foot."
+    },
+    {
+     "change": "Basement moisture requires testing and a vapor barrier or different flooring.",
+     "because": "Basement floor in a city building; no moisture testing is mentioned.",
+     "ask": "Has this basement had water or tiles lifting, and may we test the slab?",
+     "line": "Price assumes slab moisture within flooring limits; mitigation is added at $___ per square foot."
+    },
+    {
+     "change": "Stair treads, nosings and risers added or upgraded.",
+     "because": "Stairwells are included, and they need different parts than flat floor tile.",
+     "ask": "Do you expect new treads, nosings and risers, or tile on landings only?",
+     "line": "Stair work covers ___ treads and ___ landings; other stair components are $___ each."
+    },
+    {
+     "change": "Work moved to nights or done in phases so staff keep access.",
+     "because": "Staff and building users rely on the basement and only stairwells.",
+     "ask": "Can we close stairs and basement areas during normal hours, and for how long?",
+     "line": "Price assumes weekday access to closed areas; after-hours or extra phases are $___ per shift."
+    },
+    {
+     "change": "Moving and reconnecting stored items, shelving and equipment in the basement.",
+     "because": "An occupied Electric Department building's basement; nothing says who clears it.",
+     "ask": "Will the basement be completely empty, including equipment, when abatement starts?",
+     "line": "Owner clears all areas; moving contents or equipment is billed at $___ per hour."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Level or patch the slab and stairs after old tile comes up",
+     "because": "Abatement often exposes damaged concrete and uneven adhesive residue.",
+     "ask": "Who prepares the floor after abatement, and to what standard?",
+     "line": "Floor preparation beyond light patching is excluded and billed separately."
+    },
+    {
+     "change": "Add moisture mitigation before installing basement flooring",
+     "because": "Basement slabs often hold moisture that voids flooring warranties.",
+     "ask": "Has the basement slab been moisture tested, or ever flooded?",
+     "line": "Moisture testing results above manufacturer limits require mitigation at added cost."
+    },
+    {
+     "change": "Replace stair nosings, treads, risers and cove base too",
+     "because": "Old trim looks worn and unsafe beside new tile.",
+     "ask": "Are nosings, treads, risers and wall base to be replaced?",
+     "line": "Only floor tile is included; nosings, treads and base are priced separately unless listed."
+    },
+    {
+     "change": "Phase the work or do it after hours to keep stairs open",
+     "because": "Staff and visitors need access, and stairwells are egress routes.",
+     "ask": "Can any stairwell close during business hours, and for how long?",
+     "line": "Price assumes normal hours with areas fully closed; phasing or after-hours work is extra."
+    },
+    {
+     "change": "Move stored items, shelving and equipment out of the basement",
+     "because": "City basements usually hold files and equipment nobody has planned to move.",
+     "ask": "Who empties the basement rooms, and by what date?",
+     "line": "Areas are to be cleared by the City before arrival; moving contents is not included."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Subfloor leveling and patching beyond normal preparation",
+     "because": "Conditions appear only when old flooring is lifted",
+     "ask": "What floor preparation allowance should we carry?",
+     "line": "Floor preparation beyond the stated allowance is billed per square foot."
+    },
+    {
+     "change": "Asbestos found in old tile or adhesive",
+     "because": "Older public buildings often contain it",
+     "ask": "Is there a hazardous materials survey for these floors?",
+     "line": "Testing and abatement of hazardous materials are excluded."
+    },
+    {
+     "change": "Moisture barrier required after slab testing",
+     "because": "New adhesives fail on damp concrete",
+     "ask": "Has the slab been moisture tested recently?",
+     "line": "Moisture mitigation is an additional item if test results exceed product limits."
+    },
+    {
+     "change": "Furniture, files and equipment moving added",
+     "because": "Departments assume the installer will move everything",
+     "ask": "Who empties rooms and disconnects computers?",
+     "line": "Moving furniture, files and equipment is not included unless listed."
+    },
+    {
+     "change": "Night or weekend work to avoid disrupting offices",
+     "because": "Staff complain once noise and odors start",
+     "ask": "Can rooms be closed during business hours?",
+     "line": "Pricing assumes normal working hours; after-hours work carries a premium."
+    }
+   ]
+  }
+ },
+ {
+  "id": "a08",
+  "kind": "modular preschool building",
+  "place": "South Plainfield, New Jersey",
+  "scope": "Construction of a new Pre-School Annex building for the John E. Riley Elementary School, at 312 Walter Street, delivered by Mobilease Modular Space, Inc. as a modular building with its related site work. The building is for the school district's preschool children and staff. The Board of Education approves the contract and its changes and buys some other items for the building separately. Contract sum before any change orders: $8,256,546 (the sum after the first change order less that change order).",
+  "contract": 8256546,
+  "source": [
+   "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3007/SPSD/3414061/August_16__2023_-_AGENDA_-_Regular_Public_Mt._.pdf",
+   "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3007/SPSD/3412560/MINUTES_-_Regular_Public_Meeting_-_May_10__2023.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Added rear exit access and grading for access from the rear door towards the existing school",
+    "why": "Requested by the building department; also convenience for students",
+    "amount": 27293.54,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Revised storm piping and related site civil work",
+    "why": "Requested by township officials",
+    "amount": 20785,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Remove buried concrete pipe, modify inlet, reset structures and install HDPE piping",
+    "why": "Unforeseen below-grade piping found below the structure elevation",
+    "amount": 31524.13,
+    "hidden": true,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Foundations redesigned for actual soil conditions, with unsuitable fill removed.",
+     "because": "Modular building with site work at an existing school; no soils data mentioned.",
+     "ask": "Do you have borings at the building footprint, and are foundations designed from them?",
+     "line": "Foundations assume ___ psf bearing; rock, fill, groundwater or contaminated soil is extra at ___."
+    },
+    {
+     "change": "Utility connections and service upgrades cost more than the site work allowance.",
+     "because": "Annex is a new building tied to an existing school site.",
+     "ask": "Where do power, water, sewer, fire service and data connect, and is capacity confirmed?",
+     "line": "Utility runs are included to ___ feet; service upgrades, transformers and sprinkler pumps are excluded."
+    },
+    {
+     "change": "Fire alarm, security, intercom and data must integrate with the main school's systems.",
+     "because": "Separate annex for the school, with some items bought separately by the Board.",
+     "ask": "Must the annex systems tie into Riley's existing fire alarm, PA, access control and network?",
+     "line": "Integration with existing school systems is limited to ___; head-end upgrades are extra."
+    },
+    {
+     "change": "Layout or finish changes for preschool rules after modules are already in production.",
+     "because": "Preschool children; education and licensing reviewers have not been mentioned.",
+     "ask": "Who must approve classroom sizes, toilets and fixtures, and have they signed off the plans?",
+     "line": "Design freezes on ___; later changes to factory-built modules are priced at cost plus ___ and extend the schedule."
+    },
+    {
+     "change": "Board-bought items arrive late or don't fit, causing return visits and rework.",
+     "because": "Board of Education buys some other items for the building separately.",
+     "ask": "What is the Board buying, who installs it, and when will we get its specifications?",
+     "line": "Receiving, installing, or providing backing and power for owner-bought items is included only as listed: ___."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Redo site work for foundations, soil or utility connections",
+     "because": "Modular buildings are predictable; the ground and service connections usually are not.",
+     "ask": "Are there borings and confirmed water, sewer and power capacity at Walter Street?",
+     "line": "Unsuitable soil, utility capacity upgrades and off-site connections are excluded."
+    },
+    {
+     "change": "Revise the floor plan or fixtures for preschool program needs",
+     "because": "Teachers often see the layout late and want sinks, toilets or storage moved.",
+     "ask": "Have preschool staff signed off on the room layouts?",
+     "line": "Layout changes after shop drawing approval will carry added cost and time."
+    },
+    {
+     "change": "Add work required by code officials or state education reviewers",
+     "because": "Preschool occupancy brings fire, access and licensing requirements that surface during review.",
+     "ask": "Which approvals are still outstanding, and who is reviewing them?",
+     "line": "Changes required by reviewing agencies beyond the quoted documents are extra."
+    },
+    {
+     "change": "Integrate security, technology, fire alarm and owner-bought items",
+     "because": "Items the Board buys separately need power, backing and coordination.",
+     "ask": "What is the Board buying, and when will specifications arrive?",
+     "line": "Installation, power or blocking for owner-furnished items is excluded unless listed."
+    },
+    {
+     "change": "Extend the schedule or add temporary measures for occupancy",
+     "because": "Board approval cycles and late site work can miss the school opening.",
+     "ask": "What is the latest move-in date, and how often can changes be approved?",
+     "line": "Dates depend on approvals within stated periods; acceleration and storage are extra."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Site utilities and service upgrades grow",
+     "because": "Module price often omits what connects to it",
+     "ask": "Where are water, sewer and power, and who verified capacity?",
+     "line": "Utility extensions and upgrades beyond five feet of the building are excluded."
+    },
+    {
+     "change": "Foundation redesigned after soil results",
+     "because": "Standard foundations assume average soil",
+     "ask": "Who is providing the geotechnical report, and when?",
+     "line": "Foundation changes required by soil conditions are an added cost."
+    },
+    {
+     "change": "Licensing rules force fixture, door or room changes",
+     "because": "Childcare reviewers have specific requirements",
+     "ask": "Has the licensing agency seen the floor plan?",
+     "line": "Changes required by licensing after module drawings are approved are extra."
+    },
+    {
+     "change": "Layout or finishes changed after factory production starts",
+     "because": "Teachers see plans late",
+     "ask": "Who gives final sign-off before fabrication, and by what date?",
+     "line": "Changes after drawing approval include rework fees and schedule extension."
+    },
+    {
+     "change": "Ramps, playground, fencing and canopies added",
+     "because": "Owners assume the building package includes the site",
+     "ask": "What outside the walls do you expect us to provide?",
+     "line": "Site improvements not itemized in this quote are not included."
+    }
+   ]
+  }
+ },
+ {
+  "id": "a09",
+  "kind": "fire station remodel",
+  "place": "Elko County, Nevada",
+  "scope": "Remodel and repair of the existing Spring Creek Fire Station for the Elko County Fire Protection District (project PWP EL-2026-357), by KAP Mechanical Services LLC. The station is used by the district's emergency crews. An earlier round of bidding in 2023 described the remodel as accommodating the addition of the Elko County Ambulance Service in the facility, and those bids were recommended for rejection as far over budget. Original contract amount: $426,000.",
+  "contract": 426000,
+  "source": [
+   "https://granicus_production_attachments.s3.amazonaws.com/elkocounty/3ef82fddf2e8401d041f53e92a7dbaf70.html",
+   "https://granicus_production_attachments.s3.amazonaws.com/elkocounty/2765bcd6cfaed8b0af50100ca2178b3e0.html",
+   "https://granicus_production_attachments.s3.amazonaws.com/elkocounty/56c53436066714869f5cf9504dfec1d80.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Relocate and upgrade the existing electrical panel, reroute conduit and wiring",
+    "why": "Unforeseen conditions found during demolition",
+    "amount": 23912.29,
+    "hidden": true,
+    "marks": {
+     "youk": [
+      5,
+      5
+     ],
+     "plain": [
+      3,
+      3
+     ],
+     "checklist": [
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Ambulance service space returns: bunks, restroom, bay or office added.",
+     "because": "The 2023 remodel was to accommodate the county ambulance service.",
+     "ask": "Will ambulance staff or vehicles use this station, now or within a few years?",
+     "line": "Price covers the fire district's current scope only; ambulance accommodations are a separate change priced at $___."
+    },
+    {
+     "change": "Items cut to meet budget get added back during construction.",
+     "because": "2023 bids were far over budget; this contract is much smaller.",
+     "ask": "What was removed since 2023 that the crews still expect to get?",
+     "line": "Only items listed in the scope are included; restored items are priced individually with ___ markup."
+    },
+    {
+     "change": "Keeping the station in service forces phasing, temporary facilities and extra mobilizations.",
+     "because": "Emergency crews use the station being remodelled.",
+     "ask": "Will crews live and respond from the station during the work?",
+     "line": "Price assumes areas are vacated as scheduled; temporary facilities and added phasing are $___ per week."
+    },
+    {
+     "change": "Code triggers added: sprinklers, accessibility, exhaust capture or separation of living quarters.",
+     "because": "An existing fire station is being remodelled; approvals are not mentioned.",
+     "ask": "Has the building official reviewed the remodel and listed required upgrades?",
+     "line": "Upgrades not shown on permitted drawings, including sprinklers and accessibility, are excluded and priced at $___."
+    },
+    {
+     "change": "Hidden failures in plumbing, wiring, septic or structure added to repairs.",
+     "because": "Repair work on an existing station, deferred since at least 2023.",
+     "ask": "What known leaks, electrical, well or septic problems are not written into the scope?",
+     "line": "Concealed or unlisted repairs are billed at $___ per hour plus materials, after written approval."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Add space or fixtures for ambulance crews and vehicles",
+     "because": "The 2023 round planned ambulance co-location, which may return.",
+     "ask": "Will ambulance staff use this station, now or later?",
+     "line": "Accommodations for ambulance service are excluded unless shown in the current documents."
+    },
+    {
+     "change": "Repair rot, roof, slab or framing damage found during demolition",
+     "because": "Existing rural stations often hide deterioration behind finishes.",
+     "ask": "What is known about the roof, slab, framing and past leaks?",
+     "line": "Concealed structural or water damage is excluded and priced when found."
+    },
+    {
+     "change": "Upgrade electrical service, generator or heating beyond the remodel",
+     "because": "New loads and emergency readiness expose undersized existing systems.",
+     "ask": "Can the existing panel and generator carry the planned equipment?",
+     "line": "Existing services are assumed adequate; capacity upgrades are additional."
+    },
+    {
+     "change": "Bring restrooms, exits and accessibility up to current code",
+     "because": "Remodel permits can trigger upgrades the original scope omitted.",
+     "ask": "Has the building official reviewed the plans, and what did they require?",
+     "line": "Code upgrades not shown on the permitted drawings are extra work."
+    },
+    {
+     "change": "Phase work around crews so the station stays in service",
+     "because": "Emergency crews may need the building and bays throughout construction.",
+     "ask": "Will the station stay occupied and responding during the work?",
+     "line": "Price assumes the stated occupancy; added phasing, temporary facilities or access are extra."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Hidden wiring, plumbing or structure needs correction",
+     "because": "Old stations have undocumented alterations",
+     "ask": "Are there as-built drawings, and may we open areas first?",
+     "line": "Concealed conditions are excluded and will be priced when found."
+    },
+    {
+     "change": "Separate decontamination area or exhaust capture added",
+     "because": "Firefighter health standards raise expectations during design",
+     "ask": "Do you expect cancer-prevention zoning between bays and living areas?",
+     "line": "Decontamination rooms and exhaust capture systems are included only if listed."
+    },
+    {
+     "change": "Seismic, accessibility or sprinkler upgrades triggered by permit",
+     "because": "Essential facilities face stricter code review",
+     "ask": "Has the building official confirmed which upgrades this remodel triggers?",
+     "line": "Code-triggered upgrades not shown on the drawings are extra."
+    },
+    {
+     "change": "Temporary quarters or phasing so crews stay in service",
+     "because": "The station must keep responding during work",
+     "ask": "Where will crews sleep and apparatus park during construction?",
+     "line": "Temporary facilities and additional phasing are excluded."
+    },
+    {
+     "change": "Generator, alerting or radio equipment added to scope",
+     "because": "Separate systems get folded in late",
+     "ask": "Who supplies and installs alerting, radios and backup power?",
+     "line": "Alerting, communications and generator work are by others unless itemized."
+    }
+   ]
+  }
+ },
+ {
+  "id": "b01",
+  "kind": "trail design consultant",
+  "place": "Springdale, Arkansas",
+  "scope": "Professional engineering design services for further phases of Dean's Trail, a city multi-use trail: the Phase 3A extension from Robinson Avenue southward to Don Tyson Parkway and the Phase 3B extension from there to the Lake Fayetteville Trail. The consultant's agreement with the City, first signed in October 2018 and since amended, covers surveying, environmental work, preliminary and final design of the trail, utility items, property acquisition services and bidding services, so that the city can put the trail sections out to construction for public use. Agreement value before the changes recorded here: $1,027,580.",
+  "contract": 1027580,
+  "source": [
+   "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/3541/Springdale/4721704/OFFICIAL_Comm_Agenda_Packet_08.19.2024.doc.pdf"
+  ],
+  "changes": [
+   {
+    "what": "FEMA flood study for Phase 3A",
+    "why": "It had been left out of the original scope",
+    "amount": 71500,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      4,
+      4
+     ],
+     "plain": [
+      4,
+      4
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Redesign of Phase 3A, including removing a creek crossing",
+    "why": "Springdale Water Utilities' new storage facility on the alignment",
+    "amount": 68250,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      5
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Change the Highway 265 crossing from a tunnel to a bridge (geotechnical and structural design)",
+    "why": "City value engineering to reduce construction cost",
+    "amount": 32100,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      3,
+      3
+     ],
+     "plain": [
+      3,
+      3
+     ],
+     "checklist": [
+      4,
+      4
+     ]
+    }
+   },
+   {
+    "what": "Redesign Phase 3B across the City Animal Shelter property",
+    "why": "To eliminate retaining walls and shorten the trail",
+    "amount": 21350,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      2
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "More parcels, appraisals or negotiations for easements than the scope assumed.",
+     "because": "Property acquisition services included for two new trail extensions.",
+     "ask": "How many parcels need acquisition, and who handles holdouts or condemnation?",
+     "line": "Acquisition services cover ___ parcels; each additional parcel is ___, and condemnation support is excluded."
+    },
+    {
+     "change": "Alignment moves after owners or public object, requiring resurvey and redesign.",
+     "because": "Two new corridors to be acquired; alignment approval not mentioned.",
+     "ask": "Is the alignment fixed and approved, or can owners and council still move it?",
+     "line": "One alignment is designed after preliminary approval; later realignment is billed hourly at ___."
+    },
+    {
+     "change": "Road or creek crossing needs a bridge, underpass or signal not originally scoped.",
+     "because": "Trail runs from Robinson Avenue past Don Tyson Parkway to Lake Fayetteville.",
+     "ask": "How should the trail cross Don Tyson Parkway and any drainageways: at grade, signal, or structure?",
+     "line": "Fee includes at-grade crossings only; each bridge, tunnel or signal design is a separate fee of ___."
+    },
+    {
+     "change": "Environmental findings require floodplain studies, permits or extra agency review.",
+     "because": "Environmental work listed; route heads to a lake, extent unchecked.",
+     "ask": "Which funding and permits apply: federal environmental review, floodplain, wetlands, cultural resources?",
+     "line": "Environmental scope is limited to ___; floodplain modeling, individual permits and mitigation are extra."
+    },
+    {
+     "change": "Utility conflicts need relocation design and coordination beyond the listed items.",
+     "because": "Utility items are included but undefined along two new extensions.",
+     "ask": "Which utilities are in the corridor, and who designs their relocation?",
+     "line": "Utility coordination covers ___ conflicts; relocation design by us is priced separately."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Realign the trail where owners resist granting easements",
+     "because": "Property acquisition often forces alignment changes after preliminary design.",
+     "ask": "Which parcel owners have been contacted, and have any objected?",
+     "line": "One alignment is included; redesign after preliminary approval is additional service."
+    },
+    {
+     "change": "Add easements and acquisition services for more parcels",
+     "because": "The parcel count usually grows once design fixes the limits.",
+     "ask": "How many parcels does your budget assume?",
+     "line": "Acquisition services cover a stated parcel count; each extra parcel is billed at unit rate."
+    },
+    {
+     "change": "Redesign a road crossing as a signal, tunnel or bridge",
+     "because": "Public and engineering review often upgrades crossings like Don Tyson Parkway.",
+     "ask": "What crossing type do you expect at Don Tyson Parkway?",
+     "line": "Grade-separated crossings, signal design and structural design are excluded unless listed."
+    },
+    {
+     "change": "Extend environmental, floodplain or cultural resource studies",
+     "because": "Trails near the lake and creeks can trigger added permits and agency review.",
+     "ask": "What funding source and permits will govern environmental review?",
+     "line": "Studies or permits beyond those listed are additional services."
+    },
+    {
+     "change": "Split phases into separate bid packages with revised plans and time",
+     "because": "Cities often re-sequence construction to match available funding.",
+     "ask": "Will 3A and 3B be bid together or separately?",
+     "line": "One bid package is included; additional packages or rebidding are extra."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Alignment rerouted after a landowner refuses access",
+     "because": "Easements are rarely secured at kickoff",
+     "ask": "Which parcels are not yet agreed, and what if one refuses?",
+     "line": "One preferred alignment is included; reroutes are billed as added services."
+    },
+    {
+     "change": "Extra public meetings or presentations requested",
+     "because": "Trails draw neighbor concern",
+     "ask": "How many meetings do you expect, including council sessions?",
+     "line": "The fee includes the listed meetings; each additional one is billed."
+    },
+    {
+     "change": "Environmental, wetland or cultural studies added",
+     "because": "Agencies identify resources during review",
+     "ask": "What has already been screened along the corridor?",
+     "line": "Specialized environmental and cultural studies are excluded."
+    },
+    {
+     "change": "Bridge or boardwalk design added at a crossing",
+     "because": "Field visits reveal wetter or steeper ground",
+     "ask": "Are there known creek, road or rail crossings?",
+     "line": "Structural design of crossings is an additional service."
+    },
+    {
+     "change": "Grant application or grant-format deliverables requested",
+     "because": "Funding opportunities appear mid-project",
+     "ask": "Which funding program do you intend to pursue?",
+     "line": "Grant writing and funder-specific reformatting are not included."
+    }
+   ]
+  }
+ },
+ {
+  "id": "b02",
+  "kind": "street design consultant",
+  "place": "Springdale, Arkansas",
+  "scope": "Design engineering services under a March 2022 agreement for reconstructing about 6,800 linear feet of North 56th Street to a four-lane roadway, about 1,400 linear feet of West County Line Road to three lanes, and about 3,750 linear feet of multi-use trail from Shaw Family Park. The project includes curb and gutter, enclosed storm drainage, shared use paths, sidewalks, driveways, earthwork, pavement marking and signage. A 48-inch water line is being built separately. The work is for the City and road and trail users. Original agreement amount: $1,179,000.",
+  "contract": 1179000,
+  "source": [
+   "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/3541/Springdale/4670808/Reg._City_Council_Committee_Meeting_Packet_08-05-2024.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Roundabout alternative analysis",
+    "why": "Additional design work requested by the City",
+    "amount": 17000,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      3,
+      3
+     ],
+     "plain": [
+      4,
+      4
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Added eastbound right turn lane at the roundabout",
+    "why": "Additional design work requested by the City",
+    "amount": 16000,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      3,
+      3
+     ],
+     "plain": [
+      4,
+      4
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Staking of right-of-way and easements",
+    "why": "Additional design work requested by the City",
+    "amount": 11000,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Detention basin study",
+    "why": "Additional design work requested by the City",
+    "amount": 10800,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      4,
+      4
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Water line conflicts force redesign of storm drainage and profiles.",
+     "because": "A 48-inch water line is being designed or built separately in the project area.",
+     "ask": "Is the water line design final, and who pays if its alignment changes?",
+     "line": "Design assumes the water line drawings dated ___; redesign from its changes is additional service at $___."
+    },
+    {
+     "change": "Extra right-of-way parcels, easements and revisions after owners object to driveways.",
+     "because": "Widening to four lanes with new driveways, paths and drainage.",
+     "ask": "How many parcels need acquisition or easements, and who prepares those documents?",
+     "line": "Includes ___ parcel exhibits; further exhibits or owner-driven revisions are $___ each."
+    },
+    {
+     "change": "Intersection changes: signals, turn lanes or roundabout added after traffic review.",
+     "because": "Lane counts are given but no signals or intersection design.",
+     "ask": "Are signals, roundabouts or a traffic study needed at any intersection, including with the county road?",
+     "line": "Traffic study, signal and roundabout design are excluded and available for $___."
+    },
+    {
+     "change": "Detention or larger outfalls required once drainage is modelled.",
+     "because": "Enclosed storm drainage replaces what is there, with more pavement; no detention mentioned.",
+     "ask": "Where does the storm water discharge, and is detention required?",
+     "line": "Design assumes existing outfalls have capacity; detention or downstream improvements are additional at $___."
+    },
+    {
+     "change": "Utility relocations and construction phasing plans require added design and resubmittals.",
+     "because": "A long corridor reconstruction with separate water work and unmentioned existing utilities.",
+     "ask": "Who coordinates private utility relocations and designs traffic control and phasing?",
+     "line": "Includes ___ utility coordination meetings and ___ phasing concept; additional work is $___ per hour."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Redesign to clear conflicts with utilities and the separate water line",
+     "because": "A parallel 48-inch line and relocations often force drainage redesign.",
+     "ask": "Is the water line design final, and who coordinates utility relocations?",
+     "line": "Redesign caused by the water line or utility changes is an additional service."
+    },
+    {
+     "change": "Add or revise right-of-way and easement documents",
+     "because": "Widening and trails often need more land than first assumed.",
+     "ask": "How many parcels need acquisition, and who prepares the legal descriptions?",
+     "line": "Plats, legal descriptions and acquisition support beyond the listed number are additional services."
+    },
+    {
+     "change": "Revise driveways, access or grading after property owner feedback",
+     "because": "Owners object once they see how widening affects their frontage.",
+     "ask": "How many public meetings and owner-driven revisions do you expect?",
+     "line": "One round of revisions after public input is included; further revisions are billed hourly."
+    },
+    {
+     "change": "Change intersection design, turn lanes or add signals or a roundabout",
+     "because": "Traffic updates and development along the corridor shift requirements.",
+     "ask": "Are traffic volumes and intersection controls settled, including any new development?",
+     "line": "Design assumes the agreed lane configuration; signal or roundabout design is additional."
+    },
+    {
+     "change": "Split plans into phases or extend services as schedule slips",
+     "because": "Funding and land acquisition commonly delay or divide road construction.",
+     "ask": "Is construction funded in one package, and when will it be bid?",
+     "line": "Separate bid packages, rebidding and escalation after the stated schedule are additional services."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Project limits extended to another block or intersection",
+     "because": "Problems don't stop at the line drawn",
+     "ask": "What are the exact limits, including side streets?",
+     "line": "Design beyond the stated limits is additional work."
+    },
+    {
+     "change": "Concept reworked after public or council pushback on parking",
+     "because": "Removing parking changes minds late",
+     "ask": "Has council accepted that parking or lanes may be lost?",
+     "line": "One revision round follows concept selection; further redesign is billed."
+    },
+    {
+     "change": "Additional traffic counts or modeling requested",
+     "because": "Skeptics ask for proof",
+     "ask": "What analysis will decision makers need to be convinced?",
+     "line": "Traffic analysis is limited to the locations and periods listed."
+    },
+    {
+     "change": "Utility conflicts require redesign",
+     "because": "Record drawings are often wrong",
+     "ask": "Who is paying for utility locating and survey?",
+     "line": "Redesign due to unrecorded utilities is an additional service."
+    },
+    {
+     "change": "Easement plats and right-of-way documents added",
+     "because": "Design spills past public property",
+     "ask": "Must everything stay inside existing right-of-way?",
+     "line": "Right-of-way documents and acquisition support are excluded."
+    }
+   ]
+  }
+ },
+ {
+  "id": "b03",
+  "kind": "planning study consultant",
+  "place": "Lynnwood, Washington",
+  "scope": "Consulting services for the City's South Lynnwood Sub-Area Plan project, awarded in 2019 after a Request for Proposals. The consultant was engaged to perform public outreach with the neighborhood, deliver a survey of existing conditions in the sub-area, and provide recommendations to the City for the plan. The work supports the City's Development and Business Services department, and the results are intended to guide planning for the South Lynnwood area and its residents and businesses. Original contract amount: $175,000.",
+  "contract": 175000,
+  "source": [
+   "https://granicus_production_attachments.s3.amazonaws.com/lynnwoodwa/101576807d981cef2bd1ea9a7fd1f18b0.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Community engagement shifted to video calls, electronic surveys and other online methods, with scope revised",
+    "why": "Pandemic barriers",
+    "amount": 30930,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      5,
+      5
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Extra outreach meetings, translated materials or another round with residents and businesses.",
+     "because": "Neighborhood outreach is in scope; number and languages of events unstated.",
+     "ask": "How many meetings, in which languages, and who handles venues and mailings?",
+     "line": "Includes ___ public events in ___ languages; each added event is ___."
+    },
+    {
+     "change": "Recommendations must become a full adoptable plan with draft zoning or code changes.",
+     "because": "Deliverable is recommendations \"for the plan\"; who writes the plan is unclear.",
+     "ask": "Do you expect recommendations only, or a finished plan document and code amendments?",
+     "line": "Deliverable is a recommendations report; drafting the plan, code or comprehensive plan amendments is excluded."
+    },
+    {
+     "change": "Added transportation, market or infrastructure analysis beyond the existing conditions survey.",
+     "because": "\"Survey of existing conditions\" sets no topics or depth.",
+     "ask": "Which topics must existing conditions cover, and do any need original modelling or counts?",
+     "line": "Covers ___ topics from existing data; traffic, market or utility modelling is extra."
+    },
+    {
+     "change": "Council or planning commission presentations and repeated revisions after their comments.",
+     "because": "Results guide City planning; elected and appointed bodies are not mentioned.",
+     "ask": "Who must accept the recommendations, and how many times will we present?",
+     "line": "Includes ___ presentations and ___ consolidated rounds of review; more are billed at ___."
+    },
+    {
+     "change": "Schedule stretches, adding project management and restarting outreach.",
+     "because": "Public planning project awarded 2019 with no schedule; in-person outreach at risk.",
+     "ask": "What is the end date, and who pays if the City pauses the work?",
+     "line": "Fee assumes completion by ___; pauses or extensions add ___ per month."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Add more outreach meetings, languages and ways to take part",
+     "because": "Councils and residents often say outreach missed renters or non-English speakers.",
+     "ask": "Which languages and groups must be reached for council to accept results?",
+     "line": "Price includes a stated number of events and languages; more are billed per event."
+    },
+    {
+     "change": "Extend the schedule and attend additional council or commission briefings",
+     "because": "Plans affecting neighborhoods often draw repeated review.",
+     "ask": "How many public body presentations happen before adoption?",
+     "line": "Two briefings are included; further meetings and time extensions are additional."
+    },
+    {
+     "change": "Turn recommendations into a draft plan, code or zoning changes",
+     "because": "Once findings land, staff often want the consultant to write the plan.",
+     "ask": "Who writes the plan and any zoning amendments after our recommendations?",
+     "line": "Deliverables end at recommendations; plan drafting and code amendments are excluded."
+    },
+    {
+     "change": "Add market, housing, displacement or traffic analysis",
+     "because": "Community concerns raised during outreach frequently demand data beyond existing conditions.",
+     "ask": "Which topics is the community already worried about?",
+     "line": "Technical studies beyond the existing conditions survey are not included."
+    },
+    {
+     "change": "Move events online or redesign engagement when turnout is weak",
+     "because": "Low or unrepresentative turnout prompts new methods, as 2020 restrictions did.",
+     "ask": "What participation level would you consider enough?",
+     "line": "Redesigning the engagement method after approval will be repriced."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Study area or topics expanded midway",
+     "because": "Stakeholders attach their own issues",
+     "ask": "What questions must this study answer, and which are out?",
+     "line": "Topics and areas not listed in the scope are additional services."
+    },
+    {
+     "change": "More engagement events, surveys or interviews",
+     "because": "Some group says it was not heard",
+     "ask": "Who must be heard before you can adopt this?",
+     "line": "Engagement is limited to the events listed here."
+    },
+    {
+     "change": "Extra draft review rounds with conflicting comments",
+     "because": "Departments comment separately and late",
+     "ask": "Who consolidates comments into one set?",
+     "line": "Two rounds of consolidated comments are included."
+    },
+    {
+     "change": "New data or scenarios requested",
+     "because": "Early findings raise follow-up questions",
+     "ask": "How many scenarios do you need compared?",
+     "line": "Additional scenarios or data collection are billed at hourly rates."
+    },
+    {
+     "change": "Adoption hearings and revisions continue past schedule",
+     "because": "Political calendars and elections cause delays",
+     "ask": "Which bodies adopt this, and when?",
+     "line": "Work after the stated end date is billed at current rates."
+    }
+   ]
+  }
+ },
+ {
+  "id": "b04",
+  "kind": "tourism marketing",
+  "place": "Benicia, California",
+  "scope": "Tourism marketing and public relations services for the City of Benicia under a two-year agreement with a digital agency, which replaced the firm that had provided these services since 2008. The services continue the City's tourism promotion program, a City Council priority reaffirmed in its Business Development Action Plan, and carry out the City's strategic tourism marketing actions to bring visitors to Benicia and support local businesses. Contract amount: $100,000 over two years.",
+  "contract": 100000,
+  "source": [
+   "https://granicus_production_attachments.s3.amazonaws.com/benicia/aa1fba944da45221bf8d4aaf4b9ac42f0.pdf",
+   "https://granicus_production_attachments.s3.amazonaws.com/benicia/13b741ddd137eaaa14b7da8beefc9dcf0.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Refresh of the VisitBenicia.org website (amendment of up to $55,671.50 also covers continued marketing)",
+    "why": "To align it with the EscapebytheBay.com site created for pandemic crisis response",
+    "amount": null,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      3,
+      3
+     ],
+     "plain": [
+      2,
+      2
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Council wants proof of visitor and business results, with new reporting.",
+     "because": "A Council priority meant to bring visitors and support local businesses.",
+     "ask": "What numbers will you show Council to call this a success?",
+     "line": "Includes a ___ report on agreed web, social and media measures; visitor or economic impact studies cost $___."
+    },
+    {
+     "change": "Paid advertising spend expected from within the fee.",
+     "because": "$100,000 over two years for marketing and PR, with no ad budget stated.",
+     "ask": "Does the $100,000 include media buys, and if so how much?",
+     "line": "Fee covers services only; advertising spend is billed separately against an approved budget of $___."
+    },
+    {
+     "change": "Website rebuild or fixes added after the handover.",
+     "because": "A new agency replaces a firm in place since 2008.",
+     "ask": "Who owns the website, accounts and content, and will the old firm hand them over?",
+     "line": "Includes content updates to the existing site; migration or rebuild is quoted separately at $___."
+    },
+    {
+     "change": "Extra original photography and video requested because existing assets are weak or unlicensed.",
+     "because": "Long incumbent's material may not transfer, and no content production is named.",
+     "ask": "What photos and video do you own the rights to use today?",
+     "line": "Includes ___ shoot days per year; additional photo or video production is $___ per day."
+    },
+    {
+     "change": "Local businesses and events ask for promotion, posts and extra meetings.",
+     "because": "The work supports local businesses and follows a city action plan with many stakeholders.",
+     "ask": "Who approves content, and can businesses or groups send requests to us directly?",
+     "line": "Includes one city approver, ___ posts and ___ meetings monthly; other requests are $___ per hour."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Add content, social posts and events beyond the planned volume",
+     "because": "Local businesses and officials bring new requests all year.",
+     "ask": "How many posts, releases and campaigns do you expect each month?",
+     "line": "Deliverables are capped at the listed monthly quantities; extra work is billed hourly."
+    },
+    {
+     "change": "Build or overhaul the tourism website",
+     "because": "A new agency usually exposes weaknesses in the existing site.",
+     "ask": "Is website redesign or hosting expected within this budget?",
+     "line": "Website design, development and hosting are excluded."
+    },
+    {
+     "change": "Move money into paid advertising or add ad spend",
+     "because": "Visitor goals push clients to want reach quickly.",
+     "ask": "Does the $100,000 include media buys, photography and other pass-through costs?",
+     "line": "Media spend and third-party costs are billed separately from agency fees."
+    },
+    {
+     "change": "Add reporting that shows visitor and business impact",
+     "because": "Council priorities invite questions about return on the money.",
+     "ask": "What numbers will Council expect to see, and how often?",
+     "line": "Standard monthly reporting is included; economic impact studies and visitor research are extra."
+    },
+    {
+     "change": "Commission new photography and video",
+     "because": "Old or unlicensed imagery rarely satisfies a new campaign.",
+     "ask": "What photos and video do you own with usage rights?",
+     "line": "Original photo and video production is quoted separately."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Extra rounds of creative revisions",
+     "because": "Many stakeholders have tastes and vetoes",
+     "ask": "Who has final approval on creative work?",
+     "line": "Two revision rounds are included per deliverable."
+    },
+    {
+     "change": "New channels or formats requested",
+     "because": "A competitor or board member spots a platform",
+     "ask": "Which channels are in, and what would you drop to add one?",
+     "line": "Channels and formats not listed are quoted separately."
+    },
+    {
+     "change": "Additional photo or video shoots",
+     "because": "Seasons and new attractions aren't covered by existing images",
+     "ask": "What usable photography do you already own?",
+     "line": "The fee covers the listed shoot days only."
+    },
+    {
+     "change": "Media spend shifted or campaign extended midstream",
+     "because": "Visitor numbers prompt quick reactions",
+     "ask": "Is the advertising budget separate from our fee?",
+     "line": "Media buying costs are separate, and campaign extensions are billed."
+    },
+    {
+     "change": "More reporting and proof of economic impact",
+     "because": "Funders ask what the money produced",
+     "ask": "What results will your board expect to see?",
+     "line": "Custom attribution studies and extra reports are not included."
+    }
+   ]
+  }
+ },
+ {
+  "id": "b05",
+  "kind": "wayfinding signage",
+  "place": "Grand Rapids, Michigan",
+  "scope": "Fabrication and installation of Phase D of a new downtown wayfinding signage system for the Downtown Development Authority, covering active work zones and areas outside Center City. The system was designed separately by consultants to be more pedestrian focused, serve a broader range of users, allow easier maintenance and updating, and align street and skywalk wayfinding. The sign vendor already holding the earlier phase agreement quoted the work, with installation planned from August to October 2023. Quoted amount: $165,056.",
+  "contract": 165056,
+  "source": [
+   "https://s3.amazonaws.com/downtowngr.org/ourwork/DDA-Agenda-Packet-June-2023.pdf",
+   "https://s3.amazonaws.com/downtowngr.org/ourwork/DDA-Agenda-Packet-SEPT-2023.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Phase D expansion: 12 new signs, remediation of old sign locations and new masonry bases",
+    "why": "A coordination walkthrough identified opportunities to expand and refine the phase",
+    "amount": 96072,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      5,
+      5
+     ],
+     "plain": [
+      4,
+      4
+     ],
+     "checklist": [
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Installation locations blocked by construction; crews remobilize or signs are stored.",
+     "because": "Phase D covers active work zones.",
+     "ask": "Which locations will be clear between August and October 2023, and who confirms that?",
+     "line": "One mobilization included; each return visit is ___ and storage is ___ per month."
+    },
+    {
+     "change": "Footings hit utilities, vaults or basements; signs need relocating or new mounts.",
+     "because": "Downtown sidewalks, skywalks and new areas outside Center City.",
+     "ask": "Who locates utilities and verifies each sign position before we fabricate?",
+     "line": "Price assumes standard footings at surveyed locations; relocations and special mounts are ___ each."
+    },
+    {
+     "change": "Destination names, arrows or maps change after artwork approval or fabrication.",
+     "because": "Wayfinding in changing work zones, designed for easy updating by separate consultants.",
+     "ask": "Who signs off final sign messages, and by what date?",
+     "line": "One proof round; changes after approval are remade at ___ per panel."
+    },
+    {
+     "change": "Permits or private-owner approvals for skywalk and street signs delay installation.",
+     "because": "Street and skywalk signage; skywalks typically have separate building owners.",
+     "ask": "Are right-of-way permits and skywalk owners' permissions already in hand?",
+     "line": "Permits, engineering stamps and owner approvals are by others; resulting delays are chargeable at ___."
+    },
+    {
+     "change": "Sign count or types change as areas outside Center City are finalized.",
+     "because": "New coverage areas; quantity not stated in quote.",
+     "ask": "Is the sign schedule final for every area, including outside Center City?",
+     "line": "Quote covers the attached schedule of ___ signs; additions are at unit prices of ___."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Update sign content, maps and destinations before or after fabrication",
+     "because": "Downtown businesses, street names and attractions change during production.",
+     "ask": "Who approves final message schedules, and by what date?",
+     "line": "One proof round per sign is included; changes after approval are billed."
+    },
+    {
+     "change": "Move sign locations because of utilities, obstructions or permits",
+     "because": "Field conditions downtown rarely match the location plan.",
+     "ask": "Have locations been staked and utilities and right-of-way permits checked?",
+     "line": "Pricing assumes clear, permitted locations; relocation, new footings or redesign are extra."
+    },
+    {
+     "change": "Delay or resequence installation around construction and events",
+     "because": "The work covers active construction zones that may not be ready.",
+     "ask": "Which locations are blocked by construction between August and October 2023?",
+     "line": "Return mobilizations, storage and delayed installs beyond October 2023 are charged."
+    },
+    {
+     "change": "Add or remove signs from the Phase D quantity",
+     "because": "Authorities often adjust counts to fit leftover budget or new gaps.",
+     "ask": "Is the sign count final, or is budget held for more?",
+     "line": "Unit prices apply to quantity changes made before fabrication release."
+    },
+    {
+     "change": "Repair or replace signs damaged by others, or add spares",
+     "because": "Signs in work zones get hit, and maintenance teams ask for spares.",
+     "ask": "Who is responsible for damage after each sign is installed?",
+     "line": "Warranty covers workmanship only; damage, spares and replacements are quoted separately."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Sign count grows after field review",
+     "because": "Walking the routes reveals missed decision points",
+     "ask": "How should we price signs added beyond the schedule?",
+     "line": "Signs above the listed quantity are billed per unit."
+    },
+    {
+     "change": "Destination names and messages changed after approval",
+     "because": "Businesses and departments lobby for inclusion",
+     "ask": "Who decides which destinations appear, and when is that final?",
+     "line": "Message changes after sign-off incur redesign and remake charges."
+    },
+    {
+     "change": "Custom shapes or materials replace the standard family",
+     "because": "Stakeholders want signs that reflect local identity",
+     "ask": "What quality level and budget per sign do you expect?",
+     "line": "Custom fabrication beyond the approved design family is extra."
+    },
+    {
+     "change": "Permits and road agency standards force redesign",
+     "because": "State routes have their own rules",
+     "ask": "Which signs sit in state or county right-of-way?",
+     "line": "Agency-required redesign and permit fees are excluded."
+    },
+    {
+     "change": "Foundations or locations changed for utilities or obstructions",
+     "because": "Buried lines appear at installation",
+     "ask": "Who marks utilities and confirms each location?",
+     "line": "Relocations after layout approval and special footings are extra."
+    }
+   ]
+  }
+ },
+ {
+  "id": "b06",
+  "kind": "urban and landscape design consultant",
+  "place": "Grand Rapids, Michigan",
+  "scope": "Design services to redesign the public alley and pedestrian-way east of Van Andel Arena between Fulton Street and Oakes Street, for the Downtown Development Authority. The consultant team, building on its earlier concept, was to revisit the concept with previous and new stakeholders, then prepare concept refinement, design development, construction documents and bidding services. The space is meant to give downtown pedestrians a new connection near the arena. Original contract amount: $209,100.",
+  "contract": 209100,
+  "source": [
+   "https://s3.amazonaws.com/downtowngr.org/ourwork/DDA-August-2021-Agenda-Packet.pdf",
+   "https://s3.amazonaws.com/downtowngr.org/ourwork/DDA-Agenda-Packet-April-2023.pdf",
+   "https://s3.amazonaws.com/downtowngr.org/ourwork/DDA-Agenda-Packet-SEPT-2023.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Additional utility-related permit and drawing requirements and design modifications",
+    "why": "City review requirements because of city utilities on DDA property",
+    "amount": 29000,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      3,
+      3
+     ],
+     "plain": [
+      3,
+      3
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Simpler, cheaper plaza design for the adjacent RDV property, with kiosk relocated and power revised",
+    "why": "Use of the adjacent property was still being negotiated late in design",
+    "amount": null,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Revised outdoor seating patios for Ionia businesses (planters, lighting, power)",
+    "why": "To meet current and future ground floor business requirements",
+    "amount": null,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "South side of the alley narrowed and redesigned",
+    "why": "Conflicts with the existing RDV parking lot",
+    "amount": null,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "New stakeholders reopen the concept, forcing another round of redesign.",
+     "because": "An earlier concept is being revisited with previous and new stakeholders.",
+     "ask": "Who signs off the concept, and is that sign-off final?",
+     "line": "Includes ___ stakeholder meetings and one concept revision; further rounds are $___ each."
+    },
+    {
+     "change": "Deliveries, trash, fire access and back doors reshape the layout.",
+     "because": "It is a public alley beside an arena, now also a pedestrian way.",
+     "ask": "Which businesses and arena operations need vehicle access, and have they been consulted?",
+     "line": "Design assumes the access requirements confirmed at concept approval; later changes are additional services at $___."
+    },
+    {
+     "change": "Underground utilities, drainage or grades require survey and added engineering.",
+     "because": "An existing downtown alley; no survey or utility investigation is mentioned.",
+     "ask": "Is there a current survey with utilities, and who pays for locating them?",
+     "line": "Topographic survey, subsurface locating and utility relocation design are excluded; available for $___."
+    },
+    {
+     "change": "Redesign to cut costs after the estimate or bids exceed budget.",
+     "because": "Concept predates this phase and no construction budget is stated.",
+     "ask": "What is the construction budget, including contingency?",
+     "line": "One cost estimate per design phase is included; redesign after approved documents or bids is $___."
+    },
+    {
+     "change": "Lighting, art, events power and activation features added during design development.",
+     "because": "Meant as a new pedestrian connection near the arena, inviting wider ambitions.",
+     "ask": "Do you expect feature lighting, public art, event power or gates?",
+     "line": "Includes standard paving, lighting and furnishings; specialty lighting, art and event infrastructure design is $___."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Rework the concept after new stakeholder feedback",
+     "because": "Adding new stakeholders reopens decisions thought settled.",
+     "ask": "Who approves the concept, and can later stakeholders reopen it?",
+     "line": "One concept refinement round is included; redesign after approval is an additional service."
+    },
+    {
+     "change": "Value engineer the design and redo drawings to meet budget",
+     "because": "Alley placemaking concepts often price above the available funds.",
+     "ask": "What is the construction budget, and is it confirmed?",
+     "line": "Redesign after approved design development to reduce cost is billed separately."
+    },
+    {
+     "change": "Add utility, drainage or grading design for conditions found",
+     "because": "Alleys hide crowded utilities and poor drainage.",
+     "ask": "Do you have current survey and utility locates for the alley?",
+     "line": "Utility relocation design and subsurface investigation are excluded."
+    },
+    {
+     "change": "Accommodate deliveries, trash, emergency and arena access requirements",
+     "because": "Adjacent owners and operators surface operating needs late.",
+     "ask": "Which businesses and arena operations depend on the alley daily?",
+     "line": "Changes for access needs not identified during concept review are additional."
+    },
+    {
+     "change": "Add public art, lighting features or programming elements",
+     "because": "A showcase space near an arena attracts new ideas.",
+     "ask": "Are art, specialty lighting or event power expected in the design?",
+     "line": "Public art coordination and specialty lighting design are not included unless listed."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Site boundary or number of spaces expanded",
+     "because": "Adjacent areas look neglected beside the design",
+     "ask": "Can you mark the exact boundary on a plan?",
+     "line": "Design outside the mapped boundary is an additional service."
+    },
+    {
+     "change": "Preferred concept changed after approval",
+     "because": "New leaders or public comment reopen choices",
+     "ask": "Who can reopen an approved concept?",
+     "line": "Revisions after written concept approval are billed hourly."
+    },
+    {
+     "change": "Extra renderings or visuals for fundraising",
+     "because": "Donors and councils respond to pictures",
+     "ask": "How many finished images will you need, and when?",
+     "line": "Only the listed renderings are included."
+    },
+    {
+     "change": "Redesign to cut cost after estimates come in",
+     "because": "Wishes outrun the construction budget",
+     "ask": "What is the construction budget ceiling today?",
+     "line": "Redesign caused by budget reductions is additional work."
+    },
+    {
+     "change": "Construction administration or site visits added",
+     "because": "Clients expect the designer on site during building",
+     "ask": "Do you want us involved during construction, and how often?",
+     "line": "Construction phase services are excluded unless listed."
+    }
+   ]
+  }
+ },
+ {
+  "id": "b07",
+  "kind": "IT consultant",
+  "place": "Port of Seattle, Washington",
+  "scope": "Consultant services to develop Building Information Modeling (BIM) standards for the Port, a long-term owner of a large and varied facility portfolio. The work had five elements: a Port BIM needs assessment, options for one-Port use of BIM, internal BIM processes and procedures, BIM standards and a library, and documentation of Port guidelines and standards. The standards are to guide the models that design and construction teams deliver to the Port. Original authorization: $400,000.",
+  "contract": 400000,
+  "source": [
+   "https://scctv-portals-pos.s3.us-west-2.amazonaws.com/attachments/2020/1888/2020_01_28_SM_6e.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Three new work elements: BIM implementation and transition, staff development and training, and center of expertise development",
+    "why": "The Port lacked in-house experience to apply the standards as it moved to implementation",
+    "amount": 150000,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      4,
+      4
+     ],
+     "plain": [
+      5,
+      5
+     ],
+     "checklist": [
+      4,
+      4
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Standards must extend to asset data handover into maintenance and GIS systems.",
+     "because": "Long-term facility owner; brief stops at design and construction models.",
+     "ask": "Do facilities staff expect model data to feed your maintenance, asset or GIS systems?",
+     "line": "Asset data schemas and integration with facility management or GIS systems are excluded."
+    },
+    {
+     "change": "More department interviews and review rounds to get one-Port agreement.",
+     "because": "\"One-Port use\" implies many divisions with differing needs.",
+     "ask": "Which departments must agree, and who settles disagreements?",
+     "line": "Includes ___ workshops and ___ consolidated review rounds under one Port decision-maker."
+    },
+    {
+     "change": "Library grows: more object types, disciplines and templates for varied facilities.",
+     "because": "\"Standards and a library\" across a large, varied portfolio.",
+     "ask": "Which facility types, disciplines and software versions must the library cover?",
+     "line": "Library is limited to ___ objects for ___ disciplines on one software platform."
+    },
+    {
+     "change": "Training, pilot project and rollout support requested after standards are delivered.",
+     "because": "Five elements end at documentation; no adoption work listed.",
+     "ask": "Who will teach staff and design teams, and will a live project test the standards?",
+     "line": "Training, pilot support and post-delivery updates are excluded, available at ___ per hour."
+    },
+    {
+     "change": "Contract language and BIM execution plan templates needed to bind design and construction teams.",
+     "because": "Standards are meant to govern deliverables from outside teams.",
+     "ask": "Who writes the contract clauses that make consultants and contractors follow these standards?",
+     "line": "One BIM execution plan template is included; contract and procurement language is excluded."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Add more interviews and review rounds across Port divisions",
+     "because": "One-Port standards need buy-in from many departments with differing needs.",
+     "ask": "Which departments must approve, and who breaks ties?",
+     "line": "Includes a set number of workshops and two review rounds per deliverable."
+    },
+    {
+     "change": "Extend standards to asset management, GIS and maintenance system data",
+     "because": "Long-term owners soon want models to feed operations.",
+     "ask": "Must the standards feed your asset or work order systems?",
+     "line": "System integration and data migration are excluded."
+    },
+    {
+     "change": "Pilot the standards on a live project and revise them",
+     "because": "Untested standards meet resistance once design teams must follow them.",
+     "ask": "Do you expect us to support a pilot project?",
+     "line": "Pilot support and revisions after final acceptance are additional services."
+    },
+    {
+     "change": "Write contract language and BIM execution plan templates for consultants",
+     "because": "Standards bind design and construction teams only through contracts.",
+     "ask": "Who turns these standards into contract requirements?",
+     "line": "Procurement and contract language are not included unless listed."
+    },
+    {
+     "change": "Add training, expanded library content and ongoing support",
+     "because": "Staff cannot adopt standards or libraries without help after delivery.",
+     "ask": "Who will maintain the library and train staff after handover?",
+     "line": "Library content is limited to the listed items; training and support are extra."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "More users, devices or sites than stated",
+     "because": "Inventories are usually out of date",
+     "ask": "Can you give us a current device and user list?",
+     "line": "Pricing is based on stated counts; additions are billed per item."
+    },
+    {
+     "change": "Legacy systems need extra migration work",
+     "because": "Old applications and messy data surface mid-project",
+     "ask": "Which old systems must keep working, and who knows them?",
+     "line": "Data cleanup and legacy application remediation are not included."
+    },
+    {
+     "change": "Security or compliance requirements added",
+     "because": "Insurers, auditors or incidents raise the bar",
+     "ask": "What standards do your insurer or auditors require?",
+     "line": "Controls or certifications not named here are quoted separately."
+    },
+    {
+     "change": "Ongoing support and training assumed to be included",
+     "because": "Staff keep calling after go-live",
+     "ask": "Who supports users after handover, and for how long?",
+     "line": "Support beyond the stated period and sessions is billed hourly."
+    },
+    {
+     "change": "Hardware or license costs emerge",
+     "because": "Old equipment can't run the new system",
+     "ask": "Is replacement hardware or licensing already budgeted?",
+     "line": "Hardware, software licenses and subscriptions are excluded unless itemized."
+    }
+   ]
+  }
+ },
+ {
+  "id": "b08",
+  "kind": "storm drain master plan study",
+  "place": "Crescent City, California",
+  "scope": "A Storm Drain Master Plan for a small coastal city, funded by a Community Development Block Grant. The consultant is to assess the stormwater collection system, including field verification of known infrastructure and an update of GIS data, build a linked hydrologic and hydraulic system-wide model with inundation estimates, and prioritize capital improvement projects by risk to reduce nuisance flooding, protect outfall water quality and address capacity, so the City can budget for long-term needs. Agreement not-to-exceed amount: $232,455.",
+  "contract": 232455,
+  "source": [
+   "https://evogov.s3.us-west-2.amazonaws.com/meetings/205/agendas/28173.pdf",
+   "https://evogov.s3.us-west-2.amazonaws.com/meetings/205/agendas/37054.pdf"
+  ],
+  "changes": [
+   {
+    "what": "Update the infrastructure model and evaluate pipe sizing for upcoming street projects",
+    "why": "Street reconstruction about to be built, and City corrections to the mapped system",
+    "amount": 18675,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      0,
+      0
+     ],
+     "plain": [
+      0,
+      0
+     ],
+     "checklist": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "what": "Analyze the October 13, 2025 extreme storm beyond the standard design storms",
+    "why": "An intense storm flooded downtown",
+    "amount": 9997,
+    "hidden": false,
+    "marks": {
+     "youk": [
+      3,
+      3
+     ],
+     "plain": [
+      3,
+      3
+     ],
+     "checklist": [
+      3,
+      3
+     ]
+    }
+   }
+  ],
+  "answers": {
+   "youk": [
+    {
+     "change": "Far more field survey and structure inspection than budgeted, because records are wrong.",
+     "because": "Field verification of known infrastructure and GIS update, with unknown data quality.",
+     "ask": "How many inlets, manholes and pipes exist, and how good is the current GIS?",
+     "line": "Includes field verification of ___ structures; additional survey is $___ each, and CCTV inspection is excluded."
+    },
+    {
+     "change": "Flow monitoring and calibration requested to make model results credible.",
+     "because": "A system-wide model with inundation estimates, but no flow or rainfall data mentioned.",
+     "ask": "Do you have flow, rainfall or high-water records to calibrate against?",
+     "line": "Calibration uses existing records and observations; flow monitoring is excluded, at $___ per site."
+    },
+    {
+     "change": "Tide, sea level rise and climate scenarios added to the model.",
+     "because": "A coastal city with outfalls, planning for long-term needs.",
+     "ask": "Which tide, sea level and design storm scenarios must be modelled?",
+     "line": "Includes ___ scenarios; each additional climate or boundary condition scenario is $___."
+    },
+    {
+     "change": "Smaller pipes and private or upstream drainage pulled into the model.",
+     "because": "'System-wide' is not defined by pipe size or boundary.",
+     "ask": "What minimum pipe size and which areas must the model include?",
+     "line": "Model covers pipes ___ inches and larger within city ownership; extensions are priced at $___."
+    },
+    {
+     "change": "Grant-ready project sheets, concept designs and cost estimates added for top projects.",
+     "because": "Prioritized projects feed city budgeting, and CDBG money will not build them.",
+     "ask": "How developed must each priority project be for budgeting and grant applications?",
+     "line": "Includes planning-level costs for ___ projects; concept design or grant applications are $___ each."
+    }
+   ],
+   "plain": [
+    {
+     "change": "Survey and map more infrastructure where records are missing or wrong",
+     "because": "Field checks usually reveal GIS gaps larger than expected.",
+     "ask": "How complete is your GIS, and how many structures need field verification?",
+     "line": "Field verification covers the stated number of structures; additional survey is billed by unit."
+    },
+    {
+     "change": "Add flow monitoring or calibration to support model results",
+     "because": "Officials question inundation maps that are not checked against real storms.",
+     "ask": "Do you have flow or flood records to calibrate against?",
+     "line": "Flow monitoring and formal calibration are excluded."
+    },
+    {
+     "change": "Add sea level rise and climate scenarios",
+     "because": "Coastal cities and grant reviewers increasingly expect future conditions.",
+     "ask": "Which storms, tide conditions and sea level scenarios must be modeled?",
+     "line": "The listed scenarios are included; each additional scenario is extra."
+    },
+    {
+     "change": "Develop projects further with concept designs, costs and funding applications",
+     "because": "Cities want grant-ready projects once priorities are known.",
+     "ask": "Do you expect the plan's projects to be ready for grant applications?",
+     "line": "Concept design beyond planning-level costs and grant applications are additional services."
+    },
+    {
+     "change": "Add public meetings, council presentations and extra report revisions",
+     "because": "Residents with flooding complaints want their locations addressed.",
+     "ask": "How many meetings and draft review rounds do you expect?",
+     "line": "Price includes the stated meetings and one consolidated round of comments per draft."
+    }
+   ],
+   "checklist": [
+    {
+     "change": "Study area or modeled pipe extent enlarged",
+     "because": "Flooding complaints arrive from outside the original area",
+     "ask": "Which basins and pipe sizes are in the model?",
+     "line": "Modeling beyond the listed basins and pipe sizes is additional."
+    },
+    {
+     "change": "Field survey and inspection to fill missing records",
+     "because": "Pipe inventories are incomplete or wrong",
+     "ask": "How complete is your storm system mapping?",
+     "line": "Survey and camera inspection beyond listed quantities are billed per unit."
+    },
+    {
+     "change": "Additional storm events or future scenarios analyzed",
+     "because": "Council asks about bigger or future storms",
+     "ask": "Which design storms and growth assumptions should we use?",
+     "line": "Scenarios beyond those listed are an additional service."
+    },
+    {
+     "change": "Concept designs or detailed costs for more projects",
+     "because": "Each neighborhood wants its fix drawn",
+     "ask": "How many improvement projects need concept designs?",
+     "line": "Concepts are limited to the stated number of priority projects."
+    },
+    {
+     "change": "Funding, utility fee or permit compliance analysis added",
+     "because": "The plan's price prompts how-to-pay questions",
+     "ask": "Do you expect a stormwater fee or funding study?",
+     "line": "Rate studies, grant applications and permit compliance work are excluded."
+    }
+   ]
+  }
+ }
+]
