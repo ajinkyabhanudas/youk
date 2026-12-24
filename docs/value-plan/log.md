@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Owner: too small; youk is for whole software companies. First yes is dropped (last version in commit 0986f37; its tests stay in `next/eval/first-yes/`). New aim: the loop a software company runs on, from what it bet on to whether that paid.
+  Checked first: Amplitude's agent and PostHog's self-driving already go from product data to pull request, on small fixes. Open, as far as a short search shows: judging a quarter's larger bets, whoever or whatever built them.
+
 - First yes is now a web app (`next/first-yes/app/`): the client opens a link on their phone, changes the version and says yes; the seller prices each change first. Works with any model. Tested with a stand-in model and two browsers; not hosted, no real client yet.
   Tests 16 and 17: would the client pick it? Our prompt FAILED twice, 2 of 12 and 7 of 12 (needed 8). The plain sentence ships. With real prices for all, a plain prototype tied with a written proposal, 6 of 12.
   Learned: the seller's own price and dates matter as much as something to touch, so the app now asks for them. Lead: it did best on software jobs, 4 of 4. Start there.
