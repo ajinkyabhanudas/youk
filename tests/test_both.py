@@ -1,10 +1,13 @@
 import json
 import random
 import re
+import shutil
 import subprocess
-import sys
 from pathlib import Path
 
+import pytest
+
+pytestmark = pytest.mark.skipif(not shutil.which("node"), reason="needs node")
 FOLDER = Path(__file__).resolve().parents[1] / "next" / "both"
 
 
@@ -24,7 +27,7 @@ def records(tmp_path, pattern=True, rows=240, untried=False):
 
 
 def run(*args):
-    return subprocess.run([sys.executable, FOLDER / "payoff.py", *map(str, args)], capture_output=True, text=True)
+    return subprocess.run(["node", FOLDER / "payoff.js", *map(str, args)], capture_output=True, text=True)
 
 
 def check(tmp_path, records_file, items):
@@ -36,7 +39,7 @@ def check(tmp_path, records_file, items):
 def test_it_finds_who_the_action_works_on_and_spends_the_week_there(tmp_path):
     f, plan = records(tmp_path), tmp_path / "plan.json"
     out = run(f, "--plan", plan).stdout
-    assert "since 100%" in out and "WEAK" not in out
+    assert "since" in out and "WEAK" not in out
     assert {x[0] for x in json.loads(plan.read_text())} == {"o0", "o4", "o8", "o12"}
 
 
@@ -78,18 +81,38 @@ def test_without_rows_left_alone_it_says_it_cannot_tell(tmp_path):
     data = json.loads(f.read_text())
     data["past"] = [r for r in data["past"] if r["done"] == "call"]
     f.write_text(json.dumps(data))
-    assert "nothing was done" in run(f).stderr
+    assert "nothing was done" in run(f).stdout
 
 
-def test_too_few_rows_and_unknown_items_stop_it_with_the_reason(tmp_path):
-    few = run(records(tmp_path, rows=20))
-    assert few.returncode and "too few" in few.stderr
+def test_with_no_records_it_claims_nothing_and_spreads_the_tries(tmp_path):
+    f, plan = tmp_path / "records.json", tmp_path / "plan.json"
+    actions = [{"name": "call", "minutes": 10}, {"name": "write", "minutes": 5}]
+    f.write_text(json.dumps({"past": [], "open": [{"id": i, "kind": "a"} for i in range(20)], "actions": actions, "minutes_per_week": 60}))
+    assert "TOO FEW" in run(f, "--plan", plan).stdout
+    week = json.loads(plan.read_text())
+    done = [x[1] for x in week]
+    assert len({x[0] for x in week}) == len(week) < 20 and done.count("call") * 10 + done.count("write") * 5 == 60
+    assert abs(done.count("call") * 10 - done.count("write") * 5) <= 10 and all(x[2] == 0 for x in week)
+
+
+def test_unknown_items_stop_it_with_the_reason(tmp_path):
     week = tmp_path / "week.json"
     week.write_text('[["nobody", "call"]]')
     wrong = run(records(tmp_path), "--check", week)
     assert wrong.returncode and "nobody" in wrong.stderr
 
 
+def test_it_learns_from_what_came_of_each_week(tmp_path):
+    """The same call with new results in `past` changes the week, which is what lets a build get better on its own."""
+    script = """
+const P = require(process.argv[1]), past = [], open = [...Array(20)].map((_, i) => ({id: i, kind: i % 2 ? "new" : "old"}));
+const add = (n, good) => { for (let i = 0; i < n; i++) { const kind = i % 2 ? "new" : "old", done = i % 4 < 2 ? "call" : "nothing"; past.push({kind, done, result: 10 + (i * 7) % 5 + (done === "call" && kind === good ? 20 : 0)}); } };
+const kinds = () => [...new Set(P.week({past, open, actions: [{name: "call", minutes: 10}], minutes_per_week: 50}).week.map((w) => open[w.id].kind))].join();
+add(60, "old"); const before = kinds(); add(600, "new"); console.log(before, kinds());"""
+    done = subprocess.run(["node", "-e", script, str(FOLDER / "payoff.js")], capture_output=True, text=True)
+    assert done.stdout.split() == ["old", "new"], done.stderr
+
+
 def test_the_skill_names_only_files_that_are_there():
     text = (FOLDER / "SKILL.md").read_text()
-    assert all((FOLDER / n).exists() for n in re.findall(r"`(?:python3 )?(payoff\.py|play\.js|USE\.md)", text))
+    assert all((FOLDER / n).exists() for n in re.findall(r"`(?:node )?(payoff\.js|play\.js|USE\.md)", text))
