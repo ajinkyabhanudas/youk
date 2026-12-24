@@ -4,6 +4,11 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Built `next/proof`: takes the bugs a team's own history shows, replays the changes that let them in through any check, and counts catches and noise. Test 24 on real bugs from Healthchecks and PostHog: two of three marks passed.
+  Of 21 bugs a cheap AI reviewer caught 6 to 9; ruff and the learned guards 0. First run had 25: 4 were old bugs in moved code, a tracing fault found afterwards and fixed. Marks come out the same both ways.
+  A page of lessons from earlier escapes gave 9 against 7: within chance, so it does not close the gap yet. A second reading by the same model added nothing.
+  Corrects test 23: the same kind of reviewer stopped 29 of 32 planted flaws but about a third of real ones. Checking code is not solved. Details: `next/proof/PROTOCOL.md`.
+
 - Test 23: the written requirements did not earn their place with the reviewer. With them it stopped 14 of 16 bad readings, without them 15 of 16; neither blocked a good build.
   Without the list, reviewers also found a flaw outside the change 4 of 4 times; with it, 0 of 4 (seen afterwards, and the question was worded differently: a lead only).
   After tests 21 to 23, nothing youk adds to checking code beats one cheap separate reading. What such a reader cannot get from the code is why a thing was built and whether it worked. Details: `next/gate/PROTOCOL-23.md`.

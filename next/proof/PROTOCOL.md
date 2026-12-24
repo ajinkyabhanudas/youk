@@ -27,3 +27,28 @@ If only the third fails, youk can show the gap but this is not how to close it.
 **What it can't show.** Two open source products. These bugs got past the checks those teams already had, so they are harder than average. The older Healthchecks bugs may be known to the model. The judge is a model.
 
 **Changed before any check was run.** Tracing 800 of PostHog's fixes gave 57 candidates. The judges were strict: 11 of the first 40 were accepted (one judge 3 of 20, the other 8 of 20). So all 57 are judged and every accepted one is used, though they will be fewer than 20. The marks stay as they are.
+
+## Result: it shows the gap; the taught page does not close it
+
+**A correction made after the scores were seen.** Reading the misses showed that 4 of the 25 bugs were older: the blamed change had only moved the code. That was a fault in the tracing. The tool now turns such cases down, and a test covers it. Both counts are given; no pass mark changes either way.
+
+| Check | As first run, 25 bugs | Corrected, 21 bugs | Where the share may truly lie | Remarks per quiet change |
+|---|---|---|---|---|
+| reader-taught | 9 | 9 (43%) | 24–63% | 0.2 |
+| reader-1 | 8 | 8 (38%) | 21–59% | 0.2 |
+| reader-2 | 6 | 6 (29%) | 14–50% | 0.2 |
+| rules (ruff) | 1 | 0 | 0–15% | 0.4 |
+| guards (test 21) | 0 | 0 | 0–15% | 0 |
+| all together | 10 | 9 (43%) | | |
+
+The 21 are 7 from Healthchecks, proven by running, and 14 from PostHog, judged; 43 more PostHog cases were turned down. 22 quiet changes. Two judges, apart, agreed on all 94 remarks.
+
+- **Something to show: pass.** The best check catches 43%, and best and worst are 43 points apart.
+- **Can be trusted: pass.** The two plain readings agree on 19 of 21 bugs (75% needed).
+- **Can be acted on: fail.** The taught reader caught 9 against an average of 7. Four more were needed; two is within chance.
+
+**What this corrects.** In tests 22 and 23 the same kind of cheap reviewer stopped 29 of 32 planted flaws. Of real bugs that had reached the main code it caught about a third. The two sets differ in more than that, but concluding from planted flaws that checking code was solved was wrong.
+
+**A second reading by the same model added nothing.** reader-2 found no bug that reader-1 had missed.
+
+**Limits.** Small numbers, two products. These bugs had already got past each team's own checks, so shares are lower than over all bugs. PostHog's cases had to be visible to "a careful reader", which leaves out harder ones. Readers and judges are the same model family. Some remarks counted as "other" may be real faults nobody has fixed.
