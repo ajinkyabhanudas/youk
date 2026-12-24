@@ -121,7 +121,7 @@ def trace(a, bets):
             if b["became"] in ("shipped", "partly") and not b["evidence"]:
                 b["became"] = "unknown"   # nothing to point at, nothing to claim
             b["why"] = str(m.get("why", ""))[:200]
-            if on_page(m.get("answer", ""), later.get(b["page"], "")):
+            if b["became"] != "not" and on_page(m.get("answer", ""), later.get(b["page"], "")):   # not built, so nothing to answer
                 b["answer"] = m["answer"]
     return bets
 
@@ -188,6 +188,12 @@ def find(bets, id_):
     sys.exit(f"No bet called {id_}.")
 
 
+def around(b):
+    """The whole paragraph the goal came from: the reason is usually in the next sentence."""
+    lines = [line.strip().lstrip("-* ") for line in b.get("text", "").splitlines()]
+    return next((line for line in lines if on_page(b["quote"], line)), b["quote"])
+
+
 def brief(a, bets):
     b = find(bets, a.id)
     x = b.get("advice", {})
@@ -196,7 +202,7 @@ def brief(a, bets):
     size = f"- The check needs {needed(a.base, a.lift):,} customers in each group. Do not call it before that.\n" if a.base and a.lift else ""
     print(f"""# {b['goal']}
 
-The team's own words: "{b['quote']}"
+The team's own words: {around(b)}
 
 Build the smallest version that can answer this question: {x['check']}
 
@@ -207,7 +213,8 @@ Build the smallest version that can answer this question: {x['check']}
 - Taking it out again must be one change. Say which.
 - Show that both groups are recorded before anybody outside the team sees it.
 
-Stop and ask if: {x['stop'] or 'the check cannot be recorded'}
+Stop and ask if the check cannot be recorded this way.
+It comes out again if: {x['stop'] or 'the check shows no gain'}
 The answer is due {x['by'] or 'on a date the team still has to set'}.""")
 
 
