@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>First yes</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1513);--ink:light-dark(#10201c,#e9f2ee);--soft:light-dark(#eef5f1,#14231f);--line:light-dark(#c9d8d1,#2c4039);--dim:light-dark(#4b5f58,#a3b8b0);--go:light-dark(#00463c,#e6f5c8);--goink:light-dark(#fff,#10201c)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:19px}p{margin:0 0 12px;max-width:62ch}
+header,section{padding:clamp(20px,3.5vw,44px) max(4vw,16px)}header>*,section>*{max-width:1240px;margin-inline:auto}header{background:#00463c;color:#fff}.soft{background:var(--soft)}.dim{color:var(--dim)}
+label{display:block;font-weight:600;font-size:15px}
+input,textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:46px;margin-top:4px}textarea{resize:vertical}
+button,.btn{font:600 16px system-ui,sans-serif;min-height:46px;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;line-height:1.3}
+.main,button[aria-pressed=true]{background:var(--go);color:var(--goink);border-color:var(--go)}header .main{background:#e6f5c8;color:#10201c;border-color:#e6f5c8}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>label{flex:1 1 160px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:start}
+iframe{display:block;width:100%;height:min(760px,80vh);border:1px solid var(--line);border-radius:10px;background:#fff}.busy iframe{opacity:.4}
+.box{background:var(--soft);border-radius:8px;padding:14px;margin:12px 0}.ch{border-top:1px solid var(--line);padding:12px 0}.ch p{margin-bottom:6px}
+.price{font-size:40px;font-weight:700;line-height:1.1}.nums{display:flex;gap:32px;flex-wrap:wrap;margin:18px auto}.nums b{display:block;font-size:34px;line-height:1.1}
+.says{min-height:1.5em;margin:10px 0 0}
+@media(max-width:900px){.desk{grid-template-columns:minmax(0,1fr)}iframe{height:68vh}}
+</style></head><body>
+<header id="top" hidden><h1>First yes</h1><p>Type what your client said. In about a minute you have a first version they can touch. Send them the link, they change it, you price it, they say yes.</p>
+<label for="said">What the client said</label><textarea id="said" rows="6"></textarea>
+<div class="row" style="margin-top:12px"><label for="price">Your price, if you know it<input id="price" placeholder="£1,800"></label><button class="main" id="make">Make the first version</button></div><p class="says" id="topsays" role="status"></p></header>
+<section id="job" hidden><p id="who" class="dim"></p><h2 id="title"></h2><p id="wait" role="status"></p>
+<div class="desk" id="desk"><div id="stage"><iframe id="view" title="First version" sandbox="allow-scripts"></iframe>
+<div id="react"><div class="row" style="margin-top:12px"><button id="use" aria-pressed="true">Use it</button><button id="point" aria-pressed="false">Point at what is wrong</button></div>
+<div class="box"><label for="words" id="wordslabel">What should be different?</label><textarea id="words" rows="2"></textarea><div class="row" style="margin-top:8px"><button class="main" id="fix">Change it</button><p class="says dim" id="left" style="flex:1"></p></div></div></div></div>
+<div id="side"></div></div><p class="says" id="says" role="status"></p></section>
+<section id="score" class="soft" hidden><h2>Are you winning more?</h2><p>The measure is how many quotes turn into a yes. Start with your last ten, before this.</p>
+<div class="row"><label for="sent">Quotes sent before this<input id="sent" inputmode="numeric"></label><label for="won">How many of those said yes<input id="won" inputmode="numeric"></label><button id="base">Save starting point</button></div>
+<p class="says" id="scoresays" role="status"></p><div class="nums" id="nums"></div><p class="dim" id="rule"></p><div id="jobs"></div></section>
+<section id="foot" class="soft" hidden><p>Do you quote for work too? <a href="/" id="own" style="color:inherit;font-weight:600">Show your own clients a first version</a>.</p></section>
+<script src="/app.js"></script></body></html>

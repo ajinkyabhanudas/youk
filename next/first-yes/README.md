@@ -10,3 +10,19 @@ Many tools write proposals and many make prototypes. A short search found none t
 
 - `MAKE.md` makes the first version, `CHANGE.md` corrects it. `page/index.html` carries a copy of both; `tests/test_first_yes.py` keeps them the same.
 - `page/example.json` is one real output of `MAKE.md`, from an invented dog groomer's message, written by a mid-size model in one go.
+
+## The web app
+
+The page in `page/` keeps everything on the seller's screen. `app/` lets the client open a link on their own phone, with no account: they use it, change it and say yes, and nothing can be agreed while a change has no price. Python standard library only.
+
+```bash
+cd next/first-yes/app
+FY_URL=http://localhost:11434/v1 FY_MODEL=your-model python3 server.py
+```
+
+It works with any model: `FY_API=openai` (the default) for any compatible endpoint, or `FY_API=anthropic`. `FY_KEY` holds the key. To host it, build the `Dockerfile`, keep `/data`, and put HTTPS in front.
+
+- **Each version and each change is a model call that the host pays for.** Limits: 8 changes for a client per job (`FY_CLIENT_CHANGES`), 20 more a day per seller (`FY_OWNER_DAY`), 200 a day for the whole site (`FY_DAY_CALLS`). There is no sign-up, so the last one is what protects the bill.
+- A made page runs boxed in: its own script, no network, no storage, no way into the app.
+- **Known gaps.** A seller is known only by a cookie, so clearing it loses their jobs. The typed name is a record of a yes, not a legal signature. No email, no payment.
+- The score counts yes before and after, extras agreed before starting, and clients who went on to start a job of their own.
