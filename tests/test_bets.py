@@ -114,26 +114,26 @@ def advised(world, **extra):
     world.say["read"] = [{"goal": "Alerts again", "quote": "Ship alerts, again", "kind": "ship"}]
     world.run("read", "--pages", str(world.repo), "--glob", GLOB, "--quarter", "2026Q2", "--on", "2026-04-15")
     world.say["advise"] = [{"id": "2026Q2-000", "before": ["2026Q1-000"], "says": "Shipped once already.", "check": "Share of projects with an alert on", "by": "2026-07-01",
-                            "stop": "Nobody turns one on", "call": "do not start", "why": "Same aim"} | extra]
+                            "stop": "Nobody turns one on", "call": "old question open", "why": "Same aim"} | extra]
     world.run("advise", "--quarter", "2026Q2")
     return world.bets()[-1]
 
 
 def test_advice_rests_on_the_past(world):
     a = advised(world)["advice"]
-    assert (a["call"], a["before"]) == ("do not start", ["2026Q1-000"])
+    assert (a["call"], a["before"]) == ("old question open", ["2026Q1-000"])
 
 
-def test_a_no_without_a_real_past_goal_becomes_a_question(world):
+def test_an_open_question_needs_a_real_past_goal(world):
     a = advised(world, before=["2025Q9-123"])["advice"]
-    assert (a["call"], a["before"], a["says"]) == ("decide something first", [], "")
+    assert (a["call"], a["before"], a["says"]) == ("check missing", [], "")
 
 
 @pytest.mark.parametrize(("verdict", "fixed", "says"), [("holds", "", "Shipped once already."), ("overstated", "Shipped in part.", "Shipped in part."), ("wrong", "", ""), (None, "", "")])
 def test_a_second_reader_must_agree(world, verdict, fixed, says):
     world.say["check"] = [{"id": "2026Q2-000", "verdict": verdict, "fixed": fixed}]
     a = advised(world)["advice"]
-    assert a["says"] == says and (a["call"] == "do not start") == bool(says)
+    assert a["says"] == says and (a["call"] == "old question open") == bool(says)
 
 
 def test_due_fails_until_somebody_answers(world, capsys):
@@ -166,9 +166,50 @@ def test_page_holds_the_data_and_cannot_be_broken_out_of(world):
     html = out.read_text()
     assert "<script>alert(1)" not in html
     data = json.loads(re.search(r'id="data"[^>]*>(.*?)</script>', html, re.S)[1])
-    assert data["output"][0] == {"month": "2026-01", "each": 1.0} and len(data["bets"]) == 2
+    assert data["output"][0] == {"month": "2026-01", "people": 1, "each": 1.0} and len(data["bets"]) == 2
 
 
 def test_a_wrong_folder_says_so(world):
     with pytest.raises(SystemExit, match="No page matches"):
         world.run("read", "--pages", str(world.repo), "--glob", "nope/*", "--quarter", "2026Q1", "--on", "2026-02-15")
+
+
+def counts(world, control, new):
+    path = world.tmp / "counts.csv"
+    path.write_text(f"group,customers,did\ncontrol,{control[0]},{control[1]}\nnew,{new[0]},{new[1]}\n")
+    return world.run("measure", "2026Q2-000", str(path), "--base", "0.10", "--lift", "0.02")
+
+
+@pytest.mark.parametrize(("control", "new", "says"), [
+    ((6000, 600), (6000, 760), "Keep it"),
+    ((6000, 600), (6000, 610), "no difference"),
+    ((6000, 600), (6000, 480), "does harm"),
+    ((900, 90), (900, 30), "does harm"),   # clear harm ends it early
+])
+def test_real_numbers_settle_a_bet(world, control, new, says):
+    advised(world)
+    counts(world, control, new)
+    assert says in world.bets()[-1]["answer"]
+    assert world.run("due", "--on", "2030-01-01") == 0
+
+
+def test_an_early_lead_does_not_count(world, capsys):
+    advised(world)
+    counts(world, (900, 90), (900, 140))
+    assert "Keep running" in capsys.readouterr().out and "answer" not in world.bets()[-1]
+
+
+def test_a_broken_split_is_not_judged(world):
+    advised(world)
+    with pytest.raises(SystemExit, match="broken"):
+        counts(world, (6000, 600), (4000, 600))
+
+
+def test_brief_asks_for_the_check_and_refuses_without_one(world, capsys):
+    advised(world)
+    capsys.readouterr()
+    world.run("brief", "2026Q2-000", "--base", "0.1", "--lift", "0.02")
+    out = capsys.readouterr().out
+    assert "Share of projects with an alert on" in out and "in each group" in out and "behind a switch" in out
+    with pytest.raises(SystemExit, match="no check yet"):
+        world.run("brief", "2026Q1-000")
