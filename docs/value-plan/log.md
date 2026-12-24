@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 19, on GitLab's public experiments with real outcomes (72 settled: 53 kept, 19 taken out): FAIL. Knowing the company's past, a model picks winners no better than a coin toss (AUC 0.56; 0.55 without the past).
+  So `next/bets` no longer says go or no beforehand. It writes the brief for the coding agent (`brief`) and judges the real counts (`measure`). Checked on a public retail test with 42,600 customers.
+  Estimate at PostHog's size, with an assumed $200,000 a person: about $40,000 a bet, some $1.8 million a quarter on bets customers would turn down. Not a saving anybody has made.
+
 - Built `next/bets/`: rebuilds what a software company bet on, what became of it and whether anybody said it worked, then reads next quarter's goals against that. Run on PostHog's public goals and code for 2026.
   517 goals: 89% of those that can be judged shipped; 158 named a result, at most 14 were ever answered in public. Changes per person rose from 13 to 47 a month. So the gap is not shipping, it is knowing whether it mattered.
   Test 18, the forecast of what will not ship: FAIL, 42% against 34% for a plain model, needed 10 points. Not shown: that following the advice pays; it needs one company for one quarter. Details in `next/bets/PROTOCOL.md`.
