@@ -119,6 +119,24 @@ def test_the_whole_way_to_the_report(world, capsys):
     assert world.go("report", "--at-least", 50) == 1             # the gate falls when the check is gone
 
 
+def test_it_says_what_a_check_lost_since_last_time(world, capsys):
+    confirmed(world)
+    said = {c["id"]: [] for c in read(world.box / "cases.json")["cases"]}
+    (world.tmp / "after.json").write_text(json.dumps(said))
+    said[world.bad[:10]] = [{"path": "stats.py", "line": 6, "say": "fails when whole is 0"}]
+    (world.tmp / "before.json").write_text(json.dumps(said))
+    world.go("check", "--name", "model", "--said", world.tmp / "before.json")
+    world.go("check", "--name", "model-2", "--said", world.tmp / "after.json")
+    world.go("match", world.tmp / "q.json")
+    (world.tmp / "m.json").write_text(json.dumps([{"id": x["id"], "yes": True} for x in read(world.tmp / "q.json")]))
+    world.go("match", "--answers", world.tmp / "m.json")
+    world.go("check", "--name", "model", "--said", world.tmp / "after.json")
+    world.go("report")
+    drift = read(world.box / "report.json")["drift"]
+    assert drift["model"]["lost"] == [world.bad[:10]] and drift["model"]["won"] == [] and drift["model"]["chance"] == 1
+    assert "model-2" not in drift and "could be chance" in capsys.readouterr().out
+
+
 def test_silence_is_never_taken_for_a_clean_answer(world):
     confirmed(world)
     (world.tmp / "part.json").write_text("{}")
