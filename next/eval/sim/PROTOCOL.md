@@ -95,3 +95,17 @@ Tried and left out because they added 0.01 or less on 80 to 120 invented busines
 **What changes in the measure, and why:** lift is now taken over eight weeks, not one, because the claim is now that the build learns, and a business number is not a one-week thing. Week 1 is what the worker did from the build. From week 2, **both** follows its script on everything that has happened so far, with as many of its choices dropped at random as the worker missed in week 1; **fix** does not learn and keeps its week 1 lift. The first-week lift is reported beside it. The worker may take up to 45 steps per product instead of 20: with one item on screen at a time, 20 could not finish a week.
 **Pass mark, unchanged:** **both** succeeds in at least 8 of 10 (no judge says D, lift at least 0.4) and in at least 2 more than **fix**. Also reported, without a pass mark: the same businesses started with no records.
 Known before the start: one world writer's script printed totals (no rules) of four of the other writer's cases, and it calls case 02 thin, with few successes a week. The skill and script are frozen at the commit that adds this paragraph. Run once.
+
+**Exam 3 result: not passed, and worse than the plain way.**
+
+| arm | succeeds | judges' marks (of 20) | wants met (of 4) | average lift, eight weeks | first week | agent tokens per case |
+|---|---|---|---|---|---|---|
+| both | 1/10 | 2 D, 16 S, 2 C | 2.15 | 0.19 | 0.22 | about 116k |
+| fix | 3/10 | 0 D, 17 S, 3 C | 2.60 | 0.32 | 0.32 | about 63k |
+
+The tokens leave out the owners, judges and workers. Lift by case, **both**: 0.05, 0.39, 0.01, -0.36, 0.38, 0.20, 0.22, 0.18, 0.38, 0.44. **fix**: -0.23, 0.33, 0.16, 0.05, 0.35, 0.63, 0.15, 0.84, 0.36, 0.60. Started with no records, the script reaches 0.4 in 1 of 10.
+Departures: the agents that fixed trust notes were also told to leave out an action that the records plainly say is impossible, which the skill does not say; two plain builders shared a scratch folder and one rebuilt its pages; one owner read a text box with its own script.
+
+**Why.** What earns in these ten is trade knowledge (light hives need feeding; old questions need parish records), resting on two or three facts for each action. About 170 noisy rows do not show it. Even with about 1,000 rows and every "what if" filled in, the script averages 0.52 on the first week. The plain builds carry some of that knowledge already, from the model, and the script put weaker guesses in its place.
+**What three exams say together.** The skill went 6, 5, 1 of 10. After each exam it was changed until the old cases looked good (8 of 10 before this one), and that did not carry over to new ones. So practice results here predict little, and more rounds on invented businesses would not settle whether it moves a real number. The skill is not listed in the plugin and should not be.
+**What did hold in all three:** showing a working version, letting the owner react, and correcting it. None of the 60 judges' marks on **fix** was a rejection, against 14 of 40 for asking questions first. It makes things people accept. It does not reliably make them earn (0, 0 and 3 of 10).

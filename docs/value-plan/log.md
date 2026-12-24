@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 14: does a build that is liked also move a computed business number? FAIL in three sealed exams: skill `next/both/` 6, 5 and 1 of 10 (needed 8). In the last one plain "build, let him react, correct it" did better, 3 of 10.
+  Practice looked like 8 of 10 before the last exam and did not carry over, so invented businesses cannot settle this; it needs one real one. `both` stays out of the plugin.
+  Held in all three: build, react, correct was never rejected (0 of 60 marks); asking questions first was (14 of 40). Details in `next/eval/sim/PROTOCOL.md`.
+
 - Test 13: would showing several directions put the owner's next request on the table? FAIL: one 1 of 11, three 0, three separate agents 1. Guessing what he will say is finished as an idea.
   What is left: he spots a wrong thing once he can use it. `next/three-ways/` gives him three directions to click through before the build. A cold try worked in 63 seconds. Unproven until he uses it; rule in `next/eval/show/PROTOCOL.md`.
 
