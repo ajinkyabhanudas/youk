@@ -205,6 +205,13 @@ def test_a_broken_split_is_not_judged(world):
         counts(world, (6000, 600), (4000, 600))
 
 
+def test_what_was_not_built_has_no_answer(world):
+    world.say["mark"][1] |= {"became": "not"}
+    world.read()
+    world.trace()
+    assert "answer" not in world.bets()[1]
+
+
 def test_brief_asks_for_the_check_and_refuses_without_one(world, capsys):
     advised(world)
     capsys.readouterr()
