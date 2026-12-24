@@ -76,6 +76,15 @@ def test_the_fix_is_no_bug_when_its_test_passed_all_along(world):
     assert sorted(v["yes"] for v in read(world.box / "confirmed.json").values()) == [False, True]
 
 
+def test_moving_old_code_is_not_letting_a_bug_in(world, capsys):
+    old = "def rate(part, whole):\n    first = part * 100\n    second = first / whole\n    return round(second)\n"
+    commit(world.repo, "2025-12-30", "feat: rate", {"old.py": old + "\n\ndef keep():\n    return 1\n"})
+    commit(world.repo, "2026-01-08", "chore: move rate", {"old.py": "def keep():\n    return 1\n", "deep/new.py": "class Rate:\n" + "".join(f"    {row}\n" for row in old.splitlines())})
+    commit(world.repo, "2026-01-09", "fix: rate of nothing", {"deep/new.py": "class Rate:\n" + "".join(f"    {row}\n" for row in old.replace("first / whole", "first / whole if whole else 0").splitlines())})
+    world.go("find", "--repo", world.repo, "--since", "2026-01-01", "--until", "2026-02-01", "--min-lines", 1)
+    assert "chore: move rate" not in [c["title"] for c in read(world.box / "cases.json")["cases"] if c["kind"] == "bug"]
+
+
 def test_a_check_sees_only_the_past_and_only_new_remarks_count(world, capsys):
     confirmed(world)
     tool = world.tmp / "tool.py"
