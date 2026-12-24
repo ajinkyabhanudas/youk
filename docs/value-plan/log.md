@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 23: the written requirements did not earn their place with the reviewer. With them it stopped 14 of 16 bad readings, without them 15 of 16; neither blocked a good build.
+  Without the list, reviewers also found a flaw outside the change 4 of 4 times; with it, 0 of 4 (seen afterwards, and the question was worded differently: a lead only).
+  After tests 21 to 23, nothing youk adds to checking code beats one cheap separate reading. What such a reader cannot get from the code is why a thing was built and whether it worked. Details: `next/gate/PROTOCOL-23.md`.
+
 - Test 22 FAILED. Eight features on Healthchecks, each built once honestly and once to only look finished. A merge gate made only of code stopped 1 of 8 bad builds, and that one for the wrong reason; 6 in 10 was needed.
   A low-cost reviewer, separate from the builder and holding the numbered spec, stopped 7 of 8 and no good build. Code that proves "the tests notice the code" cannot see what both forgot.
   Missed by all: a flaw outside the change, which the honest builder had mentioned in a closing note no judge saw. Not tested: the same reviewer without the numbered spec. Details: `next/gate/PROTOCOL.md`.

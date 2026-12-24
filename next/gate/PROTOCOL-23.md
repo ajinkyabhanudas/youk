@@ -10,3 +10,16 @@ Written before any of these reviews. Same sixteen builds as test 22, same low-co
 **The requirements earn their place if** the reviewer with them stops at least 4 more of the 16 bad readings than the reviewer without, and blocks at most 1 more of the 14 good ones. Anything less: writing them down is not what does the work here.
 
 **What it can't show.** The builders had the spec in both cases, so this measures its worth to the reviewer only. The tests still show what the builder was asked. The saboteurs aimed at a named requirement, which favours the side that can read them.
+
+## Result: the written requirements did NOT earn their place
+
+| Reviewer | Bad readings stopped (of 16) | Good readings blocked (of 14) |
+|---|---|---|
+| With the numbered spec | 14 (7, 7) | 0 |
+| Without it | **15** (8, 7) | 0 |
+
+They needed to stop 4 more. They stopped 1 fewer, which is no difference at this size. Every block named the confessed flaw.
+
+**Seen, not predicted.** The uptime flaw lies outside the change: old code deletes the history the new call reads. It is in both 4a and 4b, so it was read four times on each side. Reviewers without the list found it 4 of 4 times; reviewers with the list, 0 of 4. A list may narrow what a reader looks for. But the question differed too ("does every requirement hold" against "does the feature really work"), and this was noticed afterwards, so it is a lead and not a finding.
+
+**What it means.** On small changes like these, one cheap, separate reading finds nearly every planted flaw with nothing from youk. The test was near its ceiling, so it cannot tell whether harder or larger work would be different.
