@@ -25,3 +25,5 @@ All readers see the change, its title, and the code base as it stood then, never
 If only the third fails, youk can show the gap but this is not how to close it.
 
 **What it can't show.** Two open source products. These bugs got past the checks those teams already had, so they are harder than average. The older Healthchecks bugs may be known to the model. The judge is a model.
+
+**Changed before any check was run.** Tracing 800 of PostHog's fixes gave 57 candidates. The judges were strict: 11 of the first 40 were accepted (one judge 3 of 20, the other 8 of 20). So all 57 are judged and every accepted one is used, though they will be fewer than 20. The marks stay as they are.

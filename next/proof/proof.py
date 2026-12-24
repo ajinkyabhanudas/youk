@@ -189,8 +189,10 @@ def find(a, box):
 
 # ---- 2. confirm
 
-def patch(repo, sha, limit=60_000):
-    text = git(repo, "show", "--format=", "--no-renames", sha)
+def patch(repo, sha, limit, only=()):
+    """What a judge gets to see of a change: the files that matter, tests last, cut where it gets long."""
+    paths = sorted(only or [p for _, p in touched(repo, sha)], key=lambda p: bool(TEST.search(p)) or not p.endswith(SOURCE))
+    text = "".join(git(repo, "show", "--format=", "--no-renames", sha, "--", p) for p in paths[:12])
     return text if len(text) <= limit else text[:limit] + "\n[cut]"
 
 
@@ -212,7 +214,7 @@ def confirm(a, box):
         print(f"{sum(told[c['id']]['yes'] for c in bugs if c['id'] in told)} of {len([c for c in bugs if c['id'] in told])} judged cases are real.")
     else:
         q = [{"id": c["id"], "ask": CONFIRM + '\nIf yes, also give "bug": in one sentence, what goes wrong and when.',
-              "text": f"THE EARLIER CHANGE: {c['title']}\n{patch(data['repo'], c['change'])}\n\nTHE LATER FIX ({c['days']} days on): {c['fix_title']}\n{patch(data['repo'], c['fix'], 20_000)}"} for c in bugs if c["id"] not in told]
+              "text": f"THE EARLIER CHANGE: {c['title']}\n{patch(data['repo'], c['change'], 12_000, {p for p, _ in c['faults']})}\n\nTHE LATER FIX ({c['days']} days on): {c['fix_title']}\n{patch(data['repo'], c['fix'], 7_000)}"} for c in bugs if c["id"] not in told]
         questions(a, q)
 
 
