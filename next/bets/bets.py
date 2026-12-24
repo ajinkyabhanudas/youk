@@ -3,9 +3,11 @@
   python3 bets.py read   --pages REPO --glob 'teams/*/goals.md' --quarter 2026Q3 --on 2026-08-15
   python3 bets.py trace  --code REPO --pages REPO --quarter 2026Q3 --from 2026-07-01 --to 2026-10-15 --later 2026-11-15 --glob ...
   python3 bets.py advise --quarter 2027Q1
+  python3 bets.py own ID --who 'head of growth' --sure 60     who answers for it, and how sure they are that it will work; before the build
   python3 bets.py brief ID     [--base 0.04 --lift 0.005]     what to hand to a coding agent, with the number of customers the check needs
   python3 bets.py measure ID counts.csv --base 0.04 --lift 0.005     keep, take out, or keep running; saves the answer when it is settled
-  python3 bets.py answer ID "conversion went from 3.1% to 3.4%"
+  python3 bets.py answer ID "conversion went from 3.1% to 3.4%" --worked yes
+  python3 bets.py account      how much is on record: who answers, how sure, what would show it, what came of it
   python3 bets.py page   --company NAME --out record.html [--code REPO --since 2026-01-01 --code-url https://github.com/...]
   python3 bets.py due    [--on 2027-04-15]     fails if a check is due and nobody has answered it; run it in CI
 
@@ -97,6 +99,12 @@ def read(a, bets):
             kept.append({"id": f"{a.quarter}-{len(kept):03}", "quarter": a.quarter, "page": path, "goal": str(g.get("goal", ""))[:200], "quote": g["quote"],
                          "text": text[:6000], "kind": g.get("kind", ""), "result": result, "target": bool(result and g.get("target") is True)})
     print(f"{len(kept)} goals, {refused} refused because the quote was not on the page.")
+    said = {(b["page"], b["quote"]): b["own"] for b in bets if b["quarter"] == a.quarter and b.get("own")}
+    for b in kept:   # reading the page again must not lose what a person put on record
+        if (b["page"], b["quote"]) in said:
+            b["own"] = said.pop((b["page"], b["quote"]))
+    if said:
+        sys.exit("The page no longer holds a goal that somebody answers for: " + "; ".join(q for _, q in said) + ". Nothing was saved.")
     return [b for b in bets if b["quarter"] != a.quarter] + kept
 
 
@@ -169,8 +177,40 @@ def due(a, bets):
 
 
 def answer(a, bets):
-    find(bets, a.id)["answer"] = a.words
+    b = find(bets, a.id)
+    b["answer"] = a.words
+    if a.worked:
+        b["worked"] = a.worked == "yes"
     return bets
+
+
+def own(a, bets):
+    """Kept in the file only. It is never sent to a model."""
+    b = find(bets, a.id)
+    if b.get("answer"):
+        sys.exit(f"{a.id} already has its answer. How sure somebody was has to be said before.")
+    if not a.who.strip() or not 1 <= a.sure <= 99:
+        sys.exit("Say who answers for it, and how sure they are from 1 to 99. Nobody is 0 or 100.")
+    b["own"] = {"who": a.who.strip(), "sure": a.sure, "on": datetime.date.today().isoformat()}
+    return bets
+
+
+def account(bets):
+    """How sure people were against what came of it. By how sure, never by person: a score for each person teaches them to stop saying it."""
+    if not bets:
+        sys.exit("No bets yet. Run read first.")
+    whole = [b for b in bets if b.get("own") and (b["result"] or b.get("advice", {}).get("check")) and b.get("answer")]
+    for label, n in (("say who answers and how sure", sum(bool(b.get("own")) for b in bets)),
+                     ("say what would show it worked", sum(bool(b["result"] or b.get("advice", {}).get("check")) for b in bets)),
+                     ("have an answer", sum(bool(b.get("answer")) for b in bets)), ("have all three", len(whole))):
+        print(f"{n:>5} of {len(bets)} {label}")
+    settled = [b for b in bets if b.get("own") and "worked" in b]
+    for low, high in ((1, 39), (40, 59), (60, 79), (80, 99)):
+        some = [b for b in settled if low <= b["own"]["sure"] <= high]
+        if some:
+            print(f"{low}-{high}% sure: {sum(b['worked'] for b in some)} of {len(some)} worked, {sum(b['own']['sure'] for b in some) / len(some):.0f}% expected")
+    if len(settled) < 20:
+        print(f"{len(settled)} settled with a sureness on record. Under 20, do not read anything into how the two compare.")
 
 
 def needed(base, lift):
@@ -199,6 +239,8 @@ def brief(a, bets):
     x = b.get("advice", {})
     if not x.get("check"):
         sys.exit(f"{a.id} has no check yet. Run advise first: nothing gets built without a way to tell if it worked.")
+    if not b.get("own"):
+        sys.exit(f"Nobody answers for {a.id} yet. Run own first: who, and how sure they are that it will work.")
     size = f"- The check needs {needed(a.base, a.lift):,} customers in each group. Do not call it before that.\n" if a.base and a.lift else ""
     print(f"""# {b['goal']}
 
@@ -238,6 +280,7 @@ def measure(a, bets):
         print(f"Keep running. {said}. It needs {want:,} in each group.")
         return bets
     verdict = "Keep it" if z > 1.96 else "Take it out, it does harm" if z < -1.96 else "Take it out, it made no difference that shows"
+    b["worked"] = z > 1.96
     b["answer"] = f"{verdict}: {said}, p = {chance:.2g}"
     print(b["answer"])
     return bets
@@ -282,6 +325,12 @@ def main(argv=None):
     s = sub.add_parser("answer")
     s.add_argument("id")
     s.add_argument("words")
+    s.add_argument("--worked", choices=("yes", "no"))
+    s = sub.add_parser("own")
+    s.add_argument("id")
+    s.add_argument("--who", required=True, help="a role or a name")
+    s.add_argument("--sure", type=int, required=True, help="chance in percent that it moves the result")
+    sub.add_parser("account")
     for name in ("brief", "measure"):
         s = sub.add_parser(name)
         s.add_argument("id")
@@ -300,6 +349,9 @@ def main(argv=None):
     bets = load(a.file)
     if a.do == "due":
         return int(due(a, bets))
+    if a.do == "account":
+        account(bets)
+        return 0
     if a.do == "brief":
         brief(a, bets)
         return 0
@@ -307,7 +359,7 @@ def main(argv=None):
         page(a, bets)
         return 0
     try:
-        save(a.file, {"read": read, "trace": trace, "advise": advise, "answer": answer, "measure": measure}[a.do](a, bets))
+        save(a.file, {"read": read, "trace": trace, "advise": advise, "answer": answer, "own": own, "measure": measure}[a.do](a, bets))
     except model.ModelError as e:
         sys.exit(str(e))
     return 0
