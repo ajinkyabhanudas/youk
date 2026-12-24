@@ -14,7 +14,7 @@ def load(case):
 def result(data, world, plan):
     """Total for a plan: stops at the weekly minutes, one action per item, unknown ones refused."""
     minutes, left, done, total = {a["name"]: a["minutes"] for a in data["actions"]}, data["minutes_per_week"], set(), 0
-    for item, action in plan:
+    for item, action, *_ in plan:
         if item not in world["earns"] or action not in minutes:
             raise SystemExit(f"unknown: {item} / {action}")
         if item in done or minutes[action] > left:

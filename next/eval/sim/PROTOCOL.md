@@ -72,3 +72,17 @@ The skill also says less on screen, follows the owner's reply to the letter, and
 
 **Exam 2, written before its cases exist.** Ten new sealed businesses, by agents that have not seen the skill, and harder: the hidden rule may rest on one, two or three facts, about 1 in 20 values is missing, and habit steers what was tried more. Same three arms, same judges' and workers' instructions, same pass mark: **both** succeeds in at least 8 of 10 (no judge says D, and lift at least 0.4) and in at least 2 more cases than each of **fix** and **ask**. The skill and script are frozen at the commit that adds this paragraph. Run once.
 A known limit: the invented worlds follow a rule with noise, and the script looks for that sort of rule. Real records can be thinner, or steered by reasons nobody wrote down.
+
+**Exam 2 result: not passed.** The pass mark was 8 of 10 for **both**, and 2 more than each other arm.
+
+| arm | succeeds | judges' marks (of 20) | wants met (of 4) | average lift | agent tokens per case |
+|---|---|---|---|---|---|
+| both | 5/10 | 2 D, 15 S, 3 C | 2.85 | 0.26 | about 156k |
+| ask | 1/10 | 11 D, 9 S, 0 C | 1.80 | 0.10 | about 37k |
+| fix | 0/10 | 0 D, 9 S, 11 C | 3.20 | 0.05 | about 50k |
+
+The tokens leave out the owners, judges and workers. Lift by case for **both**: -0.26, 0.85, 0.22, 0.68, -0.55, 0.05, 0.40, 0.62, 0.12, 0.43.
+What went wrong:
+- **The script's own plans were the ceiling again** (0.14, 0.85, 0.00, 0.68, -0.55, 0.12, 0.35, 0.83, 0.38, 0.44). With each action working for its own reason, about 170 untidy rows are often too few on the first day. One plain bug too: a single missing value stopped it seeing that results go in proportion to an amount.
+- **The builds that owners liked best earned nothing, again** (**fix**), and the ones that earned were liked less: owners asked why these ones, what to say, and for bigger, fewer things.
+Instinct did not rescue it: guesses about when each action works, written by an agent before seeing any results, scored 0.31 on these ten by themselves, and mixing them in helped here and hurt on the older cases. Left out.
