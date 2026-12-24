@@ -124,7 +124,12 @@ def trace(repo, fix, known):
         return None, "more than one change wrote it"
     if sha not in known or not git(repo, "rev-list", "--parents", "-1", sha).split()[1:]:   # the first commit of a shallow clone gets the blame for all before it
         return None, "older than the period"
-    return {"change": sha, "by": by, "faults": sorted({(r[1], r[2]) for r in rows if r[0] == sha})}, None
+    mine = [r for r in rows if r[0] == sha]
+    # Blame loses code that moves between files with small edits. Lines the same change took out elsewhere are not its own.
+    before = {line.strip() for kind, p in touched(repo, sha) if kind != "A" and p.endswith(SOURCE) for line in git(repo, "show", f"{sha}^:{p}").split("\n")}
+    if all(r[3].strip() in before for r in mine):
+        return None, "the fault was there before, the code only moved"
+    return {"change": sha, "by": by, "faults": sorted({(r[1], r[2]) for r in mine})}, None
 
 
 def later_fixes(a, fixes):
