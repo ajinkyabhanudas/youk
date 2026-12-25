@@ -334,6 +334,9 @@ def check(a, box):
         if lost:
             raise SystemExit(f"no answer for {len(lost)} cases ({', '.join(sorted(lost)[:5])}...). An unread change is not a clean one.")
         run["said"] = {c["id"]: heard(json.dumps(given[c["id"]])) for c in cases}
+    elif a.proofs:
+        with cf.ThreadPoolExecutor(a.jobs) as pool:
+            run["said"] = dict(pool.map(lambda c: (c["id"], tried(a, repo, c)), cases))
     elif a.run:
         def one(c):
             files = touched(repo, c["change"])
@@ -359,13 +362,51 @@ def check(a, box):
         with cf.ThreadPoolExecutor(a.jobs) as pool:
             run["said"] = dict(pool.map(one, cases))
     else:
-        raise SystemExit("give --run or --said")
+        raise SystemExit("give --run, --said or --proofs")
     old = box.get(f, {})
     if old:
         box.put(f"runs/past/{a.name}-{old['day']}-{hashlib.sha256(json.dumps(old).encode()).hexdigest()[:6]}", old)
     box.put(f, run)
     n = sum(map(len, run["said"].values()))
     print(f"{a.name}: {n} remarks on {len(cases)} changes.")
+
+
+CLAIM = re.compile(r"\W*([\w./@+-]+):(\d+):\s*(.+)")
+
+
+def tried(a, repo, c):
+    """Claims that come with a test. Nobody is asked to believe one: what does not fail, twice, on the change is dropped.
+    Where the bug is known, the same test tells whether it is this bug: broken until the fix, whole with it."""
+    folder = pathlib.Path(a.proofs) / c["id"]
+    if not folder.is_dir():
+        raise SystemExit(f"no folder for {c['id']}: an unread change is not a clean one (an empty folder says nothing was found).")
+    kept = []
+    with tempfile.TemporaryDirectory(prefix="proof-") as tmp:
+        trees = {}
+
+        def fails(sha, f):
+            if sha not in trees:
+                trees[sha] = export(repo, sha, pathlib.Path(tmp).resolve() / f"t{len(trees)}")
+            to = trees[sha] / a.at / f.name
+            to.parent.mkdir(parents=True, exist_ok=True)
+            to.write_text(f.read_text())
+            try:
+                code = subprocess.run(a.tests.replace("{files}", shlex.quote(f"{a.at}/{f.name}")), shell=True, cwd=trees[sha], capture_output=True, timeout=a.limit).returncode
+            except subprocess.TimeoutExpired:
+                code = None
+            return False if code == 0 else True if code in a.fails else None      # None: it did not get as far as an answer
+
+        for f in sorted(x for x in folder.iterdir() if x.is_file()):
+            head = CLAIM.match(f.read_text().split("\n")[0])
+            if not head:
+                raise SystemExit(f"{f}: the first line must be a comment with path:line: what goes wrong")
+            if not (fails(c["change"], f) and fails(c["change"], f)):
+                continue
+            r = {"path": head[1], "line": int(head[2]), "say": head[3].strip(), "test": f.name, "old": bool(fails(c["change"] + "^", f))}
+            if c["kind"] == "bug":
+                r["repaired"] = bool(fails(c["fix"] + "^", f) and fails(c["fix"], f) is False)
+            kept.append(r)
+    return kept
 
 
 def text_at(root, r):
@@ -454,6 +495,8 @@ def tally(box):
         noise = [len(run["said"][c["id"]]) for c in quiet if c["id"] in run["said"]]
         wrong = sum(not matched[tag(c["id"], r)]["yes"] for c in seen for r in run["said"][c["id"]])
         out["checks"][name] = {"day": run["day"], "caught": got, "of": len(seen), "range": between(len(got), len(seen)), "quiet": sum(noise), "quiet_of": len(noise), "flagged": sum(n > 0 for n in noise), "other": wrong}
+        if any("repaired" in r for c in seen for r in run["said"][c["id"]]):
+            out["checks"][name]["repaired"] = sorted(c["id"] for c in seen if any(r.get("repaired") for r in run["said"][c["id"]]))
     caught = set().union(*(set(c["caught"]) for c in out["checks"].values())) if out["checks"] else set()
     out["missed"] = [{"id": c["id"], "title": c["title"], "bug": told[c["id"]].get("bug") or c["fix_title"], "days": c["days"]} for c in bugs if c["id"] not in caught]
     names = list(out["checks"])
@@ -492,6 +535,9 @@ def report(a, box):
     for name, c in sorted(t["checks"].items(), key=lambda x: -len(x[1]["caught"])):
         lo, hi = c["range"]
         print(f"{name:24} {len(c['caught']):>3} of {c['of']:<3} {len(c['caught']) / max(1, c['of']):>5.0%} {lo:>5.0%}-{hi:<4.0%}   {c['quiet'] / max(1, c['quiet_of']):.1f}")
+    for name, c in t["checks"].items():
+        if "repaired" in c:
+            print(f"\n{name}: for {len(c['repaired'])} of {c['of']} its own test was broken until the fix and whole with it. No judge needed.")
     print("\nBest set of each size:")
     for s in t["sets"]:
         print(f"  {s['caught']} of {t['bugs']}: {' + '.join(s['checks'])}")
@@ -551,6 +597,10 @@ def main(argv=None):
     x.add_argument("--name", required=True)
     x.add_argument("--run", help="{new} the files, {diff} the change, {title} its title. Prints path:line: text, or JSON with path, line, say")
     x.add_argument("--said", help="remarks made elsewhere: JSON {case id: [{path, line, say}]}")
+    x.add_argument("--proofs", help="claims with a test: folder/{case id}/one file a claim, first line a comment with path:line: what goes wrong")
+    x.add_argument("--tests", help="with --proofs: runs one test, {files} is its path")
+    x.add_argument("--at", default="tests", help="with --proofs: where in the code base the tests are put")
+    x.add_argument("--fails", type=int, nargs="*", default=[1], help="with --proofs: exit codes that mean the test ran and failed")
     x.add_argument("--whole", action="store_true", help="give the whole code base, not just the changed files")
     x.add_argument("--first", type=int)
     x.add_argument("--jobs", type=int, default=4)
