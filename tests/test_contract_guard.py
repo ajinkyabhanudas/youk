@@ -138,6 +138,38 @@ class TestReadAndInstall:
         assert rules("cat .env.example", tmp_path) == []
         assert rules("cat README.md", tmp_path) == []
 
+    def test_the_read_tool_on_a_dotenv_is_blocked_templates_are_not(self):
+        def read(path):
+            return [v.rule for v in cg.evaluate_file_access("Read", {"file_path": path})]
+        assert read("/project/.env") == ["read-dotenv"]
+        assert read("/project/config/.env.local") == ["read-dotenv"]
+        assert read("/project/.env.production") == ["read-dotenv"]
+        assert read("/project/.env.example") == []
+        assert read("/project/.env.sample") == []
+        assert read("/project/README.md") == []
+        assert read("/project/src/env.py") == []
+
+    def test_grep_is_blocked_when_its_path_or_glob_selects_a_dotenv(self):
+        def grep(**tool_input):
+            return [v.rule for v in cg.evaluate_file_access("Grep", {"pattern": "KEY", **tool_input})]
+        assert grep(path="/project/.env") == ["read-dotenv"]
+        assert grep(path="/project", glob=".env") == ["read-dotenv"]
+        assert grep(path="/project", glob=".env*") == ["read-dotenv"]
+        assert grep(glob="**/.env.local") == ["read-dotenv"]
+        assert grep(path="/project/.env.example") == []
+        assert grep(glob=".env.example") == []
+        assert grep(glob="*") == []
+        assert grep(glob="*.py", path="/project") == []
+
+    def test_glob_and_other_tools_are_not_file_reads(self):
+        assert cg.evaluate_file_access("Glob", {"pattern": ".env", "path": "/project/.env"}) == []
+        assert cg.evaluate_file_access("Edit", {"file_path": "/project/.env"}) == []
+        assert cg.evaluate_file_access("Read", "not a dict") == []
+
+    def test_the_file_rule_honours_guard_off(self, monkeypatch):
+        monkeypatch.setenv("YOUK_GUARD_OFF", "read-dotenv")
+        assert cg.evaluate_file_access("Read", {"file_path": "/project/.env"}) == []
+
     def test_forced_installs_are_blocked(self, tmp_path):
         assert rules("npm install --legacy-peer-deps", tmp_path) == ["dependency-force"]
         assert rules("pnpm add react --force", tmp_path) == ["dependency-force"]

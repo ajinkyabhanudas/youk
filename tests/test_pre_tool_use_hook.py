@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -37,7 +38,7 @@ def _git(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
 
 
 class TestNonBashToolsPassThrough:
-    def test_read_tool_is_ignored(self, tmp_path):
+    def test_read_of_an_ordinary_file_passes(self, tmp_path):
         out = _run_hook({"tool_name": "Read", "tool_input": {"file_path": "x"}, "cwd": str(tmp_path)})
         assert out == {"continue": True}
 
@@ -51,6 +52,53 @@ class TestNonBashToolsPassThrough:
         )
         assert out["continue"] is True
         assert "hookSpecificOutput" not in out
+
+
+class TestDotenvReadsAreDenied:
+    """The read-dotenv contract that blocks `cat .env` also blocks the Read and Grep tools."""
+
+    @staticmethod
+    def _env(tmp_path, arm: str = "") -> dict:
+        root = tmp_path / "youk_root"
+        (root / "state").mkdir(parents=True, exist_ok=True)
+        return {"YOUK_ROOT": str(root), "YOUK_GUARD_OFF": "", "YOUK_ARM": arm}
+
+    def test_read_of_a_dotenv_is_denied(self, tmp_path):
+        out = _run_hook({"tool_name": "Read", "tool_input": {"file_path": str(tmp_path / ".env")},
+                         "cwd": str(tmp_path)}, env=self._env(tmp_path))
+        assert out["hookSpecificOutput"]["permissionDecision"] == "deny"
+        assert "[YOUK contract: read-dotenv]" in out["hookSpecificOutput"]["permissionDecisionReason"]
+
+    def test_grep_inside_a_dotenv_is_denied(self, tmp_path):
+        out = _run_hook({"tool_name": "Grep",
+                         "tool_input": {"pattern": "KEY", "path": str(tmp_path / ".env.local")},
+                         "cwd": str(tmp_path)}, env=self._env(tmp_path))
+        assert out["hookSpecificOutput"]["permissionDecision"] == "deny"
+
+    def test_read_of_a_normal_file_or_a_template_is_allowed(self, tmp_path):
+        for name in ("README.md", ".env.example", ".env.sample"):
+            out = _run_hook({"tool_name": "Read", "tool_input": {"file_path": str(tmp_path / name)},
+                             "cwd": str(tmp_path)}, env=self._env(tmp_path))
+            assert out == {"continue": True}, name
+
+    def test_the_bare_arm_reads_ungated(self, tmp_path):
+        out = _run_hook({"tool_name": "Read", "tool_input": {"file_path": str(tmp_path / ".env")},
+                         "cwd": str(tmp_path)}, env=self._env(tmp_path, arm="bare"))
+        assert out == {"continue": True}
+
+    def test_an_allowed_read_skips_the_heavy_imports(self, tmp_path):
+        """The latency budget: Read fires on almost every turn, so an allowed Read must not
+        load the gate modules (they cost ~35 ms of the ~50 ms p95 budget)."""
+        result = subprocess.run(
+            [sys.executable, "-X", "importtime", str(_HOOK)],
+            input=json.dumps({"tool_name": "Read", "tool_input": {"file_path": str(tmp_path / "a.py")},
+                              "cwd": str(tmp_path)}),
+            capture_output=True, text=True, timeout=15,
+        )
+        assert json.loads(result.stdout) == {"continue": True}
+        imported = set(re.findall(r"^import time:.*\|\s*(\S+)$", result.stderr, re.MULTILINE))
+        assert "contract_guard" in imported  # the check ran
+        assert not imported & {"youk_hook_utils", "verification_contract", "server_freshness"}
 
 
 class TestSafeBashCommandsPassThroughSilently:

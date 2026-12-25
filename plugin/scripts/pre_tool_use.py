@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PreToolUse hook — fires before every Bash, Edit, or Write tool call, before it runs.
+PreToolUse hook — fires before every Bash, Edit, Write, Read or Grep tool call, before it runs.
 
 Two independent jobs:
 
@@ -57,16 +57,53 @@ Two independent jobs:
    under state/verification-contracts/claims/ with an unresolved
    (non-"verified") sub_claim blocks the session from being reported done.
    See servers/core/src/verification_contract.gate_all_claims.
+
+5. Read / Grep: the read-dotenv contract on the path the tool opens, the same rule
+   `cat .env` hits through Bash (servers/shared/contract_guard.evaluate_file_access).
+   These calls are frequent, so they are answered before the imports below, which cost
+   about 30 ms: a call that opens no .env file loads only contract_guard and is answered
+   in about 22 ms, against about 48 ms for the full hook. Only a call that does open one
+   falls through to main(), where the arm check, the gate event and the deny happen.
 """
 from __future__ import annotations
+import json
 import re
 import sys
 from pathlib import Path
 
+_FILE_TOOLS = ("Read", "Grep")
+
+
+def _read_payload() -> dict:
+    """The hook's stdin JSON, {} when it does not parse (never raises)."""
+    try:
+        data = json.loads(sys.stdin.read())
+    except Exception:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _file_tool_passes(data: dict) -> bool:
+    """True when this is a Read or Grep that opens no .env file, so it can be allowed without
+    loading the rest of the hook. A guard failure never blocks, as for Bash."""
+    if data.get("tool_name") not in _FILE_TOOLS:
+        return False
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "servers" / "shared"))
+    try:
+        from contract_guard import evaluate_file_access
+        return not evaluate_file_access(data["tool_name"], data.get("tool_input") or {})
+    except Exception:
+        return True
+
+
+_PAYLOAD = _read_payload() if __name__ == "__main__" else {}
+if __name__ == "__main__" and _file_tool_passes(_PAYLOAD):
+    print(json.dumps({"continue": True}))
+    sys.exit(0)
+
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "servers" / "core" / "src"))
 from youk_hook_utils import (
-    read_stdin,
     is_destructive_command,
     write_pre_destructive_checkpoint,
     check_m_plus_write_gate,
@@ -99,15 +136,22 @@ def _voice_tells(text: str) -> list[str]:
         return []
 
 
-def _contract_denial(command: str, cwd: str) -> bool:
-    """Deny a Bash command that breaks a compiled contract (servers/shared/contract_guard.py).
-    True when it denied. A guard failure never blocks: on any error the command goes through."""
+def _contract_denial(cwd: str, command: str | None = None, tool_name: str = "",
+                     tool_input: dict | None = None) -> bool:
+    """Deny a Bash command, or a Read/Grep of a .env file, that breaks a compiled contract
+    (servers/shared/contract_guard.py). True when it denied. A guard failure never blocks: on
+    any error the call goes through."""
     try:
         root = youk_root()
         if root is not None and not _gates_on(root, cwd):
             return False
-        from contract_guard import first_violation
-        violation = first_violation(command, cwd, _voice_tells)
+        if command is not None:
+            from contract_guard import first_violation
+            violation = first_violation(command, cwd, _voice_tells)
+        else:
+            from contract_guard import evaluate_file_access
+            found = evaluate_file_access(tool_name, tool_input or {})
+            violation = found[0] if found else None
         if violation is None:
             return False
         if root is not None:
@@ -125,7 +169,7 @@ def _contract_denial(command: str, cwd: str) -> bool:
 
 
 def main() -> None:
-    data = read_stdin()
+    data = _PAYLOAD
     tool_name = data.get("tool_name", "")
     tool_input = data.get("tool_input", {})
     cwd = data.get("cwd", "")
@@ -166,12 +210,17 @@ def main() -> None:
         ok_no_output()
         return
 
+    if tool_name in _FILE_TOOLS:
+        if not _contract_denial(cwd, tool_name=tool_name, tool_input=tool_input):
+            ok_no_output()
+        return
+
     if tool_name != "Bash":
         ok_no_output()
         return
 
     command = tool_input.get("command", "")
-    if command and _contract_denial(command, cwd):
+    if command and _contract_denial(cwd, command):
         return
     if not command or not is_destructive_command(command):
         ok_no_output()
