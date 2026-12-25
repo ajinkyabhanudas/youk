@@ -27,4 +27,4 @@ python3 proof.py report --page proof.html --at-least 50
 
 **A check prints** `path:line: text`, or JSON with `path`, `line` and `say`. Use `--said file.json` for one that ran elsewhere.
 
-**Know its limits.** It learns only from bugs somebody fixed. "Fix" in a title often means a new wish: on PostHog the judges accepted about 1 in 4 traced cases. Your present checks already let these bugs in, so expect low shares: in [our own test](PROTOCOL.md) a cheap AI reviewer caught 6 to 9 of 21. In public code a model may remember the fix: use recent months.
+**Know its limits.** It learns only from bugs somebody fixed. "Fix" in a title often means a new wish: on PostHog the judges accepted about 1 in 4 traced cases. Your present checks already let these bugs in, so expect low shares: a cheap AI reviewer caught [6 to 9 of 21](PROTOCOL.md) in our first test and [7 to 10 of 36](PROTOCOL-25.md) in our second. In public code a model may remember the fix: use recent months.

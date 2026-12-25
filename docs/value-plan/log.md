@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 25 FAILED: a cheap reviewer told to list and check what a change rests on caught 10 of 36 fresh PostHog bugs, against 7 for plain reading. Four more were needed; three is within luck. Noise and cost were fine.
+  `checker.md` removed as agreed. With test 24 (lessons page, 9 against 7), better words for the same model have now fallen short twice. Both reviewers missed the same 26.
+  Lead: about nine of the 26 show only against an outside service or real load. Open question a buyer would ask: does a dearer model catch more, and is it worth its price? Details: `next/proof/PROTOCOL-25.md`.
+
 - Built `next/proof`: takes the bugs a team's own history shows, replays the changes that let them in through any check, and counts catches and noise. Test 24 on real bugs from Healthchecks and PostHog: two of three marks passed.
   Of 21 bugs a cheap AI reviewer caught 6 to 9; ruff and the learned guards 0. First run had 25: 4 were old bugs in moved code, a tracing fault found afterwards and fixed. Marks come out the same both ways.
   A page of lessons from earlier escapes gave 9 against 7: within chance, so it does not close the gap yet. A second reading by the same model added nothing.

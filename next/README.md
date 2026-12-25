@@ -30,7 +30,7 @@ The small model was marked in the test before, on the same cases. This is about 
 
 ## The other half: do your checks catch what hurts you?
 
-[`proof/`](proof/README.md) takes the bugs your own history shows, replays the changes that let them in through your linter, scanner or AI reviewer, and counts what each one catches. On 21 real bugs from two open products a cheap AI reviewer caught 6 to 9, a rule-based linter none, and 12 got past everything. It shows the gap. [It does not close it yet](proof/PROTOCOL.md).
+[`proof/`](proof/README.md) takes the bugs your own history shows, replays the changes that let them in through your linter, scanner or AI reviewer, and counts what each one catches. On 21 real bugs from two open products a cheap AI reviewer caught 6 to 9, a rule-based linter none, and 12 got past everything. On 36 fresh ones it caught 7, or 10 when told to check what each change rests on. It shows the gap. Better instructions have not closed it, [twice](proof/PROTOCOL-25.md).
 
 ## An example from the test
 
