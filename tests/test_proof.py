@@ -137,6 +137,25 @@ def test_it_says_what_a_check_lost_since_last_time(world, capsys):
     assert "model-2" not in drift and "could be chance" in capsys.readouterr().out
 
 
+def test_a_claim_with_a_test_is_believed_only_when_it_fails(world, capsys):
+    confirmed(world)
+    body = "import unittest\nfrom stats import share\n\nclass T(unittest.TestCase):\n    def test_it(self):\n        self.assertEqual({}, {})\n"
+    for c in read(world.box / "cases.json")["cases"]:
+        (world.tmp / "proofs" / c["id"]).mkdir(parents=True)
+    at = world.tmp / "proofs" / world.bad[:10]
+    (at / "test_a.py").write_text("# stats.py:6: a whole of 0 crashes\n" + body.format("share(0, 0)", 0))
+    (at / "test_b.py").write_text("# stats.py:6: halves are wrong\n" + body.format("share(1, 2)", 50))
+    (at / "test_c.py").write_text("# stats.py:6: tens are wrong\n" + body.format("share(1, 10)", 11))
+    run = ["check", "--name", "breaker", "--proofs", world.tmp / "proofs", "--at", ".", "--tests", f"{sys.executable} -m unittest {{files}}"]
+    world.go(*run)
+    said = {r["test"]: r for r in read(world.box / "runs/breaker.json")["said"][world.bad[:10]]}
+    assert set(said) == {"test_a.py", "test_c.py"}                       # b passed, so it is dropped
+    assert said["test_a.py"]["repaired"] and not said["test_c.py"]["repaired"]
+    (at / "test_d.py").write_text(body.format(1, 2))
+    with pytest.raises(SystemExit, match="first line"):
+        world.go(*run)
+
+
 def test_silence_is_never_taken_for_a_clean_answer(world):
     confirmed(world)
     (world.tmp / "part.json").write_text("{}")
