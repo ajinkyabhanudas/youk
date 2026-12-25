@@ -4,6 +4,13 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 27 FAILED: a reviewer that may only speak with a failing test caught 11 of 30 proven marimo bugs, against 9 for plain reading. Five more were needed.
+  Built for it: `proof.py check --proofs` runs each test itself, drops what does not fail twice, and tells by code whether the later fix cures it.
+  Lead, no mark was set: of its 52 proven claims at least 32 were real faults (11 the known bug, 12 cured by later work, 9 alive today and two sceptics would fix them). Test 28 asks whether that beats a reader's remarks. Details: `next/proof/PROTOCOL-27.md`.
+
+- Test 26 FAILED: a stronger model reading the same 36 PostHog bugs caught 8, the cheap one 7, six of them the same. It was quieter (0.13 remarks per quiet change against 0.29).
+  Lessons, method and model all meet the same ceiling, so reading itself is the limit. Details: `next/proof/PROTOCOL-26.md`.
+
 - Test 25 FAILED: a cheap reviewer told to list and check what a change rests on caught 10 of 36 fresh PostHog bugs, against 7 for plain reading. Four more were needed; three is within luck. Noise and cost were fine.
   `checker.md` removed as agreed. With test 24 (lessons page, 9 against 7), better words for the same model have now fallen short twice. Both reviewers missed the same 26.
   Lead: about nine of the 26 show only against an outside service or real load. Open question a buyer would ask: does a dearer model catch more, and is it worth its price? Details: `next/proof/PROTOCOL-25.md`.
