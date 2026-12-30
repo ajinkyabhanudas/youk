@@ -1,0 +1,100 @@
+"""hunt.py must believe no claim it has not seen fail, call no unfinished hunt clean, and name the commit that cured a fault."""
+import importlib.util
+import json
+import pathlib
+import subprocess
+import sys
+
+import pytest
+
+spec = importlib.util.spec_from_file_location("hunt", pathlib.Path(__file__).parents[1] / "next/hunt/hunt.py")
+hunt = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(hunt)
+
+BAD = "def share(part, whole):\n    return part / whole\n"
+GOOD = BAD.replace("part / whole", "part / whole if whole else 0")
+TEST = "# stats.py:2: {}\nimport unittest\nfrom stats import share\n\nclass T(unittest.TestCase):\n    def test_it(self):\n        self.assertEqual({}, {})\n"
+
+
+def commit(repo, title, files):
+    for name, text in files.items():
+        (repo / name).parent.mkdir(parents=True, exist_ok=True)
+        (repo / name).write_text(text)
+    env = {**{f"GIT_{w}_{k}": v for w in ("AUTHOR", "COMMITTER") for k, v in (("NAME", "t"), ("EMAIL", "t@example.org"))}, "PATH": "/usr/bin:/bin"}
+    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True, env=env)
+    subprocess.run(["git", "-C", str(repo), "commit", "-qm", title], check=True, env=env)
+    return subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+
+
+@pytest.fixture
+def world(tmp_path):
+    repo, box = tmp_path / "repo", tmp_path / "box"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    commit(repo, "start", {"stats.py": BAD, "names.py": "A = 1\n", "tests/__init__.py": ""})
+    commit(repo, "fix: names", {"names.py": "A = 2\n", "tests/test_names.py": "\n"})
+
+    def go(step, *args):
+        return hunt.main(["--dir", str(box), step, *map(str, args)])
+    first = ("--repo", repo, "--tests", f"{sys.executable} -m unittest {{files}}")
+    return type("W", (), {"go": staticmethod(go), "first": first, "box": box, "repo": repo, "book": staticmethod(lambda: json.loads((box / "book.json").read_text()))})
+
+
+def work(world, n=0):
+    return world.box / "work" / world.book()["starts"][n]["id"]
+
+
+def test_it_starts_where_the_team_last_repaired_something_and_not_twice(world):
+    world.go("start", *world.first)
+    s, = world.book()["starts"]
+    task = (work(world) / "task.md").read_text()
+    assert s["files"] == ["names.py"] and "Start from: names.py" in task
+    assert not (work(world) / "code/.git").exists()                       # nothing to look the answer up in
+    with pytest.raises(SystemExit, match="not used before"):
+        world.go("start", *world.first)
+
+
+def test_only_what_fails_twice_is_kept_and_the_rest_is_named(world, capsys):
+    world.go("start", *world.first, "--from", "stats.py")
+    out = work(world) / "out"
+    (out / "test_zero.py").write_text(TEST.format("a whole of 0 crashes", "share(0, 0)", 0))
+    (out / "test_half.py").write_text(TEST.format("halves are wrong", "share(1, 2)", 0.5))
+    (out / "test_lost.py").write_text("no claim here\n")
+    world.go("take")
+    assert "not finished" in capsys.readouterr().out and world.book()["found"] == []
+    (out / "DONE").write_text("9 tried, 3 kept\n")
+    world.go("take")
+    said = capsys.readouterr().out
+    assert [f["test"] for f in world.book()["found"]] == ["test_zero.py"]
+    assert "test_half.py: it does not fail every time" in said and "test_lost.py: its first line" in said
+    assert "a whole of 0 crashes" in (world.box / "found.md").read_text()
+    world.go("start", *world.first)                                        # the next hunter is told
+    assert "a whole of 0 crashes" in (work(world, 1) / "task.md").read_text()
+
+
+def test_it_names_the_commit_that_put_a_fault_right(world, capsys):
+    script = world.box.parent / "agent.py"                                 # any agent: here a script that reads its task
+    script.write_text(f"import pathlib, sys\nout = pathlib.Path(sys.argv[1]).parent / 'out'\n(out / 'test_zero.py').write_text({TEST.format('a whole of 0 crashes', 'share(0, 0)', 0)!r})\n(out / 'DONE').write_text('1 tried, 1 kept')\n")
+    world.go("start", *world.first, "--from", "stats.py", "--agent", f"{sys.executable} {script} {{task}}")
+    world.go("again")
+    assert "0 put right since, 1 still there" in capsys.readouterr().out
+    commit(world.repo, "feat: more names", {"names.py": "A = 3\n"})
+    cure = commit(world.repo, "handle an empty whole", {"stats.py": GOOD})
+    commit(world.repo, "feat: other names", {"names.py": "A = 4\n"})
+    world.go("again")
+    f, = world.book()["found"]
+    assert f["gone"]["commit"] == cure and "handle an empty whole" in (world.box / "found.md").read_text()
+
+
+def test_an_agent_that_breaks_off_leaves_the_hunt_open(world, capsys):
+    world.go("start", *world.first, "--agent", "false")
+    assert "the agent ended with 1" in capsys.readouterr().out
+    assert world.book()["starts"][0]["state"] == "open"
+    assert "Nothing is known about these" in (world.box / "found.md").read_text()
+
+
+def test_a_clean_copy_is_made_ready_or_nothing_starts(world):
+    world.go("start", *world.first, "--setup", "cp {repo}/names.py ready.py")
+    assert (work(world) / "code/ready.py").exists()
+    with pytest.raises(SystemExit, match="--setup failed"):
+        world.go("start", *world.first, "--from", "stats.py", "--setup", "echo no packages; exit 3")
