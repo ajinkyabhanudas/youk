@@ -79,9 +79,12 @@ def test_it_names_the_commit_that_put_a_fault_right(world, capsys):
     script = world.box.parent / "agent.py"                                 # any agent: here a script that reads its task
     script.write_text(f"import pathlib, sys\nout = pathlib.Path(sys.argv[1]).parent / 'out'\n(out / 'test_zero.py').write_text({TEST.format('a whole of 0 crashes', 'share(0, 0)', 0)!r})\n(out / 'DONE').write_text('1 tried, 1 kept')\n")
     world.go("start", *world.first, "--from", "stats.py", "--agent", f"{sys.executable} {script} {{task}}")
+    with pytest.raises(SystemExit, match="the very code these were found on"):
+        world.go("again")                                                  # "nothing was put right" would be a false answer
+    commit(world.repo, "feat: more names", {"names.py": "A = 3\n"})
+    capsys.readouterr()
     world.go("again")
     assert "0 put right since, 1 still there" in capsys.readouterr().out
-    commit(world.repo, "feat: more names", {"names.py": "A = 3\n"})
     cure = commit(world.repo, "handle an empty whole", {"stats.py": GOOD})
     commit(world.repo, "feat: other names", {"names.py": "A = 4\n"})
     world.go("again")
