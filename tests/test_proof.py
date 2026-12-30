@@ -151,6 +151,7 @@ def test_a_claim_with_a_test_is_believed_only_when_it_fails(world, capsys):
     said = {r["test"]: r for r in read(world.box / "runs/breaker.json")["said"][world.bad[:10]]}
     assert set(said) == {"test_a.py", "test_c.py"}                       # b passed, so it is dropped
     assert said["test_a.py"]["repaired"] and not said["test_c.py"]["repaired"]
+    assert "test_b.py: it passes" in capsys.readouterr().err               # and it says so
     (at / "test_d.py").write_text(body.format(1, 2))
     with pytest.raises(SystemExit, match="first line"):
         world.go(*run)
