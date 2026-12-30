@@ -389,6 +389,8 @@ def tried(a, repo, c):
                 trees[sha] = export(repo, sha, pathlib.Path(tmp).resolve() / f"t{len(trees)}")
             to = trees[sha] / a.at / f.name
             to.parent.mkdir(parents=True, exist_ok=True)
+            if (to.parent.parent / "__init__.py").exists():
+                (to.parent / "__init__.py").touch()     # a proof may import its neighbours, as the team's own tests do
             to.write_text(f.read_text())
             try:
                 code = subprocess.run(a.tests.replace("{files}", shlex.quote(f"{a.at}/{f.name}")), shell=True, cwd=trees[sha], capture_output=True, timeout=a.limit).returncode
@@ -400,7 +402,9 @@ def tried(a, repo, c):
             head = CLAIM.match(f.read_text().split("\n")[0])
             if not head:
                 raise SystemExit(f"{f}: the first line must be a comment with path:line: what goes wrong")
-            if not (fails(c["change"], f) and fails(c["change"], f)):
+            seen = [fails(c["change"], f), fails(c["change"], f)]
+            if seen != [True, True]:
+                print(f"  dropped {c['id']}/{f.name}: {'it could not run' if None in seen else 'it passes'}.", file=sys.stderr)
                 continue
             r = {"path": head[1], "line": int(head[2]), "say": head[3].strip(), "test": f.name, "old": bool(fails(c["change"] + "^", f))}
             if c["kind"] == "bug":
