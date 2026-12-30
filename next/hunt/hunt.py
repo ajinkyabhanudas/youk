@@ -42,14 +42,15 @@ def copy(book, sha, into):
 
 def picks(a, book):
     """Where a team last had to repair its product: the files of its latest fixes, newest first, none twice."""
-    used = {s["why"] for s in book["starts"]}
+    used, been = {s["why"] for s in book["starts"]}, {p for s in book["starts"] for p in s["files"]}
     rows = proof.git(a.repo, "log", "--first-parent", "--no-merges", f"-{a.look_back}", "--format=%H%x09%s", a.ref).splitlines()
     for sha, title in (r.split("\t", 1) for r in rows):
         if sha in used or not re.search(a.titles, title, re.I):
             continue
         files = [p for kind, p in proof.touched(a.repo, sha) if kind != "D" and p.endswith(proof.SOURCE) and not proof.TEST.search(p)]
         files = [p for p in files if proof.git(a.repo, "ls-tree", "--name-only", a.ref, "--", p).strip()]
-        if files:
+        if set(files) - been:                         # something in it that no hunt started from yet
+            been |= set(files)
             yield sha, files
 
 
@@ -79,14 +80,14 @@ def start(a, box):
         tests.mkdir(parents=True)
         if (tests.parent / "__init__.py").exists():
             (tests / "__init__.py").touch()
-        run = a.tests.replace("{files}", f"{a.at}/{AT}/test_NAME")
+        run = a.tests.replace("{files}", f"{a.at}/{AT}/{a.named}")
         (work / "task.md").write_text(f"""{(HERE / 'hunter.md').read_text()}
 ## Where things are
 
 - Start from: {', '.join(files)}
 - The code base, as plain files: {work}/code/ . Read and search all of it. Do not change its files; put your own tests in {a.at}/{AT}/ there.
 - Run a test, from inside {work}/code: {run}
-- Keep a proof by copying it to {work}/out/ . One fault, one file. Its FIRST line is a comment: # path/in/the/code/base.py:LINE: what goes wrong, when, and what to do, in one to three sentences on this one line. At most five files, none if nothing broke.
+- Keep a proof by copying it to {work}/out/ . One fault, one file. Name it {a.named}. Its FIRST line is a comment: path/in/the/code/base:LINE: what goes wrong, when, and what to do, in one to three sentences on this one line. At most five files, none if nothing broke.
 - Open nothing else: no other folders, no history, no web, nothing to install. No test may reach a real outside service.
 - When you are done, and only then, write {work}/out/DONE with one line: how many places you tried and how many you kept.
 """ + ("\n## Known already, do not report again\n\n" + "\n".join(known) + "\n" if known else ""))
@@ -216,6 +217,7 @@ def main(argv=None):
     x.add_argument("--ref", default="HEAD")
     x.add_argument("--tests", required=True, help="runs one test file: {files} is its path. Exit code 1 must mean that a test failed")
     x.add_argument("--setup", help="makes a clean copy ready to run, from inside it: {repo} is your checkout. For instance: ln -s {repo}/node_modules node_modules")
+    x.add_argument("--named", default="test_NAME.py", help="how your test files are named, for instance NAME.test.ts")
     x.add_argument("--at", default="tests", help="where the product keeps its tests")
     x.add_argument("--starts", type=int, default=4, help="how many places to start from")
     x.add_argument("--from", dest="start_from", nargs="+", metavar="FILE", help="start from these files instead of the latest fixes")

@@ -7,7 +7,7 @@ python3 hunt.py start --repo ../app --tests "python -m pytest -q {files}" --agen
 python3 hunt.py again      # weeks later: what has your team put right since, and in which commit?
 ```
 
-Python and git, no packages. Any agent, any model, any language whose tests run one file at a time. No agent on the command line? Leave `--agent` out, hand it the task files, then run `hunt.py take`. For JavaScript add `--setup "ln -s {repo}/node_modules node_modules"`.
+Python and git, no packages. Any agent, any model, any language whose tests run one file at a time. No agent on the command line? Leave `--agent` out, hand it the task files, then run `hunt.py take`. For TypeScript add `--named NAME.test.ts --at src --setup "ln -s {repo}/node_modules node_modules"`.
 
 **Who does what.**
 
