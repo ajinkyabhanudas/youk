@@ -52,6 +52,9 @@ def test_it_starts_where_the_team_last_repaired_something_and_not_twice(world):
     assert not (work(world) / "code/.git").exists()                       # nothing to look the answer up in
     with pytest.raises(SystemExit, match="not used before"):
         world.go("start", *world.first)
+    commit(world.repo, "fix: names again", {"names.py": "A = 3\n"})
+    with pytest.raises(SystemExit, match="not used before"):              # another fix, the same file
+        world.go("start", *world.first)
 
 
 def test_only_what_fails_twice_is_kept_and_the_rest_is_named(world, capsys):
