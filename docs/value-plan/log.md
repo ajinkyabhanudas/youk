@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 28 FAILED: on 24 ordinary pydantic-ai changes the breaker made 6 claims, all true, 2 worth fixing; plain reading made 3, all true, 2 worth fixing. Nearly three times the cost.
+  Proof keeps false alarms away but does not make a finding matter. Four tries at a better reviewer have failed, so that line is closed.
+  Next, test 29: start from what a team has just fixed and look for the same mistake elsewhere in its code (`next/proof/twins.md`). Details: `next/proof/PROTOCOL-28.md`.
+
 - Test 27 FAILED: a reviewer that may only speak with a failing test caught 11 of 30 proven marimo bugs, against 9 for plain reading. Five more were needed.
   Built for it: `proof.py check --proofs` runs each test itself, drops what does not fail twice, and tells by code whether the later fix cures it.
   Lead, no mark was set: of its 52 proven claims at least 32 were real faults (11 the known bug, 12 cured by later work, 9 alive today and two sceptics would fix them). Test 28 asks whether that beats a reader's remarks. Details: `next/proof/PROTOCOL-27.md`.

@@ -20,3 +20,30 @@ Written before the changes were drawn and before any reviewer ran.
 **Reported without a mark:** the share that is true, tokens, and which claims pydantic-ai has since put right by 25 December 2026 (the breaker's tests run on that code).
 
 **Known weaknesses.** One product, again Python, easy to run. The sceptics are models too, one of them stronger than the reviewers; they judge, no maintainer did. The breaker's sentences may sound surer than the reader's, though the sceptics are told to run and not to trust. Claims in one change can hang together, which makes the chance figure a little too kind.
+
+---
+
+# Result: failed
+
+30 December 2026. Drawn: 24 of 439 changes. Marks 1, 2 and 4 missed, mark 3 met.
+
+| | reader | breaker |
+|---|---|---|
+| Claims on 24 changes | 3 | 6 |
+| True, both sceptics | 3 | 6 |
+| Worth fixing, both sceptics | 2 | 2 |
+| Changes with something worth fixing | 1 | 2 |
+| Tokens | 0.46 million | 1.28 million |
+
+1. **Right when it speaks: no.** 2 of 6 worth fixing, 60% was needed.
+2. **Better than reading: no.** The reader had 2 of 3.
+3. **Not by keeping quiet: yes,** just: two each. One fault was found by both.
+4. **Worth running: no.** 2 changes of 24, six were needed.
+
+The two sceptics gave the same verdict on all nine claims. **Nothing said was false.** It was mostly small: a renaming wrapper nobody ships, a timeout of minus one. The breaker threw out some 280 suspicions to get there, so a proof does keep false alarms away. But on carefully reviewed code, looking harder at each new change finds little a team would act on, at almost three times the cost.
+
+All six of the breaker's tests still fail on the code of 30 December.
+
+**What we do with it.** Four tries at a better reviewer have failed (25 to 28). We stop trying. `breaker.md` stays as the yardstick for test 29 and is not offered as a feature. The way of proving a claim, `--proofs`, does what it should and stays.
+
+**Departures.** One sub-package was missing from the path while the breakers worked, which touched two changes; one of them noticed and worked around it. It was put right before `proof.py` ran the tests. Tests that need a Temporal server could not run, which touched one change. Nothing was reported to pydantic-ai.
