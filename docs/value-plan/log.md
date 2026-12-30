@@ -4,6 +4,12 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 30, on pydantic-ai: a hunter given only a few file names found 28 different faults worth fixing from 16 starting points; one shown the team's latest fix found 16. So the fix is not what helps (mark 2 missed), hunting is.
+  Firmest number: 12 of its 30 tests fail on the autumn code and pass today, nine at a commit that names the fault, half within 18 days. Every claim comes with a failing test that `proof.py` ran itself.
+  Reviewing changes on the same product gave 2 for more tokens (test 28). `twins.md` loses to the simpler text. Next: build `hunt`, then give it a test of its own on a third product. Details: `next/proof/PROTOCOL-30.md`.
+
+- Test 29 PASSED: starting from 16 marimo fixes, a hunter for the same mistake elsewhere made 22 proven claims, 16 worth fixing, against 4 different ones for a reviewer of the same changes. Test 30 then showed why. Details: `next/proof/PROTOCOL-29.md`.
+
 - Test 28 FAILED: on 24 ordinary pydantic-ai changes the breaker made 6 claims, all true, 2 worth fixing; plain reading made 3, all true, 2 worth fixing. Nearly three times the cost.
   Proof keeps false alarms away but does not make a finding matter. Four tries at a better reviewer have failed, so that line is closed.
   Next, test 29: start from what a team has just fixed and look for the same mistake elsewhere in its code (`next/proof/twins.md`). Details: `next/proof/PROTOCOL-28.md`.

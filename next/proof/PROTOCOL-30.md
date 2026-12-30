@@ -40,3 +40,34 @@ If 1 and 3 hold and 2 does not, hunting works and the fix is not the reason. We 
 > 5. **Would they fix it?** Keep a fault only if somebody would meet it in ordinary use and it hurts. If comments, docs or tests say it is meant to be so, throw it away.
 >
 > What you could not make fail, leave out.
+
+---
+
+# Result: the fix is not what helps. Hunting is.
+
+30 December 2026. Drawn: 16 of 80 fixes. Marks 1 and 3 met, mark 2 missed, and by a long way in the other direction. So the test fails as written, and the case we wrote down for that applies: hunting works, the fix is not the reason, keep the simpler thing.
+
+| | twins (shown the fix) | roam (shown a few file names) |
+|---|---|---|
+| Claims, each with a test that failed twice | 18 | 30 |
+| True, both sceptics | 18 | 30 |
+| Worth fixing, both sceptics | 16 | 30 |
+| Different faults worth fixing | 16 | **28** |
+| Starting points that led to one | 10 of 16 | **16 of 16** |
+| Claims whose test passes on the team's code of 30 December | 5 | **12** |
+| Tokens | 1.01 million | 0.87 million |
+
+Two faults were found by both.
+
+**What needs no judge.** Twelve of *roam*'s 30 tests fail on the autumn code and pass today. For nine of them the commit where that changes names the very fault: *drop `extra_headers`/`extra_body` from `embedding_settings`* (a login header was written into traces), *Send the agent's `system_prompt` … to realtime sessions*, *Fix `thinking='minimal'` sending a `thinking_budget` that `gemini-2.5-flash-lite` rejects*. The other three changed with wider work. Half came within 18 days of our starting point; the last was that product's newest commit on the day we looked. The other 18 still fail, or can't run on today's code.
+
+**Why it beats reviewing, as far as we can tell.** A new change holds few faults and has just been looked at by its author and a reviewer. The code around it holds years of them. In test 28, on this same product, checking 24 changes gave 2 faults worth fixing for 1.28 million tokens.
+
+**What to doubt.**
+
+- *roam* was the yardstick here and not the thing on trial. Its numbers need a test of their own, on a third product, before we lean on them.
+- The sceptics said *fix* to 46 of 48; in test 29 they said it to 21 of 34. Either this product is richer or they were softer. What the team repaired itself is the firmer number.
+- The starting points are files a team had just had to repair, which may be richer ground than most.
+- A maintainer has a backlog. That a fault is worth fixing does not mean it is next.
+
+**Departures.** One *roam* hunter listed the folder of fixes and saw twenty lines of one, against its instructions; the claim it kept for that fix is about another part of the product. Three of the older code bases needed a test plug-in we did not have; both sides ran there without the shared test set-up. `proof.py` at first dropped three of *roam*'s claims because it did not mark the test folder as a package. That was our fault; it is repaired, and dropped claims are now named. One further claim was dropped because its test passes. Early runs reached for AWS once with a made-up key (refused), and for two public hosts that the network here blocks. Commands were searched for history, newer versions and the web: none. Nothing was reported to pydantic-ai.
