@@ -168,6 +168,8 @@ def again(a, box):
     book = box.get("book")
     now = head(book["repo"], a.ref or book["ref"])
     left = [f for f in book["found"] if not f.get("gone")]
+    if left and all(f["base"] == now for f in left):
+        raise SystemExit(f"{now[:10]} is the very code these were found on, so nothing can have changed. Name newer code with --ref.")
     with tempfile.TemporaryDirectory(prefix="hunt-") as tmp:
         run = Runner(book, tmp, a.limit)
         for f in left:
@@ -177,7 +179,7 @@ def again(a, box):
             if state is not False:
                 continue
             path = proof.git(book["repo"], "rev-list", "--first-parent", "--reverse", f"{f['base']}..{now}").split()
-            if not path:
+            if f["base"] == now or not path:
                 raise SystemExit(f"{f['id']}: passes on the very code it failed on. It is not a steady test; look at it by hand.")
             lo, hi = -1, len(path) - 1
             while hi - lo > 1:
