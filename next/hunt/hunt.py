@@ -87,7 +87,7 @@ def start(a, box):
 - Start from: {', '.join(files)}
 - The code base, as plain files: {work}/code/ . Read and search all of it. Do not change its files; put your own tests in {a.at}/{AT}/ there.
 - Run a test, from inside {work}/code: {run}
-- Keep a proof by copying it to {work}/out/ . One fault, one file. Name it {a.named}. Its FIRST line is a comment: path/in/the/code/base:LINE: what goes wrong, when, and what to do, in one to three sentences on this one line. At most five files, none if nothing broke.
+- Keep a proof by copying it to {work}/out/ . One fault, one file, which must run alone: no helper of yours beside it. Name it {a.named}. Its FIRST line is a comment: path/in/the/code/base:LINE: what goes wrong, when, and what to do, in one to three sentences on this one line. At most five files, none if nothing broke.
 - Open nothing else: no other folders, no history, no web, nothing to install. No test may reach a real outside service.
 - When you are done, and only then, write {work}/out/DONE with one line: how many places you tried and how many you kept.
 """ + ("\n## Known already, do not report again\n\n" + "\n".join(known) + "\n" if known else ""))
@@ -131,22 +131,32 @@ class Runner:
         return {0: False, 1: True}.get(code)
 
 
+def tried(a, box, book, s):
+    """Every test one hunter left, on a clean copy of its own: [(file, text, claim, why not)]"""
+    out, rows = box.dir / "work" / s["id"] / "out", []
+    with tempfile.TemporaryDirectory(prefix="hunt-") as tmp:
+        run = Runner(book, tmp, a.limit)
+        for f in sorted(p for p in out.iterdir() if p.is_file() and p.name != "DONE"):
+            text = f.read_text()
+            claim = proof.CLAIM.match(text.split("\n")[0])
+            seen = [run.fails(s["base"], f.name, text) for _ in range(2)] if claim else []
+            why = "its first line does not say path:line: what goes wrong" if not claim else "it could not run" if None in seen else "it does not fail every time" if not all(seen) else None
+            rows.append((f, text, claim, why))
+    return rows
+
+
 def take(a, box):
     book = box.get("book")
-    waiting = [s for s in book["starts"] if s["state"] == "open"]
-    kept = dropped = 0
-    for s in waiting:
-        out = box.dir / "work" / s["id"] / "out"
-        if not (out / "DONE").exists():
+    ready = []
+    for s in (s for s in book["starts"] if s["state"] == "open"):
+        if (box.dir / "work" / s["id"] / "out" / "DONE").exists():
+            ready.append(s)
+        else:
             print(f"{s['id']}: not finished. An unfinished hunt is not a clean one.")
-            continue
-        with tempfile.TemporaryDirectory(prefix="hunt-") as tmp:
-            run = Runner(book, tmp, a.limit)
-            for f in sorted(p for p in out.iterdir() if p.is_file() and p.name != "DONE"):
-                text = f.read_text()
-                claim = proof.CLAIM.match(text.split("\n")[0])
-                seen = [run.fails(s["base"], f.name, text) for _ in range(2)] if claim else []
-                why = "its first line does not say path:line: what goes wrong" if not claim else "it could not run" if None in seen else "it does not fail every time" if not all(seen) else None
+    kept = dropped = 0
+    with cf.ThreadPoolExecutor(a.jobs) as pool:
+        for s, rows in zip(ready, pool.map(lambda s: tried(a, box, book, s), ready)):
+            for f, text, claim, why in rows:
                 if why:
                     dropped += 1
                     print(f"  dropped {s['id']}/{f.name}: {why}.")
@@ -157,8 +167,8 @@ def take(a, box):
                 (box.dir / "tests" / f"{id_}-{f.name}").write_text(text)
                 book["found"].append({"id": id_, "start": s["id"], "base": s["base"], "day": s["day"], "path": claim[1], "line": int(claim[2]), "say": claim[3].strip(), "test": f.name, **({"near": near} if near else {})})
                 kept += 1
-        s["state"] = "taken"
-        box.put("book", book)
+            s["state"] = "taken"
+            box.put("book", book)
     print(f"{kept} faults kept, each with a test that failed twice on a clean copy. {dropped} dropped.")
     show(a, box)
 
@@ -170,24 +180,29 @@ def again(a, box):
     left = [f for f in book["found"] if not f.get("gone")]
     if left and all(f["base"] == now for f in left):
         raise SystemExit(f"{now[:10]} is the very code these were found on, so nothing can have changed. Name newer code with --ref.")
-    with tempfile.TemporaryDirectory(prefix="hunt-") as tmp:
-        run = Runner(book, tmp, a.limit)
-        for f in left:
-            text = (box.dir / "tests" / f"{f['id']}-{f['test']}").read_text()
-            state = run.fails(now, f["test"], text)
-            f["stale"] = state is None
-            if state is not False:
-                continue
-            path = proof.git(book["repo"], "rev-list", "--first-parent", "--reverse", f"{f['base']}..{now}").split()
-            if f["base"] == now or not path:
-                raise SystemExit(f"{f['id']}: passes on the very code it failed on. It is not a steady test; look at it by hand.")
-            lo, hi = -1, len(path) - 1
-            while hi - lo > 1:
-                mid = (lo + hi) // 2
-                lo, hi = (lo, mid) if run.fails(path[mid], f["test"], text) is False else (mid, hi)
-            sha, day, title = proof.git(book["repo"], "show", "-s", "--format=%H%x09%cs%x09%s", path[hi]).strip().split("\t", 2)
-            f["gone"] = {"commit": sha, "day": day, "title": title}
-            print(f"put right: {f['path']}: {f['say'][:90]}\n  {sha[:10]} {day} {title}")
+
+    def look(some):                                   # one worker, with copies of its own
+        with tempfile.TemporaryDirectory(prefix="hunt-") as tmp:
+            run = Runner(book, tmp, a.limit)
+            for f in some:
+                text = (box.dir / "tests" / f"{f['id']}-{f['test']}").read_text()
+                state = run.fails(now, f["test"], text)
+                f["stale"] = state is None
+                if state is not False:
+                    continue
+                path = proof.git(book["repo"], "rev-list", "--first-parent", "--reverse", f"{f['base']}..{now}").split()
+                if f["base"] == now or not path:
+                    raise SystemExit(f"{f['id']}: passes on the very code it failed on. It is not a steady test; look at it by hand.")
+                lo, hi = -1, len(path) - 1
+                while hi - lo > 1:
+                    mid = (lo + hi) // 2
+                    lo, hi = (lo, mid) if run.fails(path[mid], f["test"], text) is False else (mid, hi)
+                sha, day, title = proof.git(book["repo"], "show", "-s", "--format=%H%x09%cs%x09%s", path[hi]).strip().split("\t", 2)
+                f["gone"] = {"commit": sha, "day": day, "title": title}
+                print(f"put right: {f['path']}: {f['say'][:90]}\n  {sha[:10]} {day} {title}")
+
+    with cf.ThreadPoolExecutor(a.jobs) as pool:
+        list(pool.map(look, [left[i::a.jobs] for i in range(a.jobs)]))
     box.put("book", book)
     gone, stale = sum("gone" in f for f in book["found"]), sum(f.get("stale", False) for f in left)
     print(f"{len(book['found'])} found in all. {gone} put right since, {len(book['found']) - gone - stale} still there, {stale} whose test no longer runs on today's code.")
@@ -226,13 +241,13 @@ def main(argv=None):
     x.add_argument("--titles", default=r"^(fix|hotfix|bug ?fix|stop|correct)\b", help="how your team begins the title of a fix")
     x.add_argument("--look-back", type=int, default=2000, help="how many changes to look through for fixes")
     x.add_argument("--agent", help="runs your agent on one task: {task} is the file to read")
-    x.add_argument("--jobs", type=int, default=2)
     x.set_defaults(func=start)
     for name, func in (("take", take), ("again", again), ("list", show)):
         s.add_parser(name).set_defaults(func=func)
     s.choices["again"].add_argument("--ref", help="default: the one given to start")
     for name in ("start", "take", "again"):
         s.choices[name].add_argument("--limit", type=int, default=300, help="seconds for one test")
+        s.choices[name].add_argument("--jobs", type=int, default=2, help="how many at the same time")
     a = p.parse_args(argv)
     return a.func(a, proof.Box(a.dir)) or 0
 
