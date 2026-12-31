@@ -152,3 +152,30 @@ def test_a_clean_copy_is_made_ready_or_nothing_starts(world):
     assert (work(world) / "code/ready.py").exists()
     with pytest.raises(SystemExit, match="--setup failed"):
         world.go("start", *world.first, "--from", "stats.py", "--setup", "echo no packages; exit 3")
+
+
+def test_bar_learns_the_teams_escalated_classes_and_flags_only_matching_open_faults(world):
+    # a history where the team escalates security and access to releases, but treats a price tweak as routine
+    commit(world.repo, "[SECURITY] fix auth bypass on login (CVE-2099-1)", {"a.py": "1\n"})
+    commit(world.repo, "[SECURITY] add missing permission check on token (CVE-2099-2)", {"a.py": "2\n"})
+    commit(world.repo, "[SECURITY] escape question answers to stop xss (CVE-2099-3)", {"a.py": "3\n"})
+    commit(world.repo, "fix: adjust invoice price rounding", {"a.py": "4\n"})
+    world.go("bar", "--repo", world.repo, "--before", "2099-01-01", "--min-esc", "2")
+    learned = json.loads((world.box / "bar.json").read_text())
+    assert "security" in learned["escalated"] and "money" not in learned["escalated"]
+
+    # two still-open faults: one in a class they escalate, one a plain price bug they do not
+    book = {"starts": [], "found": [
+        {"id": "sec1", "path": "src/login.py", "line": 10, "say": "login lets a disabled account in", "test": "t_sec.py",
+         "day": "2026-01-01", "base": "abcdef1234", "rank": {"reach": True, "on": True, "loss": "access", "why": "anyone gets in", "class": "security"}},
+        {"id": "px1", "path": "src/cart.py", "line": 20, "say": "a rounding error shows the wrong total", "test": "t_px.py",
+         "day": "2026-01-01", "base": "abcdef1234", "rank": {"reach": True, "on": True, "loss": "money", "why": "off by a cent", "class": "money"}},
+    ]}
+    (world.box / "book.json").write_text(json.dumps(book))
+    world.go("list")
+    md = (world.box / "found.md").read_text()
+    assert "clear repo's own bar" in md                      # the headline naming the repo and the count
+    sec_line = next(ln for ln in md.splitlines() if "src/login.py" in ln)
+    px_line = next(ln for ln in md.splitlines() if "src/cart.py" in ln)
+    assert "clears repo's bar (security)" in sec_line         # the security fault is flagged
+    assert "⚑" not in px_line                                 # the plain price fault is not
