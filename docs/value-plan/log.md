@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- ROI packaging done. Added VALUE.md: three priced values (triage saved = certain floor; one avoided incident = contingent, shown as a break-even; coverage gap = fact, not counted), every default sourced to public benchmarks (IBM breach 2026, BLS-based engineer cost), with what it does not claim stated plainly.
+  Also built an interactive calculator a champion can take to finance: set your own engineer cost, faults per run, incident cost; it shows the math. At the measured defaults, ranking's triage saving alone covers compute and reading (net positive), and one avoided incident per decade returns ~400x the yearly run cost. Next open: benchmark vs paid AI reviewers.
+
 - Built `hunt rank` (the test 32 gap: true faults, half not worth fixing). A judge answers three narrow questions per fault (non-staff reach, feature on, what is lost); code sorts into act-now/look/later with the reason kept. LLM-agnostic, offline fallback, tests pass.
   Also benchmarked hunt vs the free scanners: on 9 faults the Hono/pretix teams later fixed (one a CVE), Bandit/ruff/Semgrep/own-linters caught 0, hunt all 9, median 47 days earlier. On pretix, rank cut 21 open faults to 6 to read, 1 urgent. Next: ROI packaging, or benchmark vs paid AI reviewers.
 
