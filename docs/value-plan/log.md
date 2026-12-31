@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 32 follow-up: the worst pretix fault hunt found (an attendee handed the whole order's secret) turned out to be CVE-2026-131164, which pretix fixed on 20 Nov, before we looked. Nothing to disclose; a low-cost model rediscovered a CVE-grade bug on its own.
+  Also found a real limit: `again` could not see the repair because the fix renamed a model and our test no longer ran. The new drift guard now puts such a case in a "look by hand" bucket instead of miscounting it, which is where I found the CVE fix.
+
 - Test 32 FAILED on one mark of four: `next/hunt` on pretix, a ticket shop. 31 true claims, but only 16 (52%, mark 60%) worth fixing to both sceptics. 15 different faults, 4 of them hurt the business, 2 put right by the team since.
   It finds true faults and cannot tell which matter: nobody wants to read 31 items to find 4. Next: put those on top (who meets it, is it switched on, what do they lose), tested on another product.
   Details, without the places: `next/hunt/PROTOCOL-32.md`.

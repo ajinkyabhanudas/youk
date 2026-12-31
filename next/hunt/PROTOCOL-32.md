@@ -47,3 +47,18 @@ The last two were met with nothing to spare. Six of the eight starting points le
 **Departures.** Four more claims, all from one starting point, were dropped because their tests lean on a helper file that was not handed in. In the hunter's own folder they fail as claimed; we left them out because the task said one file for each fault. The task now says it more plainly. Two hunters read our script that runs the tests. Commands were searched for history, newer code and the web: none. Nothing was reported to pretix, and the details stay out of this repository.
 
 **What follows.** The next version must put the few that hurt on top: who meets it, is it switched on for them, what do they lose. That is a new claim and needs its own test on another product. Tuning it on these 31 would prove nothing.
+
+---
+
+# After the test: one of the faults was a known CVE, already fixed
+
+Asked to prepare a private report to pretix for the worst of the business faults — an attendee, holding only their own ticket link, being handed the whole order's secret through a file-answer download link — we checked it against pretix's current code before writing anything.
+
+It is **CVE-2026-131164**, "Ticket pages: Do not leak link of parent ticket", which pretix fixed on 20 November 2026 (commit 1e015d8), ten weeks after our starting point and seven weeks before we looked. The fix moves the answer-download link off the order path and onto a session token, in the very files the claim named. So there is nothing to report: the hole is closed in the version pretix ships today.
+
+Two things worth keeping from this:
+
+- **hunt found a CVE-grade fault on its own.** Starting from the September code and a single file name, a low-cost model rediscovered a real security hole that pretix itself treated as a CVE. That is the strongest single piece of evidence in any of these tests that the faults are real and matter.
+- **The automatic "again" missed the repair.** Because the fix also renamed the question model, our test could no longer run on today's code, so `again` could not see it pass and did not mark it fixed. It is in the "its test no longer fits the code — look by hand" bucket, which is exactly where we found it by hand. This is the limit the drift guard now makes honest: when a product refactors, the regression check needs a person to port the test, and the tool now says so rather than miscounting.
+
+We reported nothing to pretix: the fault is already public and fixed.
