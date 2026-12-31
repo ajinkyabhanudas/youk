@@ -18,3 +18,30 @@ Written before anybody hunted. Seen until now: the titles of 25 commits before t
 4. **The team agrees.** At least 2 different faults have been put right by the team since, on purpose. In test 31 the mark was 15% of the claims, where the team made 108 commits titled *fix* in three months. Here it made 33, so the same share would measure how busy the team is.
 
 **What we will not publish.** A fault in a live shop that shows data or costs money can be used against its users. We give counts and kinds here, never the place or the way.
+
+---
+
+# Result: failed on the first mark, met the other three
+
+31 December 2026.
+
+| | Mark | Result |
+|---|---|---|
+| Claims worth fixing, both sceptics | at least 60% | **16 of 31 (52%): missed** |
+| Different faults worth fixing | at least 8 | 15 |
+| Of those, business to both | at least 4 | 4 |
+| Different faults the team has put right since, on purpose | at least 2 | 2 |
+
+The last two were met with nothing to spare. Six of the eight starting points led to a fault worth fixing. The hunters used 0.92 million tokens.
+
+**What it does well holds here too.** Neither sceptic called a single claim wrong or meant. The four business faults, by kind: access given to somebody who should not have it, a paying customer's order page that does not open, a shop page that does not open, and a voucher that is worth more than it should be.
+
+**What it does badly: it does not know what matters.** The two sceptics disagree about 9 of the 31 claims, always the same way round: one says *fix*, the other *minor*. The stricter one's reasons, over and over, are that few will meet it. Four claims were about a feature that is not switched on for customers yet. A person who gets this list has to read 31 items to find the 4 that hurt.
+
+**The sceptics are no measure of the team either.** Of the two faults the team repaired, both sceptics had called one *minor*.
+
+**What to doubt.** The sceptics are models with no idea how often anything is used. The four business faults rest on them, not on an organiser. Tests ran on SQLite, with a pretended login provider and no browser. The team made 33 commits titled *fix* in the period.
+
+**Departures.** Four more claims, all from one starting point, were dropped because their tests lean on a helper file that was not handed in. In the hunter's own folder they fail as claimed; we left them out because the task said one file for each fault. The task now says it more plainly. Two hunters read our script that runs the tests. Commands were searched for history, newer code and the web: none. Nothing was reported to pretix, and the details stay out of this repository.
+
+**What follows.** The next version must put the few that hurt on top: who meets it, is it switched on for them, what do they lose. That is a new claim and needs its own test on another product. Tuning it on these 31 would prove nothing.

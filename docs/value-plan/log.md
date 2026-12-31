@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 32 FAILED on one mark of four: `next/hunt` on pretix, a ticket shop. 31 true claims, but only 16 (52%, mark 60%) worth fixing to both sceptics. 15 different faults, 4 of them hurt the business, 2 put right by the team since.
+  It finds true faults and cannot tell which matter: nobody wants to read 31 items to find 4. Next: put those on top (who meets it, is it switched on, what do they lose), tested on another product.
+  Details, without the places: `next/hunt/PROTOCOL-32.md`.
+
 - Test 31 PASSED, all three marks: `next/hunt` on Hono (TypeScript). 31 claims, each with a failing test; 24 worth fixing to both stricter sceptics, 21 different faults, from 8 starting points and 0.67 million tokens.
   The team itself put 7 right on purpose within three months without seeing ours (11 when files it moved are followed). `again` first gave a false 0 because it was run on the old code; it now refuses that.
   Next: a product with screens, a database and customers' data. Details: `next/hunt/PROTOCOL-31.md`.

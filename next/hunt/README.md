@@ -21,7 +21,7 @@ Python and git, no packages. Any agent, any model, any language whose tests run 
 
 An unfinished hunt is never counted as a clean one, and each hunter is told what is known already.
 
-**What we know so far.** Two open products, a low-cost model:
+**What we know so far.** Two open libraries, a low-cost model:
 
 | | Hono (TypeScript) | pydantic-ai (Python) |
 |---|---|---|
@@ -32,7 +32,9 @@ An unfinished hunt is never counted as a clean one, and each hunter is told what
 | Different faults among those | 21 | 28 |
 | Claims that pass on the team's newer code | 7 in three months, all repaired on purpose | 12 within ten weeks, at least 9 on purpose |
 
-Nobody on those teams saw ours. For comparison: checking 24 new changes to pydantic-ai gave 2 faults worth fixing, for more tokens. Not known: how it does on a product with screens, a database and customers' data, and what a real maintainer says.
+Nobody on those teams saw ours. For comparison: checking 24 new changes to pydantic-ai gave 2 faults worth fixing, for more tokens. What a real maintainer says is not known.
+
+**On a business product it [failed one of four marks](PROTOCOL-32.md).** On pretix, a ticket shop, all 31 claims were true, but only 16 were worth fixing to both sceptics, and 4 of those cost somebody money, an order or privacy. It finds what is broken. It does not yet tell you which of it matters, so expect to sort the list yourself.
 
 **When a test no longer runs** your team has probably moved a file. Repair the import in `tests/` and run `again`. Until then it is counted apart, neither as there nor as gone.
 
