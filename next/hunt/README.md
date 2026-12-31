@@ -36,7 +36,9 @@ Nobody on those teams saw ours. For comparison: checking 24 new changes to pydan
 
 **Against the scanners a team already runs.** On nine faults the Hono and pretix teams later fixed themselves (one a published CVE), the free analyzers run on the same old code caught none: Bandit 0, ruff with every rule 0, Semgrep's open rules 0, the projects' own linters 0. hunt found all nine, a median of 47 days (16 to 87) before each team fixed it. Not yet tested against CodeQL or the paid AI reviewers. [The benchmark](BENCHMARK.md).
 
-**On a business product it [failed one of four marks](PROTOCOL-32.md).** On pretix, a ticket shop, all 31 claims were true, but only 16 were worth fixing to both sceptics, and 4 of those cost somebody money, an order or privacy. It finds what is broken. It does not yet tell you which of it matters, so expect to sort the list yourself.
+**On a business product it [failed one of four marks](PROTOCOL-32.md).** On pretix, a ticket shop, all 31 claims were true, but only 16 were worth fixing to both sceptics, and 4 of those cost somebody money, an order or privacy. It finds what is broken. It did not used to tell you which of it mattered; `hunt rank` now sorts the list for you, worst first, with a reason on each.
+
+**Ranking: read the few that matter.** `hunt rank` asks a judge (a model, or a person) three narrow questions about each fault: can a non-admin cause it on default settings, is the feature switched on, and what does someone lose. The code turns the answers into a tier and sorts the report worst first, keeping the judge's own reason by each one. No black-box score. On the pretix faults it collapsed twenty-one open ones to six worth reading, one of them urgent, and never dropped a real loss to the bottom. [How it went](PROTOCOL-32.md).
 
 **When a test no longer runs** your team has probably moved a file. Repair the import in `tests/` and run `again`. Until then it is counted apart, neither as there nor as gone.
 

@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Built `hunt rank` (the test 32 gap: true faults, half not worth fixing). A judge answers three narrow questions per fault (non-staff reach, feature on, what is lost); code sorts into act-now/look/later with the reason kept. LLM-agnostic, offline fallback, tests pass.
+  Also benchmarked hunt vs the free scanners: on 9 faults the Hono/pretix teams later fixed (one a CVE), Bandit/ruff/Semgrep/own-linters caught 0, hunt all 9, median 47 days earlier. On pretix, rank cut 21 open faults to 6 to read, 1 urgent. Next: ROI packaging, or benchmark vs paid AI reviewers.
+
 - Test 32 follow-up: the worst pretix fault hunt found (an attendee handed the whole order's secret) turned out to be CVE-2026-131164, which pretix fixed on 20 Nov, before we looked. Nothing to disclose; a low-cost model rediscovered a CVE-grade bug on its own.
   Also found a real limit: `again` could not see the repair because the fix renamed a model and our test no longer ran. The new drift guard now puts such a case in a "look by hand" bucket instead of miscounting it, which is where I found the CVE fix.
 

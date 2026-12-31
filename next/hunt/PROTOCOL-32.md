@@ -62,3 +62,27 @@ Two things worth keeping from this:
 - **The automatic "again" missed the repair.** Because the fix also renamed the question model, our test could no longer run on today's code, so `again` could not see it pass and did not mark it fixed. It is in the "its test no longer fits the code — look by hand" bucket, which is exactly where we found it by hand. This is the limit the drift guard now makes honest: when a product refactors, the regression check needs a person to port the test, and the tool now says so rather than miscounting.
 
 We reported nothing to pretix: the fault is already public and fixed.
+
+---
+
+# Ranking the 31: read six, not thirty-one
+
+Test 32's real failing was that a true fault is not the same as one worth a team's time, and the flat list gave no way to tell which was which. `hunt rank` is the answer: a judge (here a low-cost model, reading the September code) answered three narrow questions about each fault, and the code sorted them. The three: can a person who is not staff cause it on default settings; is the feature switched on by default; what does someone lose if it happens (money, access, data, the integrity of a record, or nothing).
+
+Of the faults that are still open and whose test still fits the code:
+
+| Tier | How many | What it means |
+|---|---|---|
+| act now | 1 | a real loss, a non-staff person can cause it, on by default |
+| look | 5 | a real loss, but gated behind staff action or a non-default setting |
+| later | 15 | nothing lost: a recoverable error, a wrong label, log noise |
+
+So a head of engineering reads six, not twenty-one. Every one of the fifteen in "later" was judged to lose nothing, and no fault with a real loss landed there. The severe faults not in this live list are the ones the team has already fixed or whose test broke on a rename, which the earlier buckets hold.
+
+**The honest limits.**
+
+- The ranking is only as good as the judge. It read the code and did not run it, and it drew the staff and reachability lines itself. Every answer carries the judge's one-line reason in the private report, so a person overrules it in seconds. The tool sorts and explains; it does not decide for you.
+- A real loss that is hard to reach lands in "look", never in "later", because the loss is weighed apart from who can reach it. That floor is on purpose, so a gated-but-serious fault is not buried.
+- One model judged here. A second judge, or a person, may sort differently at the "look" and "later" line. The tiers are a first read, not a verdict.
+
+The faults themselves, and which tier each fell in, stay in the private report and out of this repository.
