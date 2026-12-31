@@ -84,12 +84,26 @@ def test_it_names_the_commit_that_put_a_fault_right(world, capsys):
     commit(world.repo, "feat: more names", {"names.py": "A = 3\n"})
     capsys.readouterr()
     world.go("again")
-    assert "0 put right since, 1 still there" in capsys.readouterr().out
+    assert "1 not shown fixed" in capsys.readouterr().out
     cure = commit(world.repo, "handle an empty whole", {"stats.py": GOOD})
     commit(world.repo, "feat: other names", {"names.py": "A = 4\n"})
     world.go("again")
     f, = world.book()["found"]
     assert f["gone"]["commit"] == cure and "handle an empty whole" in (world.box / "found.md").read_text()
+
+
+def test_a_test_that_breaks_on_drift_is_not_counted_as_the_fault_living_on(world, capsys):
+    world.go("start", *world.first, "--from", "stats.py", "--agent", "false")   # we fill the proof ourselves
+    out = (world.box / "work" / world.book()["starts"][0]["id"] / "out")
+    (out / "test_zero.py").write_text(TEST.format("a whole of 0 crashes", "share(0, 0)", 0))
+    (out / "DONE").write_text("1 kept")
+    world.go("take")
+    capsys.readouterr()
+    # the code base moves: share() is renamed, so the proof's import now fails for a reason that is not the fault
+    commit(world.repo, "rename share to ratio", {"stats.py": GOOD.replace("share", "ratio")})
+    world.go("again")
+    assert "0 put right since" in capsys.readouterr().out
+    assert world.book()["found"][0].get("stale") and "no longer fits" in (world.box / "found.md").read_text()
 
 
 def test_an_agent_that_breaks_off_leaves_the_hunt_open(world, capsys):
