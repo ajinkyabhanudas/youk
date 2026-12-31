@@ -106,6 +106,40 @@ def test_a_test_that_breaks_on_drift_is_not_counted_as_the_fault_living_on(world
     assert world.book()["found"][0].get("stale") and "no longer fits" in (world.box / "found.md").read_text()
 
 
+def test_rank_sorts_the_worst_to_the_top_and_keeps_the_reason(world, capsys):
+    world.go("start", *world.first, "--from", "stats.py")
+    out = (world.box / "work" / world.book()["starts"][0]["id"] / "out")
+    for n, say in (("test_lose.py", "a whole of 0 crashes"), ("test_cosm.py", "the label reads wrong")):
+        (out / n).write_text(TEST.format(say, "share(0, 0)" if n == "test_lose.py" else "share(1, 2)", 0 if n == "test_lose.py" else 999))
+    (out / "DONE").write_text("2 kept")
+    world.go("take")
+    found = {f["say"]: f["id"] for f in world.book()["found"]}
+    ans = world.box.parent / "weigh.json"
+    import json as J
+    ans.write_text(J.dumps([
+        {"id": found["a whole of 0 crashes"], "reach": True, "on": True, "loss": "money", "why": "a buyer cannot pay"},
+        {"id": found["the label reads wrong"], "reach": False, "on": True, "loss": "none", "why": "only a staff-only label"},
+    ]))
+    world.go("rank", "--answers", str(ans))
+    said = capsys.readouterr().out
+    assert "act now: 1" in said and "later: 1" in said
+    md = (world.box / "found.md").read_text()
+    assert md.index("ACT NOW") < md.index("a buyer cannot pay") < md.index("LATER")   # worst first, reason kept
+
+
+def test_rank_will_not_call_an_unweighed_fault_low(world):
+    world.go("start", *world.first, "--from", "stats.py")
+    out = (world.box / "work" / world.book()["starts"][0]["id"] / "out")
+    (out / "test_zero.py").write_text(TEST.format("a whole of 0 crashes", "share(0, 0)", 0))
+    (out / "DONE").write_text("1 kept")
+    world.go("take")
+    import json as J
+    ans = world.box.parent / "weigh.json"
+    ans.write_text(J.dumps([]))
+    with pytest.raises(SystemExit, match="unweighed fault is not a low one"):
+        world.go("rank", "--answers", str(ans))
+
+
 def test_an_agent_that_breaks_off_leaves_the_hunt_open(world, capsys):
     world.go("start", *world.first, "--agent", "false")
     assert "the agent ended with 1" in capsys.readouterr().out
