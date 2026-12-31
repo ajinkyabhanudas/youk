@@ -4,6 +4,10 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Test 31 PASSED, all three marks: `next/hunt` on Hono (TypeScript). 31 claims, each with a failing test; 24 worth fixing to both stricter sceptics, 21 different faults, from 8 starting points and 0.67 million tokens.
+  The team itself put 7 right on purpose within three months without seeing ours (11 when files it moved are followed). `again` first gave a false 0 because it was run on the old code; it now refuses that.
+  Next: a product with screens, a database and customers' data. Details: `next/hunt/PROTOCOL-31.md`.
+
 - Test 30, on pydantic-ai: a hunter given only a few file names found 28 different faults worth fixing from 16 starting points; one shown the team's latest fix found 16. So the fix is not what helps (mark 2 missed), hunting is.
   Firmest number: 12 of its 30 tests fail on the autumn code and pass today, nine at a commit that names the fault, half within 18 days. Every claim comes with a failing test that `proof.py` ran itself.
   Reviewing changes on the same product gave 2 for more tokens (test 28). `twins.md` loses to the simpler text. Next: build `hunt`, then give it a test of its own on a third product. Details: `next/proof/PROTOCOL-30.md`.

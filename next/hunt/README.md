@@ -21,6 +21,19 @@ Python and git, no packages. Any agent, any model, any language whose tests run 
 
 An unfinished hunt is never counted as a clean one, and each hunter is told what is known already.
 
-**What we know so far.** On pydantic-ai, with a low-cost model and 16 starting points, this way of working made 30 proven claims about 28 different faults. Two sceptics, also models, would have fixed all of them. The team itself put 12 right within ten weeks without having seen ours, at least 9 of them on purpose. Checking 24 new changes on the same product gave 2 faults for more tokens. That was one product, and hunting was the yardstick there and not the thing on trial: [all of it, with the doubts](../proof/PROTOCOL-30.md).
+**What we know so far.** Two open products, a low-cost model:
+
+| | Hono (TypeScript) | pydantic-ai (Python) |
+|---|---|---|
+| Role | on trial, marks set first: [passed](PROTOCOL-31.md) | only the yardstick: [test 30](../proof/PROTOCOL-30.md) |
+| Starting points | 8 | 16 |
+| Claims with a failing test | 31 | 30 |
+| Worth fixing, to two sceptics (models) | 24 | 30 |
+| Different faults among those | 21 | 28 |
+| Claims that pass on the team's newer code | 7 in three months, all repaired on purpose | 12 within ten weeks, at least 9 on purpose |
+
+Nobody on those teams saw ours. For comparison: checking 24 new changes to pydantic-ai gave 2 faults worth fixing, for more tokens. Not known: how it does on a product with screens, a database and customers' data, and what a real maintainer says.
+
+**When a test no longer runs** your team has probably moved a file. Repair the import in `tests/` and run `again`. Until then it is counted apart, neither as there nor as gone.
 
 **It runs what an agent writes.** Tests are code. Use a machine or container where that is fine, without live keys.

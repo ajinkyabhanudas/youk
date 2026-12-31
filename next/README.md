@@ -32,6 +32,10 @@ The small model was marked in the test before, on the same cases. This is about 
 
 [`proof/`](proof/README.md) takes the bugs your own history shows, replays the changes that let them in through your linter, scanner or AI reviewer, and counts what each one catches. On 21 real bugs from two open products a cheap AI reviewer caught 6 to 9, a rule-based linter none, and 12 got past everything. On 36 fresh ones it caught 7, or 10 when told to check what each change rests on. It shows the gap. Better instructions have not closed it, [twice](proof/PROTOCOL-25.md).
 
+## What is broken in your product already?
+
+[`hunt/`](hunt/README.md) sends your coding agent through the code you have, and keeps a claim only when its test fails twice on a clean copy. On Hono, a TypeScript web framework, a low-cost model found 21 different faults that two sceptics (also models) would fix, from 8 starting points. The team had put 7 of its 31 claims right by itself within three months. [Marks set first, all three met](hunt/PROTOCOL-31.md).
+
 ## An example from the test
 
 The owner asked: post a message in the team's commits channel whenever somebody pushes to a branch. The real team later limited this to the main branch,
