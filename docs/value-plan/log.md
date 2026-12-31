@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Followed the AI-reviewer finding to its sharper conclusion and proved it: if detection is commodity, which model? The cheapest. On the 9 confirmed faults, a single Haiku pass got 6/9, +decomposition 7/9, and a few diverse passes unioned 9/9 (one better than a single capable pass). The misses were sampling variance, not a ceiling.
+  Cost (official list prices): a Haiku ensemble that finds 9/9 is ~$0.16/review vs ~$0.80 for one Sonnet pass and ~$1.60 for one Opus pass. Recall from decompose+ensemble, precision from the execute-to-verify filter (model-agnostic, free). Wrote MODELS.md. New prop: frontier-grade auditing at commodity cost, LLM-agnostic, no premium lock-in. Next: fold into the one-pager/ROI.
+
 - Benchmarked hunt against the paid AI reviewers' approach (couldn't sign up/pay/contact them, so ran a capable model as the fair proxy): gave it each whole file holding one of the 9 confirmed faults, neutral names, no hints. It found 8 of 9. Honest conclusion: the model is not the moat, detection is commodity.
   What hunt adds, now stated in BENCHMARK.md: it points itself (no list of which files to read), ships an executable test behind every claim (the reviewer gave 41 untested findings on 8 files; 17 on one file where hunt kept 4), marks team-fixed faults, and ranks. Diff-time reviewers also never run on already-merged code. Open: CodeQL still untested; could verify a sample of the reviewer's extra findings.
 
