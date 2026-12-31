@@ -8,10 +8,10 @@ The fair question a head of engineering asks is not "are these real faults" but 
 
 | On the same 30 September code | pretix (4 faults incl. the CVE) | Hono (6 faults) |
 |---|---|---|
-| Bandit (Python security linter) | 0 | — |
-| ruff, every rule on | 0 | — |
+| Bandit (Python security linter) | 0 | n/a |
+| ruff, every rule on | 0 | n/a |
 | Semgrep, official open rules | 0 | 0 |
-| The project's own linter | — | 0 (`vp lint`, clean) |
+| The project's own linter | n/a | 0 (`vp lint`, clean) |
 | **hunt** | **4** | **6** |
 
 Ruff did not stay quiet: on the three pretix functions that held the bugs it raised dozens of findings about line length, quote style, missing type annotations and docstrings, and nothing about the division by zero, the missing `return` that let a disabled account through, or the link that leaked the order secret. That is the gap. The tools a team runs today flag the shape of the code and miss what it does.
