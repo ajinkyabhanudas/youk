@@ -34,6 +34,8 @@ An unfinished hunt is never counted as a clean one, and each hunter is told what
 
 Nobody on those teams saw ours. For comparison: checking 24 new changes to pydantic-ai gave 2 faults worth fixing, for more tokens. What a real maintainer says is not known.
 
+**Against the scanners a team already runs.** On nine faults the Hono and pretix teams later fixed themselves (one a published CVE), the free analyzers run on the same old code caught none: Bandit 0, ruff with every rule 0, Semgrep's open rules 0, the projects' own linters 0. hunt found all nine, a median of 47 days (16 to 87) before each team fixed it. Not yet tested against CodeQL or the paid AI reviewers. [The benchmark](BENCHMARK.md).
+
 **On a business product it [failed one of four marks](PROTOCOL-32.md).** On pretix, a ticket shop, all 31 claims were true, but only 16 were worth fixing to both sceptics, and 4 of those cost somebody money, an order or privacy. It finds what is broken. It does not yet tell you which of it matters, so expect to sort the list yourself.
 
 **When a test no longer runs** your team has probably moved a file. Repair the import in `tests/` and run `again`. Until then it is counted apart, neither as there nor as gone.
