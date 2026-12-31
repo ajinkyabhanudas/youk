@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Benchmarked hunt against the paid AI reviewers' approach (couldn't sign up/pay/contact them, so ran a capable model as the fair proxy): gave it each whole file holding one of the 9 confirmed faults, neutral names, no hints. It found 8 of 9. Honest conclusion: the model is not the moat, detection is commodity.
+  What hunt adds, now stated in BENCHMARK.md: it points itself (no list of which files to read), ships an executable test behind every claim (the reviewer gave 41 untested findings on 8 files; 17 on one file where hunt kept 4), marks team-fixed faults, and ranks. Diff-time reviewers also never run on already-merged code. Open: CodeQL still untested; could verify a sample of the reviewer's extra findings.
+
 - ROI packaging done. Added VALUE.md: three priced values (triage saved = certain floor; one avoided incident = contingent, shown as a break-even; coverage gap = fact, not counted), every default sourced to public benchmarks (IBM breach 2026, BLS-based engineer cost), with what it does not claim stated plainly.
   Also built an interactive calculator a champion can take to finance: set your own engineer cost, faults per run, incident cost; it shows the math. At the measured defaults, ranking's triage saving alone covers compute and reading (net positive), and one avoided incident per decade returns ~400x the yearly run cost. Next open: benchmark vs paid AI reviewers.
 
