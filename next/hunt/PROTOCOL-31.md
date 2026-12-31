@@ -43,6 +43,8 @@ All eight starting points led to a fault worth fixing. No claim was dropped. The
 **What to doubt.**
 
 - One of the 31 claims was *wrong* to one sceptic and one was *meant*. A failing test shows that the code does something, not that it matters.
+- Three of the 21 faults (headers that cannot be changed, in three middlewares) share one cause. Counted by cause there are 19. The *wrong* verdict rests on one sceptic's memory of how Cloudflare behaves.
+- Lambda, load balancers, Bun and browsers were imitated, not used.
 - The team made 108 commits titled *fix* in these three months. It is a busy, well-kept product, and some of its own repairs may come from similar tools.
 - The sceptics are models, and nobody on that team has judged our claims.
 - It is a library. A product with screens, a database and customers' data is still untested.
