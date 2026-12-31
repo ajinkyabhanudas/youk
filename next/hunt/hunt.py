@@ -3,7 +3,8 @@
   1. hunt.py start  --repo R --tests "python -m pytest -q {files}" [--starts 4 | --from FILE ...] [--agent "CMD {task}"]
   2. hunt.py take      believe nothing: run every test on a clean copy, twice, and keep what fails both times
   3. hunt.py again     run what was found on today's code: what has your team put right since, and in which commit?
-  4. hunt.py list      write found.md
+  4. hunt.py rank      [--ask | --answers F] weigh each one: who does it hurt, and how much? Sorts found.md, worst first.
+  5. hunt.py list      write found.md
 
 Code picks where to start, runs the tests and keeps the record. Any agent does the looking: --agent runs it, or hand it
 the task files yourself. It gets plain files without history. Everything is kept in one folder (--dir, default ./hunt).
@@ -12,6 +13,7 @@ import argparse
 import concurrent.futures as cf
 import datetime as dt
 import hashlib
+import json
 import pathlib
 import re
 import shlex
@@ -216,19 +218,106 @@ def again(a, box):
     show(a, box)
 
 
+# ---- rank: which of the faults is worth a team's time, and why
+
+# A true fault is not the same as one worth fixing: on pretix only about half were. Finding a fault is code's
+# work; weighing it is a judgement, so a judge (a person or a model) answers a few narrow questions, each one
+# checkable, and the code turns the answers into a tier with a plain reason. No black-box number.
+LOSS = ("money", "access", "data", "integrity", "none")
+TIERS = ["act now", "look", "later"]
+MONEY_WORDS = re.compile(r"\b(secret|password|token|auth|login|refund|payment|pay|price|money|charge|invoice|voucher|gift ?card|order|personal data|privacy|leak|expose|access|permission|delete|cancel)\b", re.I)
+
+
+def where(path, public, staff):
+    """A first guess, from the path alone, at who reaches this code. The team should correct it with --public/--staff."""
+    low = path.lower()
+    if any(w in low for w in staff):
+        return "staff"
+    if any(w in low for w in public):
+        return "public"
+    return "?"
+
+
+def rank_questions(book, a):
+    out = []
+    for f in book["found"]:
+        f["where"] = where(f["path"], a.public, a.staff)
+        f["loss_hint"] = "maybe business" if MONEY_WORDS.search(f["say"]) else "maybe other"
+        out.append({"id": f["id"], "ask": (
+            "You weigh faults for the team that owns this product. For the fault below, answer three narrow questions. "
+            "Be strict and literal.\n"
+            "- reach: in the product's DEFAULT settings, can someone who is NOT staff or an admin cause this? true/false.\n"
+            "- on: is the affected feature usable WITHOUT switching on a non-default setting or flag? true/false.\n"
+            "- loss: if it happens, what does a person lose? one of money, access, data, integrity (of an order or record), or none (a recoverable error, wrong label, or log noise)."
+        ), "text": f"{f['path']}:{f['line']}\n{f['say']}"})
+    return out
+
+
+def tier(f):
+    r = f.get("rank")
+    if not r:
+        return "later"
+    real = r.get("loss") in LOSS[:4]
+    reach, on = r.get("reach") is True, r.get("on") is True
+    if real and reach and on:
+        return "act now"
+    if (real and not (reach and on)) or (not real and reach):
+        return "look"
+    return "later"
+
+
+def rank(a, box):
+    book = box.get("book")
+    if not book["found"]:
+        raise SystemExit("nothing to rank yet: run take first.")
+    q = rank_questions(book, a)
+    if a.answers:
+        got = {x["id"]: x for x in json.loads(pathlib.Path(a.answers).read_text())}
+        miss = [x["id"] for x in q if x["id"] not in got]
+        if miss:
+            raise SystemExit(f"no answer for {len(miss)} faults ({', '.join(miss[:4])}...). An unweighed fault is not a low one.")
+        for f in book["found"]:
+            g = got[f["id"]]
+            f["rank"] = {"reach": g.get("reach"), "on": g.get("on"), "loss": g.get("loss") if g.get("loss") in LOSS else "none", "why": (g.get("why") or "").strip()}
+    elif a.ask:
+        sys.path.insert(0, str(HERE.parent / "bets"))
+        import model
+        for f, x in zip(book["found"], q):
+            g = model.ask_json(f'{x["ask"]}\nAnswer with JSON: {{"reach": true or false, "on": true or false, "loss": "money|access|data|integrity|none", "why": "one sentence"}}\n\n{x["text"]}')
+            f["rank"] = {"reach": g.get("reach") is True, "on": g.get("on") is True, "loss": g.get("loss") if g.get("loss") in LOSS else "none", "why": (g.get("why") or "").strip()}
+    else:
+        pathlib.Path(a.out).write_text(json.dumps([{**x, "answer": {"reach": None, "on": None, "loss": "|".join(LOSS), "why": ""}} for x in q], indent=1, ensure_ascii=False))
+        print(f'{len(q)} faults to weigh in {a.out}. Answer each with {{"id", "reach": true/false, "on": true/false, "loss": one of {LOSS}, "why"}} and pass it back with --answers. Or use --ask to put them to the model in YOUK_URL.')
+        return
+    box.put("book", book)
+    show(a, box)
+
+
 def show(a, box):
     book = box.get("book")
-    rows = ["# Faults found", "", "Each has a test in `tests/` that fails because of it. Most are true; not all will be worth your time: that is your call.", ""]
-    for title, some in (("Not shown fixed — the test still fails, which is weaker than a repair we can point to", [f for f in book["found"] if not f.get("gone") and not f.get("stale")]), ("Their test no longer fits the code — a rename or a move, not a repair; look by hand", [f for f in book["found"] if f.get("stale") and not f.get("gone")]), ("Put right since", [f for f in book["found"] if f.get("gone")])):
+    ranked = any(f.get("rank") for f in book["found"])
+    rows = ["# Faults found", "", "Each has a test in `tests/` that fails because of it." + ("" if ranked else " Most are true; not all will be worth your time: that is your call."), ""]
+    live = [f for f in book["found"] if not f.get("gone") and not f.get("stale")]
+    if ranked and live:
+        order = {t: i for i, t in enumerate(TIERS)}
+        live.sort(key=lambda f: (order[tier(f)], LOSS.index(f["rank"].get("loss", "none")) if f.get("rank") else 9))
+        rows += ["Sorted by who it hurts, from a judge's answers to narrow questions. Read the top first.", ""]
+    buckets = [(f"{t.upper()}", [f for f in live if tier(f) == t]) for t in TIERS] if ranked else [("Not shown fixed — the test still fails, which is weaker than a repair we can point to", live)]
+    buckets += [("Their test no longer fits the code — a rename or a move, not a repair; look by hand", [f for f in book["found"] if f.get("stale") and not f.get("gone")]), ("Put right since (the team fixed it themselves — strong sign it mattered)", [f for f in book["found"] if f.get("gone")])]
+    for title, some in buckets:
         if some:
             rows += [f"## {title} ({len(some)})", ""]
             for f in some:
-                rows.append(f"- **{f['path']}:{f['line']}** {f['say']}  \n  `tests/{f['id']}-{f['test']}`, found {f['day']} on {f['base'][:8]}" + (f". Perhaps the same as {f['near']}" if f.get("near") else "") + (f". Put right {f['gone']['day']} by {f['gone']['commit'][:10]}, {f['gone']['title']}" if f.get("gone") else ""))
+                r = f.get("rank")
+                tag = f" — _{r['loss']}; {r['why']}_ (reaches non-staff: {r['reach']}, on by default: {r['on']}, path looks {f.get('where')})" if r else ""
+                rows.append(f"- **{f['path']}:{f['line']}** {f['say']}{tag}  \n  `tests/{f['id']}-{f['test']}`, found {f['day']} on {f['base'][:8]}" + (f". Perhaps the same as {f['near']}" if f.get("near") else "") + (f". Put right {f['gone']['day']} by {f['gone']['commit'][:10]}, {f['gone']['title']}" if f.get("gone") else ""))
             rows.append("")
     unfinished = [s["id"] for s in book["starts"] if s["state"] == "open"]
     if unfinished:
         rows += [f"Not finished: {', '.join(unfinished)}. Nothing is known about these.", ""]
     (box.dir / "found.md").write_text("\n".join(rows))
+    if ranked:
+        print("  ".join(f"{t}: {sum(tier(f) == t for f in live)}" for t in TIERS))
     print(box.dir / "found.md")
 
 
@@ -249,9 +338,15 @@ def main(argv=None):
     x.add_argument("--look-back", type=int, default=2000, help="how many changes to look through for fixes")
     x.add_argument("--agent", help="runs your agent on one task: {task} is the file to read")
     x.set_defaults(func=start)
-    for name, func in (("take", take), ("again", again), ("list", show)):
+    for name, func in (("take", take), ("again", again), ("list", show), ("rank", rank)):
         s.add_parser(name).set_defaults(func=func)
     s.choices["again"].add_argument("--ref", help="default: the one given to start")
+    r = s.choices["rank"]
+    r.add_argument("out", nargs="?", default="weigh.json", help="where the questions are written")
+    r.add_argument("--ask", action="store_true", help="put the questions to the model set in YOUK_URL")
+    r.add_argument("--answers", help="a file of answers to read back")
+    r.add_argument("--public", nargs="+", default=["presale", "public", "frontend", "storefront", "shop", "/api/", "webhook"], help="path marks of code an ordinary user reaches (a guess to correct)")
+    r.add_argument("--staff", nargs="+", default=["control", "admin", "backend", "management", "dashboard", "/cli", "internal"], help="path marks of staff-only code")
     for name in ("start", "take", "again"):
         s.choices[name].add_argument("--limit", type=int, default=300, help="seconds for one test")
         s.choices[name].add_argument("--jobs", type=int, default=2, help="how many at the same time")
