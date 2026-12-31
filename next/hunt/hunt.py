@@ -4,7 +4,8 @@
   2. hunt.py take      believe nothing: run every test on a clean copy, twice, and keep what fails both times
   3. hunt.py again     run what was found on today's code: what has your team put right since, and in which commit?
   4. hunt.py rank      [--ask | --answers F] weigh each one: who does it hurt, and how much? Sorts found.md, worst first.
-  5. hunt.py list      write found.md
+  5. hunt.py bar    --repo R --before DATE  learn, from the team's own fixes before DATE, which classes they escalate
+  6. hunt.py list      write found.md; faults still open in a class the team escalates are flagged as clearing their bar
 
 Code picks where to start, runs the tests and keeps the record. Any agent does the looking: --agent runs it, or hand it
 the task files yourself. It gets plain files without history. Everything is kept in one folder (--dir, default ./hunt).
@@ -238,6 +239,69 @@ def where(path, public, staff):
     return "?"
 
 
+# ---- the team's own bar: learn, from how they behave, which classes of fault they treat as unignorable,
+#      then surface only our still-open faults that clear it. One taxonomy for their commits and our faults.
+
+CATS = {
+    "security":  r"\[security\]|\bcve-|ghsa|vuln|xss|csrf|ssrf|injection|sanitiz|bypass|fixation|privilege|disclos|enumerat|\bleak|expose",
+    "access":    r"permission|\baccess\b|\bauth|\blogin|logout|\bsso\b|oauth|\btoken|\bsession|password|2fa|\bscope\b|isolation|tenant",
+    "integrity": r"validat|integrity|corrupt|overwrit|duplicat|inconsist|\brace\b|\bstale\b|mismatch|wrong|incorrect",
+    "data":      r"\bdata\b|\bexport|shredder|gdpr|deanonym|backup|migrat|\blost\b",
+    "crash":     r"crash|\b500\b|traceback|\bexception|infinite|timeout|zerodivision|deadlock|\bhang",
+    "money":     r"refund|payment|\bpay\b|\bprice|invoice|voucher|gift ?card|\btax\b|\bvat\b|discount|charge|billing|payout|\bfee",
+    "perf":      r"performance|\bslow|inefficient|\bquery\b|memory|optimi",
+    "ui":        r"\btypo|label|translat|\bcss\b|layout|\bdisplay|tooltip|spacing|\bicon",
+}
+CATS = {k: re.compile(v, re.I) for k, v in CATS.items()}
+
+
+def categorize(text):
+    return [c for c, rx in CATS.items() if rx.search(text or "")]
+
+
+def fault_classes(f):
+    """The classes a fault belongs to, by mechanism. Prefer the judge's own label from rank; fall back to the
+    fault's words and its loss. A keyword read of prose under-sees mechanism, so the judge's `class` wins when present."""
+    r = f.get("rank") or {}
+    if r.get("class") in CATS:
+        return [r["class"]]
+    cats = set(categorize(f.get("say", "")))
+    if r.get("loss") in ("money", "access", "data", "integrity"):
+        cats.add(r["loss"])
+    return sorted(cats)
+
+
+def learn_bar(repo, before, fixes, marks, min_esc):
+    """Train on the team's fixes strictly BEFORE `before` (the holdout boundary): nothing after it is read, so we
+    never learn from the very fixes we test against. A class clears their bar if they escalated it (a security
+    release, a CVE, an out-of-band hotfix) at least `min_esc` times."""
+    out = subprocess.run(["git", "-C", repo, "log", f"--until={before}", "--no-merges", "--pretty=%s"],
+                         capture_output=True, text=True).stdout
+    fixes, marks = re.compile(fixes, re.I), re.compile(marks, re.I)
+    prof = {c: [0, 0] for c in CATS}
+    for s in out.splitlines():
+        if not fixes.search(s):
+            continue
+        esc = bool(marks.search(s))
+        for c in categorize(s):
+            prof[c][0] += 1
+            prof[c][1] += esc
+    escalated = sorted(c for c, (_, e) in prof.items() if e >= min_esc)
+    return {"repo": repo, "before": before, "min_esc": min_esc,
+            "escalated": escalated, "profile": {c: v for c, v in prof.items() if v[0]}}
+
+
+def bar(a, box):
+    b = learn_bar(a.repo, a.before, a.fixes, a.marks, a.min_esc)
+    box.put("bar", b)
+    print(f"Trained on {a.repo} fixes before {a.before} (nothing after it was read).")
+    print(f"{'class':10} {'fixes':>6} {'escalated':>10}")
+    for c, (fx, es) in sorted(b["profile"].items(), key=lambda kv: -kv[1][1]):
+        print(f"{c:10} {fx:6} {es:10}")
+    print(f"\nTheir own bar (classes they escalate >= {a.min_esc} times): {', '.join(b['escalated']) or '(none found)'}")
+    print("Now run rank, then list: still-open faults in these classes are marked as clearing their bar.")
+
+
 def rank_questions(book, a):
     out = []
     for f in book["found"]:
@@ -248,7 +312,8 @@ def rank_questions(book, a):
             "Be strict and literal.\n"
             "- reach: in the product's DEFAULT settings, can someone who is NOT staff or an admin cause this? true/false.\n"
             "- on: is the affected feature usable WITHOUT switching on a non-default setting or flag? true/false.\n"
-            "- loss: if it happens, what does a person lose? one of money, access, data, integrity (of an order or record), or none (a recoverable error, wrong label, or log noise)."
+            "- loss: if it happens, what does a person lose? one of money, access, data, integrity (of an order or record), or none (a recoverable error, wrong label, or log noise).\n"
+            "- class: which one kind of fault is this, by mechanism, not surface? one of " + ", ".join(CATS) + "."
         ), "text": f"{f['path']}:{f['line']}\n{f['say']}"})
     return out
 
@@ -278,15 +343,15 @@ def rank(a, box):
             raise SystemExit(f"no answer for {len(miss)} faults ({', '.join(miss[:4])}...). An unweighed fault is not a low one.")
         for f in book["found"]:
             g = got[f["id"]]
-            f["rank"] = {"reach": g.get("reach"), "on": g.get("on"), "loss": g.get("loss") if g.get("loss") in LOSS else "none", "why": (g.get("why") or "").strip()}
+            f["rank"] = {"reach": g.get("reach"), "on": g.get("on"), "loss": g.get("loss") if g.get("loss") in LOSS else "none", "why": (g.get("why") or "").strip(), "class": g.get("class") if g.get("class") in CATS else None}
     elif a.ask:
         sys.path.insert(0, str(HERE.parent / "bets"))
         import model
         for f, x in zip(book["found"], q):
-            g = model.ask_json(f'{x["ask"]}\nAnswer with JSON: {{"reach": true or false, "on": true or false, "loss": "money|access|data|integrity|none", "why": "one sentence"}}\n\n{x["text"]}')
-            f["rank"] = {"reach": g.get("reach") is True, "on": g.get("on") is True, "loss": g.get("loss") if g.get("loss") in LOSS else "none", "why": (g.get("why") or "").strip()}
+            g = model.ask_json(f'{x["ask"]}\nAnswer with JSON: {{"reach": true or false, "on": true or false, "loss": "money|access|data|integrity|none", "class": "{"|".join(CATS)}", "why": "one sentence"}}\n\n{x["text"]}')
+            f["rank"] = {"reach": g.get("reach") is True, "on": g.get("on") is True, "loss": g.get("loss") if g.get("loss") in LOSS else "none", "why": (g.get("why") or "").strip(), "class": g.get("class") if g.get("class") in CATS else None}
     else:
-        pathlib.Path(a.out).write_text(json.dumps([{**x, "answer": {"reach": None, "on": None, "loss": "|".join(LOSS), "why": ""}} for x in q], indent=1, ensure_ascii=False))
+        pathlib.Path(a.out).write_text(json.dumps([{**x, "answer": {"reach": None, "on": None, "loss": "|".join(LOSS), "class": "|".join(CATS), "why": ""}} for x in q], indent=1, ensure_ascii=False))
         print(f'{len(q)} faults to weigh in {a.out}. Answer each with {{"id", "reach": true/false, "on": true/false, "loss": one of {LOSS}, "why"}} and pass it back with --answers. Or use --ask to put them to the model in YOUK_URL.')
         return
     box.put("book", book)
@@ -296,12 +361,21 @@ def rank(a, box):
 def show(a, box):
     book = box.get("book")
     ranked = any(f.get("rank") for f in book["found"])
+    b = box.get("bar", {})
+    onbar = set(b.get("escalated", []))
     rows = ["# Faults found", "", "Each has a test in `tests/` that fails because of it." + ("" if ranked else " Most are true; not all will be worth your time: that is your call."), ""]
     live = [f for f in book["found"] if not f.get("gone") and not f.get("stale")]
+    # clears their bar = in a class they escalate AND (once ranked) our own judge says it has real impact, not a "later".
+    over = {f["id"] for f in live if onbar and (set(fault_classes(f)) & onbar) and (not ranked or tier(f) != "later")}
     if ranked and live:
         order = {t: i for i, t in enumerate(TIERS)}
         live.sort(key=lambda f: (order[tier(f)], LOSS.index(f["rank"].get("loss", "none")) if f.get("rank") else 9))
         rows += ["Sorted by who it hurts, from a judge's answers to narrow questions. Read the top first.", ""]
+    if over:
+        who = pathlib.Path(b["repo"]).name
+        rows += [f"> **{len(over)} of these clear {who}'s own bar and are still open.** From their history before {b['before']}, "
+                 f"{who} ships security releases for: {', '.join(sorted(onbar))}. Each fault below tagged ⚑ is in one of those classes "
+                 f"and unfixed: the team's own record says this is unignorable, so start here. Whether to raise it with them is a human's call, not the tool's.", ""]
     buckets = [(f"{t.upper()}", [f for f in live if tier(f) == t]) for t in TIERS] if ranked else [("Not shown fixed — the test still fails, which is weaker than a repair we can point to", live)]
     buckets += [("Their test no longer fits the code — a rename or a move, not a repair; look by hand", [f for f in book["found"] if f.get("stale") and not f.get("gone")]), ("Put right since (the team fixed it themselves — strong sign it mattered)", [f for f in book["found"] if f.get("gone")])]
     for title, some in buckets:
@@ -310,7 +384,8 @@ def show(a, box):
             for f in some:
                 r = f.get("rank")
                 tag = f" — _{r['loss']}; {r['why']}_ (reaches non-staff: {r['reach']}, on by default: {r['on']}, path looks {f.get('where')})" if r else ""
-                rows.append(f"- **{f['path']}:{f['line']}** {f['say']}{tag}  \n  `tests/{f['id']}-{f['test']}`, found {f['day']} on {f['base'][:8]}" + (f". Perhaps the same as {f['near']}" if f.get("near") else "") + (f". Put right {f['gone']['day']} by {f['gone']['commit'][:10]}, {f['gone']['title']}" if f.get("gone") else ""))
+                flag = f" ⚑ _clears {pathlib.Path(b['repo']).name}'s bar ({', '.join(sorted(set(fault_classes(f)) & onbar))})_" if f["id"] in over else ""
+                rows.append(f"- **{f['path']}:{f['line']}**{flag} {f['say']}{tag}  \n  `tests/{f['id']}-{f['test']}`, found {f['day']} on {f['base'][:8]}" + (f". Perhaps the same as {f['near']}" if f.get("near") else "") + (f". Put right {f['gone']['day']} by {f['gone']['commit'][:10]}, {f['gone']['title']}" if f.get("gone") else ""))
             rows.append("")
     unfinished = [s["id"] for s in book["starts"] if s["state"] == "open"]
     if unfinished:
@@ -318,6 +393,8 @@ def show(a, box):
     (box.dir / "found.md").write_text("\n".join(rows))
     if ranked:
         print("  ".join(f"{t}: {sum(tier(f) == t for f in live)}" for t in TIERS))
+    if over:
+        print(f"clears {pathlib.Path(b['repo']).name}'s own bar and still open: {len(over)}")
     print(box.dir / "found.md")
 
 
@@ -338,8 +415,14 @@ def main(argv=None):
     x.add_argument("--look-back", type=int, default=2000, help="how many changes to look through for fixes")
     x.add_argument("--agent", help="runs your agent on one task: {task} is the file to read")
     x.set_defaults(func=start)
-    for name, func in (("take", take), ("again", again), ("list", show), ("rank", rank)):
+    for name, func in (("take", take), ("again", again), ("list", show), ("rank", rank), ("bar", bar)):
         s.add_parser(name).set_defaults(func=func)
+    bp = s.choices["bar"]
+    bp.add_argument("--repo", required=True, help="a clone of the team's repository, with history")
+    bp.add_argument("--before", required=True, metavar="YYYY-MM-DD", help="the holdout boundary: learn only from fixes before this (usually the date you started the hunt)")
+    bp.add_argument("--fixes", default=r"fix|hotfix|\[security\]|resolve|correct|prevent|harden", help="what marks a commit as a fix, anywhere in its title")
+    bp.add_argument("--marks", default=r"\[security\]|\bcve-|ghsa|hotfix|out.?of.?band", help="what marks a fix the team escalated (a security release, a CVE, an out-of-band fix)")
+    bp.add_argument("--min-esc", dest="min_esc", type=int, default=3, help="how many escalations make a class part of their bar")
     s.choices["again"].add_argument("--ref", help="default: the one given to start")
     r = s.choices["rank"]
     r.add_argument("out", nargs="?", default="weigh.json", help="where the questions are written")

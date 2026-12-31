@@ -5,7 +5,10 @@ A reviewer looks at each new change. Your product is mostly old changes. `hunt.p
 ```
 python3 hunt.py start --repo ../app --tests "python -m pytest -q {files}" --agent "your-agent --task {task}"
 python3 hunt.py again      # weeks later: what has your team put right since, and in which commit?
+python3 hunt.py bar --repo ../app --before 2026-09-30   # learn, from the team's own fixes, which classes they escalate
 ```
+
+**Only surface what clears the team's own bar.** `hunt.py bar` reads the team's fix history before a cutoff and learns, from how they actually behave (a security release, a CVE, an out-of-band hotfix), which classes of fault they treat as unignorable. It learns only from fixes *before* the cutoff, so it never trains on the very faults you are testing. Then `list` flags each still-open fault that both ranking calls real and falls in one of those classes: the few the team's own record says they would drop everything for, and have missed. On the pretix test that cut 21 open faults to six to start with. Whether to raise one with the team is a person's decision, never the tool's. [How it works and its limits](../../docs/value-plan/priority-detector.md).
 
 Python and git, no packages. Any agent, any model, any language whose tests run one file at a time. No agent on the command line? Leave `--agent` out, hand it the task files, then run `hunt.py take`. For TypeScript add `--named NAME.test.ts --at src --setup "ln -s {repo}/node_modules node_modules"`.
 
