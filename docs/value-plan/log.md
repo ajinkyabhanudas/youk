@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Stress-tested the NEED, not the capability (skeptic pass). Hard numbers from pretix: only 1 of 31 faults is high-urgency AND still-open (the painkiller); 15 of 31 are true-but-ignorable; 3 of 31 the team self-fixed (so hunt's value there is head-start only). Shape of a run: mostly vitamins, a rare painkiller. Wrote docs/value-plan/need.md.
+  Verdict: general-dev-team need is thin and unvalidated (we've contacted no buyer); need concentrates in acute domains (payments/ticketing/health) and especially due-diligence/M&A (one-time proven audit, retention not required). Cheap-run cost ($0.16) makes a low hit-rate on high-value finds still worth it IF the rare find is material. Kill-criteria + the find-rate experiment named. Don't build more product until need is tested.
+
 - Followed the AI-reviewer finding to its sharper conclusion and proved it: if detection is commodity, which model? The cheapest. On the 9 confirmed faults, a single Haiku pass got 6/9, +decomposition 7/9, and a few diverse passes unioned 9/9 (one better than a single capable pass). The misses were sampling variance, not a ceiling.
   Cost (official list prices): a Haiku ensemble that finds 9/9 is ~$0.16/review vs ~$0.80 for one Sonnet pass and ~$1.60 for one Opus pass. Recall from decompose+ensemble, precision from the execute-to-verify filter (model-agnostic, free). Wrote MODELS.md. New prop: frontier-grade auditing at commodity cost, LLM-agnostic, no premium lock-in. Next: fold into the one-pager/ROI.
 
