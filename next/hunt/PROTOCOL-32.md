@@ -32,6 +32,8 @@ Written before anybody hunted. Seen until now: the titles of 25 commits before t
 | Of those, business to both | at least 4 | 4 |
 | Different faults the team has put right since, on purpose | at least 2 | 2 |
 
+A note on counting, found while writing this up: the first run of `again` said 28 of the 31 were "still there". That was wrong. Seven of those tests fail on today's code not because the fault is there but because a field was renamed or a model moved under the test. `hunt.py` now sets such a test aside ("its test no longer fits the code") instead of counting the fault as living on, and the corrected run is 3 put right, 21 not shown fixed, 7 no longer fitting. A test that starts passing is still firm evidence of a repair; a test that goes on failing is only weak evidence the fault remains, and the tool now says so. This changed none of the four marks, which rest on the sceptics and on the three the team demonstrably fixed.
+
 The last two were met with nothing to spare. Six of the eight starting points led to a fault worth fixing. The hunters used 0.92 million tokens.
 
 **What it does well holds here too.** Neither sceptic called a single claim wrong or meant. The four business faults, by kind: access given to somebody who should not have it, a paying customer's order page that does not open, a shop page that does not open, and a voucher that is worth more than it should be.

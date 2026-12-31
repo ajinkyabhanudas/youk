@@ -24,6 +24,10 @@ sys.path.insert(0, str(HERE.parent / "proof"))
 import proof  # noqa: E402
 
 AT = "_hunt"      # the folder for the tests, inside --at
+# A proof that stops failing is strong: the code runs it and it passes. A proof that goes on failing is weak,
+# because it may fail now for a reason that is not the fault — a field renamed, an import moved under it. These
+# are the plain marks of that; a proof that fails only so is set aside, not counted as the fault living on.
+DRIFT = re.compile(r"unexpected keyword argument|got multiple values|No module named|cannot import name|ImportError|ModuleNotFoundError|has no attribute|errors during collection|INTERNALERROR")
 
 
 def head(repo, ref):
@@ -123,11 +127,14 @@ class Runner:
         to.write_text(text)
         command = self.book["tests"].replace("{files}", shlex.quote(f"{self.book['at']}/{AT}/{name}"))
         try:
-            code = subprocess.run(command, shell=True, cwd=self.trees[sha], capture_output=True, timeout=self.limit).returncode
+            done = subprocess.run(command, shell=True, cwd=self.trees[sha], capture_output=True, timeout=self.limit)
+            code, out = done.returncode, (done.stdout + done.stderr).decode(errors="replace")
         except subprocess.TimeoutExpired:
-            code = None
+            code, out = None, ""
         finally:
             to.unlink()
+        if code == 1 and DRIFT.search(out):      # it failed, but the code base moved under the test, so this is not the fault
+            return None
         return {0: False, 1: True}.get(code)
 
 
@@ -205,14 +212,14 @@ def again(a, box):
         list(pool.map(look, [left[i::a.jobs] for i in range(a.jobs)]))
     box.put("book", book)
     gone, stale = sum("gone" in f for f in book["found"]), sum(f.get("stale", False) for f in left)
-    print(f"{len(book['found'])} found in all. {gone} put right since, {len(book['found']) - gone - stale} still there, {stale} whose test no longer runs on today's code.")
+    print(f"{len(book['found'])} found in all. {gone} put right since (a repair we can point to), {len(book['found']) - gone - stale} not shown fixed, {stale} whose test no longer fits the code.")
     show(a, box)
 
 
 def show(a, box):
     book = box.get("book")
     rows = ["# Faults found", "", "Each has a test in `tests/` that fails because of it. Most are true; not all will be worth your time: that is your call.", ""]
-    for title, some in (("Still there", [f for f in book["found"] if not f.get("gone") and not f.get("stale")]), ("Their test no longer runs", [f for f in book["found"] if f.get("stale") and not f.get("gone")]), ("Put right since", [f for f in book["found"] if f.get("gone")])):
+    for title, some in (("Not shown fixed — the test still fails, which is weaker than a repair we can point to", [f for f in book["found"] if not f.get("gone") and not f.get("stale")]), ("Their test no longer fits the code — a rename or a move, not a repair; look by hand", [f for f in book["found"] if f.get("stale") and not f.get("gone")]), ("Put right since", [f for f in book["found"] if f.get("gone")])):
         if some:
             rows += [f"## {title} ({len(some)})", ""]
             for f in some:
