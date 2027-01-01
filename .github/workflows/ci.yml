@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, "research/**"]
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -17,99 +17,11 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Install dependencies from the lockfile
-        # One source of truth: pyproject.toml pins the dependencies and uv.lock resolves them,
-        # so CI, the Docker images and local runs install the same versions. Includes mcp (below
-        # 2.x, required by tests/test_mcp_tool_contracts.py, which imports the real server
-        # modules) and the CPU-only torch wheel behind servers/shared/semantic_similarity.py.
+      - name: Install the dev tools from the lockfile
         run: uv sync --frozen
 
       - name: Ruff check
-        run: uv run ruff check servers/
-
-      - name: Validate the plugin with Claude Code (strict)
-        # Strict mode fails on manifest fields and plugin files Claude Code would silently ignore.
-        # A manifest that loaded nothing once went unnoticed for weeks (#194). Needs no sign-in.
-        # Pinned so an upstream release cannot turn CI red on its own; bump it deliberately.
-        run: |
-          npm install -g --no-fund --no-audit @anthropic-ai/claude-code@2.1.353
-          claude plugin validate --strict plugin
-          claude plugin validate --strict .
-          claude plugin validate --strict next
-
-      - name: Plugin installs from a clean clone and keeps state in its data dir
-        run: bash scripts/plugin_install_check.sh
-
-      - name: Unit tests
-        run: uv run pytest tests/ -v --cov=servers/core/src --cov-report=json
-
-      - name: Enforce health.py coverage ≥85%
-        run: |
-          uv run python - <<'EOF'
-          import json, sys
-          data = json.load(open("coverage.json"))
-          key = next(k for k in data["files"] if k.endswith("servers/core/src/health.py"))
-          pct = data["files"][key]["summary"]["percent_covered_display"]
-          val = float(pct.rstrip("%"))
-          print(f"health.py coverage: {pct}")
-          if val < 85:
-              print(f"FAIL: {pct} is below required 85%")
-              sys.exit(1)
-          print(f"PASS: {pct} meets required 85%")
-          EOF
-
-      - name: Validate config YAML
-        run: |
-          uv run python - <<'EOF'
-          import yaml, sys
-          files = ["config/guardrails.yaml", "config/routes.yaml", "config/variants.yaml"]
-          failed = []
-          for f in files:
-              try:
-                  yaml.safe_load(open(f))
-                  print(f"  OK  {f}")
-              except Exception as e:
-                  print(f"  FAIL {f}: {e}")
-                  failed.append(f)
-          sys.exit(1 if failed else 0)
-          EOF
-
-      - name: Capability floor tests (L0 + L4a + L5 gate logic)
-        # ADR-010 v1 requirement: each capability level has a labelled test that exits 1 on
-        # regression. L0/L4a/L5-gates run without Docker; L1-L3/L6-L7 stay in make checkup.
-        # YOUK_DIR points at the checkout so path-existence tests resolve correctly.
-        # test_docker_cli_present is skipped — Docker is not available in the lint job.
-        env:
-          YOUK_DIR: ${{ github.workspace }}
-          CLAUDE_DIR: ${{ github.workspace }}
-        run: |
-          mkdir -p state config knowledge skills docs
-          uv run pytest \
-            tests/integration/test_l0_environment.py \
-            tests/integration/test_l4_integrity.py::TestStaticIntegrity \
-            "tests/integration/test_l5_gates.py::TestNfrGate" \
-            "tests/integration/test_l5_gates.py::TestChallengeGate" \
-            "tests/integration/test_l5_gates.py::TestTaskContractGate" \
-            "tests/integration/test_l5_gates.py::TestDualGateState" \
-            -q --no-cov -m integration -k "not docker"
-
-  plugin-install-windows:
-    name: Plugin install (Windows)
-    # Claude Code runs hook commands through Git Bash on Windows, and the hooks call python3,
-    # which a Windows Python install may not provide. This runs the same check as Lint does.
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Plugin installs from a clean clone and its hooks run
-        shell: bash
-        run: |
-          npm install -g --no-fund --no-audit @anthropic-ai/claude-code@2.1.353
-          bash scripts/plugin_install_check.sh
+        run: uv run ruff check next/hunt next/proof tests
 
   build-and-test:
     name: Build and Test
@@ -117,19 +29,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up test directories
-        run: |
-          mkdir -p $HOME/.claude/audit
-          mkdir -p $GITHUB_WORKSPACE/state
-          mkdir -p $GITHUB_WORKSPACE/knowledge/proposals
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
 
-      - name: Build Docker images
-        run: make build
+      - name: Install the dev tools from the lockfile
+        run: uv sync --frozen
 
-      - name: Test MCP server handshakes
-        # Unit tests run in the Lint job (no Docker needed).
-        # This job runs only the Docker-based MCP handshake tests.
-        run: |
-          make test-core test-code \
-            YOUK_DIR=$GITHUB_WORKSPACE \
-            CLAUDE_DIR=$HOME/.claude
+      - name: Tests
+        run: uv run pytest tests/

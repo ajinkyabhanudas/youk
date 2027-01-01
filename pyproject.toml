@@ -1,51 +1,21 @@
 [project]
 name = "youk"
 version = "0.0.0"
-description = "youk: engineering memory and routing for coding agents"
-# One Python for the lockfile, CI and the Docker images (python:3.13-slim).
+description = "youk: send a coding agent back through the code you already shipped, and keep a fault only when a test fails twice"
+# One Python for the lockfile and CI.
 requires-python = ">=3.13,<3.14"
-# Shared by both servers (the code server needs nothing beyond this).
-dependencies = [
-    # Pinned below 2.0: mcp 2.x renames FastMCP to MCPServer and changes the tool API.
-    # server.py imports mcp.server.fastmcp, which does not exist in 2.x.
-    "mcp>=1.0.0,<2",
-    "anthropic>=0.112.0",
-    "pyyaml>=6.0",
-    "jsonschema>=4.25.0",
-]
+# hunt and proof are standard library only. There is nothing to install to run them.
+dependencies = []
 
 [dependency-groups]
-dev = ["pytest", "pytest-cov", "ruff"]
-# Extra dependencies of the core server only. torch backs the local semantic similarity
-# (semantic_similarity.py): no GPU, offline, no vendor API.
-core-server = [
-    "langfuse>=2.0.0",
-    "torch>=2.0.0",
-    "sentence-transformers>=3.0.0",
-]
+dev = ["pytest", "ruff"]
 
 [tool.uv]
 package = false
-default-groups = ["dev", "core-server"]
-
-# CPU-only torch wheel on linux (CI and the Docker images) to avoid the ~2GB CUDA build.
-# macOS resolves torch from PyPI.
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
-
-[tool.uv.sources]
-torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+default-groups = ["dev"]
 
 [tool.pytest.ini_options]
-addopts = "--cov=servers --cov-report=term-missing --cov-fail-under=45 -m 'not integration'"
-markers = [
-    "integration: integration tests requiring Docker (excluded from make test)",
-]
-
-[tool.coverage.run]
-omit = ["tests/*", "scripts/*"]
+addopts = "-q"
 
 [tool.ruff]
 target-version = "py313"
@@ -54,9 +24,9 @@ line-length = 100
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP"]
 ignore = [
-    "E402",   # module-level import not at top — sys.path.insert required before shared imports
-    "E501",   # line too long — pre-existing in generated code, not enforced
-    "I001",   # import sort — sys.path.insert splits import blocks intentionally
-    "UP007",  # use X | Y for Union — keep Optional where it aids readability
+    "E402",   # module-level import not at top — hunt.py inserts proof/ on sys.path first
+    "E501",   # line too long — not enforced
+    "I001",   # import sort — the sys.path.insert splits the import block on purpose
+    "UP007",  # use X | Y for Union — keep Optional where it reads better
     "UP045",  # use X | None for Optional — same as UP007
 ]
