@@ -275,15 +275,18 @@ def learn_bar(repo, before, fixes, marks, min_esc):
     """Train on the team's fixes strictly BEFORE `before` (the holdout boundary): nothing after it is read, so we
     never learn from the very fixes we test against. A class clears their bar if they escalated it (a security
     release, a CVE, an out-of-band hotfix) at least `min_esc` times."""
-    out = subprocess.run(["git", "-C", repo, "log", f"--until={before}", "--no-merges", "--pretty=%s"],
+    out = subprocess.run(["git", "-C", repo, "log", f"--until={before}", "--pretty=%s"],
                          capture_output=True, text=True).stdout
     fixes, marks = re.compile(fixes, re.I), re.compile(marks, re.I)
     prof = {c: [0, 0] for c in CATS}
     for s in out.splitlines():
-        if not fixes.search(s):
-            continue
         esc = bool(marks.search(s))
-        for c in categorize(s):
+        if not (fixes.search(s) or esc):   # a fix, or an escalation marker on its own (a GHSA/CVE merge counts)
+            continue
+        cats = categorize(s)
+        if esc and "security" not in cats:  # a CVE/GHSA/security release is a security escalation even with no category word
+            cats = cats + ["security"]
+        for c in cats:
             prof[c][0] += 1
             prof[c][1] += esc
     escalated = sorted(c for c, (_, e) in prof.items() if e >= min_esc)
