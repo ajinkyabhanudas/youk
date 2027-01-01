@@ -2,66 +2,22 @@
 __pycache__/
 *.py[cod]
 *.pyo
-.env
 *.egg-info/
-dist/
-/build/
 .venv/
 venv/
 .coverage
 .coverage.*
-coverage.json
-coverage.xml
-htmlcov/
 
-# Docker
-.dockerignore
+# youk, local run state (the note keeps its calls here)
+.youk/
 
-# Runtime state (local only, not committed — state/.gitkeep IS committed for fresh clones)
-state/*
-!state/.gitkeep
-# Declaration-completeness ledger (CIR-156): committed deliberately, unlike
-# the rest of state/ — it must exist in every clone so CI can assert every
-# existing (host, capability) pair has an investigation record, and only
-# fail when a *new* one is added without one.
-!state/capability-investigation-ledger.jsonl
-
-# Generated dashboard reports (local only — regenerate with make report)
-reports/
-
-# Per-project session context (personal, local only — not shared across installs)
-knowledge/projects/
-
-# SQLite indexes — generated at runtime, never committed
-knowledge/*.db
-
-# Instance-local knowledge — personal intelligence, never universally applicable
-# Capabilities (skills, server code) belong in the repo; accumulated knowledge does not
-knowledge/proposals/
-knowledge/global/
-knowledge/imported/
-knowledge/voice-corpus.jsonl
-knowledge/corrections.jsonl
-knowledge/domain/*
-!knowledge/domain/.gitkeep
-!knowledge/domain/reasoning-integrity.md
-# Foundational architecture ADRs — youk's self-revision identity (committed, not instance-local)
-!knowledge/domain/self-revision-meta-loop.md
-!knowledge/domain/angle-basis-self-revision.md
-!knowledge/domain/skill-trust-artifact.md
-!knowledge/domain/operational-resilience.md
-knowledge/user-profile.md
-
-# Accumulated /learn domain knowledge — grows per-user, never shared across installs
-skills/learn/knowledge/
-
-# install.sh runtime symlinks (self-referential, machine-absolute paths — not portable)
-skills/*/*
-# The skill itself, its reference files and its scripts are the capability — track them.
-# Only the self-referential install.sh symlink (skills/{name}/{name}) is excluded above.
-!skills/*/SKILL.md
-!skills/*/references/
-!skills/*/scripts/
+# Secrets / env
+.env
+*.env
+.env.*
+*secret*
+*credential*
+*api_key*
 
 # OS
 .DS_Store
@@ -72,13 +28,3 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
-
-# Secrets
-*.env
-.env.*
-*secret*
-*credential*
-*api_key*
-
-# Empty mount point the installer creates when no agent host has a config dir
-.host/

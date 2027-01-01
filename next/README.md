@@ -81,13 +81,6 @@ Or let the script add it, update it and remove it:
 python3 next/before-you-build/scripts/youk.py init        # run it inside your project; init --remove takes it out
 ```
 
-Claude Code can also install it as a plugin, for all projects at once. The same text then loads as a skill, a route we have not tested:
-
-```
-/plugin marketplace add ajinkyabhanudas/youk
-/plugin install youk-next@youk
-```
-
 ## Lessons, optional
 
 Ask your agent to **"find lessons in this project's history with youk"**. It reads what you kept fixing or
