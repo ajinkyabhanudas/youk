@@ -4,6 +4,8 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- First full end-to-end hunt on a brand-new product (Django e-commerce, C): built a leak-safe sqlite harness, base 3 months back, 6 hunters found 21 live faults (all still open today, 0 fixed since), judge classed them, bar learned {security}; 3 of 21 clear the team's own bar and are still open. Find-rate now: A=6, C=3, library abstains. Live third-party faults kept out of the repo (counts/kinds only); no disclosure, a human's call.
+
 - Built the priority detector into hunt as the `bar` step (leak-safe: train on fixes before the cutoff, score faults at the cutoff, validate on held-out). rank now asks the judge each fault's class by mechanism; list flags still-open faults that ranking calls real AND sit in a class the team escalates. 9 tests pass.
   Started measuring the unignorable-miss rate (find-rate.md): product A (payments/ticketing) revealed a rich bar and has 6 still-open faults that clear it; product B (a library) has escalated twice ever, below threshold, so the detector abstains rather than manufacture urgency. Found+fixed a miner bug (GHSA advisory merges were dropped). A real rate needs full hunts on more acute-domain products: a deliberate spend to authorize.
 
