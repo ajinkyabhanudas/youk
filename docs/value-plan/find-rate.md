@@ -25,6 +25,21 @@ Product B lands its security fixes as advisory merge commits rather than fix-wor
 - The judge that weighed product B marked almost every fault reachable, which inflated its generic tiers. That is a judge-calibration issue, separate from the detector, and it is why the tier counts for B should be read with caution. The bar result does not depend on it.
 - The confidence threshold (how many escalations make a class a bar) was left at its default and not tuned to produce a result. Lowering it would have handed product B a thin security bar; that would be fitting the knob to the answer, so we did not.
 
+## The precondition survey (cheap, and it holds)
+
+Before spending on full hunts, we checked the cheap precondition on six acute-domain products: does the team even have a learnable bar? Learning a bar is pure history mining, seconds per repo, no test harness. All six did.
+
+| Product | Domain | Security fixes / escalated | Bar it reveals |
+|---|---|---|---|
+| e-commerce A | e-commerce | 29 / 16 | security |
+| e-commerce B | e-commerce | 172 / 157 | access, integrity, money, security |
+| e-commerce C | e-commerce | 217 / 184 | access, money, security |
+| ERP / payments | ERP | 1203 / 942 | access, crash, data, integrity, security |
+| personal finance | fintech | 52 / 41 | security |
+| health records | health | 107 / 33 | security |
+
+Every acute-domain team keeps a security-release record rich enough to hold faults against; the library that abstained (two escalations ever) is the exception, not the rule. So the addressable market, the set of teams the tool can even speak to in their own terms, is well-populated exactly where the need is. (The generic marker matching over-counts a class or two on the busiest repo; the precondition result does not depend on the exact counts.)
+
 ## Next
 
-To turn this into a rate worth quoting, run the full pipeline on a handful more acute-domain products and count, each time, the still-open faults that clear the team's own bar. That is a real compute and time spend per product, so it is a decision to take deliberately, not a thing to spray across repositories.
+The precondition holds; the missing number is the rate itself. To get it, run the full pipeline on one of these at a time and count the still-open faults that clear the team's bar. Each full hunt is a real harness build (a clean-copy test runner, usually with a database), so it is one deliberate spend per product, not a spray across repositories.
