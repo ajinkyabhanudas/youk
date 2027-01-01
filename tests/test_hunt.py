@@ -179,3 +179,28 @@ def test_bar_learns_the_teams_escalated_classes_and_flags_only_matching_open_fau
     px_line = next(ln for ln in md.splitlines() if "src/cart.py" in ln)
     assert "clears repo's bar (security)" in sec_line         # the security fault is flagged
     assert "⚑" not in px_line                                 # the plain price fault is not
+
+
+def test_floor_surfaces_a_reachable_security_fault_even_when_not_the_teams_pattern(world):
+    # a team whose whole history shows no security escalation at all: the bar cannot learn "security"
+    commit(world.repo, "fix: correct a button alignment", {"a.py": "1\n"})
+    commit(world.repo, "fix: tidy up a log message", {"a.py": "2\n"})
+    world.go("bar", "--repo", world.repo, "--before", "2099-01-01", "--min-esc", "2")
+    learned = json.loads((world.box / "bar.json").read_text())
+    assert "security" not in learned["escalated"]             # nothing in their record to escalate it
+
+    # a reachable security fault they have no pattern for, and a cosmetic bug that is not a floor class
+    book = {"starts": [], "found": [
+        {"id": "xss1", "path": "src/search.py", "line": 5, "say": "search echoes the query unescaped", "test": "t_xss.py",
+         "day": "2026-01-01", "base": "abcdef1234", "rank": {"reach": True, "on": True, "loss": "data", "why": "script runs in a shopper's page", "class": "security"}},
+        {"id": "ui1", "path": "src/list.py", "line": 9, "say": "a column sorts the wrong way", "test": "t_ui.py",
+         "day": "2026-01-01", "base": "abcdef1234", "rank": {"reach": True, "on": True, "loss": "none", "why": "mildly annoying", "class": "ui"}},
+    ]}
+    (world.box / "book.json").write_text(json.dumps(book))
+    world.go("list")
+    md = (world.box / "found.md").read_text()
+    xss_line = next(ln for ln in md.splitlines() if "src/search.py" in ln)
+    ui_line = next(ln for ln in md.splitlines() if "src/list.py" in ln)
+    assert "⚑!" in xss_line and "whatever the team's pattern" in xss_line   # surfaced by the floor, labelled as such
+    assert "flagged (⚑!) whether or not it is repo's pattern" in md         # the floor headline appears
+    assert "⚑" not in ui_line                                               # a cosmetic bug is not floored
