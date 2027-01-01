@@ -258,6 +258,31 @@ CATS = {k: re.compile(v, re.I) for k, v in CATS.items()}
 # ranking calls them real, even where the learned bar has no such class. The team that has never shipped a security
 # release is the one most likely to be missing one.
 FLOOR = {"security"}
+# The floor widens with the space the product lives in. security is a hole in any product; money and integrity
+# are holes in one that moves money; data (confidentiality) is a hole in one that holds health records. A domain
+# is inferred from the repo, not hand-set, so the team that would never think to configure it still gets the
+# right floor. The marks are what reveal the domain in dependency manifests and in the shape of the tree.
+DOMAINS = {
+    "finance":  {"floor": {"security", "money", "integrity"}, "marks": re.compile(r"stripe|braintree|paypal|adyen|\bsquare\b|plaid|\bledger\b|double.?entry|payout|settlement|reconcil|accounting|\bbanking\b|fintech", re.I)},
+    "health":   {"floor": {"security", "data"},               "marks": re.compile(r"\bfhir\b|\bhl7\b|dicom|openmrs|hapi.?fhir|pydicom|\bphi\b|\behr\b|\bemr\b|patient|clinical|diagnos|medication", re.I)},
+    "commerce": {"floor": {"security", "money"},              "marks": re.compile(r"\boscar\b|saleor|\bspree\b|medusa|woocommerce|shopify|\bcart\b|checkout|catalogue|voucher|basket|storefront|\border\b", re.I)},
+}
+
+
+def sniff_domain(repo):
+    """Infer the product's space from the repo itself: dependency manifests and the shape of the tree. Returns the
+    domain, the floor classes it implies, and the marks that gave it away. Falls back to a security-only floor."""
+    files = subprocess.run(["git", "-C", repo, "ls-tree", "-r", "--name-only", "HEAD"], capture_output=True, text=True).stdout
+    text = files
+    for name in ("requirements.txt", "pyproject.toml", "setup.py", "setup.cfg", "package.json", "Gemfile", "composer.json", "go.mod", "requirements/base.txt"):
+        if re.search(rf"(^|/){re.escape(name)}$", files, re.M):
+            text += subprocess.run(["git", "-C", repo, "show", f"HEAD:{name}"], capture_output=True, text=True).stdout
+    scored = {d: len(set(m.lower() for m in v["marks"].findall(text))) for d, v in DOMAINS.items()}
+    best = max(scored, key=scored.get)
+    if scored[best] >= 2:                 # two independent signals before we widen the floor beyond security
+        hits = sorted(set(m.lower() for m in DOMAINS[best]["marks"].findall(text)))[:8]
+        return best, DOMAINS[best]["floor"], hits
+    return "general", set(FLOOR), []
 
 
 def categorize(text):
@@ -301,13 +326,21 @@ def learn_bar(repo, before, fixes, marks, min_esc):
 
 def bar(a, box):
     b = learn_bar(a.repo, a.before, a.fixes, a.marks, a.min_esc)
+    if a.domain and a.domain in DOMAINS:
+        domain, floorset, hits = a.domain, DOMAINS[a.domain]["floor"], ["set by hand"]
+    elif a.domain == "general":
+        domain, floorset, hits = "general", set(FLOOR), ["set by hand"]
+    else:
+        domain, floorset, hits = sniff_domain(a.repo)
+    b.update(domain=domain, floor=sorted(floorset), domain_evidence=hits)
     box.put("bar", b)
     print(f"Trained on {a.repo} fixes before {a.before} (nothing after it was read).")
     print(f"{'class':10} {'fixes':>6} {'escalated':>10}")
     for c, (fx, es) in sorted(b["profile"].items(), key=lambda kv: -kv[1][1]):
         print(f"{c:10} {fx:6} {es:10}")
     print(f"\nTheir own bar (classes they escalate >= {a.min_esc} times): {', '.join(b['escalated']) or '(none found)'}")
-    print("Now run rank, then list: still-open faults in these classes are marked as clearing their bar.")
+    print(f"Space: {domain}{' (' + ', '.join(hits) + ')' if hits else ''}. Floor, surfaced whatever their pattern: {', '.join(b['floor'])}.")
+    print("Now run rank, then list: open faults in a bar class are marked as clearing their bar; open faults in a floor class are marked whatever their pattern.")
 
 
 def rank_questions(book, a):
@@ -376,8 +409,10 @@ def show(a, box):
     who = pathlib.Path(b["repo"]).name if b.get("repo") else None
     # clears their bar = in a class they escalate AND (once ranked) our own judge says it has real impact, not a "later".
     over = {f["id"] for f in live if onbar and (set(fault_classes(f)) & onbar) and (not ranked or tier(f) != "later")}
-    # the floor: a real fault in a floor class (security) is surfaced even if the team's bar never learned that class.
-    floor = {f["id"] for f in live if (set(fault_classes(f)) & FLOOR) and (not ranked or tier(f) != "later")} - over
+    # the floor: a real fault in a floor class is surfaced even if the team's bar never learned that class. The floor
+    # widens with the product's space (set by bar's domain discovery); with no bar run, it is security alone.
+    floorset = set(b.get("floor") or FLOOR)
+    floor = {f["id"] for f in live if (set(fault_classes(f)) & floorset) and (not ranked or tier(f) != "later")} - over
     if ranked and live:
         order = {t: i for i, t in enumerate(TIERS)}
         live.sort(key=lambda f: (order[tier(f)], LOSS.index(f["rank"].get("loss", "none")) if f.get("rank") else 9))
@@ -388,8 +423,10 @@ def show(a, box):
                  f"and unfixed: the team's own record says this is unignorable, so start here. Whether to raise it with them is a human's call, not the tool's.", ""]
     if floor:
         whose = f"{who}'s" if who else "the team's"
-        rows += [f"> **{len(floor)} more {'is a security fault that reaches users' if len(floor) == 1 else 'are security faults that reach users'}, flagged (⚑!) whether or not it is {whose} pattern.** "
-                 f"A record can only tell you what a team escalates, not what they have never faced; a security hole is a hole whoever ships it. Raising it is still a human's call.", ""]
+        fcats = sorted({c for f in live if f["id"] in floor for c in set(fault_classes(f)) & floorset})
+        space = b.get("domain")
+        rows += [f"> **{len(floor)} more {'is a fault' if len(floor) == 1 else 'are faults'} in a class that is a hole whoever ships it ({', '.join(fcats)}), flagged (⚑!) whether or not it is {whose} pattern.** "
+                 f"{'For a ' + space + ' product, ' if space and space != 'general' else ''}a record can only tell you what a team escalates, not what they have never faced. Raising it is still a human's call.", ""]
     buckets = [(f"{t.upper()}", [f for f in live if tier(f) == t]) for t in TIERS] if ranked else [("Not shown fixed — the test still fails, which is weaker than a repair we can point to", live)]
     buckets += [("Their test no longer fits the code — a rename or a move, not a repair; look by hand", [f for f in book["found"] if f.get("stale") and not f.get("gone")]), ("Put right since (the team fixed it themselves — strong sign it mattered)", [f for f in book["found"] if f.get("gone")])]
     for title, some in buckets:
@@ -399,7 +436,7 @@ def show(a, box):
                 r = f.get("rank")
                 tag = f" — _{r['loss']}; {r['why']}_ (reaches non-staff: {r['reach']}, on by default: {r['on']}, path looks {f.get('where')})" if r else ""
                 flag = (f" ⚑ _clears {who}'s bar ({', '.join(sorted(set(fault_classes(f)) & onbar))})_" if f["id"] in over
-                        else " ⚑! _security, reaches users: flagged whatever the team's pattern_" if f["id"] in floor else "")
+                        else f" ⚑! _{', '.join(sorted(set(fault_classes(f)) & floorset))}, reaches users: flagged whatever the team's pattern_" if f["id"] in floor else "")
                 rows.append(f"- **{f['path']}:{f['line']}**{flag} {f['say']}{tag}  \n  `tests/{f['id']}-{f['test']}`, found {f['day']} on {f['base'][:8]}" + (f". Perhaps the same as {f['near']}" if f.get("near") else "") + (f". Put right {f['gone']['day']} by {f['gone']['commit'][:10]}, {f['gone']['title']}" if f.get("gone") else ""))
             rows.append("")
     unfinished = [s["id"] for s in book["starts"] if s["state"] == "open"]
@@ -411,7 +448,7 @@ def show(a, box):
     if over:
         print(f"clears {who}'s own bar and still open: {len(over)}")
     if floor:
-        print(f"security, reaches users, flagged whatever the pattern: {len(floor)}")
+        print(f"a hole whatever their pattern (floor{': ' + b.get('domain') if b.get('domain') else ''}): {len(floor)}")
     print(box.dir / "found.md")
 
 
@@ -440,6 +477,7 @@ def main(argv=None):
     bp.add_argument("--fixes", default=r"fix|hotfix|\[security\]|resolve|correct|prevent|harden", help="what marks a commit as a fix, anywhere in its title")
     bp.add_argument("--marks", default=r"\[security\]|\bcve-|ghsa|hotfix|out.?of.?band", help="what marks a fix the team escalated (a security release, a CVE, an out-of-band fix)")
     bp.add_argument("--min-esc", dest="min_esc", type=int, default=3, help="how many escalations make a class part of their bar")
+    bp.add_argument("--domain", choices=[*DOMAINS, "general"], help="force the product's space instead of inferring it: widens the floor (finance adds money and integrity, health adds data)")
     s.choices["again"].add_argument("--ref", help="default: the one given to start")
     r = s.choices["rank"]
     r.add_argument("out", nargs="?", default="weigh.json", help="where the questions are written")
