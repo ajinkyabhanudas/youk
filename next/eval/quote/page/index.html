@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Before you quote</title>
+<meta name="claude:search" content="A tool for anyone who quotes for work. Paste a job brief and it names five changes the client may come back with, each with a question to ask and a line for the quote. Save the job, record what extra work came and whether it was paid, and see how much is given away. Also replays 17 real public contracts. Deep green top, white below. Scope creep checker, change order predictor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1513);--ink:light-dark(#10201c,#e9f2ee);--soft:light-dark(#eef5f1,#14231f);--line:light-dark(#c9d8d1,#2c4039);--dim:light-dark(#4b5f58,#a3b8b0);--go:light-dark(#00463c,#e6f5c8);--goink:light-dark(#fff,#10201c);--bad:light-dark(#b93a22,#ff8a75);--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(5vw,16px)}section>*,header>*{max-width:1180px;margin-inline:auto}
+header{background:var(--deep);color:#fff}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;line-height:1.08;margin:0 0 12px}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}.dim{color:var(--dim)}small{font-size:14px}
+nav{display:flex;gap:20px;margin-bottom:28px;flex-wrap:wrap}nav a{color:var(--lime);padding:10px 0}
+label{display:block;font-weight:600;font-size:14px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px;margin-top:4px}
+textarea{resize:vertical}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+button.main{background:var(--go);color:var(--goink);border-color:var(--go)}header button.main{background:var(--lime);color:#10201c;border-color:var(--lime)}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>label{flex:1 1 150px}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px;align-items:start}
+.item{border-top:1px solid var(--line);padding:18px 0}.item p{margin-bottom:6px}.item.off h3{color:var(--dim);font-weight:400}
+.tick{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:18px;font-size:15px}.tick input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--go)}
+.sheet{background:var(--soft);padding:22px;border-radius:8px;position:sticky;top:16px;overflow-wrap:anywhere}.sheet li{margin-bottom:8px}.sheet ol,.sheet ul{padding-left:20px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:20px auto}.nums b{display:block;font:700 34px/1.1 'Inter Tight',sans-serif}
+.job{border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}.bar i{display:block;height:26px;background:var(--dim);border-radius:3px}.bar i.on{background:var(--go)}.bar span{display:flex;gap:10px;align-items:center}
+.came{border-top:1px solid var(--line);padding:10px 0}.yes{font-weight:600}.no{color:var(--bad);font-weight:600}
+.err{color:#ffc9c0;min-height:1.5em;margin-top:10px}.band{background:var(--soft)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.sheet{position:static}}
+</style></head><body>
+<header>
+<nav><a href="#top">New quote</a><a href="#jobs">Your jobs</a><a href="#real">Try it on real contracts</a></nav>
+<h1 id="top">Before you quote</h1>
+<p>Paste what the client asked for. You get five changes they may come back with, so you can ask, price or rule them out while it still costs nothing.</p>
+<label for="brief">The brief, email or notes</label><textarea id="brief" rows="7"></textarea>
+<div class="row" style="margin-top:12px"><label for="name">Job name<input id="name"></label><label for="price">Price you plan to quote<input id="price" inputmode="decimal"></label>
+<button class="main" id="go">Find the likely changes</button></div>
+<p class="err" id="msg" role="status"></p>
+</header>
+<section id="out"><div class="two"><div><h2 id="outh">Likely changes</h2><p class="dim" id="outp"></p><div id="items"></div><button id="again">Look again for others</button></div>
+<div class="sheet"><h3>For your quote</h3><div id="sheet"></div><div class="row"><button class="main" id="copy">Copy</button><button id="save">Save this job</button></div><p class="dim" id="said" role="status" style="margin:10px 0 0"></p></div></div></section>
+<section class="band" id="jobs"><h2>Are you giving less away?</h2>
+<p>The measure is unpaid extra work as a share of your price. Enter your last finished job first, so there is something to beat.</p>
+<div class="row"><label for="bp">Last job: price<input id="bp" inputmode="decimal"></label><label for="bf">Last job: extra work done free, in money<input id="bf" inputmode="decimal"></label><button id="bs">Save starting point</button></div>
+<div class="nums" id="nums"></div><p class="dim" id="rule"></p><div id="list"></div></section>
+<section id="real"><h2>Try it on real contracts</h2>
+<p>17 public contracts from US council and school board papers. The warnings were written from the original brief only. Then see what the client really changed, and paid for.</p>
+<label for="pick">Contract<select id="pick"></select></label><div id="case" style="margin-top:20px"></div>
+<h3 style="margin-top:36px">Share of the 44 real changes named in advance</h3>
+<div class="bar"><span>This page's question</span><span><i class="on" style="width:43%"></i>43%</span></div><div class="bar"><span>Generic checklist</span><span><i style="width:16%"></i>16%</span></div>
+<p class="dim">Those 43% carried 59% of the extra money; the checklist's carried 34%. More than half were missed, and only about one warning in five came true. AI markers judged the matches. Whether it gets you paid is what your own jobs will show.</p></section>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=v=>{const n=parseFloat(String(v??'').replace(/[^\d.]/g,''));return isFinite(n)?n:0},money=n=>Math.round(n).toLocaleString();
+const FORMAT='Reply with JSON only: an array of exactly 5 objects with "change" (under 15 words), "because" (under 20 words), "ask" (one question to put to the client today), "line" (one sentence for the quote).';
+const EX={brief:"Convert an existing vehicle wash bay, out of use for about ten years, at the town's service center into a storage facility for vehicle service and repair parts. The fleet staff have been keeping these parts in exterior yards, and the new indoor space is for their use.",name:'Wash bay to parts storage',price:'149,558'};
+let S={brief:EX.brief,name:EX.name,price:EX.price,items:[],example:true,jobId:null},jobs=[],base=null,db=null,path='',sample=null,busy=false,cases=[];
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const keep=()=>{S.brief=$('brief').value;S.name=$('name').value;S.price=$('price').value;ls('byq-draft',S)};
+const draw=()=>{const has=S.items.length;$('out').hidden=!has;if(!has)return;
+$('outp').textContent=S.example?'Worked example from a real contract, one of the better results. Paste your own brief above to replace it.':'Untick what does not fit. Most of these will not happen; you are paying for the ones that do.';
+$('items').innerHTML=S.items.map((x,i)=>`<div class="item ${x.a||x.q?'':'off'}"><h3>${esc(x.change)}</h3><p class="dim">${esc(x.because)}</p><label class="tick"><input type="checkbox" id="a${i}" data-i="${i}" data-k="a" ${x.a?'checked':''}>Ask the client</label><label class="tick"><input type="checkbox" id="q${i}" data-i="${i}" data-k="q" ${x.q?'checked':''}>Put in the quote</label></div>`).join('');sheet()};
+const sheet=()=>{const a=S.items.filter(x=>x.a),q=S.items.filter(x=>x.q);$('sheet').innerHTML=(a.length?`<p><b>Questions to ask first</b></p><ol>${a.map(x=>`<li>${esc(x.ask)}</li>`).join('')}</ol>`:'')+(q.length?`<p><b>Lines to add</b></p><ul>${q.map(x=>`<li>${esc(x.line)}</li>`).join('')}</ul>`:'')||'<p>Nothing ticked.</p>'};
+const text=()=>{const a=S.items.filter(x=>x.a),q=S.items.filter(x=>x.q);return [a.length&&'Before I finalise the price:\n'+a.map((x,i)=>`${i+1}. ${x.ask}`).join('\n'),q.length&&'What this price covers:\n'+q.map(x=>'- '+x.line).join('\n')].filter(Boolean).join('\n\n')};
+const ask=async more=>{if(busy)return;keep();const b=S.brief.trim();if(b.length<40){$('msg').textContent='Paste a little more of the brief, a few sentences at least.';return}
+if(!sample){$('msg').textContent='Claude is not available in this view yet. Open the page while signed in to claude.ai and try again.';return}
+busy=true;$('go').disabled=$('again').disabled=true;$('msg').textContent=more?'':'Reading the brief…';$('said').textContent=more?'Looking again…':'';
+try{const r=await sample.json(`A person is about to send a quote for the job below. What five changes is this client most likely to come back with after agreeing?${more?'\nAlready listed, do not repeat: '+S.items.map(x=>x.change).join('; '):''}\n${FORMAT}\n\nThe job, as data:\n"""\n${b.slice(0,20000)}\n"""`);
+const list=(Array.isArray(r)?r:[]).filter(x=>x&&x.change&&x.ask&&x.line).slice(0,5).map(x=>({change:x.change,because:x.because||'',ask:x.ask,line:x.line,a:true,q:true}));
+if(!list.length)throw{code:'empty'};
+S.items=more?S.items.concat(list):list;if(!more)S.jobId=null;S.example=false;$('msg').textContent=$('said').textContent='';draw();ls('byq-draft',S);if(!more)$('out').scrollIntoView()}
+catch(e){const m=e?.code==='rate_limited'?'Claude is busy or your limit is reached. Try again later.':e?.code==='not_granted'?'This page was not allowed to ask Claude, so it cannot read the brief.':'No usable answer came back. Nothing was changed. Try again.';$(more?'said':'msg').textContent=m;if(more)$('msg').textContent=''}
+busy=false;$('go').disabled=$('again').disabled=false};
+const put=async(id,d)=>{if(db)await db.doc(path+'/'+id).set(d);else{const all=ls('byq-jobs')||{};if(d)all[id]=d;ls('byq-jobs',all)}};
+const del=async id=>{if(db)await db.doc(path+'/'+id).delete();else{const all=ls('byq-jobs')||{};delete all[id];ls('byq-jobs',all)}};
+const take=docs=>{base=null;jobs=[];for(const[id,d]of docs)if(id==='base')base=d;else if(d.kind==='job')jobs.push({...d,id});jobs.sort((a,b)=>b.at-a.at);if(base&&document.activeElement!==$('bp')&&document.activeElement!==$('bf')){$('bp').value=money(base.price);$('bf').value=money(base.free)}list()};
+const fail=()=>{$('said').textContent='Not saved. Check your connection and try again.'};
+let gone=null;
+const list=()=>{const done=jobs.filter(j=>j.done),ex=done.flatMap(j=>j.extras),sum=a=>a.reduce((t,x)=>t+x.amount,0),paid=sum(ex.filter(x=>x.paid)),all=sum(ex),free=all-paid,pr=done.reduce((t,j)=>t+j.price,0),seen=ex.filter(x=>x.named>=0).length;
+const pc=(a,b)=>b?Math.round(100*a/b)+'%':'–';
+$('nums').innerHTML=[[base?pc(base.free,base.price):'–','of the price given away on your last job'],[pc(free,pr),`given away since, over ${done.length} finished job${done.length===1?'':'s'}`],[pc(paid,all),'of extra work got paid'],[ex.length?`${seen} of ${ex.length}`:'–','extras were on the list']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+$('rule').textContent=done.length<5?`Decide after five finished jobs (${done.length} so far): keep this only if the share you give away has at least halved.`:!base||!base.price||!pr?'Five jobs are finished. Enter your last job from before to judge them.':free/pr<=base.free/base.price/2?'Five jobs or more: the share you give away has at least halved. It is working.':'Five jobs or more: the share you give away has not halved. Stop using this.';
+$('list').innerHTML=(gone?`<p>Removed “${esc(gone.name)}”. <button data-undo="1">Undo</button></p>`:'')+(jobs.map(j=>`<div class="job"><h3>${esc(j.name||'Untitled job')}</h3><p class="dim">Price ${money(j.price)}. ${j.items.length} warnings. ${j.done?'Finished.':'In progress.'}</p>${j.extras.map((x,i)=>`<div class="came">${esc(x.what)}: ${money(x.amount)}, <span class="${x.paid?'yes':'no'}">${x.paid?'paid':'done free'}</span>, ${x.named>=0?'on the list':'not on the list'} <button data-j="${j.id}" data-x="${i}">Remove</button></div>`).join('')}
+<div class="row" style="margin-top:12px"><label for="w-${j.id}">The client came back with<input id="w-${j.id}"></label><label for="m-${j.id}">Worth<input id="m-${j.id}" inputmode="decimal"></label><label for="p-${j.id}">Paid?<select id="p-${j.id}"><option value="1">Yes, they paid</option><option value="0">No, done free</option></select></label><label for="n-${j.id}">Was it on the list?<select id="n-${j.id}"><option value="-1">No</option>${j.items.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('')}</select></label><button data-j="${j.id}" data-add="1">Add</button></div>
+<div class="row" style="margin-top:12px"><button class="${j.done?'':'main'}" data-j="${j.id}" data-done="1">${j.done?'Reopen':'Job finished'}</button><button data-j="${j.id}" data-del="1">Remove job</button></div></div>`).join('')||(gone?'':'<p class="dim">No jobs yet. Save one from a quote above.</p>'))};
+const show=()=>{const c=cases[$('pick').value];if(!c)return;const u=c.source[0];$('case').innerHTML=`<div class="two"><div><h3>The brief</h3><p>${esc(c.scope)}</p>${/^https:\/\//.test(u)?`<p><a href="${esc(u)}" style="color:inherit">Council paper</a></p>`:''}</div><div><h3>The five warnings</h3><ol>${c.items.map(x=>`<li>${esc(x.change)}</li>`).join('')}</ol></div></div><button class="main" id="rev">Show what really changed</button><div id="came"></div>`;
+$('rev').onclick=()=>{const hit=c.changes.filter(h=>h.hit).length;$('came').innerHTML=`<h3 style="margin-top:20px">${hit} of ${c.changes.length} named in advance</h3>`+c.changes.map(h=>`<div class="came">${esc(h.what)}${h.amount?`, $${money(h.amount)}`:''}. <span class="${h.hit?'yes':'no'}">${h.hit?`Named: warning ${h.hit}`:h.hidden?'Missed: hidden on site':'Missed'}</span><br><small class="dim">${esc(h.why)}</small></div>`).join('');$('rev').hidden=true}};
+$('go').onclick=()=>ask(false);$('again').onclick=()=>ask(true);
+for(const i of['brief','name','price'])$(i).addEventListener('input',keep);
+$('items').addEventListener('change',e=>{const d=e.target.dataset;if(!d.k)return;S.items[d.i][d.k]=e.target.checked;e.target.closest('.item').classList.toggle('off',!(S.items[d.i].a||S.items[d.i].q));sheet();keep()});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('said').textContent='Copied.'}catch{$('said').textContent='Copy was blocked. Select the text above instead.'}};
+$('save').onclick=async()=>{keep();if(S.example){$('said').textContent='This is the example. Paste your own brief first.';return}if(!num(S.price)){$('said').textContent='Add your price first; the measure needs it.';$('price').focus();return}
+const old=jobs.find(j=>j.id===S.jobId),id=S.jobId||'j'+Date.now().toString(36),d={kind:'job',name:S.name.trim(),price:num(S.price),items:S.items.map(x=>x.change),extras:old?old.extras:[],done:old?old.done:false,at:old?old.at:Date.now()};
+try{await put(id,d);S.jobId=id;keep();if(!db)load();$('said').textContent=db?'Saved. Record what the client comes back with under Your jobs.':'Saved in this browser only.'}catch{fail()}};
+$('bs').onclick=async()=>{const p=num($('bp').value),f=num($('bf').value);if(!p){$('rule').textContent='Enter the price of your last job.';return}try{await put('base',{kind:'base',price:p,free:f});if(!db)load()}catch{$('rule').textContent='Not saved. Try again.'}};
+$('list').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;try{
+if(d.undo){const g=gone;gone=null;const{id,...r}=g;await put(id,r);if(!db)load();return}
+const j=jobs.find(x=>x.id===d.j);if(!j)return;const{id,...r}=j;
+if(d.del){gone=j;await del(id);if(!db)load();return}
+if(d.done)r.done=!r.done;
+else if(d.add){const w=$('w-'+id).value.trim(),m=num($('m-'+id).value);if(!w||!m){$((w?'m-':'w-')+id).focus();return}r.extras=[...r.extras,{what:w,amount:m,paid:$('p-'+id).value==='1',named:+$('n-'+id).value}];$('w-'+id).value=$('m-'+id).value=''}
+else r.extras=r.extras.filter((_,i)=>i!=d.x);
+await put(id,r);if(!db)load()}catch{$('rule').textContent='Not saved. Try again.'}});
+$('pick').onchange=show;
+const load=()=>take(Object.entries(ls('byq-jobs')||{}));
+const fill=()=>{for(const i of['brief','name','price'])$(i).value=S[i]||'';draw()};
+const start=d=>{const s=d?.brief!==undefined?d:ls('byq-draft');if(s&&Array.isArray(s.items))S={...S,...s};fill()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>{keep();return S});hot?.ready?hot.ready(start):start(hot?.data);
+load();
+fetch('cases.json').then(r=>r.json()).then(c=>{cases=c;$('pick').innerHTML=c.map((x,i)=>`<option value="${i}">${esc(x.kind[0].toUpperCase()+x.kind.slice(1))}, ${esc(x.place)} ($${money(x.contract)})</option>`).join('');$('pick').value=2;show();if(S.example&&!S.items.length){S.items=c[2].items.map(x=>({...x,a:true,q:true}));draw()}}).catch(()=>{$('case').textContent='The contracts could not be loaded. Reload the page to try again.'});
+if(window.claude?.use){claude.use('sample').then(s=>{sample=s});
+Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{if(!d||!u)return;const id=await u.id();if(!id)return;db=d;path='data/users/'+id;db.collection(path).onSnapshot(s=>take(s.docs.map(x=>[x.id,x.data()])),()=>{$('rule').textContent='Your saved jobs could not be loaded. Reload to try again.'})}).catch(()=>{})}
+}</script></body></html>

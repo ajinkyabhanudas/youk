@@ -1,5 +1,7 @@
 # youk, next version
 
+> youk's proven capability is **[hunt](hunt/README.md)**: it sends an agent through the code you already shipped and keeps a fault only when a test fails twice. Start there. This page is the smaller, earlier piece: a note that warns you before a feature is built.
+
 **Before your coding agent builds a feature, it asks what your product owner would. Then it tells you the one or two things you may regret.**
 
 Tested on 25 decisions that real product teams shipped and later took back, built as working software with and without youk (100 builds, two model
@@ -27,6 +29,14 @@ A mid-size model is enough for this. We had a large model build the same 25 case
 | Small model | 8% | 62%, with twice the useless warnings |
 
 The small model was marked in the test before, on the same cases. This is about noticing product regrets, not about who writes better code. When a new model comes out, rerun the test: it may need other words, or no youk.
+
+## The other half: do your checks catch what hurts you?
+
+[`proof/`](proof/README.md) takes the bugs your own history shows, replays the changes that let them in through your linter, scanner or AI reviewer, and counts what each one catches. On 21 real bugs from two open products a cheap AI reviewer caught 6 to 9, a rule-based linter none, and 12 got past everything. On 36 fresh ones it caught 7, or 10 when told to check what each change rests on. It shows the gap. Better instructions have not closed it, [twice](proof/PROTOCOL-25.md).
+
+## What is broken in your product already?
+
+[`hunt/`](hunt/README.md) sends your coding agent through the code you have, and keeps a claim only when its test fails twice on a clean copy. On Hono, a TypeScript web framework, a low-cost model found 21 different faults that two sceptics (also models) would fix, from 8 starting points. The team had put 7 of its 31 claims right by itself within three months. [Marks set first, all three met](hunt/PROTOCOL-31.md). On a ticket shop it [missed one mark of four](hunt/PROTOCOL-32.md): everything it found was true but only half was worth fixing, so `hunt rank` now sorts the list by who it hurts and reads down to six from twenty-one, the one urgent fault on top. On nine faults those teams later fixed themselves, the free scanners and their own linters caught none; hunt found all nine a median of 47 days earlier. [Benchmark](hunt/BENCHMARK.md).
 
 ## An example from the test
 

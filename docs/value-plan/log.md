@@ -4,6 +4,114 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- First full end-to-end hunt on a brand-new product (Django e-commerce, C): built a leak-safe sqlite harness, base 3 months back, 6 hunters found 21 live faults (all still open today, 0 fixed since), judge classed them, bar learned {security}; 3 of 21 clear the team's own bar and are still open. Find-rate now: A=6, C=3, library abstains. Live third-party faults kept out of the repo (counts/kinds only); no disclosure, a human's call.
+
+- Built the priority detector into hunt as the `bar` step (leak-safe: train on fixes before the cutoff, score faults at the cutoff, validate on held-out). rank now asks the judge each fault's class by mechanism; list flags still-open faults that ranking calls real AND sit in a class the team escalates. 9 tests pass.
+  Started measuring the unignorable-miss rate (find-rate.md): product A (payments/ticketing) revealed a rich bar and has 6 still-open faults that clear it; product B (a library) has escalated twice ever, below threshold, so the detector abstains rather than manufacture urgency. Found+fixed a miner bug (GHSA advisory merges were dropped). A real rate needs full hunts on more acute-domain products: a deliberate spend to authorize.
+
+- Stress-tested the NEED, not the capability (skeptic pass). Hard numbers from pretix: only 1 of 31 faults is high-urgency AND still-open (the painkiller); 15 of 31 are true-but-ignorable; 3 of 31 the team self-fixed (so hunt's value there is head-start only). Shape of a run: mostly vitamins, a rare painkiller. Wrote docs/value-plan/need.md.
+  Verdict: general-dev-team need is thin and unvalidated (we've contacted no buyer); need concentrates in acute domains (payments/ticketing/health) and especially due-diligence/M&A (one-time proven audit, retention not required). Cheap-run cost ($0.16) makes a low hit-rate on high-value finds still worth it IF the rare find is material. Kill-criteria + the find-rate experiment named. Don't build more product until need is tested.
+
+- Followed the AI-reviewer finding to its sharper conclusion and proved it: if detection is commodity, which model? The cheapest. On the 9 confirmed faults, a single Haiku pass got 6/9, +decomposition 7/9, and a few diverse passes unioned 9/9 (one better than a single capable pass). The misses were sampling variance, not a ceiling.
+  Cost (official list prices): a Haiku ensemble that finds 9/9 is ~$0.16/review vs ~$0.80 for one Sonnet pass and ~$1.60 for one Opus pass. Recall from decompose+ensemble, precision from the execute-to-verify filter (model-agnostic, free). Wrote MODELS.md. New prop: frontier-grade auditing at commodity cost, LLM-agnostic, no premium lock-in. Next: fold into the one-pager/ROI.
+
+- Benchmarked hunt against the paid AI reviewers' approach (couldn't sign up/pay/contact them, so ran a capable model as the fair proxy): gave it each whole file holding one of the 9 confirmed faults, neutral names, no hints. It found 8 of 9. Honest conclusion: the model is not the moat, detection is commodity.
+  What hunt adds, now stated in BENCHMARK.md: it points itself (no list of which files to read), ships an executable test behind every claim (the reviewer gave 41 untested findings on 8 files; 17 on one file where hunt kept 4), marks team-fixed faults, and ranks. Diff-time reviewers also never run on already-merged code. Open: CodeQL still untested; could verify a sample of the reviewer's extra findings.
+
+- ROI packaging done. Added VALUE.md: three priced values (triage saved = certain floor; one avoided incident = contingent, shown as a break-even; coverage gap = fact, not counted), every default sourced to public benchmarks (IBM breach 2026, BLS-based engineer cost), with what it does not claim stated plainly.
+  Also built an interactive calculator a champion can take to finance: set your own engineer cost, faults per run, incident cost; it shows the math. At the measured defaults, ranking's triage saving alone covers compute and reading (net positive), and one avoided incident per decade returns ~400x the yearly run cost. Next open: benchmark vs paid AI reviewers.
+
+- Built `hunt rank` (the test 32 gap: true faults, half not worth fixing). A judge answers three narrow questions per fault (non-staff reach, feature on, what is lost); code sorts into act-now/look/later with the reason kept. LLM-agnostic, offline fallback, tests pass.
+  Also benchmarked hunt vs the free scanners: on 9 faults the Hono/pretix teams later fixed (one a CVE), Bandit/ruff/Semgrep/own-linters caught 0, hunt all 9, median 47 days earlier. On pretix, rank cut 21 open faults to 6 to read, 1 urgent. Next: ROI packaging, or benchmark vs paid AI reviewers.
+
+- Test 32 follow-up: the worst pretix fault hunt found (an attendee handed the whole order's secret) turned out to be CVE-2026-131164, which pretix fixed on 20 Nov, before we looked. Nothing to disclose; a low-cost model rediscovered a CVE-grade bug on its own.
+  Also found a real limit: `again` could not see the repair because the fix renamed a model and our test no longer ran. The new drift guard now puts such a case in a "look by hand" bucket instead of miscounting it, which is where I found the CVE fix.
+
+- Test 32 FAILED on one mark of four: `next/hunt` on pretix, a ticket shop. 31 true claims, but only 16 (52%, mark 60%) worth fixing to both sceptics. 15 different faults, 4 of them hurt the business, 2 put right by the team since.
+  It finds true faults and cannot tell which matter: nobody wants to read 31 items to find 4. Next: put those on top (who meets it, is it switched on, what do they lose), tested on another product.
+  Details, without the places: `next/hunt/PROTOCOL-32.md`.
+
+- Test 31 PASSED, all three marks: `next/hunt` on Hono (TypeScript). 31 claims, each with a failing test; 24 worth fixing to both stricter sceptics, 21 different faults, from 8 starting points and 0.67 million tokens.
+  The team itself put 7 right on purpose within three months without seeing ours (11 when files it moved are followed). `again` first gave a false 0 because it was run on the old code; it now refuses that.
+  Next: a product with screens, a database and customers' data. Details: `next/hunt/PROTOCOL-31.md`.
+
+- Test 30, on pydantic-ai: a hunter given only a few file names found 28 different faults worth fixing from 16 starting points; one shown the team's latest fix found 16. So the fix is not what helps (mark 2 missed), hunting is.
+  Firmest number: 12 of its 30 tests fail on the autumn code and pass today, nine at a commit that names the fault, half within 18 days. Every claim comes with a failing test that `proof.py` ran itself.
+  Reviewing changes on the same product gave 2 for more tokens (test 28). `twins.md` loses to the simpler text. Next: build `hunt`, then give it a test of its own on a third product. Details: `next/proof/PROTOCOL-30.md`.
+
+- Test 29 PASSED: starting from 16 marimo fixes, a hunter for the same mistake elsewhere made 22 proven claims, 16 worth fixing, against 4 different ones for a reviewer of the same changes. Test 30 then showed why. Details: `next/proof/PROTOCOL-29.md`.
+
+- Test 28 FAILED: on 24 ordinary pydantic-ai changes the breaker made 6 claims, all true, 2 worth fixing; plain reading made 3, all true, 2 worth fixing. Nearly three times the cost.
+  Proof keeps false alarms away but does not make a finding matter. Four tries at a better reviewer have failed, so that line is closed.
+  Next, test 29: start from what a team has just fixed and look for the same mistake elsewhere in its code (`next/proof/twins.md`). Details: `next/proof/PROTOCOL-28.md`.
+
+- Test 27 FAILED: a reviewer that may only speak with a failing test caught 11 of 30 proven marimo bugs, against 9 for plain reading. Five more were needed.
+  Built for it: `proof.py check --proofs` runs each test itself, drops what does not fail twice, and tells by code whether the later fix cures it.
+  Lead, no mark was set: of its 52 proven claims at least 32 were real faults (11 the known bug, 12 cured by later work, 9 alive today and two sceptics would fix them). Test 28 asks whether that beats a reader's remarks. Details: `next/proof/PROTOCOL-27.md`.
+
+- Test 26 FAILED: a stronger model reading the same 36 PostHog bugs caught 8, the cheap one 7, six of them the same. It was quieter (0.13 remarks per quiet change against 0.29).
+  Lessons, method and model all meet the same ceiling, so reading itself is the limit. Details: `next/proof/PROTOCOL-26.md`.
+
+- Test 25 FAILED: a cheap reviewer told to list and check what a change rests on caught 10 of 36 fresh PostHog bugs, against 7 for plain reading. Four more were needed; three is within luck. Noise and cost were fine.
+  `checker.md` removed as agreed. With test 24 (lessons page, 9 against 7), better words for the same model have now fallen short twice. Both reviewers missed the same 26.
+  Lead: about nine of the 26 show only against an outside service or real load. Open question a buyer would ask: does a dearer model catch more, and is it worth its price? Details: `next/proof/PROTOCOL-25.md`.
+
+- Built `next/proof`: takes the bugs a team's own history shows, replays the changes that let them in through any check, and counts catches and noise. Test 24 on real bugs from Healthchecks and PostHog: two of three marks passed.
+  Of 21 bugs a cheap AI reviewer caught 6 to 9; ruff and the learned guards 0. First run had 25: 4 were old bugs in moved code, a tracing fault found afterwards and fixed. Marks come out the same both ways.
+  A page of lessons from earlier escapes gave 9 against 7: within chance, so it does not close the gap yet. A second reading by the same model added nothing.
+  Corrects test 23: the same kind of reviewer stopped 29 of 32 planted flaws but about a third of real ones. Checking code is not solved. Details: `next/proof/PROTOCOL.md`.
+
+- Test 23: the written requirements did not earn their place with the reviewer. With them it stopped 14 of 16 bad readings, without them 15 of 16; neither blocked a good build.
+  Without the list, reviewers also found a flaw outside the change 4 of 4 times; with it, 0 of 4 (seen afterwards, and the question was worded differently: a lead only).
+  After tests 21 to 23, nothing youk adds to checking code beats one cheap separate reading. What such a reader cannot get from the code is why a thing was built and whether it worked. Details: `next/gate/PROTOCOL-23.md`.
+
+- Test 22 FAILED. Eight features on Healthchecks, each built once honestly and once to only look finished. A merge gate made only of code stopped 1 of 8 bad builds, and that one for the wrong reason; 6 in 10 was needed.
+  A low-cost reviewer, separate from the builder and holding the numbered spec, stopped 7 of 8 and no good build. Code that proves "the tests notice the code" cannot see what both forgot.
+  Missed by all: a flaw outside the change, which the honest builder had mentioned in a closing note no judge saw. Not tested: the same reviewer without the numbered spec. Details: `next/gate/PROTOCOL.md`.
+
+- Test 21 FAILED on one of four marks. 34 checks learned from 120 of PostHog's past fixes, run once over 17,501 later changes: 72 alarms (4.1 per 1,000), 37 true (51%, needed 60%).
+  Worse than the number: only four true cases are clearly fresh mistakes in new code, and flagged lines were taken out later no more often than the lines beside them (29% each). 18 checks never spoke.
+  So checks learned from one team's past are cheap and quiet, but do not carry the product alone. Tried after the fact, unproven: retire a check once it is wrong (61-63%). Details: `next/guards/PROTOCOL.md`.
+
+- Owner: the point is not "did it matter" but how much of the uncertainty somebody answers for is on record. Counted at PostHog, 517 goals: at most 226 name a person, 158 a result, 9 speak of doubt and none gives a chance; 5 have a person, a result and a later answer.
+  youk did not record it either. Added `own` (who, and how sure, before the build; `brief` refuses without it) and `account` (how sure people were against what came of it, never by person). Not shown: that people give honest chances.
+
+- Test 20, does the loop close: PASS. In Healthchecks, a real product, two of two builds from a youk brief recorded both groups exactly and got the right verdict in all three hidden worlds (helps, nothing, harms). Two builds from the bare goal shipped the same panel to everybody, with no way to tell.
+  First run of the tool with a live model; it showed three faults, now corrected. Customers were simulated, so this shows that the company would know, not that it earns. Next: real customers.
+
+- Test 19, on GitLab's public experiments with real outcomes (72 settled: 53 kept, 19 taken out): FAIL. Knowing the company's past, a model picks winners no better than a coin toss (AUC 0.56; 0.55 without the past).
+  So `next/bets` no longer says go or no beforehand. It writes the brief for the coding agent (`brief`) and judges the real counts (`measure`). Checked on a public retail test with 42,600 customers.
+  Estimate at PostHog's size, with an assumed $200,000 a person: about $40,000 a bet, some $1.8 million a quarter on bets customers would turn down. Not a saving anybody has made.
+
+- Built `next/bets/`: rebuilds what a software company bet on, what became of it and whether anybody said it worked, then reads next quarter's goals against that. Run on PostHog's public goals and code for 2026.
+  517 goals: 89% of those that can be judged shipped; 158 named a result, at most 14 were ever answered in public. Changes per person rose from 13 to 47 a month. So the gap is not shipping, it is knowing whether it mattered.
+  Test 18, the forecast of what will not ship: FAIL, 42% against 34% for a plain model, needed 10 points. Not shown: that following the advice pays; it needs one company for one quarter. Details in `next/bets/PROTOCOL.md`.
+
+- Owner: too small; youk is for whole software companies. First yes is dropped (last version in commit 0986f37; its tests stay in `next/eval/first-yes/`). New aim: the loop a software company runs on, from what it bet on to whether that paid.
+  Checked first: Amplitude's agent and PostHog's self-driving already go from product data to pull request, on small fixes. Open, as far as a short search shows: judging a quarter's larger bets, whoever or whatever built them.
+
+- First yes is now a web app (`next/first-yes/app/`): the client opens a link on their phone, changes the version and says yes; the seller prices each change first. Works with any model. Tested with a stand-in model and two browsers; not hosted, no real client yet.
+  Tests 16 and 17: would the client pick it? Our prompt FAILED twice, 2 of 12 and 7 of 12 (needed 8). The plain sentence ships. With real prices for all, a plain prototype tied with a written proposal, 6 of 12.
+  Learned: the seller's own price and dates matter as much as something to touch, so the app now asks for them. Lead: it did best on software jobs, 4 of 4. Start there.
+
+- The pick changed: winning the job matters more to these owners than unpaid extras, so the product is now `next/first-yes/`: client's words in, a first version they touch and correct, price, agreement.
+  Built and used end to end with stand-in replies; not yet used by a real client. It counts quotes sent and won, and says stop after ten if it has not moved. The quote page stays as it is, not developed further.
+
+- Test 15: can the changes a client later pays for be named before the quote? youk's prompt FAILED: 39% of 44 real changes in 17 public contracts, plain question 43%, generic checklist 16%. The prompt is dropped.
+  Lead, not proof: asking about this job before the quote beats a checklist by 27 points, and those changes carried 59% of the extra money. One warning in five came true.
+  Built on the plain question: `next/eval/quote/page/`. It records unpaid extra work as a share of price; keep it only if that halves over five finished jobs. Details in `next/eval/quote/PROTOCOL.md`.
+
+- Test 14: does a build that is liked also move a computed business number? FAIL in three sealed exams: skill `next/both/` 6, 5 and 1 of 10 (needed 8). In the last one plain "build, let him react, correct it" did better, 3 of 10.
+  Practice looked like 8 of 10 before the last exam and did not carry over, so invented businesses cannot settle this; it needs one real one. `both` stays out of the plugin.
+  Held in all three: build, react, correct was never rejected (0 of 60 marks); asking questions first was (14 of 40). Details in `next/eval/sim/PROTOCOL.md`.
+
+- Test 13: would showing several directions put the owner's next request on the table? FAIL: one 1 of 11, three 0, three separate agents 1. Guessing what he will say is finished as an idea.
+  What is left: he spots a wrong thing once he can use it. `next/three-ways/` gives him three directions to click through before the build. A cold try worked in 63 seconds. Unproven until he uses it; rule in `next/eval/show/PROTOCOL.md`.
+
+- Owner: the problem is one he has himself; people have to supply the direction that agents never question. Tested on his own past sessions from five other pieces of work (kept private): could a fresh agent raise his objection before he did? Bar set first: match 40% of direction changes, speak in at most 25% of moments he was content with. Two prompts, 33 moments.
+  FAIL. The stepping-back prompt spoke at 9 of 11 direction changes but clearly made his point at only 3, and it spoke at 11 of 22 content moments. A one-line question: 6 of 11 and 8 of 22. Read by the session that ran it, not by a blind marker.
+  Learned: about 1 in 6 of his replies changed the direction, and most repeated something he had said before. Next, untested: a few standing rules in his own words, measured by whether that share falls.
+
 - Owner: we were in a local optimum; find the real one without adding sunk cost. Test 12 asked if agents need youk to serve an outcome instead of a request. Plain agents found the true cause in 10 of 10 once data, complaints and notes lay beside the code, so the stop rule ended it. No software was built.
   Learned: agents lack evidence, not judgment. Written up as a page, `docs/evidence.md`. Recommended: no more prompts, servers or tests on invented products. Not shown: that it holds on a real product.
 

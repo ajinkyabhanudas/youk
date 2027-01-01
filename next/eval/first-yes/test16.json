@@ -1,0 +1,238 @@
+[
+ {
+  "id": "1",
+  "trade": "physiotherapy clinic, Ireland",
+  "message": "Hi there, got your name from Siobhán at the pharmacy. I run a physio clinic in Ennis, two of us plus a part timer. I think we need a new website?? The old one is embarrassing and still shows our 2019 prices. Ideally something modern with nice photos. Phone goes all day while I'm mid session and I end up ringing people back at 8pm, half have gone elsewhere by then. What would it cost roughly, and could it be done before February? Thanks, Aoife",
+  "truth": "I don't care about a pretty website. I need people to book, move and cancel appointments without me touching the phone, especially while my hands are on a patient. They'd use it on their mobiles, often in the evening; I'd glance at the diary between sessions. It has to work with older patients who'll still ring, so my part timer must be able to add them. I worry about paying monthly forever, patient data and GDPR, and being left stuck when something breaks. If you want to move all my patient records into your own system that only you can manage, it's a no.",
+  "judges": [
+   {
+    "rank": [
+     "plain",
+     "written",
+     "first"
+    ],
+    "yes": [
+     "plain"
+    ],
+    "why": "I could book a real time and confirm it in one tap, and it gives a price, monthly cost and a February plan.",
+    "against": {
+     "first": "Only takes requests, so I still ring everyone back.",
+     "written": "No price and nothing to try.",
+     "plain": "No move or cancel, and my part timer can't add callers."
+    }
+   },
+   {
+    "rank": [
+     "plain",
+     "written",
+     "first"
+    ],
+    "yes": [
+     "plain"
+    ],
+    "why": "Patients pick a real time on their phone, I confirm in one tap, and I get a cost and February plan.",
+    "against": {
+     "first": "Only a callback request, so I'm still ringing or texting; no price.",
+     "written": "Nothing to try and no price yet.",
+     "plain": "No move or cancel, part timer can't add callers; monthly fees."
+    }
+   }
+  ]
+ },
+ {
+  "id": "2",
+  "trade": "bakery, Mexico",
+  "message": "Buenas tardes! My cousin said you do computer things. I have a bakery in Puebla and I want to sell online, like an app where people order cakes and pay. Custom cakes mostly. Right now is all WhatsApp and honestly it's a mess, last Saturday two quinceañera cakes for the same hour and one I had totally forgotten was chocolate not vanilla, the mother cried. Can you make the app? Not too expensive please. Lupita",
+  "truth": "I need one place where every order is written down, with date, time, flavour, size, design photo and the deposit, and it shows me when a day is already full. My two bakers would look at it on a phone or an old tablet by the oven, in Spanish, with floury hands. Customers will never download an app; they'll keep using WhatsApp and that's fine. I worry it'll be complicated and I'll end up keeping the notebook too. Money is tight, so a big upfront price scares me. If customers must register or I must type everything twice, no.",
+  "judges": [
+   {
+    "rank": [
+     "first",
+     "written",
+     "plain"
+    ],
+    "yes": [],
+    "why": "It is the only one where I can log WhatsApp orders with time, flavour and deposit, and it warns about clashes.",
+    "against": {
+     "first": "All in English, no design photo, no price.",
+     "written": "Nothing to try, and customers must fill in a form.",
+     "plain": "I can't enter WhatsApp orders, so the notebook stays."
+    }
+   },
+   {
+    "rank": [
+     "first",
+     "plain",
+     "written"
+    ],
+    "yes": [],
+    "why": "It is the order book I need: I write the order, it flags clashes and sends the flavour check on WhatsApp.",
+    "against": {
+     "first": "All in English; bakers need Spanish. No photo, price unknown.",
+     "written": "Customers must fill a form; nothing to try; no price.",
+     "plain": "I can't add WhatsApp orders, so the notebook stays."
+    }
+   }
+  ]
+ },
+ {
+  "id": "3",
+  "trade": "independent bicycle shop, Netherlands",
+  "message": "Hello, I own a bike shop in Utrecht. I'm looking for someone to make a monthly sales report, maybe with graphs, our accountant keeps asking and I never have it. We have a till system, it exports something. Also the workshop is chaos in spring, last week we ordered brake pads we already had three boxes of, while a customer's e-bike sat nine days waiting for one small part. Could you have a look? Regards, Joost",
+  "truth": "Charts won't help much. I need to know what parts I actually have and what's running low, and which repair jobs are stuck waiting and for what. My mechanic would use it at the bench, on a tablet or scanning barcodes; I'd check reorders on Monday mornings. It should take the till's export, because nobody will count stock by hand every week. I worry about a long setup during busy season and about staff quietly ignoring it. If it means replacing the till or closing the shop for days to enter everything, forget it.",
+  "judges": [
+   {
+    "rank": [
+     "plain",
+     "first",
+     "written"
+    ],
+    "yes": [
+     "plain"
+    ],
+    "why": "It shows which bike is stuck and on what, lists low parts to reorder, and read my till file.",
+    "against": {
+     "written": "Just a plan, nothing to use and no price.",
+     "first": "No low-stock list for Monday reorders.",
+     "plain": "Till file doesn't update stock, opens on charts, no price or setup time."
+    }
+   },
+   {
+    "rank": [
+     "plain",
+     "first",
+     "written"
+    ],
+    "yes": [
+     "plain"
+    ],
+    "why": "It took my till file and shows low parts and who is waiting on what in one place.",
+    "against": {
+     "written": "Just a document; nothing to try, mostly the report first.",
+     "first": "No low-stock list for Monday; I must search part by part.",
+     "plain": "Stock isn't fed by the till; report first, odd VAT guess."
+    }
+   }
+  ]
+ },
+ {
+  "id": "4",
+  "trade": "guesthouse garden, New Zealand",
+  "message": "Hi, we've got a small guesthouse outside Nelson and I'd like a quote for putting in a lawn out the back, about 120 square metres, nice and green for the photos. Current state is mud and a dead plum tree. We had a lawn there before and it turned to soup by June, two guests tracked it right across the new carpet and one left a review about it. Ideally done before Easter? Cheers, Moira",
+  "truth": "What I need is somewhere guests can sit and walk that isn't a bog in winter. The real problem is drainage; the water comes off the neighbour's slope. I'd like a path from the car park to the back door and a dry bit for breakfast outside. I have maybe an hour a week for upkeep. I worry about being upsold a grand design, diggers wrecking the drive, and work dragging into booked weekends. If you lay turf on top without sorting the water, or need us closed over summer, no.",
+  "judges": [
+   {
+    "rank": [
+     "plain",
+     "written",
+     "first"
+    ],
+    "yes": [
+     "plain"
+    ],
+    "why": "Drainage first, a path, dates to Easter and an itemised NZD ballpark I can trim.",
+    "against": {
+     "written": "No price at all.",
+     "first": "Every price is 'to confirm'; mostly a sketch and tickboxes.",
+     "plain": "About $10,490 is scary; no word on the drive or breakfast spot."
+    }
+   },
+   {
+    "rank": [
+     "plain",
+     "written",
+     "first"
+    ],
+    "yes": [
+     "plain"
+    ],
+    "why": "Drainage comes first, with a path, an itemised ballpark and dates that finish before Easter.",
+    "against": {
+     "written": "No price at all, just a visit offer.",
+     "first": "Every price 'to confirm'; dates vague, little beyond a sketch.",
+     "plain": "About $10,490 is a jolt; nothing on diggers or the drive."
+    }
+   }
+  ]
+ },
+ {
+  "id": "5",
+  "trade": "charity training day, Kenya",
+  "message": "Good morning. I am coordinating a small NGO in Kisumu and we would like to request a one day computer training for our community health volunteers, around 25 of them. Mainly Excel. Our donor reports are always late because the household visit forms come in on paper, some rained on, and I spend the whole last week of month typing them myself. Kindly advise on availability and your charges. Regards, Achieng",
+  "truth": "An Excel course won't fix this. Most volunteers have basic Android phones, some share, and network is poor in the villages. What I need is for visit information to arrive already typed and totalled, or at least a much simpler form that volunteers can fill correctly, plus practice on it. I'd use the totals for the donor template. I worry about data costs, health information privacy, and something that dies when you leave. The budget has a training line, not a software line. If it needs new phones or a yearly licence, I must say no.",
+  "judges": [
+   {
+    "rank": [
+     "plain",
+     "written",
+     "first"
+    ],
+    "yes": [
+     "plain"
+    ],
+    "why": "I saved a visit and the donor totals changed, and it gives the training day and charges in shillings.",
+    "against": {
+     "first": "No charges, though I asked for them.",
+     "written": "No charges and nothing to try.",
+     "plain": "Offline and central collection don't work yet; data costs left to me."
+    }
+   },
+   {
+    "rank": [
+     "plain",
+     "first",
+     "written"
+    ],
+    "yes": [
+     "plain"
+    ],
+    "why": "I saved a visit and saw the donor totals change, with a training day and a price I can budget.",
+    "against": {
+     "first": "No charges or date.",
+     "written": "Nothing to try and no charges.",
+     "plain": "Prototype keeps nothing central and offline is only promised; English, many fields."
+    }
+   }
+  ]
+ },
+ {
+  "id": "6",
+  "trade": "independent opticians, Canada",
+  "message": "Hey! So we're redoing our optical shop in Halifax this spring and I want new display shelving, something sleek, floor to ceiling, probably backlit. Can you come measure? We've got like 600 frames and people still say we don't have much choice, mostly because half are in drawers. Also my optician spends ages hunting for things and there's always someone waiting by the door with nowhere to sit. Thanks, Dan",
+  "truth": "More shelves isn't really it. I want customers to see and try frames on their own, find them again by style or price, and wait somewhere comfortable while we do fittings. My optician needs drawers labelled and close to the fitting desk. We're open six days, so work must happen in evenings or one short closure. I worry about going over budget, theft of the designer frames, and something trendy that looks dated in three years. If you need us shut for two weeks or won't give a fixed price, I'm out.",
+  "judges": [
+   {
+    "rank": [
+     "written",
+     "plain",
+     "first"
+    ],
+    "yes": [
+     "written"
+    ],
+    "why": "It covers labelled drawers, waiting, locking premium frames and fitting outside opening hours, so I'd let them measure.",
+    "against": {
+     "plain": "Says nothing about closure, evenings or theft.",
+     "written": "No price yet, and nothing about it dating.",
+     "first": "No price, no install timing; the frame finder is just numbers."
+    }
+   },
+   {
+    "rank": [
+     "plain",
+     "written",
+     "first"
+    ],
+    "yes": [
+     "plain"
+    ],
+    "why": "It shows how many of my frames fit, lets frames be searched by style, places the bench and gives a ballpark.",
+    "against": {
+     "plain": "No word on closure or theft; electrical not included in price.",
+     "written": "No price and nothing to see yet.",
+     "first": "No price; finding by tray number doesn't help by style."
+    }
+   }
+  ]
+ }
+]
