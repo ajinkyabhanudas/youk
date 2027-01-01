@@ -64,6 +64,6 @@ One clean end-to-end product (django-oscar) and a yardstick product (pretix), pl
 
 ## Also in here
 
-youk began as a five-line note you paste into `AGENTS.md` so your agent warns you about product regrets before it builds a feature. That piece is smaller and its evidence is weaker: it passed one field test and failed nine, all published. [It is here](next/README.md).
+youk began as a five-line note you paste into `AGENTS.md` so your agent warns you about product regrets before it builds a feature. It is a smaller, earlier piece with thinner evidence, and its field tests are published in full, the wins and the misses alike. [It is here](next/README.md).
 
 [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
