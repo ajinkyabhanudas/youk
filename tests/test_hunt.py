@@ -204,3 +204,23 @@ def test_floor_surfaces_a_reachable_security_fault_even_when_not_the_teams_patte
     assert "⚑!" in xss_line and "whatever the team's pattern" in xss_line   # surfaced by the floor, labelled as such
     assert "flagged (⚑!) whether or not it is repo's pattern" in md         # the floor headline appears
     assert "⚑" not in ui_line                                               # a cosmetic bug is not floored
+
+
+def test_domain_discovery_widens_the_floor_for_a_finance_repo(world):
+    # a repo whose dependencies mark it as finance, with no security or money escalation anywhere in its history
+    commit(world.repo, "initial", {"requirements.txt": "django\nstripe==7.0\nledger-cli\n", "a.py": "1\n"})
+    commit(world.repo, "fix: correct a label", {"a.py": "2\n"})
+    world.go("bar", "--repo", world.repo, "--before", "2099-01-01", "--min-esc", "2")
+    learned = json.loads((world.box / "bar.json").read_text())
+    assert learned["domain"] == "finance"                     # inferred from the dependencies, not hand-set
+    assert "money" in learned["floor"] and "integrity" in learned["floor"]
+
+    # a reachable money fault they have no escalation pattern for: the floor catches it because the space is finance
+    book = {"starts": [], "found": [
+        {"id": "pay1", "path": "src/pay.py", "line": 3, "say": "a refund can exceed the captured amount", "test": "t_pay.py",
+         "day": "2026-01-01", "base": "abcdef1234", "rank": {"reach": True, "on": True, "loss": "money", "why": "money leaves that should not", "class": "money"}},
+    ]}
+    (world.box / "book.json").write_text(json.dumps(book))
+    world.go("list")
+    pay_line = next(ln for ln in (world.box / "found.md").read_text().splitlines() if "src/pay.py" in ln)
+    assert "⚑!" in pay_line and "money" in pay_line           # floored for the space, not for their pattern
