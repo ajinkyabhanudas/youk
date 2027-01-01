@@ -1,5 +1,7 @@
 # youk, next version
 
+> youk's proven capability is **[hunt](hunt/README.md)**: it sends an agent through the code you already shipped and keeps a fault only when a test fails twice. Start there. This page is the smaller, earlier piece: a note that warns you before a feature is built.
+
 **Before your coding agent builds a feature, it asks what your product owner would. Then it tells you the one or two things you may regret.**
 
 Tested on 25 decisions that real product teams shipped and later took back, built as working software with and without youk (100 builds, two model
