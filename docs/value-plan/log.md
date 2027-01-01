@@ -4,6 +4,9 @@ One entry per finished card, newest first. Read the entries for the cards yours 
 
 (append newest first, 5 lines max per session)
 
+- Built the priority detector into hunt as the `bar` step (leak-safe: train on fixes before the cutoff, score faults at the cutoff, validate on held-out). rank now asks the judge each fault's class by mechanism; list flags still-open faults that ranking calls real AND sit in a class the team escalates. 9 tests pass.
+  Started measuring the unignorable-miss rate (find-rate.md): product A (payments/ticketing) revealed a rich bar and has 6 still-open faults that clear it; product B (a library) has escalated twice ever, below threshold, so the detector abstains rather than manufacture urgency. Found+fixed a miner bug (GHSA advisory merges were dropped). A real rate needs full hunts on more acute-domain products: a deliberate spend to authorize.
+
 - Stress-tested the NEED, not the capability (skeptic pass). Hard numbers from pretix: only 1 of 31 faults is high-urgency AND still-open (the painkiller); 15 of 31 are true-but-ignorable; 3 of 31 the team self-fixed (so hunt's value there is head-start only). Shape of a run: mostly vitamins, a rare painkiller. Wrote docs/value-plan/need.md.
   Verdict: general-dev-team need is thin and unvalidated (we've contacted no buyer); need concentrates in acute domains (payments/ticketing/health) and especially due-diligence/M&A (one-time proven audit, retention not required). Cheap-run cost ($0.16) makes a low hit-rate on high-value finds still worth it IF the rare find is material. Kill-criteria + the find-rate experiment named. Don't build more product until need is tested.
 
