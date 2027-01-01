@@ -253,6 +253,11 @@ CATS = {
     "ui":        r"\btypo|label|translat|\bcss\b|layout|\bdisplay|tooltip|spacing|\bicon",
 }
 CATS = {k: re.compile(v, re.I) for k, v in CATS.items()}
+# The floor under the team's own bar. A team's record tells you what they escalate; it cannot tell you about a
+# class they have never had to face. Some faults are holes whoever ships them, so these classes are surfaced when
+# ranking calls them real, even where the learned bar has no such class. The team that has never shipped a security
+# release is the one most likely to be missing one.
+FLOOR = {"security"}
 
 
 def categorize(text):
@@ -368,17 +373,23 @@ def show(a, box):
     onbar = set(b.get("escalated", []))
     rows = ["# Faults found", "", "Each has a test in `tests/` that fails because of it." + ("" if ranked else " Most are true; not all will be worth your time: that is your call."), ""]
     live = [f for f in book["found"] if not f.get("gone") and not f.get("stale")]
+    who = pathlib.Path(b["repo"]).name if b.get("repo") else None
     # clears their bar = in a class they escalate AND (once ranked) our own judge says it has real impact, not a "later".
     over = {f["id"] for f in live if onbar and (set(fault_classes(f)) & onbar) and (not ranked or tier(f) != "later")}
+    # the floor: a real fault in a floor class (security) is surfaced even if the team's bar never learned that class.
+    floor = {f["id"] for f in live if (set(fault_classes(f)) & FLOOR) and (not ranked or tier(f) != "later")} - over
     if ranked and live:
         order = {t: i for i, t in enumerate(TIERS)}
         live.sort(key=lambda f: (order[tier(f)], LOSS.index(f["rank"].get("loss", "none")) if f.get("rank") else 9))
         rows += ["Sorted by who it hurts, from a judge's answers to narrow questions. Read the top first.", ""]
     if over:
-        who = pathlib.Path(b["repo"]).name
         rows += [f"> **{len(over)} of these clear {who}'s own bar and are still open.** From their history before {b['before']}, "
                  f"{who} ships security releases for: {', '.join(sorted(onbar))}. Each fault below tagged ⚑ is in one of those classes "
                  f"and unfixed: the team's own record says this is unignorable, so start here. Whether to raise it with them is a human's call, not the tool's.", ""]
+    if floor:
+        whose = f"{who}'s" if who else "the team's"
+        rows += [f"> **{len(floor)} more {'is a security fault that reaches users' if len(floor) == 1 else 'are security faults that reach users'}, flagged (⚑!) whether or not it is {whose} pattern.** "
+                 f"A record can only tell you what a team escalates, not what they have never faced; a security hole is a hole whoever ships it. Raising it is still a human's call.", ""]
     buckets = [(f"{t.upper()}", [f for f in live if tier(f) == t]) for t in TIERS] if ranked else [("Not shown fixed — the test still fails, which is weaker than a repair we can point to", live)]
     buckets += [("Their test no longer fits the code — a rename or a move, not a repair; look by hand", [f for f in book["found"] if f.get("stale") and not f.get("gone")]), ("Put right since (the team fixed it themselves — strong sign it mattered)", [f for f in book["found"] if f.get("gone")])]
     for title, some in buckets:
@@ -387,7 +398,8 @@ def show(a, box):
             for f in some:
                 r = f.get("rank")
                 tag = f" — _{r['loss']}; {r['why']}_ (reaches non-staff: {r['reach']}, on by default: {r['on']}, path looks {f.get('where')})" if r else ""
-                flag = f" ⚑ _clears {pathlib.Path(b['repo']).name}'s bar ({', '.join(sorted(set(fault_classes(f)) & onbar))})_" if f["id"] in over else ""
+                flag = (f" ⚑ _clears {who}'s bar ({', '.join(sorted(set(fault_classes(f)) & onbar))})_" if f["id"] in over
+                        else " ⚑! _security, reaches users: flagged whatever the team's pattern_" if f["id"] in floor else "")
                 rows.append(f"- **{f['path']}:{f['line']}**{flag} {f['say']}{tag}  \n  `tests/{f['id']}-{f['test']}`, found {f['day']} on {f['base'][:8]}" + (f". Perhaps the same as {f['near']}" if f.get("near") else "") + (f". Put right {f['gone']['day']} by {f['gone']['commit'][:10]}, {f['gone']['title']}" if f.get("gone") else ""))
             rows.append("")
     unfinished = [s["id"] for s in book["starts"] if s["state"] == "open"]
@@ -397,7 +409,9 @@ def show(a, box):
     if ranked:
         print("  ".join(f"{t}: {sum(tier(f) == t for f in live)}" for t in TIERS))
     if over:
-        print(f"clears {pathlib.Path(b['repo']).name}'s own bar and still open: {len(over)}")
+        print(f"clears {who}'s own bar and still open: {len(over)}")
+    if floor:
+        print(f"security, reaches users, flagged whatever the pattern: {len(floor)}")
     print(box.dir / "found.md")
 
 
