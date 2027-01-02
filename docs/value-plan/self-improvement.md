@@ -38,10 +38,14 @@ anything: did the finder propose it? did it survive fails-twice? did rank or bar
 harness run it? You only change a mechanism you can attribute a measured failure to.
 
 **3. Update it (gated).** Propose a change to one mechanism as a diff. Validate on a frozen,
-held-out corpus of faults with known team outcomes before adoption; ship only if it improves the
-target without regressing precision. A human approves finding and calibration changes; proof-gate and
-tier changes are never in that queue. Version every change, tie it to the run that justified it, roll
-back if live precision drops.
+held-out corpus with known team outcomes before adoption; adopt only if it improves the target
+without regressing precision. Built for the bar: `next/hunt/benchmark.py` freezes which classes the
+team escalated in a window after a training cutoff, then trains the current and the proposed bar on
+history strictly before that cutoff and scores each against the frozen future, adopting only when
+recall rises and precision holds. The cutoff is fixed by the frozen split, so a variant cannot train
+into its own test set. A human approves finding and calibration changes; proof-gate and tier changes
+are never in that queue. Version every change, tie it to the run that justified it, roll back if live
+precision drops.
 
 ## Second-order failures we design against
 
@@ -77,6 +81,12 @@ marked uncleaned, never silently inflated.
 `score` writes a queue of bounded, human-approved proposals, each to one mechanism, and changes
 nothing. Every proposal carries `touches_proof_gate: false`, and the report states the gate is frozen.
 `tests/test_measure.py` holds the invariants, including that `score` only reads the book.
+
+`next/hunt/benchmark.py` is the adoption gate for a bar proposal: it scores the current and the
+proposed bar on a frozen, held-out window the change never trained on, and returns adopt only when
+recall rises without precision falling. It reuses `hunt.learn_bar`, so it cannot drift from the
+mechanism it judges, and it only reads history. The finder and the ranker need agent runs and judge
+answers to score and are not benchmarked yet. `tests/test_benchmark.py` holds its invariants.
 
 The valuable, safe majority of self-improvement is this measurement plus a proposal queue a human
 approves. Auto-apply is the risky minority and waits until the measurement has earned trust.
