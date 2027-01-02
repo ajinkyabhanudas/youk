@@ -1,5 +1,6 @@
 """Find faults that live in your product now, each with a test that fails because of it.
 
+  0. hunt.py doctor --repo R --tests "python -m pytest -q {files}" [--setup ...]  check a clean copy builds and the tests behave, before you spend
   1. hunt.py start  --repo R --tests "python -m pytest -q {files}" [--starts 4 | --from FILE ...] [--agent "CMD {task}"]
   2. hunt.py take      believe nothing: run every test on a clean copy, twice, and keep what fails both times
   3. hunt.py again     run what was found on today's code: what has your team put right since, and in which commit?
@@ -112,6 +113,83 @@ def start(a, box):
                 print(f"{name}: the agent ended with {code}")
         return take(a, box)
     print("Give each task file to an agent. Then: hunt.py take")
+
+
+def doctor(a, box):
+    """Preflight, before any agent runs: can a clean copy be prepared, and does --tests mean what hunt
+    needs (exit 0 is a pass, exit 1 is a failed test)? A broken harness or a missing database shows up
+    here in seconds, with a fix, instead of after a hunt has spent its agents."""
+    if "{files}" not in a.tests:
+        raise SystemExit("--tests needs {files}: the command that runs one test file.")
+    repo = str(pathlib.Path(a.repo).resolve())
+    base = head(repo, a.ref)
+    with tempfile.TemporaryDirectory(prefix="hunt-doctor-") as tmp:
+        tree = pathlib.Path(tmp) / "code"
+        proof.export(repo, base, tree)
+        if a.setup:
+            done = subprocess.run(a.setup.replace("{repo}", shlex.quote(repo)), shell=True, cwd=tree, capture_output=True, text=True, errors="replace")
+            if done.returncode:
+                print("setup: FAILED")
+                print(f"  {(done.stderr or done.stdout).strip()[-400:]}")
+                print("  fix: make --setup a command that prepares a clean copy (install dependencies, point the tests at a database), or run where those already work.")
+                return 1
+            print("ok   setup ran on a clean copy")
+        else:
+            print("ok   no --setup given (the clean copy is used as is)")
+
+        d = tree / a.at / AT
+        d.mkdir(parents=True, exist_ok=True)
+        if (d.parent / "__init__.py").exists():
+            (d / "__init__.py").touch()
+
+        def probe(name, body):
+            f = d / name
+            f.write_text(body)
+            cmd = a.tests.replace("{files}", shlex.quote(f"{a.at}/{AT}/{name}"))
+            try:
+                done = subprocess.run(cmd, shell=True, cwd=tree, capture_output=True, timeout=a.limit)
+                out = (done.stdout + done.stderr).decode(errors="replace")
+                return done.returncode, out
+            except subprocess.TimeoutExpired:
+                return None, ""
+            finally:
+                f.unlink(missing_ok=True)
+
+        if not a.named.endswith(".py"):
+            code, out = probe("youk_doctor_probe", "")   # we cannot author a test in an unknown language; just see the runner start
+            if code == 127 or code is None:
+                print("test command: NOT FOUND" if code == 127 else f"test command: DID NOT FINISH in {a.limit}s")
+                print("  fix: install the test runner in the prepared copy (that is what --setup is for), or raise --limit.")
+                return 1
+            print("ok   the test command runs (the runner is installed)")
+            print(f"\nA clean copy builds and the runner starts. The exit-code contract was not probed for {a.named} (not Python):")
+            print("make sure exit 0 means a pass and exit 1 means a failed test. Then: make hunt REPO=...")
+            return 0
+
+        cp, op = probe(a.named.replace("NAME", "youk_ok"), "def test_youk_ok():\n    assert True\n")
+        cf_, of = probe(a.named.replace("NAME", "youk_bad"), "def test_youk_bad():\n    assert False\n")
+        if cp == 127:
+            print("test command: NOT FOUND")
+            print(f"  the shell could not run: {a.tests}")
+            print("  fix: install the test runner in the prepared copy (that is what --setup is for).")
+            return 1
+        if cp is None or cf_ is None:
+            print(f"test command: DID NOT FINISH in {a.limit}s")
+            print("  fix: raise --limit, or make sure the suite does not wait on a service that is not there.")
+            return 1
+        if cp == 1 and DRIFT.search(op):
+            print("test command: COULD NOT COLLECT")
+            print(f"  a trivial test would not even run: {op.strip()[-300:]}")
+            print("  fix: a dependency or the environment is missing; prepare it with --setup.")
+            return 1
+        print(f"{'ok  ' if cp == 0 else 'BAD '} a passing test exits 0 (got {cp})")
+        print(f"{'ok  ' if cf_ == 1 else 'BAD '} a failing test exits 1 (got {cf_})")
+        if not (cp == 0 and cf_ == 1):
+            print("\nhunt needs exit 0 to mean a pass and exit 1 to mean a failed test.")
+            print('  fix: wrap --tests so it returns those codes (for pytest: "python -m pytest -q {files}").')
+            return 1
+        print("\nready: a clean copy builds and the test command means what hunt needs. Now: make hunt REPO=...")
+        return 0
 
 
 class Runner:
@@ -485,8 +563,17 @@ def main(argv=None):
     r.add_argument("--answers", help="a file of answers to read back")
     r.add_argument("--public", nargs="+", default=["presale", "public", "frontend", "storefront", "shop", "/api/", "webhook"], help="path marks of code an ordinary user reaches (a guess to correct)")
     r.add_argument("--staff", nargs="+", default=["control", "admin", "backend", "management", "dashboard", "/cli", "internal"], help="path marks of staff-only code")
-    for name in ("start", "take", "again"):
+    doc = s.add_parser("doctor")
+    doc.add_argument("--repo", required=True, help="the checkout you mean to hunt")
+    doc.add_argument("--tests", required=True, help="how you run one test file: {files} is its path")
+    doc.add_argument("--setup", help="how a clean copy is made ready to run, from inside it: {repo} is your checkout")
+    doc.add_argument("--at", default="tests", help="where the product keeps its tests")
+    doc.add_argument("--named", default="test_NAME.py", help="how your test files are named, for instance NAME.test.ts")
+    doc.add_argument("--ref", default="HEAD", help="the code to check, default HEAD")
+    doc.set_defaults(func=doctor)
+    for name in ("start", "take", "again", "doctor"):
         s.choices[name].add_argument("--limit", type=int, default=300, help="seconds for one test")
+    for name in ("start", "take", "again"):
         s.choices[name].add_argument("--jobs", type=int, default=2, help="how many at the same time")
     a = p.parse_args(argv)
     return a.func(a, proof.Box(a.dir)) or 0
