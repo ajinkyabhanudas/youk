@@ -1,4 +1,5 @@
-"""measure scores hunt against the team's own later fixes, and never touches the proof gate."""
+"""measure scores hunt against the team's own later fixes, keeps youk-prompted fixes out of the
+recall oracle, and never touches the proof gate."""
 import importlib.util
 import json
 import pathlib
@@ -57,49 +58,78 @@ def world(tmp_path):
     return box, repo
 
 
-def test_confirmed_by_the_teams_own_fix_is_counted_as_right(world):
+def run_score(box):
+    measure.main(["score", "--dir", str(box), "--ref", "HEAD", "--min-signal", "1"])
+    return json.loads((box / "measure.json").read_text())
+
+
+def test_confirmed_by_the_teams_own_fix_is_counted(world):
     box, _ = world
-    measure.main(["--dir", str(box), "--ref", "HEAD", "--min-signal", "1"])
-    r = json.loads((box / "measure.json").read_text())
-    ids = [c["id"] for c in r["confirmed_by_team_fix"]]
-    assert ids == ["aa"]
+    r = run_score(box)
+    assert [c["id"] for c in r["confirmed_by_team_fix"]] == ["aa"]
     assert r["surfaced"] == 3
 
 
 def test_recall_splits_covered_from_missed_and_attributes_each_miss(world):
     box, _ = world
-    measure.main(["--dir", str(box), "--ref", "HEAD", "--min-signal", "1"])
-    r = json.loads((box / "measure.json").read_text())
-    assert r["covered"] == 1                      # the pay fix hunt flagged
+    r = run_score(box)
+    assert r["independent_hits"] == 1             # the pay fix hunt flagged, not raised, so independent
     assert len(r["missed"]) == 2                  # cart and search
     assert r["recall_proxy"] == round(1 / 3, 3)
     assert r["missed_depth"] == 1                 # cart.py: started from, nothing found
     assert r["missed_breadth"] == 1               # search.py: never started near
 
 
-def test_the_future_reveals_a_calibration_gap_in_the_bar(world):
+def test_without_raised_dates_the_oracle_is_marked_uncleaned(world):
     box, _ = world
-    measure.main(["--dir", str(box), "--ref", "HEAD", "--min-signal", "1"])
-    r = json.loads((box / "measure.json").read_text())
-    # the team escalated security after the cutoff; the bar (escalated=money) never learned it
-    assert "security" in r["calibration_under"]
+    r = run_score(box)
+    assert r["oracle"].startswith("uncleaned")
+    assert r["youk_prompted"] == []
+
+
+def test_raise_then_score_keeps_youk_prompted_fixes_out_of_recall(world):
+    box, _ = world
+    measure.main(["raise", "--dir", str(box), "--id", "aa", "--day", "2020-01-10"])  # surfaced before the team's fix
+    r = run_score(box)
+    assert r["oracle"] == "clean"
+    assert [p["finding"] for p in r["youk_prompted"]] == ["aa"]   # reported as influence
+    assert r["independent_hits"] == 0                            # and removed from the recall numerator
+    assert r["recall_proxy"] == 0.0                              # 0 of 2 the team fixed on its own
+    assert next(c for c in r["confirmed_by_team_fix"] if c["id"] == "aa")["prompted"] is True
+
+
+def test_raise_records_the_fact_in_the_book(world):
+    box, _ = world
+    measure.main(["raise", "--dir", str(box), "--id", "aa", "--day", "2020-01-10"])
+    book = json.loads((box / "book.json").read_text())
+    assert next(f for f in book["found"] if f["id"] == "aa")["raised"] == "2020-01-10"
+
+
+def test_raise_rejects_an_unknown_finding(world):
+    box, _ = world
+    with pytest.raises(SystemExit):
+        measure.main(["raise", "--dir", str(box), "--id", "zz"])
 
 
 def test_it_proposes_bounded_changes_and_never_touches_the_proof_gate(world):
     box, _ = world
-    measure.main(["--dir", str(box), "--ref", "HEAD", "--min-signal", "1"])
-    r = json.loads((box / "measure.json").read_text())
+    r = run_score(box)
     mechanisms = {p["mechanism"] for p in r["proposals"]}
     assert {"finder-coverage", "finder-strategy", "bar", "proof-robustness"} <= mechanisms
     assert all(p["touches_proof_gate"] is False for p in r["proposals"])
     assert r["proof_gate"].startswith("frozen")
-    # the robustness signal is a flag for a person, not an automatic change
     rob = next(p for p in r["proposals"] if p["mechanism"] == "proof-robustness")
     assert rob["apply"] == "human-only"
 
 
-def test_it_only_reads_the_book_and_changes_nothing(world):
+def test_the_future_reveals_a_calibration_gap_in_the_bar(world):
+    box, _ = world
+    r = run_score(box)
+    assert "security" in r["calibration_under"]
+
+
+def test_score_only_reads_the_book_and_changes_nothing(world):
     box, _ = world
     before = (box / "book.json").read_text()
-    measure.main(["--dir", str(box), "--ref", "HEAD", "--min-signal", "1"])
+    run_score(box)
     assert (box / "book.json").read_text() == before

@@ -1,22 +1,30 @@
 """Measure hunt against the one oracle it has: what the team itself fixed after we looked.
 
-  measure.py --dir hunt [--ref HEAD]
+  measure.py score --dir hunt [--ref HEAD] [--raised FILE]
+  measure.py raise --dir hunt --id ID [ID ...] [--day YYYY-MM-DD]
 
 hunt keeps, in its own book, which faults it surfaced and which the team later put right
-(`again` bisects each to the fixing commit). This reads that book and the repository and scores
+(`again` bisects each to the fixing commit). `score` reads that book and the repository and scores
 hunt against the team's own subsequent fixes, the only ground truth that is external and
 falsifiable:
   - faults we surfaced that the team then fixed  -> we were right,
   - fixes the team made in code we swept but never flagged  -> we missed.
-It attributes each miss to one stage of the pipeline, reports where hunt is drifting from the
-team's behaviour, and writes a queue of bounded, human-approved changes.
 
-It changes nothing. It proposes changes only to how hunt FINDS and RANKS, never to how it PROVES.
-The fails-twice gate, the drift filter and the tier definition are frozen and hand-governed; a
-proof-robustness signal is routed to a human, never turned into an automatic change.
+A fix the team made BECAUSE we raised it is not independent ground truth: counting it would grade
+hunt against its own influence. So recall is measured only over fixes the team made on their own.
+`raise` records the day a finding was surfaced to the team; `score` then splits the fixes the team
+made after that (youk-prompted, reported as confirmed influence, kept out of recall) from the ones
+it made independently. With no raised dates recorded, the oracle is marked uncleaned.
+
+`score` changes nothing, and proposes changes only to how hunt FINDS and RANKS, never to how it
+PROVES. The fails-twice gate, the drift filter and the tier definition are frozen and hand-governed;
+a proof-robustness signal is routed to a human, never an automatic change. `raise` records one
+operational fact (that a finding was surfaced) and touches no mechanism.
 """
 import argparse
 import collections
+import datetime as dt
+import json
 import pathlib
 import re
 import sys
@@ -60,6 +68,17 @@ def team_fixes(repo, cutoff, now, fixes_rx):
     return out
 
 
+def match_finding(fx, gone_by_commit, found_by_file):
+    """The hunt finding a team fix corresponds to: the one whose repair `again` bisected to this
+    commit, or, failing that, a still-standing finding in a file the fix changed. None if neither."""
+    if fx["sha"] in gone_by_commit:
+        return gone_by_commit[fx["sha"]]
+    for p in fx["files"]:
+        if p in found_by_file:
+            return found_by_file[p]
+    return None
+
+
 def proposals(breadth, depth, under, stale, bar):
     """Bounded changes to one mechanism each, every one for a human to approve and benchmark. None
     touches the proof gate; the robustness signal is a flag to a person, not a change to propose."""
@@ -87,6 +106,13 @@ def proposals(breadth, depth, under, stale, bar):
     return out
 
 
+def raised_dates(book, extra):
+    """Finding id -> the ISO day it was surfaced to the team, from the book and an optional map."""
+    out = {f["id"]: f["raised"] for f in book["found"] if f.get("raised")}
+    out.update(extra or {})
+    return out
+
+
 def score(a):
     box = proof.Box(a.dir)
     book = box.get("book")
@@ -100,15 +126,25 @@ def score(a):
     cutoff = newest_base(repo, bases)
 
     fixes_rx, marks_rx = re.compile(a.fixes, re.I), re.compile(a.marks, re.I)
-    found_files = {f["path"] for f in found if not f.get("stale")}
+    raised = raised_dates(book, json.loads(pathlib.Path(a.raised).read_text()) if a.raised else {})
+    gone_by_commit = {f["gone"]["commit"]: f["id"] for f in confirmed}
+    found_by_file = {}
+    for f in found:
+        if not f.get("stale"):
+            found_by_file.setdefault(f["path"], f["id"])
     start_files = {p for s in book.get("starts", []) for p in s.get("files", [])}
-    gone_commits = {f["gone"]["commit"] for f in confirmed}
 
     fixes = team_fixes(repo, cutoff, now, fixes_rx) if cutoff and cutoff != now else []
-    covered, missed = [], []
+    prompted, independent, missed = [], [], []
     for fx in fixes:
-        (covered if (fx["sha"] in gone_commits or set(fx["files"]) & found_files) else missed).append(fx)
-    # Attribute each miss to one stage: did a hunt start in those files at all?
+        fid = match_finding(fx, gone_by_commit, found_by_file)
+        if fid is None:
+            missed.append(fx)
+        elif raised.get(fid) and fx["day"] >= raised[fid]:   # fixed after we raised it: our own influence
+            prompted.append({"finding": fid, "sha": fx["sha"][:10], "day": fx["day"], "title": fx["title"][:120]})
+        else:
+            independent.append(fx)
+    # Attribute each independent miss to one stage: did a hunt start in those files at all?
     breadth = [fx for fx in missed if not set(fx["files"]) & start_files]   # finder never looked there
     depth = [fx for fx in missed if set(fx["files"]) & start_files]         # finder looked, found nothing
 
@@ -125,16 +161,20 @@ def score(a):
     total = len(found)
     report = {
         "repo": repo, "proof_gate": PROOF_GATE,
+        "oracle": "clean" if raised else "uncleaned: no raised dates recorded, so youk-prompted fixes cannot be separated from organic ones",
         "cutoff": cutoff, "cutoff_day": commit_day(repo, cutoff) if cutoff else None, "now": now,
         "surfaced": total,
-        "confirmed_by_team_fix": [{"id": f["id"], "path": f["path"], "fix": f["gone"]["commit"][:10], "day": f["gone"]["day"]} for f in confirmed],
+        "confirmed_by_team_fix": [{"id": f["id"], "path": f["path"], "fix": f["gone"]["commit"][:10], "day": f["gone"]["day"],
+                                   "prompted": bool(raised.get(f["id"]) and f["gone"]["day"] >= raised[f["id"]])} for f in confirmed],
         "stale": [{"id": f["id"], "path": f["path"]} for f in stale],
         "stale_rate": round(len(stale) / total, 3) if total else 0.0,
         "recall_window_fixes": len(fixes),
-        "covered": len(covered),
+        "youk_prompted": prompted,                       # confirmed influence, kept OUT of recall
+        "independent_hits": len(independent),
         "missed": [{"sha": fx["sha"][:10], "day": fx["day"], "title": fx["title"][:120], "files": fx["files"][:6]} for fx in missed],
         "missed_breadth": len(breadth), "missed_depth": len(depth),
-        "recall_proxy": round(len(covered) / (len(covered) + len(missed)), 3) if (covered or missed) else None,
+        # recall over independent ground truth only: what hunt finds of what the team finds on its own
+        "recall_proxy": round(len(independent) / (len(independent) + len(missed)), 3) if (independent or missed) else None,
         "calibration_under": under,
         "proposals": proposals(breadth, depth, under, stale, bar),
     }
@@ -145,12 +185,14 @@ def score(a):
 
 def summarize(r):
     print(f"Scored hunt on {r['repo']}")
-    print(f"  {(r['cutoff'] or '?')[:10]} ({r['cutoff_day']}) .. now {r['now'][:10]}")
-    print(f"  surfaced {r['surfaced']}: the team later fixed {len(r['confirmed_by_team_fix'])} of them (we were right), {len(r['stale'])} went stale")
+    print(f"  {(r['cutoff'] or '?')[:10]} ({r['cutoff_day']}) .. now {r['now'][:10]}  [oracle: {r['oracle'].split(':')[0]}]")
+    print(f"  surfaced {r['surfaced']}: the team later fixed {len(r['confirmed_by_team_fix'])} of them, {len(r['stale'])} went stale")
+    if r["youk_prompted"]:
+        print(f"  influence: {len(r['youk_prompted'])} fix(es) the team made after we raised them, kept out of recall")
     if r["recall_proxy"] is None:
-        print("  recall: no post-cutoff fix history yet to score against")
+        print("  recall: no independent post-cutoff fixes yet to score against")
     else:
-        print(f"  recall proxy {r['recall_proxy']:.0%}: of {r['recall_window_fixes']} team fixes since the cutoff, {r['covered']} in code we flagged, "
+        print(f"  recall proxy {r['recall_proxy']:.0%} (independent only): {r['independent_hits']} of the team's own fixes were in code we flagged, "
               f"{len(r['missed'])} missed ({r['missed_breadth']} never started near, {r['missed_depth']} started near but missed)")
     if r["calibration_under"]:
         print(f"  calibration: the bar missed classes escalated since the cutoff: {', '.join(r['calibration_under'])}")
@@ -159,14 +201,46 @@ def summarize(r):
         print(f"    - [{p['mechanism']}] {p['signal']}")
 
 
+def raise_findings(a):
+    """Record that findings were surfaced to the team on a day. An operational fact, not a mechanism
+    change: it is what lets score keep youk-prompted fixes out of the recall oracle."""
+    box = proof.Box(a.dir)
+    book = box.get("book")
+    day = a.day or dt.date.today().isoformat()
+    ids = set(a.id)
+    have = {f["id"] for f in book["found"]}
+    missing = ids - have
+    if missing:
+        raise SystemExit(f"no such finding in the book: {', '.join(sorted(missing))}")
+    for f in book["found"]:
+        if f["id"] in ids:
+            f["raised"] = day
+    box.put("book", book)
+    print(f"Marked {len(ids)} finding(s) raised to the team on {day}: {', '.join(sorted(ids))}.")
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--dir", default="hunt", help="the hunt folder with book.json (and bar.json, if a bar was learned)")
-    p.add_argument("--ref", help="the code to score against as 'now' (default: the ref start used)")
-    p.add_argument("--fixes", default=r"fix|hotfix|\[security\]|resolve|correct|prevent|harden", help="what marks a commit as a bug fix")
-    p.add_argument("--marks", default=r"\[security\]|\bcve-|ghsa|hotfix|out.?of.?band", help="what marks a fix the team escalated")
-    p.add_argument("--min-signal", dest="min_signal", type=int, default=2, help="post-cutoff escalations of a class before it counts as a calibration gap")
-    return score(p.parse_args(argv))
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    sc = sub.add_parser("score", help="score hunt against the team's own later fixes")
+    sc.add_argument("--dir", default="hunt", help="the hunt folder with book.json (and bar.json, if a bar was learned)")
+    sc.add_argument("--ref", help="the code to score against as 'now' (default: the ref start used)")
+    sc.add_argument("--fixes", default=r"fix|hotfix|\[security\]|resolve|correct|prevent|harden", help="what marks a commit as a bug fix")
+    sc.add_argument("--marks", default=r"\[security\]|\bcve-|ghsa|hotfix|out.?of.?band", help="what marks a fix the team escalated")
+    sc.add_argument("--min-signal", dest="min_signal", type=int, default=2, help="post-cutoff escalations of a class before it counts as a calibration gap")
+    sc.add_argument("--raised", help="a JSON map {finding id: YYYY-MM-DD} of when findings were surfaced, merged with the book's own raised dates")
+    sc.set_defaults(func=score)
+
+    rz = sub.add_parser("raise", help="record that findings were surfaced to the team, so score can keep youk-prompted fixes out of recall")
+    rz.add_argument("--dir", default="hunt")
+    rz.add_argument("--id", nargs="+", required=True, help="finding ids from the book")
+    rz.add_argument("--day", help="the day they were surfaced (default: today)")
+    rz.set_defaults(func=raise_findings)
+
+    a = p.parse_args(argv)
+    return a.func(a)
 
 
 if __name__ == "__main__":

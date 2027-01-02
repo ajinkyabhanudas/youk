@@ -49,7 +49,10 @@ back if live precision drops.
   only-what-teams-fix and away from the floor, which exists for what teams ignore but should not. The
   floor is exempt from the recall loop; it stays hand-governed.
 - **Feedback contamination.** A fix the team made because youk surfaced it is not clean ground truth
-  for recall. Separate youk-prompted fixes from organic ones.
+  for recall; counting it grades youk against its own influence. Handled: `measure raise` records the
+  day a finding was surfaced, and `score` keeps fixes the team made after that out of the recall
+  oracle, reporting them as confirmed influence instead. With no raised dates, the oracle is marked
+  uncleaned rather than quietly inflated.
 - **Reflexivity of the bar.** Once a customer acts on youk, their fix history reflects youk's
   influence. Keep a pre-youk baseline and weight organic history.
 - **Tuning the drift detector.** The flaky-versus-real judge is a mechanism too; if it is ever
@@ -66,9 +69,14 @@ folder and the repository, it scores hunt against the team's own fixes since the
 - **calibration gap:** classes the team escalated after the cutoff that the bar never learned,
 - **proof robustness:** how many proofs went stale, routed to a human, never an automatic change.
 
-It writes a queue of bounded, human-approved proposals, each to one mechanism, and it changes
+To keep that recall honest, `measure raise` records the day a finding was surfaced to the team, and
+`score` then separates fixes the team made after we raised them (youk-prompted, reported as confirmed
+influence, kept out of recall) from the ones it made on its own. With no raised dates the oracle is
+marked uncleaned, never silently inflated.
+
+`score` writes a queue of bounded, human-approved proposals, each to one mechanism, and changes
 nothing. Every proposal carries `touches_proof_gate: false`, and the report states the gate is frozen.
-`tests/test_measure.py` holds the invariants, including that the tool only reads the book.
+`tests/test_measure.py` holds the invariants, including that `score` only reads the book.
 
 The valuable, safe majority of self-improvement is this measurement plus a proposal queue a human
 approves. Auto-apply is the risky minority and waits until the measurement has earned trust.
