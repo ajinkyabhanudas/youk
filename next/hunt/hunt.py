@@ -221,7 +221,7 @@ def again(a, box):
 
 # ---- rank: which of the faults is worth a team's time, and why
 
-# A true fault is not the same as one worth fixing: on pretix only about half were. Finding a fault is code's
+# A true fault is not the same as one worth fixing: on one ticketing platform only about half were. Finding a fault is code's
 # work; weighing it is a judgement, so a judge (a person or a model) answers a few narrow questions, each one
 # checkable, and the code turns the answers into a tier with a plain reason. No black-box number.
 LOSS = ("money", "access", "data", "integrity", "none")
