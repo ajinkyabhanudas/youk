@@ -6,7 +6,7 @@ The fair question a head of engineering asks is not "are these real faults" but 
 
 **What caught them**
 
-| On the same 30 September code | pretix (4 faults incl. the CVE) | Hono (6 faults) |
+| On the same 30 September code | ticketing platform (4 faults incl. the CVE) | TS web framework (6 faults) |
 |---|---|---|
 | Bandit (Python security linter) | 0 | n/a |
 | ruff, every rule on | 0 | n/a |
@@ -14,7 +14,7 @@ The fair question a head of engineering asks is not "are these real faults" but 
 | The project's own linter | n/a | 0 (`vp lint`, clean) |
 | **hunt** | **4** | **6** |
 
-Ruff did not stay quiet: on the three pretix functions that held the bugs it raised dozens of findings about line length, quote style, missing type annotations and docstrings, and nothing about the division by zero, the missing `return` that let a disabled account through, or the link that leaked the order secret. That is the gap. The tools a team runs today flag the shape of the code and miss what it does.
+Ruff did not stay quiet: on the three functions that held the bugs it raised dozens of findings about line length, quote style, missing type annotations and docstrings, and nothing about the division by zero, the missing `return` that let a disabled account through, or the link that leaked the order secret. That is the gap. The tools a team runs today flag the shape of the code and miss what it does.
 
 Semgrep here is its open community rules, not its paid deep-dataflow engine, and CodeQL's host is not reachable from this run. The paid AI reviewers (CodeRabbit, Greptile, Copilot, Snyk Code) are a different question, taken up below. CodeQL stays untested.
 
@@ -28,7 +28,7 @@ Semgrep here is its open community rules, not its paid deep-dataflow engine, and
 
 For the CVE that is a 51-day window in which the hole was known to us and still open in the shipping product. For a team, that is the number that turns into incident risk, support load and the cost of a fix made under pressure instead of in a quiet sprint.
 
-**What this does and does not prove.** It proves that on real, later-confirmed faults, the static tools a team already pays nothing for caught none, and hunt caught them a median of seven weeks before the team did. It does not prove every fault hunt lists is worth a team's time: on pretix only about half were ([test 32](PROTOCOL-32.md)). The benchmark is the reason to look; the ranking ([how](PROTOCOL-32.md)) is how you read the result.
+**What this does and does not prove.** It proves that on real, later-confirmed faults, the static tools a team already pays nothing for caught none, and hunt caught them a median of seven weeks before the team did. It does not prove every fault hunt lists is worth a team's time: on the ticketing platform only about half were ([test 32](PROTOCOL-32.md)). The benchmark is the reason to look; the ranking ([how](PROTOCOL-32.md)) is how you read the result.
 
 ---
 

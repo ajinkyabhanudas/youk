@@ -22,7 +22,7 @@ Without ranking a reviewer reads every fault to find the few that matter. With i
 saved per run = (faults found − faults worth reading) × minutes to judge one × loaded $/minute
 ```
 
-Worked, with our pretix run and the defaults below: (21 − 6) × 10 min × ($95/hr ÷ 60) = **about $240 a run**. Modest, and it recurs. It does not count the larger labour of finding these faults by hand in the first place, which we do not try to price.
+Worked, with our ticketing-platform run and the defaults below: (21 − 6) × 10 min × ($95/hr ÷ 60) = **about $240 a run**. Modest, and it recurs. It does not count the larger labour of finding these faults by hand in the first place, which we do not try to price.
 
 ### 2. Earlier detection — larger, contingent on the fault mattering
 
@@ -47,7 +47,7 @@ With the cost of a run near a few engineer-hours and a few dollars of compute, a
 | Time a breach stays open | 247 days to identify and contain | same |
 | Cost of a longer exposure | breaches over 200 days averaged $5.65M vs $4.32M under | same |
 | Minutes to judge one fault | 10 | a placeholder; set your own |
-| Faults per run, share worth reading | 21 and 6 | *measured* on pretix; yours will differ |
+| Faults per run, share worth reading | 21 and 6 | *measured* on one ticketing platform; yours will differ |
 | Tokens per run | under 1,000,000 | *measured*; price them at your model's rate |
 
 The incident figures are averages across industries and company sizes, drawn from secondary coverage of IBM's report rather than the report itself, and they describe data breaches, not every fault. Treat them as the order of magnitude for "one bad day", and replace them with your own if you have them. Sources are listed at the foot.

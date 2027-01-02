@@ -4,7 +4,7 @@ Written before the fixes were drawn and before anybody ran.
 
 **Why.** In test 29 a hunter that was given a team's latest fix found 16 faults worth fixing where a reviewer of the same change found 4. But it was also free to search the whole code base. Somebody just as free, who is not shown the fix, may do as well. Then the fix is decoration.
 
-**Fixes.** pydantic-ai, first-parent changes from 1 September to 31 October 2026 whose title begins with "Fix", "Stop" or "Correct" (that team rarely writes "fix"), which change Python in the product and a Python test. The first 16 in hash order.
+**Fixes.** A Python agent framework, first-parent changes from 1 September to 31 October 2026 whose title begins with "Fix", "Stop" or "Correct" (that team rarely writes "fix"), which change Python in the product and a Python test. The first 16 in hash order.
 
 **Two hunters, the same low-cost model**, 16 starting points, the code as it stood right after each fix, the whole code base open to both:
 
@@ -70,4 +70,4 @@ Two faults were found by both.
 - The starting points are files a team had just had to repair, which may be richer ground than most.
 - A maintainer has a backlog. That a fault is worth fixing does not mean it is next.
 
-**Departures.** One *roam* hunter listed the folder of fixes and saw twenty lines of one, against its instructions; the claim it kept for that fix is about another part of the product. Three of the older code bases needed a test plug-in we did not have; both sides ran there without the shared test set-up. `proof.py` at first dropped three of *roam*'s claims because it did not mark the test folder as a package. That was our fault; it is repaired, and dropped claims are now named. One further claim was dropped because its test passes. Early runs reached for AWS once with a made-up key (refused), and for two public hosts that the network here blocks. Commands were searched for history, newer versions and the web: none. Nothing was reported to pydantic-ai.
+**Departures.** One *roam* hunter listed the folder of fixes and saw twenty lines of one, against its instructions; the claim it kept for that fix is about another part of the product. Three of the older code bases needed a test plug-in we did not have; both sides ran there without the shared test set-up. `proof.py` at first dropped three of *roam*'s claims because it did not mark the test folder as a package. That was our fault; it is repaired, and dropped claims are now named. One further claim was dropped because its test passes. Early runs reached for AWS once with a made-up key (refused), and for two public hosts that the network here blocks. Commands were searched for history, newer versions and the web: none. Nothing was reported to the project.

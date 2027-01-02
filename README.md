@@ -1,69 +1,107 @@
 # youk
 
 [![CI](https://github.com/ajinkyabhanudas/youk/actions/workflows/ci.yml/badge.svg)](https://github.com/ajinkyabhanudas/youk/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-MIT-22C55E)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**A reviewer reads each new change. Your product is mostly old code nobody reads again. youk sends a coding agent back through the code you already shipped and keeps a fault only when a test fails twice to prove it.**
+youk runs a coding agent back through code you have already shipped and keeps a reported fault only
+when a test for it fails twice on a clean copy. It then ranks what is left against your team's own
+history, so you read a short list instead of a pile.
 
-No server, no account. Python and git. Any agent, any model.
+It is a set of Python scripts over git. No server, no account, no API of its own. It drives whatever
+coding agent you already use.
 
-## The gap it fills
+## Why
 
-Paid AI reviewers read a pull request the moment it opens. Once a change is merged, nobody looks at it again, and that is where live bugs sit. On django-oscar, an open e-commerce framework, youk went through code that had been merged and shipping for months and found 21 faults, each with a test that fails. Every one is still open today.
+AI code reviewers read a pull request while it is open. After the change merges, nobody reads that
+code again, and that is where shipped bugs sit. youk is pointed at the merged code, not the diff.
 
-## What it does
+The catch with sending an agent hunting is that it invents problems. youk's answer is to trust
+nothing the agent says on its own. Every claimed fault has to come with a test, and that test has to
+fail twice on a fresh copy of the code before the fault is kept. A claim with no failing test is
+dropped and recorded as dropped.
 
-`hunt` sends any coding agent into the product you have, with no list of files to start from. For each fault it suspects, it writes a test and runs it twice on a clean copy. A claim with no failing test is thrown away and named. Then four steps turn a pile into a short list:
+## Running it
 
-- **`again`** runs what it found on today's code and names the commit where your team fixed each one themselves, the strongest sign a fault mattered.
-- **`rank`** asks a judge three narrow questions per fault (can a non-admin trigger it, is it on by default, what is lost) and sorts the list by who it hurts, worst first, keeping the reason on each line.
-- **`bar`** learns from your team's own fix history which classes of fault you escalate to a security release, and flags only the still-open faults that clear that line: the few your own record says you would drop everything for, and missed.
-- **the floor** sits under the bar. A reachable security fault is surfaced whatever your history shows, because the class a team has never had to face is the dangerous blind spot. The floor widens to the product's space, inferred from the repo itself: payments add money and integrity, health adds data.
-
-What you get back is a short list your own record says you cannot ignore, each line backed by a test you can run.
-
-## Does it work
-
-On nine real faults that two teams later fixed themselves (one a published CVE), run against the same old code:
-
-| | Faults caught |
-|---|---|
-| Bandit, ruff with every rule, Semgrep open rules, the projects' own linters | **0 of 9** |
-| youk | **9 of 9**, a median of 47 days before the team's own fix |
-
-Three more results, each with its working:
-
-- **Detection is commodity; the harness is the moat.** A capable model handed each whole file found 8 of 9. What youk adds is pointing itself at a whole product with no file list, a failing test behind every claim, your own history, and the ranking. A diff-time reviewer gives none of these. [benchmark](next/hunt/BENCHMARK.md)
-- **It runs on the cheapest model.** Four passes of the cheapest tier, unioned, found 9 of 9 for about $0.16 a review, against roughly $1.60 for one frontier pass. Recall comes from sampling a cheap model, precision from running the test, so the model never has to be the expensive one. [the model ladder](next/hunt/MODELS.md)
-- **It narrows to what matters.** On pretix, a ticket shop, ranking cut 21 open faults to six worth reading, one urgent. On django-oscar, 3 of 21 cleared the team's own security bar, and 1 money fault was floored because the repo reads as commerce. Across six acute-domain products, all six had a learnable bar. [how the rate is measured](docs/value-plan/find-rate.md)
-
-## Run it
+You need Python, git, `make`, and a coding agent you can invoke from the command line. Clone the
+repo, then from its root:
 
 ```
-cd next/hunt
-python3 hunt.py start --repo ../your-app --tests "python -m pytest -q {files}" --agent "your-agent --task {task}"
-python3 hunt.py take     # believe nothing: keep only what fails twice on a clean copy
-python3 hunt.py bar  --repo ../your-app --before <a date a few months back>
-python3 hunt.py rank     # writes the questions; answer them, or --ask a model, then:
-python3 hunt.py list
+make hunt  REPO=../your-app AGENT="your-agent --task {task}"   # an agent hunts for faults
+make take                                                      # keep only what fails twice
+make bar   REPO=../your-app BEFORE=2025-06-01                  # learn the team's escalation bar
+make rank  ASK=1                                               # weigh each fault (a model answers)
+make list                                                      # write found.md, worst first
 ```
 
-No agent on the command line? Leave `--agent` out, hand an agent the task files, then run `take`. Any language whose tests run one file at a time. [Full guide and limits](next/hunt/README.md).
+`make` on its own prints every command. If your agent cannot be run from the command line, leave
+`AGENT` off, hand the agent the task files yourself, then run `make take`. Tests can be in any
+language, as long as they run one file at a time. The [full guide](next/hunt/README.md) covers the
+flags, the setup hook for a database, and the limits.
 
-## Who it is for
+## How the short list is built
 
-| Good fit | Poor fit |
+`make hunt` points the agent at the whole product with no list of files to start from. For each
+suspected fault it writes a test and runs it twice on a clean checkout. What survives goes through
+four steps:
+
+- **again** re-runs each kept fault on today's code and finds the commit where the team fixed it
+  themselves. A fault the team later fixed is one that mattered.
+- **rank** asks a judge three questions per fault: can a non-admin trigger it, is the feature on by
+  default, and what does someone lose. It sorts by who is hurt and keeps the reason on each line.
+- **bar** reads the team's fix history before a cutoff and learns which classes of fault they
+  escalate to a security release. It flags the still-open faults in those classes.
+- **floor** sits under the bar. A reachable security fault is surfaced whether or not the team's
+  history shows they escalate it, because a class a team has never had to handle is the blind spot.
+  The floor widens with the product's domain, read from the repo: payments add money and integrity,
+  health adds data.
+
+You get back a short list the team's own record says it cannot ignore, each line backed by a test you
+can run.
+
+## Evidence
+
+Numbers here come from runs on open-source products. By policy the faults themselves, and the names
+of projects with faults still open, stay out of this repo; we publish counts and classes only (see
+[AGENTS.md](AGENTS.md)). The one exception is a fault that is already a published, fixed CVE, which is
+public and safe to cite.
+
+**Against the scanners a team already runs.** On nine faults that two teams later fixed themselves,
+one of them the published CVE-2026-131164, the free analyzers run on the same old code caught none:
+Bandit 0, ruff with every rule 0, Semgrep's open rules 0, the projects' own linters 0. hunt found all
+nine, a median of 47 days (range 16 to 87) before each team's own fix. Not yet tested against CodeQL
+or the paid AI reviewers. [The benchmark](next/hunt/BENCHMARK.md).
+
+**A capable model is not the hard part.** Handed each whole file, a frontier model found 8 of the 9.
+What hunt adds is aiming at a product with no file list, a failing test behind every claim, the
+team's own history, and the ranking. Four passes of the cheapest model tier, unioned, found 9 of 9
+for about $0.16 a review. [The model ladder](next/hunt/MODELS.md).
+
+**It narrows.** On a ticketing platform, ranking cut 21 open faults to six worth reading, one of them
+urgent. On a Django e-commerce framework, 3 of 21 faults cleared the team's own security bar and one
+money fault was floored because the repo reads as commerce. A cheap survey of six products in
+payments, ticketing and health found all six had a learnable bar. [How the rate is
+measured](docs/value-plan/find-rate.md) · [the value model](next/hunt/VALUE.md).
+
+## Who it fits
+
+| Fits | Does not |
 |---|---|
-| Merged, shipping code nobody reviews again | Greenfield a team fixes its own edge cases in within a sprint |
-| Acute domains: payments, ticketing, health, anything where one latent fault is expensive | A throwaway script or a solo project |
+| Merged, shipping code nobody reviews again | Greenfield code a team still has in its head |
+| Payments, ticketing, health, anywhere one latent fault is expensive | A throwaway script or a solo project |
 | A codebase you are about to inherit, buy, or audit | |
 
 ## What is not proven
 
-One clean end-to-end product (django-oscar) and a yardstick product (pretix), plus a six-product survey showing the precondition holds. No buyer has been asked yet, so demand is inferred from faults, not tested with someone who would pay. A database-backed test suite needs an environment its tests can run in. [the honest need case](docs/value-plan/need.md) · [the value model a buyer can check](next/hunt/VALUE.md)
+The clean end-to-end evidence is two products plus a six-product survey of the precondition. No buyer
+has been asked to pay yet, so demand is read off the faults, not tested. Products whose tests need a
+real database server could not be hunted in this environment. [The honest need
+case](docs/value-plan/need.md).
 
 ## Also in here
 
-youk began as a five-line note you paste into `AGENTS.md` so your agent warns you about product regrets before it builds a feature. It is a smaller, earlier piece with thinner evidence, and its field tests are published in full, the wins and the misses alike. [It is here](next/README.md).
+youk started as a five-line note you paste into `AGENTS.md` so your agent warns you about product
+regrets before it builds a feature. It is an earlier, smaller piece with thinner evidence, and its
+field tests are published in full, passes and failures alike. Run `make eval` to recompute the
+scores from the committed marks. [It is here](next/README.md).
 
 [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

@@ -4,7 +4,7 @@ Written before the code base was cloned and before anybody ran.
 
 **Why.** In [test 30](../proof/PROTOCOL-30.md) hunting was the yardstick and beat what was on trial. A number that nobody bet on beforehand is a lead. This is its own test, with the tool as a team would use it.
 
-**Product.** Hono, a web framework in TypeScript that many companies build on. Not used before here.
+**Product.** A web framework in TypeScript that many companies build on. Not used before here.
 
 **How.** `hunt.py start --starts 8` on the code as it stood on 30 September 2026: the files of the eight latest fixes at that time. The same low-cost model as before, `hunter.md` as it is. `hunt.py take` decides which claims stand. Then `hunt.py again` on the newest code: what has the team put right in the three months since, without having seen ours?
 
@@ -49,4 +49,4 @@ All eight starting points led to a fault worth fixing. No claim was dropped. The
 - The sceptics are models, and nobody on that team has judged our claims.
 - It is a library. A product with screens, a database and customers' data is still untested.
 
-**Departures.** `hunt.py again` first said "0 put right": we had pinned it to the September code, so it checked the faults against the very code they were found on. It now refuses to do that. The first draw gave two tasks the same file, before anybody ran; the tool now skips a file it has started from, and we drew again. One hunter's last command printed the first lines of other hunters' proofs, after its own were written. The sceptics were stopped halfway by a usage limit and went on afterwards. Commands were searched for history, newer code and the web: none. Nothing was reported to Hono.
+**Departures.** `hunt.py again` first said "0 put right": we had pinned it to the September code, so it checked the faults against the very code they were found on. It now refuses to do that. The first draw gave two tasks the same file, before anybody ran; the tool now skips a file it has started from, and we drew again. One hunter's last command printed the first lines of other hunters' proofs, after its own were written. The sceptics were stopped halfway by a usage limit and went on afterwards. Commands were searched for history, newer code and the web: none. Nothing was reported to the project.

@@ -4,7 +4,7 @@ Everything else proves hunt *works* and is *cheap*. This asks the harder questio
 
 ## The uncomfortable numbers
 
-From the one product we ranked (pretix, 31 faults):
+From the one product we ranked (a ticketing platform, 31 faults):
 
 - **Self-fixed by the team themselves: 3 of 31.** These are our strongest proof that the faults are real. They are also our weakest need argument, because the team fixed them without us. For those, hunt's entire value is a head start of a few weeks, nothing more.
 - **High-urgency AND still open: 1 of 31.** The "painkiller zone", a fault that genuinely hurts (a normal user, default settings, real loss) AND that the team had not caught on their own. One. A money-losing voucher bug their scanners missed.
