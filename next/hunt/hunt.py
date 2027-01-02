@@ -28,9 +28,9 @@ sys.path.insert(0, str(HERE.parent / "proof"))
 import proof  # noqa: E402
 
 AT = "_hunt"      # the folder for the tests, inside --at
-# A proof that stops failing is strong: the code runs it and it passes. A proof that goes on failing is weak,
-# because it may fail now for a reason that is not the fault — a field renamed, an import moved under it. These
-# are the plain marks of that; a proof that fails only so is set aside, not counted as the fault living on.
+# A test that stops failing is a clear repair. A test that keeps failing is weaker evidence: it may fail now
+# for a reason other than the fault, such as a renamed field or a moved import. These patterns catch that case,
+# and a test that fails only this way is set aside rather than counted as the fault still being present.
 DRIFT = re.compile(r"unexpected keyword argument|got multiple values|No module named|cannot import name|ImportError|ModuleNotFoundError|has no attribute|errors during collection|INTERNALERROR")
 
 
@@ -262,7 +262,8 @@ def take(a, box):
 
 
 def again(a, box):
-    """The only judge nobody can argue with: did the team put it right?"""
+    """Did the team fix it themselves? Re-run each open fault on today's code, and for any that now passes,
+    bisect to the commit that fixed it."""
     book = box.get("book")
     now = head(book["repo"], a.ref or book["ref"])
     left = [f for f in book["found"] if not f.get("gone")]
@@ -299,9 +300,9 @@ def again(a, box):
 
 # ---- rank: which of the faults is worth a team's time, and why
 
-# A true fault is not the same as one worth fixing: on one ticketing platform only about half were. Finding a fault is code's
-# work; weighing it is a judgement, so a judge (a person or a model) answers a few narrow questions, each one
-# checkable, and the code turns the answers into a tier with a plain reason. No black-box number.
+# A true fault is not always one worth fixing. Finding it is code's work; weighing it is a judgement. A judge,
+# a person or a model, answers a few narrow, checkable questions, and the code turns the answers into a tier
+# with the judge's own reason attached.
 LOSS = ("money", "access", "data", "integrity", "none")
 TIERS = ["act now", "look", "later"]
 MONEY_WORDS = re.compile(r"\b(secret|password|token|auth|login|refund|payment|pay|price|money|charge|invoice|voucher|gift ?card|order|personal data|privacy|leak|expose|access|permission|delete|cancel)\b", re.I)
@@ -331,15 +332,14 @@ CATS = {
     "ui":        r"\btypo|label|translat|\bcss\b|layout|\bdisplay|tooltip|spacing|\bicon",
 }
 CATS = {k: re.compile(v, re.I) for k, v in CATS.items()}
-# The floor under the team's own bar. A team's record tells you what they escalate; it cannot tell you about a
-# class they have never had to face. Some faults are holes whoever ships them, so these classes are surfaced when
-# ranking calls them real, even where the learned bar has no such class. The team that has never shipped a security
-# release is the one most likely to be missing one.
+# The floor under the team's own bar. A team's history shows what they escalate, but not a class they have never
+# faced. Some faults are holes in any product, so these classes are surfaced when ranking finds them real, even
+# when the learned bar has no such class.
 FLOOR = {"security"}
-# The floor widens with the space the product lives in. security is a hole in any product; money and integrity
-# are holes in one that moves money; data (confidentiality) is a hole in one that holds health records. A domain
-# is inferred from the repo, not hand-set, so the team that would never think to configure it still gets the
-# right floor. The marks are what reveal the domain in dependency manifests and in the shape of the tree.
+# The floor widens with the product's domain: money and integrity matter in a product that moves money, and data
+# (confidentiality) in one that holds health records. The domain is inferred from the repo rather than set by
+# hand, so a team gets the right floor without configuring it. The marks below are what reveal each domain in
+# dependency manifests and the file tree.
 DOMAINS = {
     "finance":  {"floor": {"security", "money", "integrity"}, "marks": re.compile(r"stripe|braintree|paypal|adyen|\bsquare\b|plaid|\bledger\b|double.?entry|payout|settlement|reconcil|accounting|\bbanking\b|fintech", re.I)},
     "health":   {"floor": {"security", "data"},               "marks": re.compile(r"\bfhir\b|\bhl7\b|dicom|openmrs|hapi.?fhir|pydicom|\bphi\b|\behr\b|\bemr\b|patient|clinical|diagnos|medication", re.I)},
@@ -505,14 +505,14 @@ def show(a, box):
         space = b.get("domain")
         rows += [f"> **{len(floor)} more {'is a fault' if len(floor) == 1 else 'are faults'} in a class that is a hole whoever ships it ({', '.join(fcats)}), flagged (⚑!) whether or not it is {whose} pattern.** "
                  f"{'For a ' + space + ' product, ' if space and space != 'general' else ''}a record can only tell you what a team escalates, not what they have never faced. Raising it is still a human's call.", ""]
-    buckets = [(f"{t.upper()}", [f for f in live if tier(f) == t]) for t in TIERS] if ranked else [("Not shown fixed — the test still fails, which is weaker than a repair we can point to", live)]
-    buckets += [("Their test no longer fits the code — a rename or a move, not a repair; look by hand", [f for f in book["found"] if f.get("stale") and not f.get("gone")]), ("Put right since (the team fixed it themselves — strong sign it mattered)", [f for f in book["found"] if f.get("gone")])]
+    buckets = [(f"{t.upper()}", [f for f in live if tier(f) == t]) for t in TIERS] if ranked else [("Not shown fixed (the test still fails, weaker evidence than a repair we can point to)", live)]
+    buckets += [("Their test no longer fits the code (a rename or a move, not a repair); look by hand", [f for f in book["found"] if f.get("stale") and not f.get("gone")]), ("Put right since (the team fixed it themselves, a strong sign it mattered)", [f for f in book["found"] if f.get("gone")])]
     for title, some in buckets:
         if some:
             rows += [f"## {title} ({len(some)})", ""]
             for f in some:
                 r = f.get("rank")
-                tag = f" — _{r['loss']}; {r['why']}_ (reaches non-staff: {r['reach']}, on by default: {r['on']}, path looks {f.get('where')})" if r else ""
+                tag = f". _{r['loss']}; {r['why']}_ (reaches non-staff: {r['reach']}, on by default: {r['on']}, path looks {f.get('where')})" if r else ""
                 flag = (f" ⚑ _clears {who}'s bar ({', '.join(sorted(set(fault_classes(f)) & onbar))})_" if f["id"] in over
                         else f" ⚑! _{', '.join(sorted(set(fault_classes(f)) & floorset))}, reaches users: flagged whatever the team's pattern_" if f["id"] in floor else "")
                 rows.append(f"- **{f['path']}:{f['line']}**{flag} {f['say']}{tag}  \n  `tests/{f['id']}-{f['test']}`, found {f['day']} on {f['base'][:8]}" + (f". Perhaps the same as {f['near']}" if f.get("near") else "") + (f". Put right {f['gone']['day']} by {f['gone']['commit'][:10]}, {f['gone']['title']}" if f.get("gone") else ""))
