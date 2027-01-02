@@ -11,6 +11,7 @@ DIR    ?= hunt
 REPO   ?=
 TESTS  ?= python -m pytest -q {files}
 AGENT  ?=
+SETUP  ?=
 BEFORE ?=
 
 HUNT    = cd next/hunt && python3 hunt.py --dir $(DIR)
@@ -18,7 +19,7 @@ MEASURE = cd next/hunt && python3 measure.py
 BENCH   = cd next/hunt && python3 benchmark.py
 
 .DEFAULT_GOAL := help
-.PHONY: help lint test hunt take again rank bar list measure raise benchmark-build benchmark eval
+.PHONY: help lint test doctor hunt take again rank bar list measure raise benchmark-build benchmark eval
 
 help:  ## list these commands
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*## "}{printf "  make %-16s %s\n", $$1, $$2}'
@@ -29,8 +30,11 @@ lint:  ## ruff over the code
 test:  ## run the tests
 	uv run pytest tests/
 
-hunt:  ## start a hunt: make hunt REPO=../app [AGENT="agent --task {task}"]
-	$(HUNT) start --repo $(REPO) --tests "$(TESTS)" $(if $(AGENT),--agent "$(AGENT)",)
+doctor:  ## preflight: make doctor REPO=../app [SETUP="..."] -- does a clean copy build and do the tests behave?
+	$(HUNT) doctor --repo $(REPO) --tests "$(TESTS)" $(if $(SETUP),--setup "$(SETUP)",)
+
+hunt:  ## start a hunt: make hunt REPO=../app [AGENT="agent --task {task}"] [SETUP="..."]
+	$(HUNT) start --repo $(REPO) --tests "$(TESTS)" $(if $(AGENT),--agent "$(AGENT)",) $(if $(SETUP),--setup "$(SETUP)",)
 
 take:  ## keep only faults whose test fails twice on a clean copy
 	$(HUNT) take

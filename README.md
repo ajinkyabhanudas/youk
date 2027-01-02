@@ -26,12 +26,17 @@ You need Python, git, `make`, and a coding agent you can invoke from the command
 repo, then from its root:
 
 ```
-make hunt  REPO=../your-app AGENT="your-agent --task {task}"   # an agent hunts for faults
+make doctor REPO=../your-app                                   # first: does a clean copy build and run?
+make hunt   REPO=../your-app AGENT="your-agent --task {task}"  # an agent hunts for faults
 make take                                                      # keep only what fails twice
-make bar   REPO=../your-app BEFORE=2025-06-01                  # learn the team's escalation bar
-make rank  ASK=1                                               # weigh each fault (a model answers)
+make bar    REPO=../your-app BEFORE=2025-06-01                 # learn the team's escalation bar
+make rank   ASK=1                                              # weigh each fault (a model answers)
 make list                                                      # write found.md, worst first
 ```
+
+`make doctor` is the one to run first. It builds a single clean copy, runs your `SETUP` if you pass
+one, and checks your test command returns 0 for a passing test and 1 for a failing one, so a missing
+dependency or database shows up in seconds instead of part way through a hunt.
 
 `make` on its own prints every command. If your agent cannot be run from the command line, leave
 `AGENT` off, hand the agent the task files yourself, then run `make take`. Tests can be in any
