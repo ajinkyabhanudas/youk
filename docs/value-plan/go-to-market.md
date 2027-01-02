@@ -32,25 +32,33 @@ Where the incumbents are weak, and why that is the opening:
 
 The wedge is not to fight Sonar head-on in the PR. It is to own the place they do not go.
 
-## Layer 2: who buys first (decided direction, ICP to validate)
+## Layer 2: who we aim at first (decided: developers)
 
-Not the line developer. The first buyers are people who own old code and cannot tolerate noise:
+The initial audience is developers, not buyers. Two segments feel the pain most:
 
-- **Engineering leaders inheriting a codebase** through acquisition, a rewrite, or a team handover.
-- **Security teams** at companies in acute domains (payments, ticketing, health) who need depth, not
-  another linter.
-- **Technical due-diligence** for M&A and investors, where "what is actually broken in this codebase"
-  is a paid question today, done by hand.
+- **Developers on large, long-lived codebases**, where most of the product is shipped code nobody
+  re-reads and a latent fault can sit for years. This is the core fit for hunting merged code.
+- **Developers building 0-1 products**, often fast and with AI assistance, who ship code they never
+  fully reviewed. They accumulate unread code quickly, including whatever their agent wrote, and want
+  a cheap way to check what they shipped before it bites.
 
-Champion is usually a staff engineer or a security lead. Economic buyer is a VP Eng, CISO, or a deal
-team. The due-diligence use is the sharpest first wedge: one-off, high-value, tolerant of heavy
-onboarding, and it sidesteps the "run it in our CI forever" bar.
+Developer-first is deliberate. The proof gate, a fault kept only with a failing test, is what earns a
+developer's trust, and the free CLI is the wedge that gets youk into their hands. The buyers from the
+suite ladder (engineering leaders, security teams, due-diligence firms) are not the first target;
+they are where this expands once developers already trust the tool. The motion is land with
+developers, expand to their leaders, not sell top-down cold.
+
+The two segments pull in slightly different directions and that is the open sub-decision: the large
+codebase needs onboarding that survives a real test harness and database, while the 0-1 builder needs
+a run that works in seconds on a small app. Leading with the 0-1 builder is cheaper to satisfy and
+rides the AI-written-code wave; leading with the large codebase is where the faults are most valuable.
 
 ## Layer 3: the narrative spine (decided)
 
 - **One line:** youk finds the real faults in code you already shipped, each one proven by a test
   that fails.
-- **Before:** your scanners flag the diff and drown you in maybes; the merged code goes unread.
+- **Before:** your scanners flag the diff and drown you in maybes; the merged code, including what you
+  and your agent shipped fast, goes unread.
 - **After:** a short list from the shipped product, every item backed by a failing test, ranked in
   your team's own terms.
 - **Three proofs:** the free scanners caught none of nine later-fixed faults and youk caught all nine
@@ -145,6 +153,6 @@ Positioning without the product to back it is a deck. To match the story above, 
 
 ## What to decide next
 
-The name descriptor (Layer 4), the first ICP to chase (Layer 2: due-diligence vs security teams), and
-the pricing lever (Layer 6). Those three set everything downstream. The product polish (Layer 9) can
-start in parallel, beginning with the effective-fix-rate metric.
+The audience is decided (developers first). What is left: which developer segment to lead with (Layer
+2: large codebase vs 0-1 builder), the name descriptor (Layer 4), and the pricing lever (Layer 6).
+The product polish (Layer 9) can start in parallel; its order is the first thing being decided.
